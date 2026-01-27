@@ -1,0 +1,352 @@
+{
+  "metadata": {
+    "report_title": "GitHub Security Advisory Enrichment - AI/ML Repositories",
+    "generation_date": "2026-01-25",
+    "filter_criteria": {
+      "published_date_range": "2020-2025",
+      "minimum_cvss": 7.0,
+      "severity_levels": ["HIGH", "CRITICAL"]
+    },
+    "repositories_analyzed": [
+      "langchain-ai/langchain",
+      "huggingface/transformers",
+      "openai/openai-python",
+      "run-llama/llama_index",
+      "chroma-core/chroma",
+      "pinecone-io/pinecone-python-client",
+      "weaviate/weaviate-python-client"
+    ],
+    "total_high_critical_cves": 17
+  },
+  "advisories": [
+    {
+      "repository": "langchain-ai/langchain",
+      "cve_id": "CVE-2023-36258",
+      "ghsa_id": "GHSA-2qmj-7962-cjq8",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "affected_versions": "< 0.0.247",
+      "fixed_version": "0.0.247",
+      "published_date": "2023-07-03",
+      "description": "An issue in langchain allows an attacker to execute arbitrary code via the PALChain in the python exec method.",
+      "cwe": "CWE-94",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-36258",
+        "https://github.com/langchain-ai/langchain/issues/5872",
+        "https://github.com/langchain-ai/langchain/pull/6003"
+      ]
+    },
+    {
+      "repository": "langchain-ai/langchain",
+      "cve_id": "CVE-2023-32786",
+      "ghsa_id": "GHSA-6h8p-4hx9-w66c",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "affected_versions": "< 0.0.329",
+      "fixed_version": "0.0.329",
+      "published_date": "2023-10-21",
+      "description": "In Langchain before 0.0.329, prompt injection allows an attacker to force the service to retrieve data from an arbitrary URL, essentially providing SSRF and potentially injecting content into downstream tasks.",
+      "cwe": "CWE-918",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-32786",
+        "https://github.com/langchain-ai/langchain/releases/tag/v0.0.329"
+      ]
+    },
+    {
+      "repository": "langchain-ai/langchain-experimental",
+      "cve_id": "CVE-2023-44467",
+      "ghsa_id": "GHSA-gjjr-63x4-v8cq",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "affected_versions": "< 0.0.306",
+      "fixed_version": "0.0.306",
+      "published_date": "2023-10-09",
+      "description": "langchain_experimental (aka LangChain Experimental) in LangChain before 0.0.306 allows an attacker to bypass the CVE-2023-36258 fix and execute arbitrary code via __import__ in Python code, which is not prohibited by pal_chain/base.py.",
+      "cwe": "CWE-94",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-44467",
+        "https://github.com/langchain-ai/langchain/commit/4c97a10"
+      ]
+    },
+    {
+      "repository": "langchain-ai/langchain",
+      "cve_id": "CVE-2023-46229",
+      "ghsa_id": "GHSA-655w-fm8m-m478",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "affected_versions": "< 0.0.317",
+      "fixed_version": "0.0.317",
+      "published_date": "2023-10-19",
+      "description": "LangChain before 0.0.317 allows SSRF via document_loaders/recursive_url_loader.py because crawling can proceed from an external server to an internal server.",
+      "cwe": "CWE-918",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-46229",
+        "https://github.com/langchain-ai/langchain/pull/11925",
+        "https://github.com/langchain-ai/langchain/commit/9ecb7240a480720ec9d739b3877a52f76098a2b8"
+      ]
+    },
+    {
+      "repository": "langchain-ai/langchain",
+      "cve_id": "CVE-2023-39631",
+      "ghsa_id": "GHSA-f73w-4m7g-ch9x",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "affected_versions": "0.0.245",
+      "fixed_version": "Not specified",
+      "published_date": "2023-08-31",
+      "description": "An issue in LanChain-ai Langchain v.0.0.245 allows a remote attacker to execute arbitrary code via the evaluate function in the numexpr library.",
+      "cwe": "CWE-94",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-39631",
+        "https://github.com/langchain-ai/langchain/issues/8363"
+      ]
+    },
+    {
+      "repository": "langchain-ai/langchain-experimental",
+      "cve_id": "CVE-2024-21513",
+      "ghsa_id": "GHSA-cgcg-p68q-3w7v",
+      "severity": "HIGH",
+      "cvss_score": 8.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "affected_versions": "0.0.15 to < 0.0.21",
+      "fixed_version": "0.0.21",
+      "published_date": "2024-07-14",
+      "description": "Versions of the package langchain-experimental from 0.0.15 and before 0.0.21 are vulnerable to Arbitrary Code Execution when retrieving values from the database, the code will attempt to call 'eval' on all values.",
+      "cwe": "CWE-94",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-21513"
+      ]
+    },
+    {
+      "repository": "langchain-ai/langchain-core",
+      "cve_id": "CVE-2025-68664",
+      "ghsa_id": "GHSA-c67j-w6g6-q2cm",
+      "severity": "CRITICAL",
+      "cvss_score": 9.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "affected_versions": "< 0.3.81, 1.0.0 to < 1.2.5",
+      "fixed_version": "0.3.81, 1.2.5",
+      "published_date": "2025-12-21",
+      "description": "A serialization injection vulnerability exists in LangChain's dumps() and dumpd() functions. The functions do not escape dictionaries with 'lc' keys, enabling secret extraction and prompt injection via deserialization. Also known as LangGrinch.",
+      "cwe": "CWE-502",
+      "references": [
+        "https://github.com/langchain-ai/langchain/security/advisories/GHSA-c67j-w6g6-q2cm"
+      ]
+    },
+    {
+      "repository": "huggingface/transformers",
+      "cve_id": "CVE-2024-3568",
+      "ghsa_id": "GHSA-8g6j-v62p-52ww",
+      "severity": "CRITICAL",
+      "cvss_score": 9.6,
+      "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "affected_versions": "< 4.38",
+      "fixed_version": "4.38",
+      "published_date": "2024-04-09",
+      "description": "The huggingface/transformers library is vulnerable to arbitrary code execution through deserialization of untrusted data within the load_repo_checkpoint() function of the TFPreTrainedModel() class. Attackers can execute arbitrary code by crafting a malicious serialized payload.",
+      "cwe": "CWE-502",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-3568",
+        "https://huntr.com/bounties/bc3fff9e-f315-4bd5-82dc-cf1c526d1e52"
+      ]
+    },
+    {
+      "repository": "huggingface/transformers",
+      "cve_id": "CVE-2024-11393",
+      "ghsa_id": "GHSA-wrfc-pvp9-mr9g",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "affected_versions": "< 4.48.0",
+      "fixed_version": "4.48.0",
+      "published_date": "2024-11-22",
+      "description": "Hugging Face Transformers MaskFormer Model Deserialization of Untrusted Data Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Hugging Face Transformers. User interaction is required to exploit this vulnerability.",
+      "cwe": "CWE-502",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-11393",
+        "https://github.com/advisories/GHSA-wrfc-pvp9-mr9g"
+      ]
+    },
+    {
+      "repository": "huggingface/transformers",
+      "cve_id": "CVE-2024-11394",
+      "ghsa_id": "GHSA-7hhx-w23w-fg5v",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "affected_versions": "< 4.48.0",
+      "fixed_version": "4.48.0",
+      "published_date": "2024-11-22",
+      "description": "Hugging Face Transformers Trax Model Deserialization of Untrusted Data Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Hugging Face Transformers.",
+      "cwe": "CWE-502",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-11394"
+      ]
+    },
+    {
+      "repository": "huggingface/transformers",
+      "cve_id": "CVE-2025-3777",
+      "ghsa_id": "GHSA-phhr-52qp-3mj4",
+      "severity": "HIGH",
+      "cvss_score": 7.5,
+      "cvss_vector": "Not available",
+      "affected_versions": "<= 4.49.0",
+      "fixed_version": "4.50.0",
+      "published_date": "2025-07-06",
+      "description": "Hugging Face Transformers versions up to 4.49.0 are affected by an improper input validation vulnerability in the image_utils.py file.",
+      "cwe": "CWE-20",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-3777",
+        "https://github.com/advisories/GHSA-phhr-52qp-3mj4"
+      ]
+    },
+    {
+      "repository": "run-llama/llama_index",
+      "cve_id": "CVE-2024-3271",
+      "ghsa_id": "GHSA-r6gp-rff2-p3hf",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "affected_versions": "< 0.10.24",
+      "fixed_version": "0.10.24",
+      "published_date": "2024-04-16",
+      "description": "A command injection vulnerability exists in the run-llama/llama_index repository, specifically within the safe_eval function. Attackers can bypass the intended security mechanism, which checks for the presence of underscores in code generated by LLM, to execute arbitrary code.",
+      "cwe": "CWE-77",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-3271",
+        "https://github.com/run-llama/llama_index/commit/5fbcb5a8b9f20f81b791c7fc8849e352613ab475"
+      ]
+    },
+    {
+      "repository": "run-llama/llama_index",
+      "cve_id": "CVE-2024-3098",
+      "ghsa_id": "GHSA-wvpx-g427-q9wc",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "affected_versions": "< 0.10.24",
+      "fixed_version": "0.10.24",
+      "published_date": "2024-04-10",
+      "description": "A vulnerability was identified in the exec_utils class of the llama_index package, specifically within the safe_eval function, allowing for prompt injection leading to arbitrary code execution. This is a bypass of the previously addressed CVE-2023-39662.",
+      "cwe": "CWE-94",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-3098",
+        "https://huntr.com/bounties/9fc1db5e-bb76-4e86-b1cc-47bef23aa1b4"
+      ]
+    },
+    {
+      "repository": "run-llama/llama_index",
+      "cve_id": "CVE-2024-45201",
+      "ghsa_id": "GHSA-8xrc-8vcr-2xq4",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "affected_versions": "< 0.10.38",
+      "fixed_version": "0.10.38",
+      "published_date": "2024-08-22",
+      "description": "An issue was discovered in llama_index before 0.10.38. download/integration.py includes an exec call for import {cls_name}.",
+      "cwe": "CWE-94",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-45201",
+        "https://github.com/run-llama/llama_index/pull/13523"
+      ]
+    },
+    {
+      "repository": "run-llama/llama_index",
+      "cve_id": "CVE-2025-1793",
+      "ghsa_id": "GHSA-v3c8-3pr6-gr7p",
+      "severity": "CRITICAL",
+      "cvss_score": 9.6,
+      "cvss_vector": "Not available",
+      "affected_versions": "v0.12.21 to < 0.12.28",
+      "fixed_version": "0.12.28",
+      "published_date": "2025-06-05",
+      "description": "Multiple vector store integrations in run-llama/llama_index version v0.12.21 have SQL injection vulnerabilities. These vulnerabilities allow an attacker to read and write data using SQL, potentially leading to unauthorized access to data of other users. Affects ClickHouse, Couchbase, DeepLake, Jaguar, Lantern, Nile, OracleDB, and SingleStoreDB.",
+      "cwe": "CWE-89",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-1793",
+        "https://github.com/run-llama/llama_index/pull/18316"
+      ]
+    },
+    {
+      "repository": "run-llama/llama_index",
+      "cve_id": "CVE-2025-6209",
+      "ghsa_id": "Not available",
+      "severity": "HIGH",
+      "cvss_score": 7.5,
+      "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "affected_versions": "0.12.27 to 0.12.40",
+      "fixed_version": "0.12.41",
+      "published_date": "2025-07-06",
+      "description": "A path traversal vulnerability exists in run-llama/llama_index versions 0.12.27 through 0.12.40, specifically within the encode_image function in generic_utils.py. This vulnerability allows an attacker to manipulate the image_path input to read arbitrary files on the server.",
+      "cwe": "CWE-22",
+      "references": [
+        "https://huntr.com"
+      ]
+    },
+    {
+      "repository": "run-llama/llama_index",
+      "cve_id": "CVE-2025-7647",
+      "ghsa_id": "GHSA-cr7q-2w66-hjcm",
+      "severity": "HIGH",
+      "cvss_score": 7.8,
+      "cvss_vector": "Not available",
+      "affected_versions": "<= 0.12.44",
+      "fixed_version": "0.12.45",
+      "published_date": "2025-09-26",
+      "description": "The llama-index-core package, up to version 0.12.44, contains a vulnerability in the get_cache_dir() function where a predictable, hardcoded cache directory path is used. This vulnerability allows attackers on multi-user systems to steal proprietary models, poison cached embeddings, or conduct symlink attacks.",
+      "cwe": "CWE-377",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-7647",
+        "https://github.com/advisories/GHSA-cr7q-2w66-hjcm"
+      ]
+    }
+  ],
+  "repositories_without_qualifying_advisories": [
+    {
+      "repository": "openai/openai-python",
+      "note": "No published security advisories found in GitHub Advisory Database. Repository has security policy but no CVEs assigned. Note: API key leaks on GitHub are operational security issues, not CVEs."
+    },
+    {
+      "repository": "chroma-core/chroma",
+      "note": "No published security advisories in GitHub Advisory Database. Security concerns noted: Chroma DB exploit at Pwn2Own 2025 (development artifacts), over 200 unprotected servers exposed in May 2025, and DefaultEmbeddingFunction data privacy issue. No CVEs assigned."
+    },
+    {
+      "repository": "pinecone-io/pinecone-python-client",
+      "note": "No published security advisories and no CVEs found."
+    },
+    {
+      "repository": "weaviate/weaviate-python-client",
+      "note": "CVE-2024-45846 affects MindsDB integration with Weaviate, not the weaviate-python-client directly. GHSA-8697-479h-5mfp affects Weaviate Server 1.20.0 and earlier but below CVSS 7.0 threshold."
+    }
+  ],
+  "attack_patterns": {
+    "most_common": [
+      "Deserialization of untrusted data (CWE-502)",
+      "Code injection (CWE-94)",
+      "Prompt injection leading to code execution",
+      "SQL injection (CWE-89)",
+      "Command injection (CWE-77)",
+      "Server-side request forgery (CWE-918)"
+    ],
+    "trends": [
+      "LLM-specific attack vectors where prompt injection leads to downstream code execution",
+      "Bypass vulnerabilities where fixes for one CVE are circumvented by new attack vectors",
+      "Deserialization vulnerabilities in ML model loading functions",
+      "SQL injection in vector database integrations",
+      "Unsafe evaluation of LLM-generated code"
+    ]
+  },
+  "data_sources": [
+    "GitHub Advisory Database",
+    "National Vulnerability Database (NVD)",
+    "Huntr Bounty Platform",
+    "Palo Alto Networks Unit 42",
+    "CVE.org"
+  ]
+}
