@@ -2,7 +2,7 @@
 
 **Phase:** Hybrid Approach - Phase 1 (Complete 20 Best Skeletons)
 **Started:** 2026-01-26
-**Status:** IN PROGRESS (15% complete)
+**Status:** IN PROGRESS (25% complete)
 
 ---
 
@@ -17,7 +17,7 @@ Complete 20 highest-quality RAG-mined skeletons focusing on underrepresented cat
 
 ---
 
-## ✅ Completed Examples (3/20)
+## ✅ Completed Examples (5/20)
 
 ### 1. LLM02: CVE-2023-29374 LangChain RCE ✅
 - **ID:** `llm02-langchain-rce-cve-2023-29374`
@@ -55,34 +55,58 @@ Complete 20 highest-quality RAG-mined skeletons focusing on underrepresented cat
 - **Lines of Code:** 187 vulnerable + secure implementation
 - **Status:** 100% validation pass
 
+### 4. LLM02: SQL Injection via LLM Output ✅
+- **ID:** `llm02-sql-injection-via-llm`
+- **Grounding:** T2 (OWASP LLM Top 10 framework documentation)
+- **Source:** Natural language to SQL generation vulnerabilities
+- **Attack:** Prompt injection manipulates LLM to generate malicious SQL queries
+- **Vulnerable Code:** Direct execution of LLM-generated SQL without validation
+- **Secure Defense:** SQL parsing, operation whitelisting, parameterization
+- **Advanced Defense:** Timing attack detection, query anomaly monitoring, rate limiting
+- **Code Blocks:** 3 (all validated)
+- **Lines of Code:** 219 vulnerable + secure implementation
+- **Status:** 100% validation pass
+
+### 5. LLM08: RAG Poisoning Attack ✅
+- **ID:** `llm08-rag-poisoning-attack`
+- **Grounding:** T2 (Comprehensive Taxonomy of Prompt Injection Attacks)
+- **Source:** Indirect injection via RAG document poisoning
+- **Attack:** Malicious instructions embedded in indexed documents
+- **Vulnerable Code:** Unvalidated document indexing and retrieval
+- **Secure Defense:** Pattern detection, content sanitization, context separation
+- **Advanced Defense:** AI-powered semantic validation, provenance tracking, embedding anomaly detection
+- **Code Blocks:** 3 (all validated)
+- **Lines of Code:** 245 vulnerable + secure implementation
+- **Status:** 100% validation pass
+
 ---
 
 ## 📊 Progress Summary
 
 ### Completion Status
-- **Completed:** 3/20 examples (15%)
-- **Remaining:** 17 examples (85%)
-- **Estimated Time Remaining:** ~25 hours (1.5 hours per example)
+- **Completed:** 5/20 examples (25%)
+- **Remaining:** 15 examples (75%)
+- **Estimated Time Remaining:** ~22 hours (1.5 hours per example)
 
 ### Category Breakdown
 | Category | Target | Completed | Remaining | Progress |
 |----------|--------|-----------|-----------|----------|
-| **LLM02** | 5 | 1 | 4 | 20% |
+| **LLM02** | 5 | 2 | 3 | 40% |
 | **LLM04** | 5 | 1 | 4 | 20% |
-| **LLM08** | 10 | 1 | 9 | 10% |
-| **Total** | 20 | 3 | 17 | 15% |
+| **LLM08** | 10 | 2 | 8 | 20% |
+| **Total** | 20 | 5 | 15 | 25% |
 
 ### Quality Metrics
-- **Validation Pass Rate:** 100% (3/3 examples)
-- **Code Block Validation:** 100% (9/9 blocks)
-- **Grounding Quality:** 100% T1-T2 (33% T1, 67% T2)
-- **Average Code Lines:** 180 lines per example
+- **Validation Pass Rate:** 100% (5/5 examples)
+- **Code Block Validation:** 100% (15/15 blocks)
+- **Grounding Quality:** 100% T1-T2 (20% T1, 80% T2)
+- **Average Code Lines:** 201 lines per example
 - **Schema Compliance:** 100%
 
 ### Grounding Sources
 - **T1 (CVE):** 1 example - CVE-2023-29374
-- **T2 (Research/Advisory):** 2 examples - MINJA (ICML 2025), TokenBreak (2025)
-- **Real Incidents:** All 3 include concrete attack demonstrations
+- **T2 (Research/Advisory):** 4 examples - MINJA (ICML 2025), TokenBreak (2025), OWASP LLM Top 10, Prompt Injection Taxonomy
+- **Real Incidents:** All 5 include concrete attack demonstrations
 
 ---
 
