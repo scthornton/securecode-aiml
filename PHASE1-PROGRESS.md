@@ -2,7 +2,7 @@
 
 **Phase:** Hybrid Approach - Phase 1 (Complete 20 Best Skeletons)
 **Started:** 2026-01-26
-**Status:** IN PROGRESS (25% complete)
+**Status:** IN PROGRESS (35% complete)
 
 ---
 
@@ -17,7 +17,7 @@ Complete 20 highest-quality RAG-mined skeletons focusing on underrepresented cat
 
 ---
 
-## ✅ Completed Examples (5/20)
+## ✅ Completed Examples (7/20)
 
 ### 1. LLM02: CVE-2023-29374 LangChain RCE ✅
 - **ID:** `llm02-langchain-rce-cve-2023-29374`
@@ -79,34 +79,59 @@ Complete 20 highest-quality RAG-mined skeletons focusing on underrepresented cat
 - **Lines of Code:** 245 vulnerable + secure implementation
 - **Status:** 100% validation pass
 
+### 6. LLM04: Context Window Overflow ✅
+- **ID:** `llm04-context-window-overflow`
+- **Grounding:** T2 (OWASP LLM Top 10, TokenBreak research)
+- **Source:** Context window exhaustion through emoji/Unicode expansion
+- **Attack:** Unbounded conversation history + token expansion causes OOM/DoS
+- **Vulnerable Code:** Character-based validation, unbounded message queues
+- **Secure Defense:** Token budgeting, rolling window with importance scoring
+- **Advanced Defense:** GPU memory protection, timeout enforcement, auto-summarization
+- **Code Blocks:** 3 (all validated)
+- **Lines of Code:** 203 vulnerable + secure implementation
+- **Status:** 100% validation pass
+
+### 7. LLM08: Embedding Similarity Attack ✅
+- **ID:** `llm08-embedding-similarity-attack`
+- **Grounding:** T3 (Asymmetric Uncertainty in VLMs Research)
+- **Source:** Adversarial embedding manipulation bypassing similarity filters
+- **Attack:** Crafted text with high similarity scores to bypass content moderation
+- **Vulnerable Code:** Single embedding model, cosine similarity as sole control
+- **Secure Defense:** Multi-model consensus, semantic validation, entropy analysis
+- **Advanced Defense:** IsolationForest anomaly detection, behavioral analysis, rate limiting
+- **Code Blocks:** 3 (all validated)
+- **Lines of Code:** 284 vulnerable + secure implementation
+- **Status:** 100% validation pass
+
 ---
 
 ## 📊 Progress Summary
 
 ### Completion Status
-- **Completed:** 5/20 examples (25%)
-- **Remaining:** 15 examples (75%)
-- **Estimated Time Remaining:** ~22 hours (1.5 hours per example)
+- **Completed:** 7/20 examples (35%)
+- **Remaining:** 13 examples (65%)
+- **Estimated Time Remaining:** ~19.5 hours (1.5 hours per example)
 
 ### Category Breakdown
 | Category | Target | Completed | Remaining | Progress |
 |----------|--------|-----------|-----------|----------|
 | **LLM02** | 5 | 2 | 3 | 40% |
-| **LLM04** | 5 | 1 | 4 | 20% |
-| **LLM08** | 10 | 2 | 8 | 20% |
-| **Total** | 20 | 5 | 15 | 25% |
+| **LLM04** | 5 | 2 | 3 | 40% |
+| **LLM08** | 10 | 3 | 7 | 30% |
+| **Total** | 20 | 7 | 13 | 35% |
 
 ### Quality Metrics
-- **Validation Pass Rate:** 100% (5/5 examples)
-- **Code Block Validation:** 100% (15/15 blocks)
-- **Grounding Quality:** 100% T1-T2 (20% T1, 80% T2)
-- **Average Code Lines:** 201 lines per example
+- **Validation Pass Rate:** 100% (7/7 examples)
+- **Code Block Validation:** 100% (21/21 blocks)
+- **Grounding Quality:** 100% T1-T3 (14% T1, 72% T2, 14% T3)
+- **Average Code Lines:** 213 lines per example
 - **Schema Compliance:** 100%
 
 ### Grounding Sources
 - **T1 (CVE):** 1 example - CVE-2023-29374
-- **T2 (Research/Advisory):** 4 examples - MINJA (ICML 2025), TokenBreak (2025), OWASP LLM Top 10, Prompt Injection Taxonomy
-- **Real Incidents:** All 5 include concrete attack demonstrations
+- **T2 (Research/Advisory):** 5 examples - MINJA (ICML 2025), TokenBreak (2025), OWASP LLM Top 10, Prompt Injection Taxonomy, Context Window research
+- **T3 (Peer-Reviewed Research):** 1 example - Asymmetric Uncertainty in VLMs
+- **Real Incidents:** All 7 include concrete attack demonstrations
 
 ---
 
@@ -265,4 +290,4 @@ Complete 20 highest-quality RAG-mined skeletons focusing on underrepresented cat
 
 **Status:** ✅ On track | ⚠️ Time-intensive but high-quality output
 **Quality:** 100% validation pass rate maintained
-**Next Milestone:** 5/20 examples (25% complete)
+**Next Milestone:** 10/20 examples (50% complete) - Halfway point
