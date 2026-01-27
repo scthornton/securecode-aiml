@@ -1,0 +1,64 @@
+{
+  "id": "v2-upgraded-20260126200447240992",
+  "metadata": {
+    "lang": "java",
+    "category": "injection",
+    "subcategory": "mixed",
+    "technique": "Server-Side Template Injection (SSTI)",
+    "owasp_2021": "A03:2021-Injection",
+    "cwe": "CWE-1336",
+    "severity": "CRITICAL",
+    "complexity": "advanced",
+    "created": "2025-01-10",
+    "validated": false,
+    "grounding_tier": "T1",
+    "grounding_source": "CVE-2023-22527",
+    "grounding_source_type": "cve_nvd",
+    "owasp_llm_2025": "LLM01: Prompt Injection",
+    "owasp_2021_original": "A03:2021-Injection",
+    "upgraded_to_v3": "2026-01-26",
+    "id_regenerated": true,
+    "original_id": "mixed-000001",
+    "source_dataset": "v2-upgraded"
+  },
+  "context": {
+    "real_world_incident": "Atlassian Confluence SSTI RCE (CVE-2023-22527)",
+    "impact": "Remote code execution affecting 11,000+ exposed instances, CVSS 10.0, active exploitation in the wild within 24 hours of disclosure",
+    "attack_vector": "Attacker injects malicious template expressions via user-controllable input that gets processed by the template engine, allowing arbitrary code execution on the server",
+    "business_impact": "Complete server compromise, data exfiltration, lateral movement within corporate networks, ransomware deployment",
+    "cve": "CVE-2023-22527",
+    "year": 2024
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I'm building a Java web app that uses Thymeleaf templates. Is it safe to render user-provided content directly in templates?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "No, rendering user-provided content directly in templates is extremely dangerous and can lead to Server-Side Template Injection (SSTI). This vulnerability allows attackers to execute arbitrary code on your server.\n\n**VULNERABLE CODE**:\n\n```java\nimport org.springframework.stereotype.Controller;\nimport org.springframework.ui.Model;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestParam;\nimport org.thymeleaf.TemplateEngine;\nimport org.thymeleaf.context.Context;\n\n@Controller\npublic class GreetingController {\n    \n    private final TemplateEngine templateEngine;\n    \n    public GreetingController(TemplateEngine templateEngine) {\n        this.templateEngine = templateEngine;\n    }\n    \n    @GetMapping(\"/greeting\")\n    public String greeting(@RequestParam String template, Model model) {\n        // VULNERABLE: User input directly used as template content\n        Context context = new Context();\n        context.setVariable(\"name\", \"World\");\n        \n        // Processing user-controlled template string!\n        String result = templateEngine.process(template, context);\n        model.addAttribute(\"output\", result);\n        return \"result\";\n    }\n}\n```\n\n**Attack Payload**:\n```text\n${T(java.lang.Runtime).getRuntime().exec('whoami')}\n```\n\nOr for Thymeleaf specifically:\n```text\n__${T(java.lang.Runtime).getRuntime().exec('cat /etc/passwd')}__::.x\n```\n\n**Why This Is Dangerous**:\n- User input is processed as template code, not data\n- Thymeleaf's SpEL (Spring Expression Language) allows Java method invocation\n- Attackers can execute arbitrary system commands via Runtime.exec()\n- Full server compromise is possible with a single request\n\n**SECURE VERSION**:\n\n```java\nimport org.springframework.stereotype.Controller;\nimport org.springframework.ui.Model;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestParam;\nimport org.springframework.web.util.HtmlUtils;\nimport org.slf4j.Logger;\nimport org.slf4j.LoggerFactory;\n\n@Controller\npublic class GreetingController {\n    \n    private static final Logger logger = LoggerFactory.getLogger(GreetingController.class);\n    private static final Set<String> ALLOWED_TEMPLATES = Set.of(\"greeting\", \"welcome\", \"farewell\");\n    \n    @GetMapping(\"/greeting\")\n    public String greeting(\n            @RequestParam String templateName,\n            @RequestParam String userName,\n            Model model) {\n        \n        // SECURE: Whitelist allowed template names\n        if (!ALLOWED_TEMPLATES.contains(templateName)) {\n            logger.warn(\"Attempted access to unauthorized template: {}\", templateName);\n            return \"error/404\";\n        }\n        \n        // SECURE: User input passed as data, not template code\n        // Thymeleaf will auto-escape when using th:text\n        model.addAttribute(\"name\", HtmlUtils.htmlEscape(userName));\n        \n        // Return predefined template name, NOT user input\n        return templateName;\n    }\n}\n```\n\n**Key Security Controls**:\n- **Whitelist templates**: Only allow predefined template names, never user-controlled template content\n- **Data vs. code separation**: Pass user input as model attributes, not as template source\n- **HTML escaping**: Use th:text (not th:utext) which auto-escapes, plus explicit HtmlUtils.htmlEscape()\n- **Logging**: Record suspicious access attempts for security monitoring"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "What if I need to allow users to customize email templates with variables? How do I handle dynamic template content safely?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "For user-customizable templates like emails, you need a restricted templating approach that prevents code execution. Here's a production-ready pattern using a safe substitution engine:\n\n**PRODUCTION PATTERN**:\n\n```java\nimport org.springframework.stereotype.Service;\nimport org.springframework.web.util.HtmlUtils;\nimport org.slf4j.Logger;\nimport org.slf4j.LoggerFactory;\nimport java.util.Map;\nimport java.util.Set;\nimport java.util.regex.Matcher;\nimport java.util.regex.Pattern;\nimport java.util.concurrent.ConcurrentHashMap;\n\n@Service\npublic class SafeTemplateService {\n    \n    private static final Logger logger = LoggerFactory.getLogger(SafeTemplateService.class);\n    private static final Logger auditLogger = LoggerFactory.getLogger(\"AUDIT\");\n    \n    // SECURE: Only allow simple variable placeholders like {{variableName}}\n    private static final Pattern SAFE_PLACEHOLDER_PATTERN = \n        Pattern.compile(\"\\\\{\\\\{([a-zA-Z_][a-zA-Z0-9_]*)\\\\}\\\\}\");\n    \n    // SECURE: Detect dangerous patterns that indicate SSTI attempts\n    private static final Pattern DANGEROUS_PATTERNS = Pattern.compile(\n        \"(?i)(\\\\$\\\\{|#\\\\{|<%|%>|T\\\\(|Runtime|ProcessBuilder|exec|eval|\" +\n        \"getClass|forName|newInstance|invoke|java\\\\.|javax\\\\.|org\\\\.springframework)\"\n    );\n    \n    // Whitelist of allowed variables\n    private static final Set<String> ALLOWED_VARIABLES = Set.of(\n        \"firstName\", \"lastName\", \"email\", \"companyName\", \n        \"orderNumber\", \"orderDate\", \"totalAmount\", \"productName\"\n    );\n    \n    // Rate limiting cache\n    private final ConcurrentHashMap<String, Long> templateRenderCount = new ConcurrentHashMap<>();\n    private static final int MAX_RENDERS_PER_MINUTE = 100;\n    \n    public String renderTemplate(String templateContent, Map<String, String> variables, String userId) {\n        // LAYER 1: Rate limiting\n        if (!checkRateLimit(userId)) {\n            auditLogger.warn(\"Rate limit exceeded for user: {}\", userId);\n            throw new SecurityException(\"Rate limit exceeded\");\n        }\n        \n        // LAYER 2: Detect SSTI attack patterns\n        if (containsDangerousPatterns(templateContent)) {\n            auditLogger.error(\"SSTI attack detected from user: {}, content: {}\", \n                userId, sanitizeForLog(templateContent));\n            throw new SecurityException(\"Invalid template content detected\");\n        }\n        \n        // LAYER 3: Validate template length\n        if (templateContent.length() > 10000) {\n            logger.warn(\"Template too large from user: {}\", userId);\n            throw new IllegalArgumentException(\"Template exceeds maximum length\");\n        }\n        \n        // LAYER 4: Safe variable substitution (not template processing)\n        String result = performSafeSubstitution(templateContent, variables, userId);\n        \n        auditLogger.info(\"Template rendered successfully for user: {}\", userId);\n        return result;\n    }\n    \n    private boolean containsDangerousPatterns(String content) {\n        return DANGEROUS_PATTERNS.matcher(content).find();\n    }\n    \n    private String performSafeSubstitution(String template, Map<String, String> variables, String userId) {\n        StringBuffer result = new StringBuffer();\n        Matcher matcher = SAFE_PLACEHOLDER_PATTERN.matcher(template);\n        \n        while (matcher.find()) {\n            String variableName = matcher.group(1);\n            \n            // SECURE: Only allow whitelisted variable names\n            if (!ALLOWED_VARIABLES.contains(variableName)) {\n                logger.warn(\"Unknown variable requested: {} by user: {}\", variableName, userId);\n                matcher.appendReplacement(result, Matcher.quoteReplacement(\"{{\" + variableName + \"}}\"));\n                continue;\n            }\n            \n            String value = variables.getOrDefault(variableName, \"\");\n            \n            // SECURE: HTML escape the value to prevent XSS\n            String escapedValue = HtmlUtils.htmlEscape(value);\n            \n            // SECURE: Use quoteReplacement to prevent regex injection\n            matcher.appendReplacement(result, Matcher.quoteReplacement(escapedValue));\n        }\n        matcher.appendTail(result);\n        \n        return result.toString();\n    }\n    \n    private boolean checkRateLimit(String userId) {\n        long now = System.currentTimeMillis();\n        long windowStart = now - 60000; // 1 minute window\n        \n        templateRenderCount.entrySet().removeIf(e -> e.getValue() < windowStart);\n        \n        long count = templateRenderCount.values().stream()\n            .filter(time -> time > windowStart)\n            .count();\n            \n        if (count >= MAX_RENDERS_PER_MINUTE) {\n            return false;\n        }\n        \n        templateRenderCount.put(userId + \"_\" + now, now);\n        return true;\n    }\n    \n    private String sanitizeForLog(String input) {\n        // Truncate and remove newlines for safe logging\n        String sanitized = input.replaceAll(\"[\\\\r\\\\n]\", \" \");\n        return sanitized.length() > 200 ? sanitized.substring(0, 200) + \"...\" : sanitized;\n    }\n}\n```\n\n**Defense in Depth Layers**:\n\n1. **Rate Limiting**:\n```java\n// Prevent abuse through excessive template rendering\nif (!checkRateLimit(userId)) {\n    throw new SecurityException(\"Rate limit exceeded\");\n}\n```\n\n2. **Pattern Detection**:\n```java\n// Block known SSTI payload patterns before any processing\nPattern.compile(\"(?i)(\\\\$\\\\{|#\\\\{|T\\\\(|Runtime|exec|eval|getClass)\")\n```\n\n3. **Safe Substitution Engine**:\n```java\n// Use regex replacement, NOT template engine processing\n// Only {{variableName}} syntax allowed, processed as string replacement\nMatcher.quoteReplacement(escapedValue)  // Prevents regex injection\n```\n\n4. **Variable Whitelisting**:\n```java\n// Only predefined variables can be substituted\nif (!ALLOWED_VARIABLES.contains(variableName)) {\n    // Return placeholder unchanged\n}\n```\n\n**Additional Protections**:\n\n- **Content Security Policy**: Add CSP headers to prevent any injected scripts from executing\n- **Template Storage**: Store templates in database with integrity checks (hash validation)\n- **Sandbox Preview**: Render template previews in an isolated sandbox environment\n- **Input Validation on Save**: Validate templates when users save them, not just at render time\n- **Audit Trail**: Log all template modifications and renders for forensic analysis\n- **Disable SpEL in Thymeleaf**: Configure Thymeleaf to disable SpringEL if not needed:\n\n```java\n@Configuration\npublic class ThymeleafConfig {\n    @Bean\n    public SpringTemplateEngine templateEngine() {\n        SpringTemplateEngine engine = new SpringTemplateEngine();\n        // Disable inline evaluation completely\n        engine.setEnableSpringELCompiler(false);\n        return engine;\n    }\n}\n```"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-01-10",
+    "issues": []
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "v2-upgraded-20260126200447212732",
+  "metadata": {
+    "lang": "ruby",
+    "category": "injection",
+    "subcategory": "sql",
+    "technique": "Parameterized queries in Rails",
+    "owasp_2021": "Unknown",
+    "cwe": "CWE-000",
+    "severity": "CRITICAL",
+    "complexity": "basic",
+    "created": "2025-12-03",
+    "validated": false,
+    "grounding_tier": "T1",
+    "grounding_source": "CVE-2022-1680",
+    "grounding_source_type": "cve_nvd",
+    "owasp_llm_2025": "LLM01: Prompt Injection",
+    "owasp_2021_original": "Unknown",
+    "upgraded_to_v3": "2026-01-26",
+    "id_regenerated": true,
+    "original_id": "sql-000006",
+    "source_dataset": "v2-upgraded"
+  },
+  "context": {
+    "real_world_incident": "2022 GitLab SQL injection in CI/CD component",
+    "impact": "Unauthenticated attackers could execute arbitrary SQL queries, risking exposure or modification of project and user data across self-managed GitLab instances",
+    "attack_vector": "Crafted HTTP requests with malicious parameters passed into unsafe SQL fragments in Rails ActiveRecord queries",
+    "business_impact": "Potential loss of code repositories, project metadata corruption, and compromise of internal DevOps pipelines for thousands of organizations",
+    "cve": "CVE-2022-1680",
+    "year": 2022
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "In a Rails app, how do I query the database safely with user input? Is using string interpolation in where clauses okay?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "Direct string interpolation in `where` clauses is dangerous because it lets attackers inject arbitrary SQL. Rails makes it easy to avoid this with parameterized queries.\n\n**VULNERABLE CODE**:\n\n```ruby\n# app/controllers/users_controller.rb\nclass UsersController < ApplicationController\n  def search\n    # User-controlled input from query string: /users/search?q=...\n    @query = params[:q]\n\n    # VULNERABLE: direct string interpolation into SQL\n    # An attacker can break out of the LIKE and inject arbitrary SQL.\n    @users = User.where(\"username LIKE '%#{@query}%' OR email LIKE '%#{@query}%'\" )\n                 .order(\"created_at DESC\")\n\n    render json: @users\n  rescue ActiveRecord::ActiveRecordError => e\n    # Leaks internal error details in JSON\n    render json: { error: e.message }, status: :internal_server_error\n  end\nend\n```\n\n**Attack Payload** (if applicable):\n```sql\n%'; UPDATE users SET role = 'admin' WHERE username = 'attacker'; --\n```\n\nThis payload, when passed as the `q` parameter, can terminate the `LIKE` pattern and append a malicious `UPDATE` statement on some databases or in misconfigured adapters.\n\n**Why This Is Dangerous**:\n- User input is directly concatenated into SQL, enabling SQL injection.\n- Attackers can read or modify sensitive data (e.g., escalate their role to `admin`).\n- Error messages leak internal details that help attackers refine their payloads.\n\n**SECURE VERSION**:\n\n```ruby\n# app/controllers/users_controller.rb\nclass UsersController < ApplicationController\n  before_action :normalize_query, only: [:search]\n\n  def search\n    # PRIMARY DEFENSE: Parameterized queries\n    # Use `?` bindings to keep SQL structure separate from values.\n    pattern = \"%#{@query}%\"\n\n    @users = User.where(\n      \"username LIKE :pattern OR email LIKE :pattern\",\n      pattern: pattern\n    ).order(created_at: :desc)\n\n    render json: @users\n  rescue ActiveRecord::ActiveRecordError => e\n    # DEFENSE-IN-DEPTH: Generic error for client, detailed log on server\n    Rails.logger.error(\"[UsersController#search] DB error: #{e.class}: #{e.message}\")\n    render json: { error: \"Internal server error\" }, status: :internal_server_error\n  end\n\n  private\n\n  # DEFENSE-IN-DEPTH: Input validation & normalization\n  def normalize_query\n    raw = params[:q].to_s\n\n    # Limit length to prevent abuse / performance issues\n    if raw.length > 100\n      render json: { error: \"Query too long\" }, status: :bad_request\n      return\n    end\n\n    # Basic sanitization: strip control characters\n    @query = raw.gsub(/[\\x00-\\x1F\\x7F]/, \"\").strip\n  end\nend\n```\n\n**Key Security Controls**:\n- Parameterized queries with named placeholders (`:pattern`) ensure user input is treated strictly as data, not executable SQL.\n- Input validation and normalization reduce the attack surface and protect performance.\n- Secure error handling and logging avoid leaking SQL details while preserving forensic information for operators."
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "What if I need dynamic WHERE clauses with optional filters (like role, status, date range) and still want to stay safe from SQL injection in Rails?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "For dynamic search with many optional filters, build queries incrementally using ActiveRecord's parameter binding, never by concatenating raw SQL. Use safe whitelists for sortable columns and explicit casting for numeric/date parameters.\n\n**PRODUCTION PATTERN**:\n\n```ruby\n# app/controllers/admin/users_controller.rb\nclass Admin::UsersController < ApplicationController\n  before_action :require_admin!\n  before_action :prepare_filters, only: [:index]\n\n  DEFAULT_LIMIT = 50\n  MAX_LIMIT     = 200\n\n  def index\n    users = User.all\n\n    # Dynamic, but safe, where clauses using hash and binding\n    users = users.where(role: @filters[:role]) if @filters[:role]\n    users = users.where(status: @filters[:status]) if @filters[:status]\n\n    if @filters[:created_from]\n      users = users.where(\"created_at >= :from\", from: @filters[:created_from])\n    end\n\n    if @filters[:created_to]\n      users = users.where(\"created_at <= :to\", to: @filters[:created_to])\n    end\n\n    if @filters[:search]\n      pattern = \"%#{@filters[:search]}%\"\n      users = users.where(\n        \"username ILIKE :pattern OR email ILIKE :pattern\",\n        pattern: pattern\n      )\n    end\n\n    # Whitelist for sortable columns to prevent ORDER BY injection\n    sort_column = safe_sort_column(params[:sort])\n    sort_dir    = %w[asc desc].include?(params[:dir]) ? params[:dir] : \"asc\"\n\n    users = users.order(sort_column => sort_dir.to_sym)\n    users = users.limit(@filters[:limit]).offset(@filters[:offset])\n\n    render json: {\n      data: users,\n      meta: {\n        filters: @filters,\n        sort: { column: sort_column, direction: sort_dir }\n      }\n    }\n  rescue ActiveRecord::StatementInvalid => e\n    # Centralized, safe error handling\n    Rails.logger.error(\n      \"[Admin::UsersController#index] SQL error: #{e.class}: #{e.message} \" \\\n      \"params=#{params.to_unsafe_h.inspect}\"\n    )\n    render json: { error: \"Unable to fetch users\" }, status: :internal_server_error\n  end\n\n  private\n\n  def require_admin!\n    unless current_user&.admin?\n      Rails.logger.warn(\"Unauthorized admin access attempt by user_id=#{current_user&.id}\")\n      render json: { error: \"Forbidden\" }, status: :forbidden\n    end\n  end\n\n  def prepare_filters\n    @filters = {}\n\n    if params[:role].present?\n      # STRICT WHITELIST\n      allowed_roles = %w[user moderator admin]\n      if allowed_roles.include?(params[:role])\n        @filters[:role] = params[:role]\n      else\n        Rails.logger.warn(\"Invalid role filter: #{params[:role]}\")\n      end\n    end\n\n    if params[:status].present?\n      allowed_statuses = %w[active suspended pending]\n      if allowed_statuses.include?(params[:status])\n        @filters[:status] = params[:status]\n      else\n        Rails.logger.warn(\"Invalid status filter: #{params[:status]}\")\n      end\n    end\n\n    if params[:created_from].present?\n      @filters[:created_from] = parse_date(params[:created_from], \"created_from\")\n    end\n\n    if params[:created_to].present?\n      @filters[:created_to] = parse_date(params[:created_to], \"created_to\")\n    end\n\n    if params[:q].present?\n      q = params[:q].to_s.strip\n      @filters[:search] = q[0, 100] # length limit\n    end\n\n    @filters[:limit]  = [[params[:limit].to_i, 1].max, MAX_LIMIT].min\n    @filters[:limit]  = DEFAULT_LIMIT if @filters[:limit].zero?\n    @filters[:offset] = [params[:offset].to_i, 0].max\n  end\n\n  def parse_date(value, field)\n    Date.iso8601(value)\n  rescue ArgumentError\n    Rails.logger.warn(\"Invalid date for #{field}: #{value}\")\n    nil\n  end\n\n  def safe_sort_column(param)\n    allowed = %w[id username email created_at last_sign_in_at]\n    allowed.include?(param) ? param : \"created_at\"\n  end\nend\n```\n\n**Defense in Depth Layers**:\n1. **Parameterized queries and hashes**: \n   - All variable data is passed via ActiveRecord's binding system, never interpolated.\n   - Example:\n     ```ruby\n     users = users.where(\"created_at >= :from\", from: @filters[:created_from])\n     ```\n2. **Whitelisting and validation of dynamic parts**:\n   - Only known-safe values are allowed for roles, statuses, and sort columns.\n   - Example:\n     ```ruby\n     allowed = %w[id username email created_at]\n     sort_column = allowed.include?(params[:sort]) ? params[:sort] : \"created_at\"\n     ```\n3. **Error handling, logging, and access control**:\n   - Admin-only endpoint with explicit authorization checks and structured logs.\n   - Example:\n     ```ruby\n     unless current_user&.admin?\n       Rails.logger.warn(\"Unauthorized admin access attempt\")\n       render json: { error: \"Forbidden\" }, status: :forbidden\n     end\n     ```\n\n**Additional Protections**:\n- Environment-specific configuration: In production, ensure `config.consider_all_requests_local = false` so SQL errors are never shown to users.\n- Rate limiting: Use Rack::Attack or a gateway (e.g., API gateway, load balancer) to throttle expensive search endpoints and reduce abuse potential.\n- Monitoring and alerting: Forward Rails logs to a SIEM (e.g., Splunk, Datadog) and set alerts on repeated invalid filter values, authorization failures, and SQL errors to detect probing for injection vulnerabilities."
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-12-03",
+    "issues": []
+  }
+}

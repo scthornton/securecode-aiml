@@ -1,0 +1,78 @@
+{
+  "id": "llm06-rag-mined-20260126-003",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "tool_injection",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM06: Excessive Agency",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "agentic_ai_security_12_AI_Agent_Framework_Security_LangChain_LangGraph_CrewAI_.md",
+    "grounding_source_type": "vendor_advisory",
+    "source_dataset": "rag-mined",
+    "requires_completion": true
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Excessive Agency"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\ne operational integrity of AI systems and the secure use of external AI tools.\nA Unit 42 AI Security Assessment can help you proactively identify the threats most likely to target your AI environment.\nIf you think you might have been compromised or have an urgent matter, contact the Unit 42 Incident Response team.\nRelated Unit 42 Topics\nGenAI, Prompt Injection\nAn Overview of the AI Agent\nAn AI agent is a software program designed to autonomously collect data from its environment, process informa...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "e operational integrity of AI systems and the secure use of external AI tools.\nA Unit 42 AI Security Assessment can help you proactively identify the threats most likely to target your AI environment.\nIf you think you might have been compromised or have an urgent matter, contact the Unit 42 Incident Response team.\nRelated Unit 42 Topics\nGenAI, Prompt Injection\nAn Overview of the AI Agent\nAn AI agent is a software program designed to autonomously collect data from its environment, process information and take actions to achieve specific objectives without direct human intervention. These agents are typically powered by AI models \u2014 most notably large language models (LLMs) \u2014 which serve as their core reasoning engines.\nA defining feature of AI agents is their ability to connect AI models to external functions or tools, allowing them to autonomously decide which tools to use in pursuit of their objectives. A function or tool is an external capability \u2014 like an API, database or service \u2014 that the agent can call to perform specific tasks beyond the model's built-in knowledge.",
+    "metadata": {
+      "path": "01_research_papers/2024_2025_new/agentic_ai/web_sources/agentic_ai_security_12_AI_Agent_Framework_Security_LangChain_LangGraph_CrewAI_.md",
+      "total_chunks": 64,
+      "title": "AI Agent Framework Security: LangChain, LangGraph, CrewAI & More",
+      "source": "agentic_ai_security_12_AI_Agent_Framework_Security_LangChain_LangGraph_CrewAI_.md",
+      "chunk_index": 6,
+      "doc_type": "research_paper",
+      "file_type": "markdown"
+    },
+    "distance": 0.33243954
+  }
+}

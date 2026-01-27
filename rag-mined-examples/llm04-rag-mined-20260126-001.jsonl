@@ -1,0 +1,78 @@
+{
+  "id": "llm04-rag-mined-20260126-001",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "context_overflow",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM04: Model Denial of Service",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "Known Risks, Threats, and Vulnerabilities in Tokenizers.md",
+    "grounding_source_type": "attack_pattern"
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Model Denial of Service"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\ntokenizers for guard models** when possible to resist TokenBreak attacks[securityboulevard+1](https://securityboulevard.com/2025/06/novel-tokenbreak-attack-method-can-bypass-llm-security-features/)\n2. **Run calibration tests** with multilingual test sets as regression checks[trendmicro](https://www.trendmicro.com/vinfo/us/security/news/cybercrime-and-digital-threats/when-tokenizers-drift-hidden-costs-and-security-risks-in-llm-deployments)\n3. **Implement hard limits** on input tokens and output l...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "tokenizers for guard models** when possible to resist TokenBreak attacks[securityboulevard+1](https://securityboulevard.com/2025/06/novel-tokenbreak-attack-method-can-bypass-llm-security-features/)\n2. **Run calibration tests** with multilingual test sets as regression checks[trendmicro](https://www.trendmicro.com/vinfo/us/security/news/cybercrime-and-digital-threats/when-tokenizers-drift-hidden-costs-and-security-risks-in-llm-deployments)\n3. **Implement hard limits** on input tokens and output lengths[arxiv+1](https://arxiv.org/html/2512.07086v1)\n4. **Separate tokenization services** with independent monitoring[trendmicro](https://www.trendmicro.com/vinfo/us/security/news/cybercrime-and-digital-threats/when-tokenizers-drift-hidden-costs-and-security-risks-in-llm-deployments)\n5. **Treat tokenizers as sensitive artifacts** with privacy controls equivalent to model weights[arxiv+1](https://arxiv.org/html/2510.05699v1)\n\n## Adversarial Testing\n\n1. **Test with incomplete tokens and improbable bigrams** for byte-level BPE tokenizers[arxiv+1](https://arxiv.org/pdf/2410.23684.pdf)\n2.",
+    "metadata": {
+      "path": "02_attack_knowledge/tokenizer_attacks/Known Risks, Threats, and Vulnerabilities in Tokenizers.md",
+      "source": "Known Risks, Threats, and Vulnerabilities in Tokenizers.md",
+      "category": "tokenizer_attacks",
+      "doc_type": "attack_knowledge",
+      "chunk_index": 27,
+      "total_chunks": 40,
+      "topics": "llm_security, tokenizer_attacks, adversarial_ml",
+      "title": "Known Risks, Threats, and Vulnerabilities in Tokenizers",
+      "file_type": "markdown"
+    },
+    "distance": 0.36647153
+  }
+}

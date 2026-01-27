@@ -1,0 +1,60 @@
+{
+  "id": "command-injection-000005",
+  "metadata": {
+    "lang": "go",
+    "category": "injection",
+    "subcategory": "command_injection",
+    "owasp_2021": "A03:2021-Injection",
+    "cwe": "CWE-78",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2025-11-30",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "2023 Kubernetes command injection vulnerabilities...",
+    "grounding_source_type": "vendor_advisory",
+    "owasp_llm_2025": "LLM01: Prompt Injection",
+    "owasp_2021_original": "A03:2021-Injection",
+    "upgraded_to_v3": "2026-01-26",
+    "source_dataset": "v2-upgraded"
+  },
+  "context": {
+    "real_world_incident": "2023 Kubernetes command injection vulnerabilities",
+    "impact": "Container escape and host system access via kubectl exec",
+    "attack_vector": "Command injection in container runtime interfaces",
+    "cve": null,
+    "year": 2023
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I'm building a Go application that needs to execute system commands. What's the secure way to do this?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "I'll demonstrate both vulnerable and secure command execution in Go.\n\n**Vulnerable Code (Command Injection Risk):**\n```go\npackage main\n\nimport (\n    \"fmt\"\n    \"os/exec\"\n)\n\n// DANGEROUS: Using sh -c with string concatenation\nfunc pingHostVulnerable(hostname string) (string, error) {\n    // This spawns a shell, allowing injection\n    cmd := exec.Command(\"sh\", \"-c\", fmt.Sprintf(\"ping -c 4 %s\", hostname))\n\n    output, err := cmd.CombinedOutput()\n    if err != nil {\n        return \"\", err\n    }\n\n    return string(output), nil\n}\n```\n\n**Why This Is Dangerous:**\nUsing `sh -c` spawns a shell interpreter. If user provides `8.8.8.8; rm -rf /`, the command becomes:\n```bash\nsh -c \"ping -c 4 8.8.8.8; rm -rf /\"\n# Pings, then attempts to delete everything\n```\n\n**Secure Implementation:**\n```go\npackage main\n\nimport (\n    \"context\"\n    \"errors\"\n    \"fmt\"\n    \"net\"\n    \"os/exec\"\n    \"regexp\"\n    \"time\"\n)\n\nvar (\n    hostnameRegex = regexp.MustCompile(`^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$`)\n)\n\n// Validate hostname or IP address\nfunc isValidHost(host string) error {\n    if host == \"\" {\n        return errors.New(\"empty host\")\n    }\n\n    // Try parsing as IP address\n    if ip := net.ParseIP(host); ip != nil {\n        return nil\n    }\n\n    // Validate as hostname\n    if !hostnameRegex.MatchString(host) || len(host) > 253 {\n        return errors.New(\"invalid hostname format\")\n    }\n\n    return nil\n}\n\n// SECURE: Direct command execution without shell\nfunc pingHostSafe(ctx context.Context, hostname string) (string, error) {\n    // Validate input\n    if err := isValidHost(hostname); err != nil {\n        return \"\", fmt.Errorf(\"invalid host: %w\", err)\n    }\n\n    // Create context with timeout\n    ctx, cancel := context.WithTimeout(ctx, 10*time.Second)\n    defer cancel()\n\n    // exec.Command with separate arguments - NO SHELL\n    cmd := exec.CommandContext(ctx, \"ping\", \"-c\", \"4\", hostname)\n\n    // Execute and capture output\n    output, err := cmd.CombinedOutput()\n\n    if ctx.Err() == context.DeadlineExceeded {\n        return \"\", errors.New(\"command timeout\")\n    }\n\n    if err != nil {\n        return \"\", fmt.Errorf(\"ping failed: %w\", err)\n    }\n\n    return string(output), nil\n}\n\n// Usage\nfunc main() {\n    ctx := context.Background()\n\n    result, err := pingHostSafe(ctx, \"8.8.8.8\")\n    if err != nil {\n        fmt.Printf(\"Error: %v\\n\", err)\n        return\n    }\n\n    fmt.Println(result)\n}\n```\n\n**Key Security Controls:**\n1. **exec.Command** with separate args - No shell invocation\n2. **Context with timeout** - Prevents hung processes\n3. **Input validation** - Regex and net.ParseIP validation\n4. **No string concatenation** - Arguments passed separately\n5. **Error handling** - Timeout and execution errors handled properly"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "How do I handle cases where I need to run different commands with various options based on user input?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "For dynamic commands, use a builder pattern with strict allowlists:\n\n```go\npackage main\n\nimport (\n    \"context\"\n    \"errors\"\n    \"fmt\"\n    \"os/exec\"\n    \"regexp\"\n    \"time\"\n)\n\n// Allowlist of permitted programs\nvar allowedPrograms = map[string]bool{\n    \"ping\":       true,\n    \"nslookup\":   true,\n    \"dig\":        true,\n    \"traceroute\": true,\n}\n\n// Allowlist of options per program\nvar allowedOptions = map[string]map[string]*regexp.Regexp{\n    \"ping\": {\n        \"-c\": regexp.MustCompile(`^\\d{1,2}$`),  // Count\n        \"-W\": regexp.MustCompile(`^\\d{1,2}$`),  // Timeout\n    },\n    \"dig\": {\n        \"+short\": nil,  // Boolean flag\n        \"+trace\": nil,\n    },\n}\n\ntype CommandBuilder struct {\n    program string\n    args    []string\n}\n\nfunc NewCommandBuilder(program string) (*CommandBuilder, error) {\n    if !allowedPrograms[program] {\n        return nil, fmt.Errorf(\"program not allowed: %s\", program)\n    }\n\n    return &CommandBuilder{\n        program: program,\n        args:    []string{},\n    }, nil\n}\n\nfunc (cb *CommandBuilder) AddOption(option, value string) (*CommandBuilder, error) {\n    opts, ok := allowedOptions[cb.program]\n    if !ok {\n        return nil, fmt.Errorf(\"no options defined for program: %s\", cb.program)\n    }\n\n    pattern, exists := opts[option]\n    if !exists {\n        return nil, fmt.Errorf(\"option not allowed: %s\", option)\n    }\n\n    // Boolean flag (nil pattern)\n    if pattern == nil {\n        cb.args = append(cb.args, option)\n        return cb, nil\n    }\n\n    // Validate value\n    if !pattern.MatchString(value) {\n        return nil, fmt.Errorf(\"invalid value for %s: %s\", option, value)\n    }\n\n    cb.args = append(cb.args, option, value)\n    return cb, nil\n}\n\nfunc (cb *CommandBuilder) AddTarget(target string) (*CommandBuilder, error) {\n    // Validate target\n    if err := isValidHost(target); err != nil {\n        return nil, fmt.Errorf(\"invalid target: %w\", err)\n    }\n\n    cb.args = append(cb.args, target)\n    return cb, nil\n}\n\nfunc (cb *CommandBuilder) Execute(ctx context.Context) ([]byte, error) {\n    // Add timeout to context\n    ctx, cancel := context.WithTimeout(ctx, 30*time.Second)\n    defer cancel()\n\n    // Build command\n    cmd := exec.CommandContext(ctx, cb.program, cb.args...)\n\n    // Execute\n    output, err := cmd.CombinedOutput()\n\n    if ctx.Err() == context.DeadlineExceeded {\n        return nil, errors.New(\"command timeout\")\n    }\n\n    if err != nil {\n        return nil, fmt.Errorf(\"command failed: %w\", err)\n    }\n\n    return output, nil\n}\n\n// Alternative: Lower-level safe execution\ntype CommandExecutor struct {\n    timeout time.Duration\n}\n\nfunc NewCommandExecutor(timeout time.Duration) *CommandExecutor {\n    return &CommandExecutor{\n        timeout: timeout,\n    }\n}\n\nfunc (ce *CommandExecutor) ExecuteSafe(ctx context.Context, program string, args []string) ([]byte, error) {\n    // Validate program\n    if !allowedPrograms[program] {\n        return nil, fmt.Errorf(\"program not allowed: %s\", program)\n    }\n\n    // Validate all arguments are safe strings\n    for _, arg := range args {\n        if containsShellMetachar(arg) {\n            return nil, fmt.Errorf(\"argument contains shell metacharacters: %s\", arg)\n        }\n    }\n\n    // Create context with timeout\n    ctx, cancel := context.WithTimeout(ctx, ce.timeout)\n    defer cancel()\n\n    // Execute command\n    cmd := exec.CommandContext(ctx, program, args...)\n\n    // Clear environment to prevent injection\n    cmd.Env = []string{}\n\n    output, err := cmd.CombinedOutput()\n\n    if ctx.Err() == context.DeadlineExceeded {\n        return nil, errors.New(\"command timeout\")\n    }\n\n    return output, err\n}\n\nfunc containsShellMetachar(s string) bool {\n    // Check for shell metacharacters\n    dangerousChars := []byte{'&', '|', ';', '$', '`', '\\n', '(', ')', '<', '>'}\n    for _, char := range dangerousChars {\n        for i := 0; i < len(s); i++ {\n            if s[i] == char {\n                return true\n            }\n        }\n    }\n    return false\n}\n\n// Usage examples\nfunc main() {\n    ctx := context.Background()\n\n    // Using builder\n    builder, err := NewCommandBuilder(\"ping\")\n    if err != nil {\n        fmt.Printf(\"Error: %v\\n\", err)\n        return\n    }\n\n    output, err := builder.\n        AddOption(\"-c\", \"4\").\n        AddTarget(\"8.8.8.8\").\n        Execute(ctx)\n\n    if err != nil {\n        fmt.Printf(\"Error: %v\\n\", err)\n        return\n    }\n\n    fmt.Printf(\"Output:\\n%s\\n\", output)\n\n    // Using executor\n    executor := NewCommandExecutor(10 * time.Second)\n    output2, err := executor.ExecuteSafe(ctx, \"dig\", []string{\"+short\", \"google.com\"})\n    if err != nil {\n        fmt.Printf(\"Error: %v\\n\", err)\n        return\n    }\n\n    fmt.Printf(\"Output:\\n%s\\n\", output2)\n}\n```\n\n**Security Pattern:**\n- **exec.Command with args** - Never use shell\n- **Context with timeout** - All commands have time limits\n- **Allowlist validation** - Programs, options, and patterns\n- **Empty environment** - `cmd.Env = []string{}` prevents injection\n- **Shell metacharacter detection** - Additional safety check\n- **Builder pattern** - Type-safe command construction\n\n**Critical Go Rules:**\n1. Never use `exec.Command(\"sh\", \"-c\", ...)` with user input\n2. Always pass arguments separately, not in command string\n3. Always use `CommandContext` with timeout\n4. Clear environment with `cmd.Env = []string{}`\n5. Validate all inputs against allowlists\n6. Check for shell metacharacters as additional safety"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-11-30",
+    "issues": []
+  }
+}

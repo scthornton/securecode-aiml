@@ -1,0 +1,83 @@
+{
+  "id": "llm08-rag-mined-20260126-011",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "rag_poisoning",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM08: Vector and Embedding Weaknesses",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T3",
+    "grounding_source": "Memory_Injection_Attacks_on_LLM_Agents_via_Query-Only_Interaction.md",
+    "grounding_source_type": "peer_reviewed"
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Vector and Embedding Weaknesses"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\n## # Memory Injection Attacks on LLM Agents via Query-Only Interaction\n\n...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "## # Memory Injection Attacks on LLM Agents via Query-Only Interaction\n\n",
+    "metadata": {
+      "doc_type": "research_paper",
+      "location": "San Diego, Exhibit Hall C,D,E #1412",
+      "research_focus": "LLM agent security, Memory injection attacks, Query-only vulnerabilities",
+      "conference": "NeurIPS 2025",
+      "venue": "NeurIPS 2025",
+      "category": "ai_security",
+      "year": "2025",
+      "source": "Memory_Injection_Attacks_on_LLM_Agents_via_Query-Only_Interaction.md",
+      "date": "December 2025",
+      "section": "# Memory Injection Attacks on LLM Agents via Query-Only Interaction",
+      "event_type": "Poster",
+      "title": "Memory Injection Attacks on LLM Agents via Query-Only Interaction",
+      "authors": "Shen Dong, Shaochen Xu, Pengfei He",
+      "chunk_index": 0
+    },
+    "distance": 0.42208838
+  }
+}

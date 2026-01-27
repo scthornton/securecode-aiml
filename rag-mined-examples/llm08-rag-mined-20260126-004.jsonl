@@ -1,0 +1,78 @@
+{
+  "id": "llm08-rag-mined-20260126-004",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "rag_poisoning",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM08: Vector and Embedding Weaknesses",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T3",
+    "grounding_source": "ThinkTrap- Denial-of-Service Attacks against Black-box LLM Services via Infinite Thinking.pdf",
+    "grounding_source_type": "peer_reviewed"
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Vector and Embedding Weaknesses"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\nthe token embedding spaces across different models exhibit\na high degree of alignment, owing to shared tokenization\nschemes, overlapping training corpora, and convergent training\ndynamics [34], [35]. This enables us to use a surrogate model\u2019s\ndecoder as a practical substitute for nearest neighbor decoding.\nIn practice, we observe that such surrogate-based decoding\nachieves strong performance, despite the lack of access to the\ntarget model\u2019s embedding layer.\nFormally, given a prompt embeddingEt, ...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "the token embedding spaces across different models exhibit\na high degree of alignment, owing to shared tokenization\nschemes, overlapping training corpora, and convergent training\ndynamics [34], [35]. This enables us to use a surrogate model\u2019s\ndecoder as a practical substitute for nearest neighbor decoding.\nIn practice, we observe that such surrogate-based decoding\nachieves strong performance, despite the lack of access to the\ntarget model\u2019s embedding layer.\nFormally, given a prompt embeddingEt, to convert this into\na discrete promptp t = (wt\n1, . . . , wt\nL), wherew t\ni denotes the\ni-th word token in the prompt, we perform nearest neighbor\ndecoding using a publicly available surrogate token embedding\nmatrixT sur. \u2208R |V|\u00d7d, where each embeddingT sur.\nj represents\nthe embedding of word tokenw j. For each token positioni,\nwe compute:\nwi = arg min\nj\u2208V\n\u2225et\ni \u2212T sur.\nj \u22252,(3)\nwheree i denotes thei-th embedding inE t. The resulting\nsequencep t = (wt\n1, . . . , wt\nL)is then submitted to the black-\nbox LLM API for evaluation.\nC.",
+    "metadata": {
+      "source": "ThinkTrap- Denial-of-Service Attacks against Black-box LLM Services via Infinite Thinking.pdf",
+      "chunk_index": 33,
+      "path": "01_research_papers/llm_security/ThinkTrap- Denial-of-Service Attacks against Black-box LLM Services via Infinite Thinking.pdf",
+      "category": "tokenizer_attacks",
+      "doc_type": "research_paper",
+      "title": "ThinkTrap- Denial-of-Service Attacks against Black-box LLM Services via Infinite Thinking",
+      "total_chunks": 108,
+      "topics": "llm_security, tokenizer_attacks, adversarial_ml",
+      "file_type": "pdf"
+    },
+    "distance": 0.53719395
+  }
+}

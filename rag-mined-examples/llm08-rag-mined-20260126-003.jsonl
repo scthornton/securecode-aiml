@@ -1,0 +1,78 @@
+{
+  "id": "llm08-rag-mined-20260126-003",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "rag_poisoning",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM08: Vector and Embedding Weaknesses",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T3",
+    "grounding_source": "ThinkTrap- Denial-of-Service Attacks against Black-box LLM Services via Infinite Thinking.pdf",
+    "grounding_source_type": "peer_reviewed"
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Vector and Embedding Weaknesses"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\nthe\nlow-dimensional vectorz t to improve optimization efficiency.\nThis design exploits the redundancy and sparsity of LLM\nembedding spaces [15], [16], enabling efficient search in a\ncompact subspace. We then first introduce the design of the\nprojection matrixAand introduce the embedding projection.\n1) Projection Matrix Construction:The design ofAmust\nmeet several important criteria to ensure that the search in the\nlow-dimensional latent space remains effective and unbiased:\n\u2022The projected direct...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "the\nlow-dimensional vectorz t to improve optimization efficiency.\nThis design exploits the redundancy and sparsity of LLM\nembedding spaces [15], [16], enabling efficient search in a\ncompact subspace. We then first introduce the design of the\nprojection matrixAand introduce the embedding projection.\n1) Projection Matrix Construction:The design ofAmust\nmeet several important criteria to ensure that the search in the\nlow-dimensional latent space remains effective and unbiased:\n\u2022The projected directions should be isotropic, meaning\nthey do not favor any particular axis in the high-\ndimensional space;\n\u2022The mapping should avoid amplifying specific coordi-\nnates, ensuring that the sampling process is balanced;\n\u2022The projection should maintain diversity, such that differ-\nent latent vectorsz t produce sufficiently distinct embed-\ndingsE t to allow exploration of a broad set of adversarial\ncandidates.",
+    "metadata": {
+      "title": "ThinkTrap- Denial-of-Service Attacks against Black-box LLM Services via Infinite Thinking",
+      "source": "ThinkTrap- Denial-of-Service Attacks against Black-box LLM Services via Infinite Thinking.pdf",
+      "chunk_index": 30,
+      "file_type": "pdf",
+      "total_chunks": 108,
+      "topics": "llm_security, tokenizer_attacks, adversarial_ml",
+      "doc_type": "research_paper",
+      "path": "01_research_papers/llm_security/ThinkTrap- Denial-of-Service Attacks against Black-box LLM Services via Infinite Thinking.pdf",
+      "category": "tokenizer_attacks"
+    },
+    "distance": 0.51532286
+  }
+}

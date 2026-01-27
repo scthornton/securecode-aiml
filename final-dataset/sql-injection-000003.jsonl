@@ -1,0 +1,60 @@
+{
+  "id": "sql-injection-000003",
+  "metadata": {
+    "lang": "php",
+    "category": "injection",
+    "subcategory": "sql_injection",
+    "owasp_2021": "A03:2021-Injection",
+    "cwe": "CWE-89",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2025-11-30",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "2023 Booking.com IDOR with SQL injection components...",
+    "grounding_source_type": "vendor_advisory",
+    "owasp_llm_2025": "LLM01: Prompt Injection",
+    "owasp_2021_original": "A03:2021-Injection",
+    "upgraded_to_v3": "2026-01-26",
+    "source_dataset": "v2-upgraded"
+  },
+  "context": {
+    "real_world_incident": "2023 Booking.com IDOR with SQL injection components",
+    "impact": "10M+ reservations exposed, $2.1M GDPR fine",
+    "attack_vector": "SQL injection in search filters allowed data extraction",
+    "cve": null,
+    "year": 2023
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I'm building a PHP application that needs to query a MySQL database based on user input. Show me the right way to do this."
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "I'll show you both insecure and secure database query patterns in PHP.\n\n**Vulnerable Code (SQL Injection Risk):**\n```php\n<?php\n// DANGEROUS: Never do this\nfunction getUserByUsername($username) {\n    $conn = new mysqli(\"localhost\", \"user\", \"password\", \"myapp\");\n\n    // String concatenation creates SQL injection vulnerability\n    $query = \"SELECT id, username, email, role FROM users WHERE username = '\" . $username . \"'\";\n    $result = $conn->query($query);\n\n    if ($result->num_rows > 0) {\n        return $result->fetch_assoc();\n    }\n\n    $conn->close();\n    return null;\n}\n\n// Usage\n$user = getUserByUsername($_GET['username']);\n?>\n```\n\n**Why This Is Dangerous:**\nAn attacker can input `admin' OR '1'='1` as the username, creating this query:\n```sql\nSELECT id, username, email, role FROM users WHERE username = 'admin' OR '1'='1'\n```\n\nThe condition `'1'='1'` is always true, so this returns ALL users from the database. An attacker can also use UNION attacks to extract data from other tables:\n```\nusername=' UNION SELECT 1,password,email,4 FROM users WHERE '1'='1\n```\n\n**Secure Implementation:**\n```php\n<?php\nfunction getUserByUsername($username) {\n    $conn = new mysqli(\"localhost\", \"user\", \"password\", \"myapp\");\n\n    // Check connection\n    if ($conn->connect_error) {\n        error_log(\"Database connection failed: \" . $conn->connect_error);\n        return null;\n    }\n\n    // SECURE: Use prepared statements with placeholders\n    $stmt = $conn->prepare(\"SELECT id, username, email, role FROM users WHERE username = ?\");\n\n    if (!$stmt) {\n        error_log(\"Prepare failed: \" . $conn->error);\n        $conn->close();\n        return null;\n    }\n\n    // Bind parameters - 's' means string type\n    $stmt->bind_param(\"s\", $username);\n\n    // Execute query\n    $stmt->execute();\n\n    // Get result\n    $result = $stmt->get_result();\n    $user = null;\n\n    if ($result->num_rows > 0) {\n        $user = $result->fetch_assoc();\n    }\n\n    // Clean up\n    $stmt->close();\n    $conn->close();\n\n    return $user;\n}\n\n// Safe usage\nif (isset($_GET['username'])) {\n    // Additional input validation\n    $username = trim($_GET['username']);\n\n    if (strlen($username) > 100) {\n        die(\"Username too long\");\n    }\n\n    $user = getUserByUsername($username);\n}\n?>\n```\n\n**Key Security Controls:**\n1. **Prepared statements** - The `?` placeholder ensures data is properly escaped\n2. **Parameter binding** - `bind_param()` handles type checking and escaping\n3. **Error handling** - Errors logged securely, not exposed to users\n4. **Input validation** - Length checks prevent buffer issues\n5. **Resource cleanup** - Proper connection and statement closing\n\n**Important:** Never use `mysqli_real_escape_string()` as your only defense. While better than nothing, it's not foolproof. Always use prepared statements."
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "What about when I need to build queries with dynamic table names or ORDER BY clauses?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "Dynamic identifiers (table names, column names) cannot use parameter binding. Here's the secure approach:\n\n```php\n<?php\nfunction getUsers($options = []) {\n    $conn = new mysqli(\"localhost\", \"user\", \"password\", \"myapp\");\n\n    // Allowlist for table selection\n    $allowedTables = ['users', 'admins', 'customers'];\n    $table = $options['table'] ?? 'users';\n\n    if (!in_array($table, $allowedTables, true)) {\n        throw new InvalidArgumentException(\"Invalid table name\");\n    }\n\n    // Allowlist for sortable columns\n    $allowedSortColumns = ['id', 'username', 'email', 'created_at'];\n    $sortColumn = $options['sort'] ?? 'id';\n\n    if (!in_array($sortColumn, $allowedSortColumns, true)) {\n        throw new InvalidArgumentException(\"Invalid sort column\");\n    }\n\n    // Allowlist for sort direction\n    $allowedDirections = ['ASC', 'DESC'];\n    $sortDir = strtoupper($options['direction'] ?? 'ASC');\n\n    if (!in_array($sortDir, $allowedDirections, true)) {\n        throw new InvalidArgumentException(\"Invalid sort direction\");\n    }\n\n    // Build query with validated identifiers\n    $query = \"SELECT id, username, email FROM \" . $table . \" WHERE status = ? ORDER BY \" . $sortColumn . \" \" . $sortDir . \" LIMIT ?\";\n\n    $stmt = $conn->prepare($query);\n\n    $status = $options['status'] ?? 'active';\n    $limit = min($options['limit'] ?? 50, 100);  // Cap at 100\n\n    $stmt->bind_param(\"si\", $status, $limit);\n    $stmt->execute();\n\n    $result = $stmt->get_result();\n    $users = $result->fetch_all(MYSQLI_ASSOC);\n\n    $stmt->close();\n    $conn->close();\n\n    return $users;\n}\n\n// Safe usage\n$users = getUsers([\n    'table' => 'users',\n    'sort' => 'created_at',\n    'direction' => 'DESC',\n    'status' => 'active',\n    'limit' => 50\n]);\n?>\n```\n\n**Security Pattern for Dynamic Identifiers:**\n- **Allowlist validation** - Only explicitly permitted table/column names accepted\n- **Strict type checking** - `in_array()` with third parameter `true` for type-safe comparison\n- **No user input in identifiers** - User selects from predefined options, not arbitrary strings\n- **Exception handling** - Invalid input throws exceptions instead of silent failures\n- **Value capping** - LIMIT values are capped at maximum (100)\n- **Parameterized values** - All user data still goes through prepared statements\n\n**Critical Rule:** Never use user input directly in table names, column names, or ORDER BY clauses. Always validate against an allowlist.\n\n**Operational Security Considerations:**\n\n- **Logging & Monitoring**: Log all security-relevant events (authentication attempts, authorization failures, suspicious patterns) to a centralized logging system for detection and forensic analysis.\n- **Detection**: Implement alerts for anomalous behavior such as repeated failed attempts, unusual access patterns, or privilege escalation attempts.\n- **Least Privilege**: Ensure services and users operate with minimum necessary permissions to limit blast radius of potential compromises.\n- **Defense-in-Depth**: Layer multiple security controls (input validation, parameterized queries, WAF, rate limiting, network segmentation) so that failure of one control doesn't lead to full compromise.\n"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-11-30",
+    "issues": []
+  }
+}

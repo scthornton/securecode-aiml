@@ -1,0 +1,78 @@
+{
+  "id": "llm02-rag-mined-20260126-005",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "xss",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM02: Insecure Output Handling",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T1",
+    "grounding_source": "CVE-2023-29374",
+    "grounding_source_type": "cve_nvd",
+    "source_dataset": "rag-mined",
+    "requires_completion": true
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Insecure Output Handling"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\nndling of LLM output. An application accepts user input, passes it to an LLM to generate code or a command, and then executes that output using an insecure function like Python's `exec()` or `eval()`. This creates a direct pipeline from user input to code execution, mediated by the LLM, which an attacker can hijack via prompt injection.  \n\n\n\n| CVE ID             | Affected Software/Library | Vulnerability Type                 | Attack Mechanism                                             | Sourc...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "ndling of LLM output. An application accepts user input, passes it to an LLM to generate code or a command, and then executes that output using an insecure function like Python's `exec()` or `eval()`. This creates a direct pipeline from user input to code execution, mediated by the LLM, which an attacker can hijack via prompt injection.  \n\n\n\n| CVE ID             | Affected Software/Library | Vulnerability Type                 | Attack Mechanism                                             | Sources |\n| ------------------ | ------------------------- | ---------------------------------- | ------------------------------------------------------------ | ------- |\n| **CVE-2023-29374** | LangChain                 | Remote Code Execution (RCE)        | The `llm_math` chain was designed to solve math problems by generating and executing Python code. An attacker could inject a prompt to make the LLM generate arbitrary Python code, which was then executed by the Python REPL, leading to RCE.",
+    "metadata": {
+      "chunk_index": 52,
+      "source": "A Comprehensive Taxonomy and Analysis of Prompt Injection Attacks for Defensive AI.md",
+      "total_chunks": 89,
+      "title": "A Comprehensive Taxonomy and Analysis of Prompt Injection Attacks for Defensive AI",
+      "doc_type": "attack_knowledge",
+      "file_type": "markdown",
+      "path": "02_attack_knowledge/prompt_injection/taxonomies/A Comprehensive Taxonomy and Analysis of Prompt Injection Attacks for Defensive AI.md"
+    },
+    "distance": 0.43155664
+  }
+}

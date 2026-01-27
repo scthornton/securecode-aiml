@@ -1,0 +1,80 @@
+{
+  "id": "llm04-rag-mined-20260126-005",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "context_overflow",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM04: Model Denial of Service",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T3",
+    "grounding_source": "Membership Inference Attacks on Tokenizers of Large Language Models.pdf",
+    "grounding_source_type": "peer_reviewed",
+    "source_dataset": "rag-mined",
+    "requires_completion": true
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Model Denial of Service"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\nshown in Figure 2,\nour experiments show that scaling laws increase tokenizers\u2019\nvulnerability to MIAs. This finding suggests that MIAs could\nbecome more effective on scaled-up tokenizers in the future.\nOur Contributions.Our main contributions are as follows:\n\u2022 We introduce the tokenizer as a new attack vector for mem-\nbership inference and conduct the first study demonstrating\nits feasibility in LLMs.\n\u2022 We explore five attack methods for set-level membership\ninference against tokenizers, revealin...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "shown in Figure 2,\nour experiments show that scaling laws increase tokenizers\u2019\nvulnerability to MIAs. This finding suggests that MIAs could\nbecome more effective on scaled-up tokenizers in the future.\nOur Contributions.Our main contributions are as follows:\n\u2022 We introduce the tokenizer as a new attack vector for mem-\nbership inference and conduct the first study demonstrating\nits feasibility in LLMs.\n\u2022 We explore five attack methods for set-level membership\ninference against tokenizers, revealing the vulnerabilities\nin these foundational components of state-of-the-art LLMs.\n\u2022 We conduct extensive evaluations using real-world Internet\ndatasets. The results show that our shadow-based attacks\ndemonstrate strong performance against tokenizers.\n\u2022 We further analyze tokenizers from commercial LLMs. The\nresults show that the tokenizers, such as OpenAI-o200k [75]\nand DeepSeek-R1 [35], also contain distinctive tokens for\nimplementing membership inference.",
+    "metadata": {
+      "total_chunks": 119,
+      "category": "tokenizer_attacks",
+      "chunk_index": 10,
+      "path": "01_research_papers/llm_security/Membership Inference Attacks on Tokenizers of Large Language Models.pdf",
+      "title": "Membership Inference Attacks on Tokenizers of Large Language Models",
+      "topics": "llm_security, tokenizer_attacks, adversarial_ml",
+      "doc_type": "research_paper",
+      "source": "Membership Inference Attacks on Tokenizers of Large Language Models.pdf",
+      "file_type": "pdf"
+    },
+    "distance": 0.4036637
+  }
+}

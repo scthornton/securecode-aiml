@@ -1,0 +1,80 @@
+{
+  "id": "llm04-rag-mined-20260126-002",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "context_overflow",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM04: Model Denial of Service",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "Security Risks and Vulnerabilities in Tokenizers A Technical Map.md",
+    "grounding_source_type": "attack_pattern",
+    "source_dataset": "rag-mined",
+    "requires_completion": true
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Model Denial of Service"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\n# 2.5 Token Explosion & DoS\u2011style Attacks\n\nTokenizers can be tricked into **producing very large token sequences from comparatively short inputs**, leading to resource exhaustion or denial of service.\n\nMechanisms:\n\n- Construct inputs dominated by rare or \u201cworst\u2011case\u201d character patterns where the tokenizer breaks into single\u2011character or small subword tokens (e.g., extremely long numbers, weird code or URL strings, or dense Unicode noise).[cybernetist+2](https://cybernetist.com/2024/10/21/you-sho...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "# 2.5 Token Explosion & DoS\u2011style Attacks\n\nTokenizers can be tricked into **producing very large token sequences from comparatively short inputs**, leading to resource exhaustion or denial of service.\n\nMechanisms:\n\n- Construct inputs dominated by rare or \u201cworst\u2011case\u201d character patterns where the tokenizer breaks into single\u2011character or small subword tokens (e.g., extremely long numbers, weird code or URL strings, or dense Unicode noise).[cybernetist+2](https://cybernetist.com/2024/10/21/you-should-probably-pay-attention-to-tokenizers/)\n- Abuse emojis/Unicode sequences that expand into many tokens (e.g., complex emoji ZWJ sequences) \u2013 this is one of the vectors discussed in **emoji\u2011based token explosion attacks** and corresponding mitigations like \u201cBlack Box Emoji Fix\u201d.[tdcommons+2](https://www.tdcommons.org/dpubs_series/7836/)\n- Over\u2011long sequences that push the model past its context budget and degrade service or force high latency.\n\nSecurity outcomes:\n\n- **Availability impact**: CPU/GPU overuse in tokenization and inference, potential queue starvation.",
+    "metadata": {
+      "total_chunks": 35,
+      "title": "Security Risks and Vulnerabilities in Tokenizers: A Technical Map",
+      "path": "02_attack_knowledge/tokenizer_attacks/Security Risks and Vulnerabilities in Tokenizers A Technical Map.md",
+      "category": "tokenizer_attacks",
+      "chunk_index": 11,
+      "doc_type": "attack_knowledge",
+      "source": "Security Risks and Vulnerabilities in Tokenizers A Technical Map.md",
+      "file_type": "markdown",
+      "topics": "llm_security, tokenizer_attacks, adversarial_ml"
+    },
+    "distance": 0.38886577
+  }
+}

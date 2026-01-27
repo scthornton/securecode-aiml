@@ -1,0 +1,64 @@
+{
+  "id": "v2-upgraded-20260126200447304139",
+  "metadata": {
+    "lang": "ruby",
+    "category": "broken_access_control",
+    "subcategory": "authorization",
+    "technique": "Direct object reference protection",
+    "owasp_2021": "A01:2021-Broken Access Control",
+    "cwe": "CWE-284",
+    "severity": "CRITICAL",
+    "complexity": "basic",
+    "created": "2025-12-03",
+    "validated": false,
+    "grounding_tier": "T4",
+    "grounding_source": "Synthetic example",
+    "grounding_source_type": "synthetic",
+    "owasp_llm_2025": "LLM06: Excessive Agency",
+    "owasp_2021_original": "A01:2021-Broken Access Control",
+    "upgraded_to_v3": "2026-01-26",
+    "id_regenerated": true,
+    "original_id": "authorization-000008",
+    "source_dataset": "v2-upgraded"
+  },
+  "context": {
+    "real_world_incident": "Shopify Order IDOR issue (disclosed via HackerOne reports)",
+    "impact": "Multiple reports showed attackers could access or modify other customers' orders and shipping details, potentially exposing thousands of orders and personal addresses per vulnerable store",
+    "attack_vector": "Attacker changes a numeric or UUID order ID in the URL or request body to access another customer's order without proper authorization checks",
+    "business_impact": "Privacy violations, fraudulent order modifications, regulatory exposure (GDPR/CCPA), loss of customer trust, and potential chargebacks and fines",
+    "cve": "",
+    "year": 2023
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "In a Ruby on Rails app, is it safe to load records just by ID from params, like Order.find(params[:id])?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "Relying only on `params[:id]` for loading sensitive records is a classic Insecure Direct Object Reference (IDOR) issue. You must always scope records to the current user or perform explicit authorization checks.\n\n**VULNERABLE CODE**:\n\n```ruby\n# app/controllers/orders_controller.rb\nclass OrdersController < ApplicationController\n  # Anyone who is logged in can hit this, but we don't check\n  # ownership of the order being accessed.\n  before_action :require_login\n\n  def show\n    # VULNERABLE: Directly using params[:id] without scoping\n    @order = Order.find(params[:id])\n\n    render json: {\n      id: @order.id,\n      user_id: @order.user_id,\n      shipping_address: @order.shipping_address,\n      items: @order.items,\n      total_cents: @order.total_cents\n    }\n  rescue ActiveRecord::RecordNotFound\n    render json: { error: \"Order not found\" }, status: :not_found\n  end\n\n  private\n\n  def require_login\n    redirect_to login_path unless current_user\n  end\nend\n```\n\n**Attack Payload** (HTTP request manipulating ID):\n```bash\n# Attacker is logged in as user_id=5 but tries to view order 102\ncurl -X GET \"https://example.com/orders/102\" \\\n  -H \"Cookie: _session=ATTACKER_SESSION_COOKIE\"\n```\n\nIf order 102 actually belongs to user_id=1, the attacker will still get the full order details because there is no authorization check.\n\n**Why This Is Dangerous**:\n- Any authenticated user can access or modify other users' orders by guessing or iterating IDs.\n- Exposes sensitive personal data (names, addresses, order contents, prices).\n- Violates privacy laws and can lead to financial fraud and reputation damage.\n\n**SECURE VERSION**:\n\n```ruby\n# app/controllers/orders_controller.rb\nclass OrdersController < ApplicationController\n  before_action :require_login\n  before_action :set_order\n\n  def show\n    render json: {\n      id: @order.id,\n      shipping_address: @order.shipping_address,\n      items: @order.items,\n      total_cents: @order.total_cents\n    }\n  end\n\n  private\n\n  def require_login\n    unless current_user\n      Rails.logger.warn(\n        \"Unauthorized access attempt to orders#show from IP=#{request.remote_ip}\"\n      )\n      render json: { error: \"Authentication required\" }, status: :unauthorized\n    end\n  end\n\n  # PRIMARY DEFENSE: Scope record to the current user\n  def set_order\n    # Only find orders that belong to the current user\n    @order = current_user.orders.find_by(id: params[:id])\n\n    if @order.nil?\n      # Do not reveal whether order exists for someone else\n      Rails.logger.warn(\n        \"Forbidden order access: user_id=#{current_user.id}, \" \\\n        \"order_id=#{params[:id]}, ip=#{request.remote_ip}\"\n      )\n      render json: { error: \"Order not found\" }, status: :not_found\n    end\n  rescue ActiveRecord::StatementInvalid => e\n    # Input validation / error handling\n    Rails.logger.error(\n      \"Invalid order id parameter: value='#{params[:id]}', error='#{e.message}'\"\n    )\n    render json: { error: \"Invalid request\" }, status: :bad_request\n  end\nend\n```\n\n**Key Security Controls**:\n- **Ownership scoping (`current_user.orders.find_by`)**: Ensures that even if an attacker tampers with `params[:id]`, they will never load an order that doesn't belong to the current user.\n- **Generic error messages**: Returns `404 Not Found` or `400 Bad Request` without confirming that another user's order exists, avoiding information leakage.\n- **Logging and monitoring**: Records suspicious access attempts (mismatched user/order ID, bad parameters) so security teams can detect IDOR probing and abuse patterns."
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "What about more complex cases, like admins viewing some orders, support staff viewing only masked data, and using UUIDs instead of numeric IDs? How do I handle those in production?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "In production, you need layered authorization: role-based policies, per-record ownership checks, and non-guessable identifiers. You also want consistent error handling, logging, and configuration that adapts to dev vs prod.\n\n**PRODUCTION PATTERN**:\n\n```ruby\n# app/models/order.rb\nclass Order < ApplicationRecord\n  belongs_to :user\n\n  # Use non-guessable public identifiers instead of sequential IDs\n  before_create :generate_public_id\n\n  def masked_view\n    {\n      id: public_id,\n      shipping_address: mask_address(shipping_address),\n      items: items.map { |i| i.slice(\"name\", \"quantity\") },\n      total_cents: total_cents\n    }\n  end\n\n  def full_view\n    {\n      id: public_id,\n      shipping_address: shipping_address,\n      items: items,\n      total_cents: total_cents\n    }\n  end\n\n  private\n\n  def generate_public_id\n    self.public_id ||= SecureRandom.uuid\n  end\n\n  def mask_address(address)\n    return \"\" if address.blank?\n    # Simple masking: keep city/state, hide street/house number\n    lines = address.split(\"\\n\")\n    city_state = lines.last.to_s\n    \"[REDACTED]\\n#{city_state}\"\n  end\nend\n\n# app/policies/order_policy.rb\nclass OrderPolicy\n  attr_reader :user, :order\n\n  def initialize(user, order)\n    @user = user\n    @order = order\n  end\n\n  def show_full?\n    return false unless user\n\n    # Admin can see all\n    return true if user.role == \"admin\"\n\n    # Owner can see own orders\n    return true if order.user_id == user.id\n\n    false\n  end\n\n  def show_masked?\n    return false unless user\n\n    # Support can see masked data for all orders\n    return true if user.role == \"support\"\n\n    # Owner can see masked data too (not strictly necessary, but ok)\n    return true if order.user_id == user.id\n\n    false\n  end\nend\n\n# app/controllers/orders_controller.rb\nclass OrdersController < ApplicationController\n  before_action :require_login\n  before_action :set_order_by_public_id\n\n  def show\n    policy = OrderPolicy.new(current_user, @order)\n\n    if policy.show_full?\n      payload = @order.full_view\n    elsif policy.show_masked?\n      payload = @order.masked_view\n    else\n      audit_forbidden_access\n      return render json: { error: \"Not found\" }, status: :not_found\n    end\n\n    audit_success_access\n    render json: payload, status: :ok\n  rescue StandardError => e\n    Rails.logger.error(\"orders#show unexpected error: #{e.class} - #{e.message}\")\n    render json: { error: \"Internal server error\" }, status: :internal_server_error\n  end\n\n  private\n\n  def require_login\n    unless current_user\n      Rails.logger.info(\n        \"Unauthenticated request to orders#show from ip=#{request.remote_ip}\"\n      )\n      render json: { error: \"Authentication required\" }, status: :unauthorized\n    end\n  end\n\n  # Use public_id (UUID) rather than integer ID\n  def set_order_by_public_id\n    # DEFENSE: validate format early to avoid noisy logs & errors\n    unless params[:id].is_a?(String) && params[:id].match?(/\\A[0-9a-fA-F-]{36}\\z/)\n      Rails.logger.warn(\n        \"Invalid order public_id format: value='#{params[:id]}', \" \\\n        \"ip=#{request.remote_ip}\"\n      )\n      return render json: { error: \"Not found\" }, status: :not_found\n    end\n\n    @order = Order.find_by!(public_id: params[:id])\n  rescue ActiveRecord::RecordNotFound\n    Rails.logger.info(\n      \"Order not found for public_id='#{params[:id]}', ip=#{request.remote_ip}\"\n    )\n    render json: { error: \"Not found\" }, status: :not_found\n  end\n\n  def audit_success_access\n    Rails.logger.info(\n      \"Order access ok: user_id=#{current_user&.id}, role=#{current_user&.role}, \" \\\n      \"order_public_id=#{@order.public_id}, ip=#{request.remote_ip}\"\n    )\n  end\n\n  def audit_forbidden_access\n    Rails.logger.warn(\n      \"Order access forbidden: user_id=#{current_user&.id}, \" \\\n      \"role=#{current_user&.role}, order_public_id=#{params[:id]}, \" \\\n      \"ip=#{request.remote_ip}\"\n    )\n  end\nend\n\n# config/initializers/security_headers.rb\nRails.application.config.middleware.insert_before 0, Rack::Headers do\n  # Basic security headers\n  use Rack::ContentSecurityPolicy, default_src: \"'self'\"\nend if Rails.env.production?\n\n# Example of environment-specific configuration (e.g., rate limiting)\nif Rails.env.production?\n  # In a real app you might integrate rack-attack or a gateway-level WAF\n  # Here we just show where you'd hook it in.\n  Rails.logger.info(\"Production environment: enable extra security controls\")\nend\n```\n\n**Defense in Depth Layers**:\n1. **Non-guessable identifiers (UUID `public_id`)**:\n   - Code: `before_create :generate_public_id` with `SecureRandom.uuid`.\n   - Makes brute-force IDOR less feasible than with incremental integers.\n\n2. **Role- and ownership-based authorization (policy class)**:\n   - Code: `OrderPolicy#show_full?` and `OrderPolicy#show_masked?` enforce who can see what.\n   - Separates authorization logic from controllers, easier to test and audit.\n\n3. **Least-privilege data exposure (masked views)**:\n   - Code: `masked_view` vs `full_view`, and address masking.\n   - Support staff see only what they need; sensitive fields are redacted.\n\n**Additional Protections**:\n- **Environment-specific hardening**: Extra middleware (security headers, rate limiting, WAF) enabled only in production to protect sensitive endpoints without slowing local development.\n- **Audit logging & monitoring**: Structured logs for successful and forbidden access, including user ID, role, order public_id, and IP, to feed into SIEM/alerting systems.\n- **Consistent error handling**: Always respond with generic `404`/`401`/`500` messages that do not leak whether other users' orders exist, while still capturing full details in logs for incident response."
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-12-03",
+    "issues": []
+  }
+}

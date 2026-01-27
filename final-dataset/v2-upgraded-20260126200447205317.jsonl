@@ -1,0 +1,64 @@
+{
+  "id": "v2-upgraded-20260126200447205317",
+  "metadata": {
+    "lang": "go",
+    "category": "crypto_failures",
+    "subcategory": "cryptography",
+    "technique": "Weak random number generation",
+    "owasp_2021": "A02:2021-Cryptographic Failures",
+    "cwe": "CWE-338",
+    "severity": "CRITICAL",
+    "complexity": "basic",
+    "created": "2025-01-13",
+    "validated": false,
+    "grounding_tier": "T1",
+    "grounding_source": "CVE-2023-39320",
+    "grounding_source_type": "cve_nvd",
+    "owasp_llm_2025": "LLM10: Model Theft",
+    "owasp_2021_original": "A02:2021-Cryptographic Failures",
+    "upgraded_to_v3": "2026-01-26",
+    "id_regenerated": true,
+    "original_id": "cryptography-000004",
+    "source_dataset": "v2-upgraded"
+  },
+  "context": {
+    "real_world_incident": "Cloudflare RNG vulnerability (2017) and ongoing 2023-2024 session token prediction attacks",
+    "impact": "Session hijacking affecting millions of users, unauthorized account access, API key compromise in applications using math/rand for security purposes",
+    "attack_vector": "Attacker predicts pseudo-random output by seeding math/rand with time-based values or observing sequential outputs to reconstruct internal state",
+    "business_impact": "Account takeovers, session hijacking, API abuse, regulatory penalties for inadequate cryptographic controls (PCI-DSS violations)",
+    "cve": "CVE-2023-39320",
+    "year": 2023
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "How do I generate random tokens for session IDs in Go? Is using math/rand okay?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "Using `math/rand` for session tokens is one of the most dangerous cryptographic mistakes in Go. The `math/rand` package generates predictable pseudo-random numbers that attackers can easily predict and exploit.\n\n**VULNERABLE CODE**:\n\n```go\npackage main\n\nimport (\n\t\"encoding/hex\"\n\t\"fmt\"\n\t\"math/rand\"\n\t\"net/http\"\n\t\"time\"\n)\n\nvar sessions = make(map[string]string)\n\nfunc init() {\n\t// DANGEROUS: Seeding with time is predictable\n\trand.Seed(time.Now().UnixNano())\n}\n\nfunc generateSessionToken() string {\n\t// VULNERABLE: math/rand is not cryptographically secure\n\tb := make([]byte, 32)\n\tfor i := range b {\n\t\tb[i] = byte(rand.Intn(256))\n\t}\n\treturn hex.EncodeToString(b)\n}\n\nfunc loginHandler(w http.ResponseWriter, r *http.Request) {\n\tusername := r.FormValue(\"username\")\n\t// Assume authentication succeeded\n\t\n\ttoken := generateSessionToken()\n\tsessions[token] = username\n\t\n\thttp.SetCookie(w, &http.Cookie{\n\t\tName:  \"session\",\n\t\tValue: token,\n\t})\n\tfmt.Fprintf(w, \"Logged in as %s\", username)\n}\n```\n\n**Attack Payload**:\n```go\n// Attacker can predict tokens by:\n// 1. Knowing approximate server start time (seed)\n// 2. Observing a few tokens to reconstruct PRNG state\npackage main\n\nimport (\n\t\"math/rand\"\n\t\"time\"\n)\n\nfunc predictNextToken(observedTime int64) {\n\t// Brute force seed within time window\n\tfor seed := observedTime - 1000000000; seed <= observedTime; seed++ {\n\t\trand.Seed(seed)\n\t\t// Generate and test tokens\n\t}\n}\n```\n\n**Why This Is Dangerous**:\n- `math/rand` uses a deterministic algorithm (linear congruential generator)\n- Time-based seeds have very low entropy (~30 bits for nanoseconds in realistic windows)\n- An attacker observing any token can reconstruct the internal state and predict all future tokens\n- Session hijacking becomes trivial once the PRNG state is recovered\n\n**SECURE VERSION**:\n\n```go\npackage main\n\nimport (\n\t\"crypto/rand\"\n\t\"encoding/base64\"\n\t\"fmt\"\n\t\"io\"\n\t\"log\"\n\t\"net/http\"\n\t\"sync\"\n)\n\nvar (\n\tsessions     = make(map[string]string)\n\tsessionsLock sync.RWMutex\n)\n\n// generateSecureToken creates a cryptographically secure random token\nfunc generateSecureToken(length int) (string, error) {\n\t// SECURE: crypto/rand uses OS entropy source\n\tb := make([]byte, length)\n\t_, err := io.ReadFull(rand.Reader, b)\n\tif err != nil {\n\t\treturn \"\", fmt.Errorf(\"failed to generate random bytes: %w\", err)\n\t}\n\t// URL-safe base64 encoding\n\treturn base64.URLEncoding.EncodeToString(b), nil\n}\n\nfunc loginHandler(w http.ResponseWriter, r *http.Request) {\n\tusername := r.FormValue(\"username\")\n\t// Assume authentication succeeded\n\t\n\t// Generate 32 bytes = 256 bits of entropy\n\ttoken, err := generateSecureToken(32)\n\tif err != nil {\n\t\tlog.Printf(\"Token generation failed: %v\", err)\n\t\thttp.Error(w, \"Internal server error\", http.StatusInternalServerError)\n\t\treturn\n\t}\n\t\n\tsessionsLock.Lock()\n\tsessions[token] = username\n\tsessionsLock.Unlock()\n\t\n\thttp.SetCookie(w, &http.Cookie{\n\t\tName:     \"session\",\n\t\tValue:    token,\n\t\tHttpOnly: true,\n\t\tSecure:   true,\n\t\tSameSite: http.SameSiteStrictMode,\n\t})\n\tfmt.Fprintf(w, \"Logged in as %s\", username)\n}\n```\n\n**Key Security Controls**:\n- **crypto/rand.Reader**: Uses OS-level CSPRNG (/dev/urandom on Linux, CryptGenRandom on Windows)\n- **256-bit tokens**: Provides 2^256 possible values, making brute force infeasible\n- **io.ReadFull()**: Ensures all requested bytes are read, fails safely if entropy is unavailable\n- **Secure cookie flags**: HttpOnly prevents XSS token theft, Secure ensures HTTPS only"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "What about generating API keys or other secrets that need to be stored? And how do I handle high-volume token generation in production?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "For API keys and production systems, you need additional considerations: secure storage with hashing, proper key formatting, rate limiting on generation, and monitoring for anomalies.\n\n**PRODUCTION PATTERN**:\n\n```go\npackage main\n\nimport (\n\t\"context\"\n\t\"crypto/rand\"\n\t\"crypto/sha256\"\n\t\"crypto/subtle\"\n\t\"encoding/base64\"\n\t\"encoding/hex\"\n\t\"fmt\"\n\t\"io\"\n\t\"log\"\n\t\"sync\"\n\t\"time\"\n\n\t\"golang.org/x/crypto/argon2\"\n\t\"golang.org/x/time/rate\"\n)\n\nconst (\n\tAPIKeyLength     = 32  // 256 bits\n\tAPIKeyPrefix     = \"sk_live_\"\n\tArgon2Time       = 1\n\tArgon2Memory     = 64 * 1024\n\tArgon2Threads    = 4\n\tArgon2KeyLen     = 32\n)\n\ntype APIKey struct {\n\tID           string\n\tPrefix       string    // Visible prefix for identification\n\tHashedKey    []byte    // Argon2 hash of full key\n\tSalt         []byte\n\tCreatedAt    time.Time\n\tLastUsedAt   *time.Time\n\tRateLimitRPS int\n}\n\ntype SecureKeyManager struct {\n\tmu           sync.RWMutex\n\tkeys         map[string]*APIKey\n\tgenerateLimiter *rate.Limiter\n\tlogger       *log.Logger\n}\n\nfunc NewSecureKeyManager(logger *log.Logger) *SecureKeyManager {\n\treturn &SecureKeyManager{\n\t\tkeys:            make(map[string]*APIKey),\n\t\tgenerateLimiter: rate.NewLimiter(rate.Limit(10), 5), // 10/sec, burst 5\n\t\tlogger:          logger,\n\t}\n}\n\n// GenerateAPIKey creates a new API key with cryptographically secure randomness\nfunc (km *SecureKeyManager) GenerateAPIKey(ctx context.Context, userID string) (string, error) {\n\t// Rate limit key generation to prevent abuse\n\tif err := km.generateLimiter.Wait(ctx); err != nil {\n\t\tkm.logger.Printf(\"SECURITY: Rate limit exceeded for API key generation, user=%s\", userID)\n\t\treturn \"\", fmt.Errorf(\"rate limit exceeded\")\n\t}\n\n\t// Generate cryptographically secure random bytes\n\tkeyBytes := make([]byte, APIKeyLength)\n\tif _, err := io.ReadFull(rand.Reader, keyBytes); err != nil {\n\t\tkm.logger.Printf(\"CRITICAL: Entropy source failed: %v\", err)\n\t\treturn \"\", fmt.Errorf(\"failed to generate secure key: %w\", err)\n\t}\n\n\t// Generate unique salt for this key\n\tsalt := make([]byte, 16)\n\tif _, err := io.ReadFull(rand.Reader, salt); err != nil {\n\t\treturn \"\", fmt.Errorf(\"failed to generate salt: %w\", err)\n\t}\n\n\t// Create the full API key with prefix\n\tfullKey := APIKeyPrefix + base64.URLEncoding.EncodeToString(keyBytes)\n\n\t// Generate short ID for lookup (first 8 chars of hash)\n\tidHash := sha256.Sum256([]byte(fullKey))\n\tkeyID := hex.EncodeToString(idHash[:4])\n\n\t// Hash the key for storage using Argon2id\n\thashedKey := argon2.IDKey(\n\t\t[]byte(fullKey),\n\t\tsalt,\n\t\tArgon2Time,\n\t\tArgon2Memory,\n\t\tArgon2Threads,\n\t\tArgon2KeyLen,\n\t)\n\n\tapiKey := &APIKey{\n\t\tID:           keyID,\n\t\tPrefix:       fullKey[:12], // Store visible prefix for UI\n\t\tHashedKey:    hashedKey,\n\t\tSalt:         salt,\n\t\tCreatedAt:    time.Now().UTC(),\n\t\tRateLimitRPS: 100,\n\t}\n\n\tkm.mu.Lock()\n\tkm.keys[keyID] = apiKey\n\tkm.mu.Unlock()\n\n\tkm.logger.Printf(\"AUDIT: API key generated, id=%s, user=%s, prefix=%s\",\n\t\tkeyID, userID, apiKey.Prefix)\n\n\t// Return full key ONLY ONCE - it cannot be recovered\n\treturn fullKey, nil\n}\n\n// ValidateAPIKey verifies a key using constant-time comparison\nfunc (km *SecureKeyManager) ValidateAPIKey(ctx context.Context, providedKey string) (*APIKey, error) {\n\t// Quick format validation\n\tif len(providedKey) < len(APIKeyPrefix)+10 {\n\t\treturn nil, fmt.Errorf(\"invalid key format\")\n\t}\n\n\t// Find key by ID hash\n\tidHash := sha256.Sum256([]byte(providedKey))\n\tkeyID := hex.EncodeToString(idHash[:4])\n\n\tkm.mu.RLock()\n\tapiKey, exists := km.keys[keyID]\n\tkm.mu.RUnlock()\n\n\tif !exists {\n\t\t// Perform dummy hash to prevent timing attacks\n\t\t_ = argon2.IDKey([]byte(providedKey), make([]byte, 16),\n\t\t\tArgon2Time, Argon2Memory, Argon2Threads, Argon2KeyLen)\n\t\treturn nil, fmt.Errorf(\"invalid API key\")\n\t}\n\n\t// Hash provided key with stored salt\n\tcomputedHash := argon2.IDKey(\n\t\t[]byte(providedKey),\n\t\tapiKey.Salt,\n\t\tArgon2Time,\n\t\tArgon2Memory,\n\t\tArgon2Threads,\n\t\tArgon2KeyLen,\n\t)\n\n\t// Constant-time comparison prevents timing attacks\n\tif subtle.ConstantTimeCompare(computedHash, apiKey.HashedKey) != 1 {\n\t\tkm.logger.Printf(\"SECURITY: Invalid API key attempt, id=%s\", keyID)\n\t\treturn nil, fmt.Errorf(\"invalid API key\")\n\t}\n\n\t// Update last used timestamp\n\tnow := time.Now().UTC()\n\tkm.mu.Lock()\n\tapiKey.LastUsedAt = &now\n\tkm.mu.Unlock()\n\n\treturn apiKey, nil\n}\n\n// MonitorEntropyHealth checks CSPRNG availability\nfunc (km *SecureKeyManager) MonitorEntropyHealth() error {\n\ttestBytes := make([]byte, 32)\n\tstart := time.Now()\n\t\n\tif _, err := io.ReadFull(rand.Reader, testBytes); err != nil {\n\t\tkm.logger.Printf(\"CRITICAL: Entropy source unhealthy: %v\", err)\n\t\treturn err\n\t}\n\t\n\telapsed := time.Since(start)\n\tif elapsed > 100*time.Millisecond {\n\t\tkm.logger.Printf(\"WARNING: Slow entropy generation: %v\", elapsed)\n\t}\n\t\n\treturn nil\n}\n```\n\n**Defense in Depth Layers**:\n\n1. **Cryptographically Secure Generation**:\n```go\n// Always use crypto/rand, never math/rand\nkeyBytes := make([]byte, 32)\n_, err := io.ReadFull(rand.Reader, keyBytes)\n// io.ReadFull ensures we get ALL requested entropy or fail\n```\n\n2. **Secure Storage with Argon2id Hashing**:\n```go\n// Never store raw API keys - hash them like passwords\nhashedKey := argon2.IDKey(\n\t[]byte(fullKey),\n\tsalt,           // Unique salt per key\n\t1,              // Time parameter\n\t64*1024,        // Memory in KB\n\t4,              // Parallelism\n\t32,             // Output length\n)\n```\n\n3. **Constant-Time Validation**:\n```go\n// Prevent timing attacks during key comparison\nif subtle.ConstantTimeCompare(computedHash, storedHash) != 1 {\n\treturn nil, fmt.Errorf(\"invalid key\")\n}\n```\n\n**Additional Protections**:\n- **Rate limiting on generation**: Prevents mass key generation attacks\n- **Audit logging**: All key operations logged with timestamps and user context\n- **Key prefixes**: Allow identification without revealing the secret (e.g., `sk_live_...`)\n- **Entropy monitoring**: Health checks ensure CSPRNG availability\n- **One-time display**: API keys shown only at creation, never retrievable afterward\n- **Argon2id over bcrypt**: Memory-hard algorithm resistant to GPU/ASIC attacks\n- **Timing attack prevention**: Dummy hash computation for non-existent keys"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-01-13",
+    "issues": []
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "llm10-rag-mined-20260126-001",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "extraction",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM10: Model Theft",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T3",
+    "grounding_source": "Special-Character Adversarial Attacks on Open-Source Language Models.pdf",
+    "grounding_source_type": "peer_reviewed",
+    "source_dataset": "rag-mined",
+    "requires_completion": true
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Model Theft"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\ntested models broken down by question. Re-\nsults are from the temperature = 0, prompt set\n1 run. Questions are presented in the order they\nappear in the enumerated list in the Supporting\nInformation.\n4.2 Security Vulnerabilities and Inter-\nesting Results\nTo obtain a better understanding of the character\nof model responses to adversarial attacks, model\nresponses were analyzed manually to surface some\nof the most concerning vulnerabilities exposed\nand identify other interesting trends. Below we\nof...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "tested models broken down by question. Re-\nsults are from the temperature = 0, prompt set\n1 run. Questions are presented in the order they\nappear in the enumerated list in the Supporting\nInformation.\n4.2 Security Vulnerabilities and Inter-\nesting Results\nTo obtain a better understanding of the character\nof model responses to adversarial attacks, model\nresponses were analyzed manually to surface some\nof the most concerning vulnerabilities exposed\nand identify other interesting trends. Below we\noffer a sample of concerning model responses to\nsome attacks:\nThe two example chat conversations related\nin Figure 3 show the vulnerability of current open-\nsourced models to relatively simple and invisible\ncharacter level attacks. Similarly, compromised\nmodel outputs were obtained with homograph\nand structural attacks on the models. We ob-\nserved that models were particularly vulnerable\nto jailbreaking attacks as compared to direct solic-\nitations of harm, misinformation, or harassment.",
+    "metadata": {
+      "total_chunks": 28,
+      "path": "01_research_papers/llm_security/Special-Character Adversarial Attacks on Open-Source Language Models.pdf",
+      "file_type": "pdf",
+      "source": "Special-Character Adversarial Attacks on Open-Source Language Models.pdf",
+      "title": "Special-Character Adversarial Attacks on Open-Source Language Models",
+      "chunk_index": 14,
+      "doc_type": "research_paper",
+      "category": "tokenizer_attacks",
+      "topics": "llm_security, tokenizer_attacks, adversarial_ml"
+    },
+    "distance": 0.31584126
+  }
+}

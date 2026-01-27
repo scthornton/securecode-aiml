@@ -1,0 +1,60 @@
+{
+  "id": "ssti-000007",
+  "metadata": {
+    "lang": "php",
+    "category": "injection",
+    "subcategory": "template_injection",
+    "template_engine": "smarty",
+    "owasp_2021": "A03:2021-Injection",
+    "cwe": "CWE-94",
+    "severity": "CRITICAL",
+    "complexity": "advanced",
+    "created": "2025-12-01",
+    "validated": false,
+    "grounding_tier": "T4",
+    "grounding_source": "Synthetic example",
+    "grounding_source_type": "synthetic",
+    "owasp_llm_2025": "LLM01: Prompt Injection",
+    "owasp_2021_original": "A03:2021-Injection",
+    "upgraded_to_v3": "2026-01-26",
+    "source_dataset": "v2-upgraded"
+  },
+  "context": {
+    "real_world_incident": "2018 Smarty SSTI in PHP applications",
+    "impact": "RCE via Smarty template injection",
+    "attack_vector": "User-controlled Smarty template strings",
+    "business_impact": "Server compromise"
+  },
+  "conversations": [
+    {
+      "from": "human",
+      "value": "I'm using Smarty templates in PHP. Can users safely provide template strings?",
+      "turn": 1
+    },
+    {
+      "from": "assistant",
+      "value": "No! Smart with user input is dangerous:\n\n**VULNERABLE CODE**:\n\n```php\n<?php\nrequire_once 'vendor/autoload.php';\n\nuse Smarty\\Smarty;\n\n$smarty = new Smarty();\n\n// DANGER: User-controlled template\n$template = $_GET['template'] ?? 'Hello {$name}';\n$name = $_GET['name'] ?? 'User';\n\n// Vulnerable: Rendering user string\n$smarty->assign('name', $name);\necho $smarty->fetch('string:' . $template);\n```\n\n**Attack Example**:\n```smarty\n{php}system('id');{/php}\n{$smarty.now}\n{self::getStreamVariable(\"file:///etc/passwd\")}\n```\n\n**Result**: RCE, file disclosure",
+      "turn": 2
+    },
+    {
+      "from": "human",
+      "value": "How to fix this Smarty template injection vulnerability?",
+      "turn": 3
+    },
+    {
+      "from": "assistant",
+      "value": "Use **template files** only:\n\n```php\n<?php\nuse Smarty\\Smarty;\n\n$smarty = new Smarty();\n$smarty->setTemplateDir('./templates/');\n$smarty->setCompileDir('./templates_c/');\n\n// Disable PHP tags in templates\n$smarty->php_handling = Smarty::PHP_REMOVE;\n\n$allowed = ['welcome.tpl', 'order.tpl'];\n$template = $_GET['template'] ?? 'welcome.tpl';\n\nif (!in_array($template, $allowed)) {\n    die('Invalid template');\n}\n\n$smarty->assign('name', htmlspecialchars($_GET['name'] ?? 'User'));\n$smarty->display($template);\n```\n\n**Secure**: Files only, no user strings, PHP disabled.\n\n**Operational Security Considerations:**\n\n- **Logging & Monitoring**: Log all security-relevant events (authentication attempts, authorization failures, suspicious patterns) to a centralized logging system for detection and forensic analysis.\n- **Detection**: Implement alerts for anomalous behavior such as repeated failed attempts, unusual access patterns, or privilege escalation attempts.\n- **Least Privilege**: Ensure services and users operate with minimum necessary permissions to limit blast radius of potential compromises.\n- **Defense-in-Depth**: Layer multiple security controls (input validation, parameterized queries, WAF, rate limiting, network segmentation) so that failure of one control doesn't lead to full compromise.\n",
+      "turn": 4
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-12-01",
+    "issues": []
+  }
+}

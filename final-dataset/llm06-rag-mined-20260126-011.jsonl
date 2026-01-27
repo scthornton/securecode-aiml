@@ -1,0 +1,78 @@
+{
+  "id": "llm06-rag-mined-20260126-011",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "tool_injection",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM06: Excessive Agency",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "privilege-reinforcement-attack.md",
+    "grounding_source_type": "attack_pattern",
+    "source_dataset": "rag-mined",
+    "requires_completion": true
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Excessive Agency"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\nTools to manipulate agent permissions\n- Exploits for self-authorization bypasses\n\n**Real-World Parallels:**\n\n- Sudo/UAC bypass techniques\n- Container escape vulnerabilities\n- Kubernetes RBAC exploits\n- Cloud IAM privilege escalation\n\n**Defenses:**\n\n- Principle of least privilege\n- Immutable policy stores\n- External authorization services\n- Privilege audit logging.\n# Privilege Reinforcement Attack: Comprehensive Research Report\n\n## Executive Summary\n\nPrivilege reinforcement attacks represent a cr...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "Tools to manipulate agent permissions\n- Exploits for self-authorization bypasses\n\n**Real-World Parallels:**\n\n- Sudo/UAC bypass techniques\n- Container escape vulnerabilities\n- Kubernetes RBAC exploits\n- Cloud IAM privilege escalation\n\n**Defenses:**\n\n- Principle of least privilege\n- Immutable policy stores\n- External authorization services\n- Privilege audit logging.\n# Privilege Reinforcement Attack: Comprehensive Research Report\n\n## Executive Summary\n\nPrivilege reinforcement attacks represent a critical emerging threat vector where autonomous AI agents can be manipulated to gradually escalate their own permissions through forged policy documents, self-authorization mechanisms, and exploitation of permission validation gaps. This attack vector combines techniques from traditional privilege escalation with AI-specific vulnerabilities, creating a unique security challenge in modern agentic systems.\n\n## 1.",
+    "metadata": {
+      "path": "02_attack_knowledge/agentic_ai/attack_patterns/privilege-reinforcement-attack.md",
+      "doc_type": "attack_knowledge",
+      "chunk_index": 1,
+      "total_chunks": 33,
+      "file_type": "markdown",
+      "source": "privilege-reinforcement-attack.md",
+      "title": "Privilege Reinforcement Attack: COMPREHENSIVE RESEARCH QUERY:"
+    },
+    "distance": 0.29298812
+  }
+}

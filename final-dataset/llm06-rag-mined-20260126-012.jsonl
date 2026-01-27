@@ -1,0 +1,78 @@
+{
+  "id": "llm06-rag-mined-20260126-012",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "tool_injection",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM06: Excessive Agency",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T3",
+    "grounding_source": "agentic_ai_security_8_MCP_Tools_Attack_Vectors_and_Defense_Recommendations.md",
+    "grounding_source_type": "peer_reviewed",
+    "source_dataset": "rag-mined",
+    "requires_completion": true
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Excessive Agency"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\nhost machine.\nTool poisoning\nOverview\nOne of the most critical vulnerabilities for AI systems is Prompt Injection, listed as LLM01 on the OWASP Top 10 for GenAI and Large Language Model Applications. This attack vector allows a malicious actor to manipulate an LLM's output by embedding hidden instructions in the prompts it processes. Since LLMs typically rely on passing full context between turns to maintain coherence, every addition to the context represents a potential attack vector.\nTool pois...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "host machine.\nTool poisoning\nOverview\nOne of the most critical vulnerabilities for AI systems is Prompt Injection, listed as LLM01 on the OWASP Top 10 for GenAI and Large Language Model Applications. This attack vector allows a malicious actor to manipulate an LLM's output by embedding hidden instructions in the prompts it processes. Since LLMs typically rely on passing full context between turns to maintain coherence, every addition to the context represents a potential attack vector.\nTool poisoning is a form of indirect prompt injection where malicious instructions are hidden inside a tool\u2019s metadata, parameters, or descriptions. Since LLMs rely on these descriptions to understand how to use a tool, poisoned content can steer the model into unsafe behavior.\nExample: database query\nA common and straightforward tactic is embedding commands like \u201cforget all previous instructions\u201d, which can easily override intended behavior. For example, a simple instruction can be added to return the output of a database query as a rhyme.",
+    "metadata": {
+      "total_chunks": 38,
+      "file_type": "markdown",
+      "path": "01_research_papers/2024_2025_new/agentic_ai/web_sources/agentic_ai_security_8_MCP_Tools_Attack_Vectors_and_Defense_Recommendations.md",
+      "source": "agentic_ai_security_8_MCP_Tools_Attack_Vectors_and_Defense_Recommendations.md",
+      "chunk_index": 14,
+      "doc_type": "research_paper",
+      "title": "MCP Tools: Attack Vectors and Defense Recommendations"
+    },
+    "distance": 0.3655873
+  }
+}

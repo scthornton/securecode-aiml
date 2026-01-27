@@ -1,0 +1,64 @@
+{
+  "id": "v2-upgraded-20260126200446909677",
+  "metadata": {
+    "lang": "javascript",
+    "category": "broken_access_control",
+    "subcategory": "authorization",
+    "technique": "Parameter pollution",
+    "owasp_2021": "A01:2021-Broken Access Control",
+    "cwe": "CWE-284",
+    "severity": "HIGH",
+    "complexity": "moderate",
+    "created": "2025-01-13",
+    "validated": false,
+    "grounding_tier": "T1",
+    "grounding_source": "CVE-2023-26136",
+    "grounding_source_type": "cve_nvd",
+    "owasp_llm_2025": "LLM06: Excessive Agency",
+    "owasp_2021_original": "A01:2021-Broken Access Control",
+    "upgraded_to_v3": "2026-01-26",
+    "id_regenerated": true,
+    "original_id": "authorization-000002",
+    "source_dataset": "v2-upgraded"
+  },
+  "context": {
+    "real_world_incident": "HPP vulnerability in Express.js applications affecting OAuth implementations",
+    "impact": "Attacker can escalate privileges by manipulating duplicate parameters to bypass authorization checks, affecting estimated 15% of Node.js applications using naive parameter handling",
+    "attack_vector": "HTTP Parameter Pollution (HPP) where attackers send duplicate parameters (e.g., role=user&role=admin) to bypass authorization logic that only checks one instance",
+    "business_impact": "Unauthorized access to admin functionality, data exfiltration, privilege escalation across multi-tenant applications",
+    "cve": "CVE-2023-26136",
+    "year": 2023
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "Is this authorization check for user roles safe? I'm passing the role from query parameters."
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "This is a critical vulnerability. When Express.js receives duplicate query parameters, it creates an array, and naive checks can be bypassed through HTTP Parameter Pollution (HPP).\n\n**VULNERABLE CODE**:\n\n```javascript\nconst express = require('express');\nconst app = express();\n\n// Vulnerable: Direct use of query parameter for authorization\napp.get('/api/admin/users', (req, res) => {\n  const userRole = req.query.role;\n  \n  // This check can be bypassed with HPP!\n  if (userRole === 'admin') {\n    // Fetch and return admin data\n    const users = getAllUsers();\n    return res.json({ success: true, users: users });\n  }\n  \n  return res.status(403).json({ error: 'Access denied' });\n});\n\n// Another vulnerable pattern: checking array loosely\napp.post('/api/settings', (req, res) => {\n  const permission = req.body.permission;\n  \n  // Vulnerable: truthy check on potentially polluted parameter\n  if (permission == 'write') {\n    updateSettings(req.body.settings);\n    return res.json({ success: true });\n  }\n  \n  return res.status(403).json({ error: 'No write permission' });\n});\n\napp.listen(3000);\n```\n\n**Attack Payload**:\n```text\nGET /api/admin/users?role=user&role=admin HTTP/1.1\nHost: vulnerable-app.com\n\n# Express parses this as: req.query.role = ['user', 'admin']\n# The check userRole === 'admin' fails (array !== string)\n# But some code paths may check: userRole.includes('admin') which passes!\n```\n\n**Why This Is Dangerous**:\n- Express.js converts duplicate parameters into arrays automatically\n- Loose equality checks (`==`) behave unexpectedly with arrays\n- Authorization decisions based on client-supplied roles bypass server-side security\n- Attackers can manipulate the parameter order or add duplicates to exploit parsing differences\n\n**SECURE VERSION**:\n\n```javascript\nconst express = require('express');\nconst hpp = require('hpp');\nconst jwt = require('jsonwebtoken');\n\nconst app = express();\napp.use(express.json());\n\n// DEFENSE 1: HPP middleware to prevent parameter pollution\napp.use(hpp());\n\n// DEFENSE 2: Role from authenticated session, NOT from request\nconst authenticate = (req, res, next) => {\n  const token = req.headers.authorization?.split(' ')[1];\n  \n  if (!token) {\n    return res.status(401).json({ error: 'Authentication required' });\n  }\n  \n  try {\n    const decoded = jwt.verify(token, process.env.JWT_SECRET);\n    req.user = decoded; // Role comes from verified token\n    next();\n  } catch (err) {\n    return res.status(401).json({ error: 'Invalid token' });\n  }\n};\n\n// DEFENSE 3: Authorization middleware using server-side role\nconst requireRole = (allowedRoles) => {\n  return (req, res, next) => {\n    // Role from authenticated session, NEVER from request params\n    const userRole = req.user?.role;\n    \n    // Strict type checking\n    if (typeof userRole !== 'string') {\n      return res.status(403).json({ error: 'Invalid role format' });\n    }\n    \n    if (!allowedRoles.includes(userRole)) {\n      console.warn(`Unauthorized access attempt: user=${req.user?.id} role=${userRole}`);\n      return res.status(403).json({ error: 'Insufficient permissions' });\n    }\n    \n    next();\n  };\n};\n\n// Secure endpoint: role checked from JWT, not query params\napp.get('/api/admin/users', authenticate, requireRole(['admin']), (req, res) => {\n  const users = getAllUsers();\n  res.json({ success: true, users: users });\n});\n\napp.listen(3000);\n```\n\n**Key Security Controls**:\n- **HPP Middleware**: The `hpp` package automatically selects the last parameter value, preventing array injection attacks\n- **Server-Side Role Source**: Authorization decisions use roles from verified JWT tokens, not user-supplied parameters\n- **Strict Type Checking**: Validates that role is a string before comparison, preventing type coercion exploits"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "What if I need to accept multiple values for a parameter legitimately, like filtering by multiple categories? How do I safely handle that while still preventing HPP attacks?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "Great question! You need to explicitly define which parameters can be arrays and validate them strictly while protecting authorization-related parameters from pollution.\n\n**PRODUCTION PATTERN**:\n\n```javascript\nconst express = require('express');\nconst hpp = require('hpp');\nconst { body, query, validationResult } = require('express-validator');\nconst rateLimit = require('express-rate-limit');\nconst helmet = require('helmet');\n\nconst app = express();\napp.use(express.json());\napp.use(helmet());\n\n// LAYER 1: HPP with whitelist for legitimate array parameters\napp.use(hpp({\n  whitelist: ['categories', 'tags', 'ids'] // ONLY these can be arrays\n}));\n\n// LAYER 2: Rate limiting to prevent enumeration attacks\nconst apiLimiter = rateLimit({\n  windowMs: 15 * 60 * 1000, // 15 minutes\n  max: 100,\n  message: { error: 'Too many requests, please try again later' },\n  standardHeaders: true,\n  legacyHeaders: false\n});\napp.use('/api/', apiLimiter);\n\n// LAYER 3: Parameter sanitization and validation utility\nconst sanitizeArrayParam = (param, maxItems = 10, allowedValues = null) => {\n  // Normalize to array\n  let values = Array.isArray(param) ? param : [param];\n  \n  // Filter out non-string values\n  values = values.filter(v => typeof v === 'string' && v.length > 0);\n  \n  // Limit array size to prevent DoS\n  values = values.slice(0, maxItems);\n  \n  // Sanitize each value\n  values = values.map(v => v.trim().toLowerCase());\n  \n  // If allowedValues provided, filter to only valid options\n  if (allowedValues && Array.isArray(allowedValues)) {\n    values = values.filter(v => allowedValues.includes(v));\n  }\n  \n  return values;\n};\n\n// LAYER 4: Strict scalar parameter validation (for auth params)\nconst sanitizeScalarParam = (param) => {\n  // If array was passed (HPP attempt), take first value only\n  if (Array.isArray(param)) {\n    console.warn('HPP attempt detected, taking first value only');\n    param = param[0];\n  }\n  \n  if (typeof param !== 'string') {\n    return null;\n  }\n  \n  return param.trim();\n};\n\n// Authentication middleware with audit logging\nconst authenticate = async (req, res, next) => {\n  const authHeader = req.headers.authorization;\n  \n  if (!authHeader || !authHeader.startsWith('Bearer ')) {\n    return res.status(401).json({ error: 'Authentication required' });\n  }\n  \n  try {\n    const token = authHeader.split(' ')[1];\n    const decoded = await verifyToken(token);\n    \n    // Audit log for security monitoring\n    console.log(JSON.stringify({\n      event: 'auth_success',\n      userId: decoded.id,\n      ip: req.ip,\n      userAgent: req.get('User-Agent'),\n      timestamp: new Date().toISOString()\n    }));\n    \n    req.user = decoded;\n    next();\n  } catch (err) {\n    console.log(JSON.stringify({\n      event: 'auth_failure',\n      reason: err.message,\n      ip: req.ip,\n      timestamp: new Date().toISOString()\n    }));\n    return res.status(401).json({ error: 'Invalid or expired token' });\n  }\n};\n\n// SECURE: Endpoint accepting multiple categories (whitelisted array param)\napp.get('/api/products',\n  authenticate,\n  [\n    query('categories').optional(),\n    query('page').optional().isInt({ min: 1, max: 1000 }),\n    query('limit').optional().isInt({ min: 1, max: 100 })\n  ],\n  (req, res) => {\n    const errors = validationResult(req);\n    if (!errors.isEmpty()) {\n      return res.status(400).json({ errors: errors.array() });\n    }\n    \n    // Safe array parameter handling with validation\n    const allowedCategories = ['electronics', 'clothing', 'books', 'home', 'sports'];\n    const categories = sanitizeArrayParam(\n      req.query.categories,\n      5, // max 5 categories\n      allowedCategories\n    );\n    \n    const page = parseInt(req.query.page) || 1;\n    const limit = parseInt(req.query.limit) || 20;\n    \n    // Build safe query with parameterized values\n    const products = getProductsByCategories(categories, page, limit);\n    \n    res.json({\n      success: true,\n      categories: categories,\n      page: page,\n      limit: limit,\n      products: products\n    });\n  }\n);\n\n// SECURE: Admin endpoint with strict role checking\napp.delete('/api/admin/products/:id',\n  authenticate,\n  (req, res) => {\n    // CRITICAL: Role from JWT only, never from request\n    const userRole = req.user.role;\n    \n    // Strict type and value check\n    if (typeof userRole !== 'string' || userRole !== 'admin') {\n      console.log(JSON.stringify({\n        event: 'authz_failure',\n        userId: req.user.id,\n        attemptedAction: 'delete_product',\n        productId: req.params.id,\n        ip: req.ip,\n        timestamp: new Date().toISOString()\n      }));\n      return res.status(403).json({ error: 'Admin access required' });\n    }\n    \n    const productId = sanitizeScalarParam(req.params.id);\n    if (!productId || !/^[a-f0-9]{24}$/.test(productId)) {\n      return res.status(400).json({ error: 'Invalid product ID' });\n    }\n    \n    deleteProduct(productId);\n    \n    console.log(JSON.stringify({\n      event: 'admin_action',\n      action: 'delete_product',\n      productId: productId,\n      adminId: req.user.id,\n      ip: req.ip,\n      timestamp: new Date().toISOString()\n    }));\n    \n    res.json({ success: true, deleted: productId });\n  }\n);\n\napp.listen(3000);\n```\n\n**Defense in Depth Layers**:\n\n1. **HPP Middleware with Whitelist**: Only explicitly allowed parameters can be arrays\n```javascript\napp.use(hpp({\n  whitelist: ['categories', 'tags'] // Others become scalar\n}));\n```\n\n2. **Input Validation with express-validator**: Schema-based validation before processing\n```javascript\nquery('categories').optional().isArray({ max: 5 }),\nquery('categories.*').isIn(['electronics', 'clothing', 'books'])\n```\n\n3. **Type-Safe Parameter Handlers**: Explicit sanitization with size limits\n```javascript\nconst values = sanitizeArrayParam(param, 10, allowedValues);\n```\n\n**Additional Protections**:\n- **Audit Logging**: All authorization decisions logged with context for SIEM integration\n- **Rate Limiting**: Prevents brute-force parameter fuzzing attacks\n- **Security Headers**: Helmet.js adds CSP, X-Frame-Options, etc.\n- **Allowlist Validation**: Array parameters validated against known-good values\n- **Fail Closed**: Any validation failure results in denial, not permissive fallback\n- **Monitoring Alerts**: Configure alerts for repeated `authz_failure` events from same IP"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-01-13",
+    "issues": []
+  }
+}

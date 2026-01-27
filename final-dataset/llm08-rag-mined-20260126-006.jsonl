@@ -1,0 +1,78 @@
+{
+  "id": "llm08-rag-mined-20260126-006",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "rag_poisoning",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM08: Vector and Embedding Weaknesses",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T3",
+    "grounding_source": "Exploiting_Asymmetric_Uncertainty_Structure_of_Pre-trained_VLMs.md",
+    "grounding_source_type": "peer_reviewed",
+    "source_dataset": "rag-mined",
+    "requires_completion": true
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Vector and Embedding Weaknesses"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\nes on a unit hypersphere constraint and enables uncertainty quantification, validated through benchmarks with ablation studies demonstrating the asymmetric nature of textual versus visual uncertainty.\n\n## Key Contribution\n\nThe work bridges a gap in existing probabilistic post-hoc adaptation methods by accounting for modality-specific uncertainty differences while respecting geometric constraints of embedding spaces.\n\n## Key Features\n- Probabilistic embeddings from pre-trained VLMs\n- Unit hypersp...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "es on a unit hypersphere constraint and enables uncertainty quantification, validated through benchmarks with ablation studies demonstrating the asymmetric nature of textual versus visual uncertainty.\n\n## Key Contribution\n\nThe work bridges a gap in existing probabilistic post-hoc adaptation methods by accounting for modality-specific uncertainty differences while respecting geometric constraints of embedding spaces.\n\n## Key Features\n- Probabilistic embeddings from pre-trained VLMs\n- Unit hypersphere constraint\n- Asymmetric uncertainty modeling\n- Separate handling of textual and visual uncertainty\n- Uncertainty quantification capabilities\n- Validated through benchmark studies\n\n## Research Focus\n- Vision-language models\n- Uncertainty quantification\n- Multimodal learning\n- Probabilistic embeddings\n- Foundation model adaptation",
+    "metadata": {
+      "total_chunks": 3,
+      "file_type": "markdown",
+      "path": "01_research_papers/2025_collection/neurips_2025/Exploiting_Asymmetric_Uncertainty_Structure_of_Pre-trained_VLMs.md",
+      "title": "Exploiting the Asymmetric Uncertainty Structure of Pre-trained VLMs on the Unit Hypersphere",
+      "chunk_index": 1,
+      "source": "Exploiting_Asymmetric_Uncertainty_Structure_of_Pre-trained_VLMs.md",
+      "doc_type": "research_paper"
+    },
+    "distance": 0.5374875
+  }
+}

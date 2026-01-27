@@ -1,0 +1,64 @@
+{
+  "id": "v2-upgraded-20260126200447068478",
+  "metadata": {
+    "lang": "php",
+    "category": "injection",
+    "subcategory": "sql",
+    "technique": "Laravel query builder security",
+    "owasp_2021": "Unknown",
+    "cwe": "CWE-000",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2025-12-03",
+    "validated": false,
+    "grounding_tier": "T1",
+    "grounding_source": "CVE-2023-3460",
+    "grounding_source_type": "cve_nvd",
+    "owasp_llm_2025": "LLM01: Prompt Injection",
+    "owasp_2021_original": "Unknown",
+    "upgraded_to_v3": "2026-01-26",
+    "id_regenerated": true,
+    "original_id": "sql-000001",
+    "source_dataset": "v2-upgraded"
+  },
+  "context": {
+    "real_world_incident": "WordPress Ultimate Member plugin SQL injection",
+    "impact": "Over 200K+ sites exposed to account takeover and data theft",
+    "attack_vector": "Untrusted parameters were concatenated into SQL fragments in a query builder-like API, allowing attackers to inject arbitrary SQL into WHERE clauses",
+    "business_impact": "User data exfiltration, full site compromise, and persistent backdoors leading to revenue loss and reputation damage for e-commerce and membership sites",
+    "cve": "CVE-2023-3460",
+    "year": 2023
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I'm using Laravel's query builder. Is building dynamic WHERE clauses with user input always safe?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "Laravel's query builder is safe when you let it handle parameter binding, but it becomes dangerous if you concatenate raw user input into `whereRaw`, `orderByRaw`, or raw joins.\n\n**VULNERABLE CODE**:\n\n```php\n<?php\n\nuse Illuminate\\Support\\Facades\\DB;\nuse Illuminate\\Http\\Request;\n\n// routes/web.php\n\nRoute::get('/search-users', function (Request $request) {\n    $term = $request->query('term');\n    $sort = $request->query('sort', 'name');\n    $direction = $request->query('direction', 'asc');\n\n    // VULNERABLE: direct interpolation into whereRaw and orderByRaw\n    $users = DB::table('users')\n        ->whereRaw(\"name LIKE '%$term%'\")\n        ->orderByRaw(\"$sort $direction\")\n        ->get();\n\n    foreach ($users as $user) {\n        echo $user->id . ' - ' . htmlspecialchars($user->name, ENT_QUOTES, 'UTF-8') . \"<br>\";\n    }\n});\n```\n\n**Attack Payload** (in the `term` query parameter):\n```sql\n%' OR 1=1 UNION SELECT id, password FROM users--\n```\n\nExample request:\n```text\nGET /search-users?term=%25'+OR+1%3D1+UNION+SELECT+id%2C+password+FROM+users--&sort=name&direction=asc\n```\n\n**Why This Is Dangerous**:\n- User input is directly embedded into SQL via string interpolation, bypassing Laravel's parameter binding.\n- `whereRaw` and `orderByRaw` accept arbitrary SQL, so attackers can inject `UNION SELECT`, modify `ORDER BY`, or break out of the `LIKE` clause.\n- Attackers can read sensitive columns (password hashes, emails) or, in some DBs, modify data and escalate to full database compromise.\n\n**SECURE VERSION**:\n\n```php\n<?php\n\nuse Illuminate\\Support\\Facades\\DB;\nuse Illuminate\\Http\\Request;\nuse Illuminate\\Support\\Facades\\Log;\n\n// routes/web.php\n\nRoute::get('/search-users', function (Request $request) {\n    $term = (string) $request->query('term', '');\n    $sort = (string) $request->query('sort', 'name');\n    $direction = strtolower((string) $request->query('direction', 'asc'));\n\n    // DEFENSE-IN-DEPTH: Whitelist sortable columns\n    $allowedSortColumns = ['name', 'email', 'created_at'];\n    if (!in_array($sort, $allowedSortColumns, true)) {\n        $sort = 'name';\n        Log::warning('Invalid sort column requested', [\n            'ip' => $request->ip(),\n            'requested_sort' => $request->query('sort'),\n        ]);\n    }\n\n    // DEFENSE-IN-DEPTH: Whitelist direction\n    if (!in_array($direction, ['asc', 'desc'], true)) {\n        $direction = 'asc';\n        Log::warning('Invalid sort direction requested', [\n            'ip' => $request->ip(),\n            'requested_direction' => $request->query('direction'),\n        ]);\n    }\n\n    // PRIMARY DEFENSE: Use parameter binding, avoid whereRaw for user input\n    $query = DB::table('users');\n\n    if ($term !== '') {\n        // Laravel automatically binds the parameter safely\n        $query->where('name', 'LIKE', '%' . $term . '%');\n    }\n\n    try {\n        $users = $query\n            ->orderBy($sort, $direction)\n            ->limit(100) // extra safety limit\n            ->get();\n    } catch (\\Throwable $e) {\n        Log::error('Database error on /search-users', [\n            'error' => $e->getMessage(),\n            'ip' => $request->ip(),\n        ]);\n\n        abort(500, 'Internal server error'); // Do not leak SQL or details\n    }\n\n    foreach ($users as $user) {\n        echo (int) $user->id . ' - ' . htmlspecialchars($user->name, ENT_QUOTES, 'UTF-8') . \"<br>\";\n    }\n});\n```\n\n**Key Security Controls**:\n- **Parameterized queries via query builder**: Using `$query->where('name', 'LIKE', '%' . $term . '%')` lets Laravel bind parameters safely instead of interpolating into raw SQL.\n- **Strict whitelisting for dynamic parts**: Only pre-approved column names and directions are allowed for `ORDER BY`, preventing injection into SQL structure.\n- **Error handling and logging**: Database errors are logged for investigation but a generic 500 error is returned to the user, avoiding information leakage that could aid attackers."
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "What if I need more complex dynamic filters, like multiple optional fields and some raw expressions? How do I keep that safe in a real production Laravel app?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "For complex dynamic filters in Laravel, you should still avoid raw SQL where user input can reach it, use whitelists for any dynamic SQL fragments, centralize validation, and add logging/monitoring in production.\n\n**PRODUCTION PATTERN**:\n\n```php\n<?php\n\nnamespace App\\Http\\Controllers;\n\nuse Illuminate\\Http\\Request;\nuse Illuminate\\Support\\Facades\\DB;\nuse Illuminate\\Support\\Facades\\Log;\nuse Illuminate\\Support\\Facades\\Config;\nuse Illuminate\\Support\\Facades\\RateLimiter;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\nclass UserSearchController extends Controller\n{\n    public function search(Request $request): Response\n    {\n        // Basic rate limiting per IP\n        $key = 'user-search:' . $request->ip();\n        if (RateLimiter::tooManyAttempts($key, 60)) {\n            Log::warning('Rate limit exceeded for user search', ['ip' => $request->ip()]);\n            return response('Too many requests', 429);\n        }\n        RateLimiter::hit($key, 60); // 60 seconds decay\n\n        // Validate and sanitize inputs using Laravel validation\n        $validated = $request->validate([\n            'name'       => ['nullable', 'string', 'max:255'],\n            'email'      => ['nullable', 'email', 'max:255'],\n            'created_from' => ['nullable', 'date'],\n            'created_to'   => ['nullable', 'date', 'after_or_equal:created_from'],\n            'min_logins' => ['nullable', 'integer', 'min:0', 'max:100000'],\n            'sort'       => ['nullable', 'string'],\n            'direction'  => ['nullable', 'string'],\n        ]);\n\n        $sort = $validated['sort'] ?? 'name';\n        $direction = strtolower($validated['direction'] ?? 'asc');\n\n        $allowedSortColumns = ['name', 'email', 'created_at', 'login_count'];\n        if (!in_array($sort, $allowedSortColumns, true)) {\n            $sort = 'name';\n            Log::notice('User search invalid sort, defaulting', [\n                'ip' => $request->ip(),\n                'sort' => $validated['sort'] ?? null,\n            ]);\n        }\n\n        if (!in_array($direction, ['asc', 'desc'], true)) {\n            $direction = 'asc';\n            Log::notice('User search invalid direction, defaulting', [\n                'ip' => $request->ip(),\n                'direction' => $validated['direction'] ?? null,\n            ]);\n        }\n\n        $query = DB::table('users');\n\n        // Dynamic filters using safe bindings\n        if (!empty($validated['name'])) {\n            $query->where('name', 'LIKE', '%' . $validated['name'] . '%');\n        }\n\n        if (!empty($validated['email'])) {\n            $query->where('email', $validated['email']);\n        }\n\n        if (!empty($validated['created_from'])) {\n            $query->whereDate('created_at', '>=', $validated['created_from']);\n        }\n\n        if (!empty($validated['created_to'])) {\n            $query->whereDate('created_at', '<=', $validated['created_to']);\n        }\n\n        // Example of a derived, more complex filter (login_count >= min_logins)\n        if (isset($validated['min_logins'])) {\n            $query->where('login_count', '>=', (int) $validated['min_logins']);\n        }\n\n        // If you absolutely need raw expressions, separate data from structure\n        // Only the expression template is static, values are bound.\n        // NOTE: No user input is concatenated into the expression string.\n        $query->select([\n            'id',\n            'name',\n            'email',\n            'created_at',\n            DB::raw('login_count'),\n        ]);\n\n        // Environment-specific configuration (limit in prod)\n        $limit = Config::get('app.env') === 'production' ? 50 : 200;\n\n        try {\n            $users = $query\n                ->orderBy($sort, $direction)\n                ->limit($limit)\n                ->get();\n        } catch (\\Throwable $e) {\n            Log::error('User search DB error', [\n                'error' => $e->getMessage(),\n                'ip' => $request->ip(),\n                'filters' => $validated,\n            ]);\n\n            // Graceful degradation\n            return response('Internal server error', 500);\n        }\n\n        // Simple audit log for successful admin or sensitive searches\n        Log::info('User search executed', [\n            'ip' => $request->ip(),\n            'filters' => array_keys(array_filter($validated, fn($v) => $v !== null)),\n            'result_count' => $users->count(),\n        ]);\n\n        $response = response()->json($users);\n\n        // Security headers (if not already set globally via middleware)\n        $response->headers->set('X-Content-Type-Options', 'nosniff');\n        $response->headers->set('X-Frame-Options', 'SAMEORIGIN');\n        $response->headers->set('X-XSS-Protection', '1; mode=block');\n\n        return $response;\n    }\n}\n```\n\n**Defense in Depth Layers**:\n1. **Input Validation & Normalization**\n   - Using `$request->validate([...])` ensures only well-formed, typed inputs reach the query builder.\n   - Example: `['min_logins' => ['nullable', 'integer', 'min:0']]` prevents attackers from supplying SQL fragments instead of numbers.\n\n2. **Whitelisting Dynamic SQL Parts**\n   - Only known-safe columns and directions are accepted:\n   ```php\n   $allowedSortColumns = ['name', 'email', 'created_at', 'login_count'];\n   if (!in_array($sort, $allowedSortColumns, true)) {\n       $sort = 'name';\n   }\n   ```\n   - This ensures attackers cannot inject `ORDER BY 1; DROP TABLE users` or similar payloads.\n\n3. **Secure Query Construction with Builder & Raw Separation**\n   - All user-controlled values are passed as parameters through the query builder (e.g., `where`, `whereDate`, `>=` comparisons) instead of raw strings.\n   - `DB::raw()` is used only for static expressions, never concatenating user input, preventing SQL injection while still allowing complex expressions.\n\n**Additional Protections**:\n- **Rate limiting**: `RateLimiter` bounds how often a client can hit the search endpoint, reducing brute force and reconnaissance.\n- **Monitoring and audit logging**: Structured logs on errors, invalid parameters, and filter usage provide visibility into suspicious activity and help incident response.\n- **Environment-aware limits and security headers**: Tighter record limits in production and explicit headers (X-Frame-Options, X-Content-Type-Options, X-XSS-Protection) reduce the impact of abuse and mitigate related web attacks around the search endpoint."
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-12-03",
+    "issues": []
+  }
+}

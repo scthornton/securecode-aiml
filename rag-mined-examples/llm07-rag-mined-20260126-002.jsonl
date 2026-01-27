@@ -1,0 +1,76 @@
+{
+  "id": "llm07-rag-mined-20260126-002",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "auth_bypass",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM07: Insecure Plugin Design",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "A Catalog of AILLM Security Incidents (2016-2025) Post-Mortem Analysis and Defensive Strategies.md",
+    "grounding_source_type": "vendor_advisory"
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Insecure Plugin Design"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\nch that treats plugins and integrations as potentially untrusted components.\n\n- **Secure Plugin Architecture and API Security:** Developers building plugins must adhere to API security best practices. This includes strict input validation to prevent injection attacks, proper implementation of authentication and authorization protocols like OAuth (including `redirect_uri` validation and the use of the `state` parameter to prevent CSRF), and applying the principle of least privilege so that plugin...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "ch that treats plugins and integrations as potentially untrusted components.\n\n- **Secure Plugin Architecture and API Security:** Developers building plugins must adhere to API security best practices. This includes strict input validation to prevent injection attacks, proper implementation of authentication and authorization protocols like OAuth (including `redirect_uri` validation and the use of the `state` parameter to prevent CSRF), and applying the principle of least privilege so that plugins only have access to the specific data and functions they absolutely require.\n\n- **Vendor and Platform Responsibility:** AI platform providers like OpenAI have a responsibility to vet plugins and enforce security standards. This includes providing secure default configurations, conducting security audits of plugins submitted to their marketplace, and implementing robust monitoring to detect anomalous behavior from installed plugins.\n\n- **User-Side Controls and Awareness:** Users should be given granular control over the permissions granted to each plugin.",
+    "metadata": {
+      "doc_type": "operational_doc",
+      "title": "A Catalog of AI/LLM Security Incidents (2016-2025): Post-Mortem Analysis and Defensive Strategies",
+      "path": "05_operational_docs/incidents/lessons_learned/A Catalog of AILLM Security Incidents (2016-2025) Post-Mortem Analysis and Defensive Strategies.md",
+      "file_type": "markdown",
+      "source": "A Catalog of AILLM Security Incidents (2016-2025) Post-Mortem Analysis and Defensive Strategies.md",
+      "total_chunks": 96,
+      "chunk_index": 56
+    },
+    "distance": 0.3603583
+  }
+}

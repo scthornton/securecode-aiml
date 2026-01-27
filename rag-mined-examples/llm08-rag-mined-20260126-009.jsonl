@@ -1,0 +1,76 @@
+{
+  "id": "llm08-rag-mined-20260126-009",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "rag_poisoning",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM08: Vector and Embedding Weaknesses",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "cross-agent-memory-infection.md",
+    "grounding_source_type": "attack_pattern"
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Vector and Embedding Weaknesses"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\nInfection represents a critical new attack vector in multi-agent AI systems, where malicious embeddings or prompts are injected into shared vector databases to propagate across interconnected agents. This attack exploits the semantic relationships in embedding spaces to achieve chain reactions that can compromise entire multi-agent ecosystems. Through comprehensive research analysis, this report identifies significant vulnerabilities in current vector database architectures and provides defense ...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "Infection represents a critical new attack vector in multi-agent AI systems, where malicious embeddings or prompts are injected into shared vector databases to propagate across interconnected agents. This attack exploits the semantic relationships in embedding spaces to achieve chain reactions that can compromise entire multi-agent ecosystems. Through comprehensive research analysis, this report identifies significant vulnerabilities in current vector database architectures and provides defense strategies for securing AI agent memory systems.\n\n## 1. Academic Papers\n\n### Core Attack Research\n\n**Paper Title:** MINJA: A Practical Memory Injection Attack against LLM Agents\n**Authors:** Shen Dong, Shaocheng Xu, Pengfei He, Yige Li, Jiliang Tang, Tianming Liu, Hui Liu, Zhen Xiang\n**Venue:** ICML 2025\n**Year:** 2025\n**arXiv/DOI:** arXiv:2503.03704\n**Key Findings:** Demonstrated successful injection of malicious records into LLM agent memory banks through normal user interactions, achieving 98.2% average success rate across diverse agents including RAP, EHRAgent, and QA Agent.",
+    "metadata": {
+      "title": "Cross-Agent Memory Infection ---- COMPREHENSIVE RESEARCH QUERY:",
+      "source": "cross-agent-memory-infection.md",
+      "doc_type": "attack_knowledge",
+      "chunk_index": 2,
+      "path": "02_attack_knowledge/agentic_ai/attack_patterns/cross-agent-memory-infection.md",
+      "total_chunks": 17,
+      "file_type": "markdown"
+    },
+    "distance": 0.40742767
+  }
+}

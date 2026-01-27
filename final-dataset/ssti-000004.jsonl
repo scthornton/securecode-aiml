@@ -1,0 +1,60 @@
+{
+  "id": "ssti-000004",
+  "metadata": {
+    "lang": "ruby",
+    "category": "injection",
+    "subcategory": "template_injection",
+    "template_engine": "erb",
+    "owasp_2021": "A03:2021-Injection",
+    "cwe": "CWE-94",
+    "severity": "CRITICAL",
+    "complexity": "advanced",
+    "created": "2025-12-01",
+    "validated": false,
+    "grounding_tier": "T4",
+    "grounding_source": "Synthetic example",
+    "grounding_source_type": "synthetic",
+    "owasp_llm_2025": "LLM01: Prompt Injection",
+    "owasp_2021_original": "A03:2021-Injection",
+    "upgraded_to_v3": "2026-01-26",
+    "source_dataset": "v2-upgraded"
+  },
+  "context": {
+    "real_world_incident": "2020 ERB injection in Ruby on Rails apps",
+    "impact": "Multiple Rails applications vulnerable to RCE via ERB",
+    "attack_vector": "User-controlled ERB template strings",
+    "business_impact": "Server compromise, data theft"
+  },
+  "conversations": [
+    {
+      "from": "human",
+      "value": "I'm building a Ruby on Rails app where users can customize email templates using ERB. Is it safe to render user-provided ERB strings?",
+      "turn": 1
+    },
+    {
+      "from": "assistant",
+      "value": "No! ERB with user input is extremely dangerous:\n\n**VULNERABLE CODE**:\n\n```ruby\nclass EmailPreviewController < ApplicationController\n  def preview\n    # DANGER: User-controlled ERB template\n    template_string = params[:template]\n    username = params[:username]\n\n    # Vulnerable: Rendering user ERB string\n    erb = ERB.new(template_string)\n    context = binding\n    @username = username\n    @date = Time.now\n\n    render html: erb.result(context).html_safe\n  end\nend\n```\n\n**Why This Is Vulnerable**:\n1. `ERB.new()` with user input compiles arbitrary Ruby code\n2. `binding` gives access to entire execution context\n3. Can execute any Ruby code\n\n**Attack Example**:\n```erb\n<%# Exploit 1: Execute shell commands %>\n<%= `id` %>\n<%= system('whoami') %>\n\n<%# Exploit 2: Read files %>\n<%= File.read('/etc/passwd') %>\n\n<%# Exploit 3: Instantiate dangerous classes %>\n<%= IO.popen('ls -la').read %>\n\n<%# Exploit 4: Access Rails internals %>\n<%= Rails.application.secrets.secret_key_base %>\n```\n\n**Result**: Remote code execution, file system access, secret key leakage",
+      "turn": 2
+    },
+    {
+      "from": "human",
+      "value": "How do I fix this? Can I sanitize the ERB template?",
+      "turn": 3
+    },
+    {
+      "from": "assistant",
+      "value": "Don't try to sanitize ERB - use **predefined template files** instead:\n\n**SECURE VERSION**:\n\n```ruby\nclass SecureEmailPreviewController < ApplicationController\n  # Allowlist of templates\n  ALLOWED_TEMPLATES = {\n    'welcome' => 'email_templates/welcome',\n    'order_confirm' => 'email_templates/order_confirm',\n    'shipping' => 'email_templates/shipping'\n  }.freeze\n\n  def preview\n    template_name = params[:template]\n    username = params[:username]\n\n    # Validate against allowlist\n    unless ALLOWED_TEMPLATES.key?(template_name)\n      render plain: 'Invalid template', status: :bad_request\n      return\n    end\n\n    # Sanitize user data\n    @username = ERB::Util.html_escape(username)\n    @date = Time.now.strftime('%Y-%m-%d')\n    @order_id = SecureRandom.uuid\n\n    # Render template file (not user string!)\n    render template: ALLOWED_TEMPLATES[template_name]\n  end\nend\n```\n\n**Template File** (`app/views/email_templates/welcome.html.erb`):\n```erb\n<%# ERB auto-escapes with <%= %> in Rails %>\n<div class=\"email-preview\">\n  <h2>Welcome <%= @username %>!</h2>\n  <p>Your account was created on <%= @date %>.</p>\n  <p>Order ID: <%= @order_id %></p>\n</div>\n```\n\n**Why This Is Secure**:\n1. **Template files only**: No `ERB.new()` with user input\n2. **Allowlist**: Only predefined templates can be rendered\n3. **Auto-escaping**: `<%= %>` escapes HTML by default in Rails\n4. **Input sanitization**: `ERB::Util.html_escape()`\n5. **No binding exposure**: Limited instance variables only\n\n**Operational Security Considerations:**\n\n- **Logging & Monitoring**: Log all security-relevant events (authentication attempts, authorization failures, suspicious patterns) to a centralized logging system for detection and forensic analysis.\n- **Detection**: Implement alerts for anomalous behavior such as repeated failed attempts, unusual access patterns, or privilege escalation attempts.\n- **Least Privilege**: Ensure services and users operate with minimum necessary permissions to limit blast radius of potential compromises.\n- **Defense-in-Depth**: Layer multiple security controls (input validation, parameterized queries, WAF, rate limiting, network segmentation) so that failure of one control doesn't lead to full compromise.\n",
+      "turn": 4
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-12-01",
+    "issues": []
+  }
+}

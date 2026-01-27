@@ -1,0 +1,60 @@
+{
+  "id": "sql-injection-000002",
+  "metadata": {
+    "lang": "javascript",
+    "category": "injection",
+    "subcategory": "nosql_injection",
+    "owasp_2021": "A03:2021-Injection",
+    "cwe": "CWE-943",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2025-11-30",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "2024 Multiple e-commerce platforms - NoSQL injection via log...",
+    "grounding_source_type": "vendor_advisory",
+    "owasp_llm_2025": "LLM01: Prompt Injection",
+    "owasp_2021_original": "A03:2021-Injection",
+    "upgraded_to_v3": "2026-01-26",
+    "source_dataset": "v2-upgraded"
+  },
+  "context": {
+    "real_world_incident": "2024 Multiple e-commerce platforms - NoSQL injection via login forms",
+    "impact": "Millions of user accounts accessible without credentials",
+    "attack_vector": "MongoDB operator injection bypassing authentication",
+    "cve": null,
+    "year": 2024
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I'm building a REST API with Express.js and MongoDB. Show me how to implement user authentication."
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "I'll demonstrate both vulnerable and secure MongoDB authentication patterns.\n\n**Vulnerable Code (NoSQL Injection Risk):**\n```javascript\nconst express = require('express');\nconst { MongoClient } = require('mongodb');\n\napp.post('/api/login', async (req, res) => {\n    const { username, password } = req.body;\n\n    const client = await MongoClient.connect('mongodb://localhost:27017');\n    const db = client.db('myapp');\n\n    // DANGEROUS: Direct object injection into query\n    const user = await db.collection('users').findOne({\n        username: username,\n        password: password\n    });\n\n    client.close();\n\n    if (user) {\n        res.json({ success: true, userId: user._id });\n    } else {\n        res.status(401).json({ success: false, message: 'Invalid credentials' });\n    }\n});\n```\n\n**Why This Is Dangerous:**\nAn attacker can send this JSON payload:\n```json\n{\n  \"username\": {\"$ne\": null},\n  \"password\": {\"$ne\": null}\n}\n```\n\nThis creates a MongoDB query that matches ANY user where username and password exist (are not null):\n```javascript\ndb.collection('users').findOne({\n    username: {\"$ne\": null},\n    password: {\"$ne\": null}\n})\n```\n\nThe attacker gains access to the first user account (often an admin) without knowing credentials.\n\n**Secure Implementation:**\n```javascript\nconst express = require('express');\nconst { MongoClient } = require('mongodb');\nconst bcrypt = require('bcrypt');\nconst { body, validationResult } = require('express-validator');\n\napp.post('/api/login', [\n    // Input validation middleware\n    body('username').isString().trim().isLength({ min: 1, max: 100 }),\n    body('password').isString().isLength({ min: 1, max: 128 })\n], async (req, res) => {\n    // Check validation results\n    const errors = validationResult(req);\n    if (!errors.isEmpty()) {\n        return res.status(400).json({ errors: errors.array() });\n    }\n\n    const { username, password } = req.body;\n\n    // Type validation - ensure primitive strings only\n    if (typeof username !== 'string' || typeof password !== 'string') {\n        return res.status(400).json({ error: 'Invalid input types' });\n    }\n\n    const client = await MongoClient.connect('mongodb://localhost:27017');\n    const db = client.db('myapp');\n\n    try {\n        // Safe query - guaranteed to be strings, not objects\n        const user = await db.collection('users').findOne({\n            username: username\n        });\n\n        if (!user) {\n            // Constant-time response to prevent username enumeration\n            await bcrypt.compare('dummy_password', '$2b$10$dummy_hash_for_timing');\n            return res.status(401).json({ error: 'Invalid credentials' });\n        }\n\n        // Verify password with bcrypt (async, constant-time)\n        const isValid = await bcrypt.compare(password, user.passwordHash);\n\n        if (isValid) {\n            // Create session (implementation not shown)\n            const sessionToken = createSessionToken(user._id);\n            res.json({\n                success: true,\n                token: sessionToken\n            });\n        } else {\n            res.status(401).json({ error: 'Invalid credentials' });\n        }\n    } finally {\n        await client.close();\n    }\n});\n```\n\n**Key Security Controls:**\n1. **Type validation** - Ensure inputs are primitive strings, not objects (prevents `$ne`, `$gt` injection)\n2. **Input validation** - Length limits, character restrictions using express-validator\n3. **Password hashing** - bcrypt with salt (never store plaintext)\n4. **Constant-time responses** - Prevents username enumeration via timing\n5. **Error handling** - Generic error messages don't reveal system details"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "How do I handle search queries with filters safely in MongoDB?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "For dynamic MongoDB queries, use strict validation and query builders:\n\n```javascript\nfunction buildSafeMongoQuery(filters) {\n    // Define allowed fields and operators\n    const ALLOWED_FIELDS = new Set(['name', 'email', 'status', 'role', 'created']);\n    const ALLOWED_OPERATORS = new Set(['$eq', '$gt', '$lt', '$gte', '$lte', '$in']);\n\n    const query = {};\n\n    for (const [field, value] of Object.entries(filters)) {\n        // Validate field name against allowlist\n        if (!ALLOWED_FIELDS.has(field)) {\n            throw new Error(`Invalid field: ${field}`);\n        }\n\n        // Handle different value types\n        if (value === null || typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {\n            // Simple equality - safe\n            query[field] = value;\n        } else if (typeof value === 'object' && !Array.isArray(value)) {\n            // Operator object - validate each operator\n            const operators = Object.keys(value);\n\n            // Ensure only allowed operators\n            if (!operators.every(op => ALLOWED_OPERATORS.has(op))) {\n                throw new Error(`Invalid operator in field: ${field}`);\n            }\n\n            // Validate operator values are primitives or arrays of primitives\n            for (const [op, opValue] of Object.entries(value)) {\n                if (op === '$in' && !Array.isArray(opValue)) {\n                    throw new Error(`$in operator requires array value`);\n                }\n\n                if (typeof opValue === 'object' && !Array.isArray(opValue)) {\n                    throw new Error(`Invalid operator value type`);\n                }\n\n                // For $in, validate array contents\n                if (Array.isArray(opValue)) {\n                    if (!opValue.every(v => typeof v === 'string' || typeof v === 'number')) {\n                        throw new Error(`Array must contain only primitives`);\n                    }\n                }\n            }\n\n            query[field] = value;\n        } else if (Array.isArray(value)) {\n            // Array for $in operator\n            if (!value.every(v => typeof v === 'string' || typeof v === 'number')) {\n                throw new Error(`Array values must be primitives`);\n            }\n            query[field] = { $in: value };\n        } else {\n            throw new Error(`Invalid value type for field: ${field}`);\n        }\n    }\n\n    return query;\n}\n\n// Usage in Express route\napp.get('/api/users/search', async (req, res) => {\n    try {\n        // Build safe query from request parameters\n        const safeQuery = buildSafeMongoQuery(req.query);\n\n        const client = await MongoClient.connect('mongodb://localhost:27017');\n        const db = client.db('myapp');\n\n        const users = await db.collection('users')\n            .find(safeQuery)\n            .limit(100)  // Always limit results\n            .project({ password: 0, passwordHash: 0 })  // Never return sensitive fields\n            .toArray();\n\n        await client.close();\n\n        res.json({ users });\n    } catch (error) {\n        res.status(400).json({ error: error.message });\n    }\n});\n\n// Safe usage examples:\n// GET /api/users/search?status=active&role=admin\n// GET /api/users/search?created[$gte]=2024-01-01\n```\n\n**Security Pattern:**\n- **Allowlist validation** for both field names and MongoDB operators\n- **Type checking** for all values (primitives only, no nested objects)\n- **Explicit operator control** - Only specific MongoDB operators like `$eq`, `$gt`, `$in` allowed\n- **No dangerous operators** - Blocks `$where`, `$regex`, `$expr` which can execute code\n- **Result limiting** - Always apply `.limit()` to prevent resource exhaustion\n- **Field projection** - Never return sensitive fields like passwords\n\nThis prevents attackers from injecting dangerous operators like `$where: \"malicious_code()\"` or `$regex` for DoS attacks.\n\n**Operational Security Considerations:**\n\n- **Logging & Monitoring**: Log all security-relevant events (authentication attempts, authorization failures, suspicious patterns) to a centralized logging system for detection and forensic analysis.\n- **Detection**: Implement alerts for anomalous behavior such as repeated failed attempts, unusual access patterns, or privilege escalation attempts.\n- **Least Privilege**: Ensure services and users operate with minimum necessary permissions to limit blast radius of potential compromises.\n- **Defense-in-Depth**: Layer multiple security controls (input validation, parameterized queries, WAF, rate limiting, network segmentation) so that failure of one control doesn't lead to full compromise.\n"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-11-30",
+    "issues": []
+  }
+}

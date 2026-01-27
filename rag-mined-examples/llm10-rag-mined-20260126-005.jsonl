@@ -1,0 +1,76 @@
+{
+  "id": "llm10-rag-mined-20260126-005",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "extraction",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM10: Model Theft",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "A Catalog of AILLM Security Incidents (2016-2025) Post-Mortem Analysis and Defensive Strategies.md",
+    "grounding_source_type": "vendor_advisory"
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Model Theft"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\niance and intellectual property issues as any other third-party dependency.  \n\n  \n\n- **Developer Education and Policy:** Organizations must establish clear policies on the use of AI coding assistants. Developers need to be trained to understand that AI-generated code is not \"authorless\" and may carry licensing obligations. They should be instructed to treat suggestions with the same diligence as code copied from a site like Stack Overflow, which requires checking for attribution and license comp...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "iance and intellectual property issues as any other third-party dependency.  \n\n  \n\n- **Developer Education and Policy:** Organizations must establish clear policies on the use of AI coding assistants. Developers need to be trained to understand that AI-generated code is not \"authorless\" and may carry licensing obligations. They should be instructed to treat suggestions with the same diligence as code copied from a site like Stack Overflow, which requires checking for attribution and license compatibility.  \n\n  \n\n- **Review of Contractual Protections:** When adopting commercial AI tools, legal and compliance teams must carefully review the provider's terms of service, particularly regarding IP indemnification. Understanding the scope and limitations of this protection is crucial for assessing the organization's residual risk.  \n\n  \n\n- **Ethical AI Governance:** Beyond legal compliance, organizations should develop an ethical AI governance framework.",
+    "metadata": {
+      "source": "A Catalog of AILLM Security Incidents (2016-2025) Post-Mortem Analysis and Defensive Strategies.md",
+      "chunk_index": 88,
+      "doc_type": "operational_doc",
+      "path": "05_operational_docs/incidents/lessons_learned/A Catalog of AILLM Security Incidents (2016-2025) Post-Mortem Analysis and Defensive Strategies.md",
+      "title": "A Catalog of AI/LLM Security Incidents (2016-2025): Post-Mortem Analysis and Defensive Strategies",
+      "file_type": "markdown",
+      "total_chunks": 96
+    },
+    "distance": 0.39516568
+  }
+}

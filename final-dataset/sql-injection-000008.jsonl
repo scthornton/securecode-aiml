@@ -1,0 +1,60 @@
+{
+  "id": "sql-injection-000008",
+  "metadata": {
+    "lang": "javascript",
+    "category": "injection",
+    "subcategory": "sql_injection",
+    "owasp_2021": "A03:2021-Injection",
+    "cwe": "CWE-89",
+    "severity": "CRITICAL",
+    "complexity": "advanced",
+    "created": "2025-11-30",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "2024 Time-based SQL injection in Node.js applications...",
+    "grounding_source_type": "vendor_advisory",
+    "owasp_llm_2025": "LLM01: Prompt Injection",
+    "owasp_2021_original": "A03:2021-Injection",
+    "upgraded_to_v3": "2026-01-26",
+    "source_dataset": "v2-upgraded"
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I'm building a search API in Node.js with MySQL. How do I implement secure database queries with timeout protection?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "I'll show time-based blind SQL injection and secure patterns.\n\n**Vulnerable Code (Time-Based Blind SQL Injection):**\n```javascript\nconst mysql = require('mysql2');\n\n// DANGEROUS: String concatenation\nasync function searchProducts(searchTerm) {\n    const connection = mysql.createConnection({\n        host: 'localhost',\n        user: 'app',\n        password: 'password',\n        database: 'shop'\n    });\n\n    // DANGEROUS: No query timeout, allows time-based attacks\n    const query = `SELECT * FROM products WHERE name LIKE '%${searchTerm}%'`;\n\n    return new Promise((resolve, reject) => {\n        connection.query(query, (error, results) => {\n            connection.end();\n\n            if (error) reject(error);\n            else resolve(results);\n        });\n    });\n}\n```\n\n**Time-Based Blind Attack:**\n```javascript\n// Attacker extracts data by measuring response time\nsearchTerm = \"' AND IF(SUBSTRING(@@version,1,1)='8', SLEEP(5), 0)--\"\n// If response takes 5+ seconds, database version starts with '8'\n\n// Extract admin password character by character:\nsearchTerm = \"' AND IF(ASCII(SUBSTRING((SELECT password FROM users WHERE username='admin'),1,1))>100, SLEEP(5), 0)--\"\n// Binary search through ASCII values based on response time\n```\n\n**Secure Implementation:**\n```javascript\nconst mysql = require('mysql2/promise');\n\nclass SecureProductSearch {\n    constructor() {\n        this.pool = mysql.createPool({\n            host: process.env.DB_HOST,\n            user: process.env.DB_USER,\n            password: process.env.DB_PASSWORD,\n            database: process.env.DB_NAME,\n            waitForConnections: true,\n            connectionLimit: 10,\n            queueLimit: 0,\n            // SECURE: Set query timeout\n            connectTimeout: 10000,  // 10 seconds\n            timeout: 5000  // 5 second query timeout\n        });\n    }\n\n    async searchProducts(searchTerm) {\n        // Input validation\n        if (!searchTerm || typeof searchTerm !== 'string') {\n            throw new Error('Invalid search term');\n        }\n\n        if (searchTerm.length > 100) {\n            throw new Error('Search term too long');\n        }\n\n        // SECURE: Parameterized query with timeout\n        const query = `\n            SELECT id, name, price, description\n            FROM products\n            WHERE name LIKE ?\n            LIMIT 100\n        `;\n\n        try {\n            const [rows] = await Promise.race([\n                this.pool.execute(query, [`%${searchTerm}%`]),\n                this.timeout(3000)  // Additional application-level timeout\n            ]);\n\n            return rows;\n        } catch (error) {\n            if (error.message === 'Query timeout') {\n                throw new Error('Search took too long, please refine your query');\n            }\n            throw error;\n        }\n    }\n\n    timeout(ms) {\n        return new Promise((_, reject) => {\n            setTimeout(() => reject(new Error('Query timeout')), ms);\n        });\n    }\n\n    async close() {\n        await this.pool.end();\n    }\n}\n```\n\n**Key Security Controls:**\n1. **Parameterized queries** - Use ? placeholders\n2. **Query timeout** - 5 second database-level timeout\n3. **Application timeout** - 3 second Promise.race timeout\n4. **Input validation** - Length limits, type checking\n5. **LIMIT clause** - Prevent data exfiltration\n6. **Connection pooling** - Efficient resource management"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "How do I implement comprehensive timeout protection and query monitoring?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "Implement multi-layer timeout protection with monitoring:\n\n```javascript\nconst mysql = require('mysql2/promise');\nconst { performance } = require('perf_hooks');\n\nclass SecureDatabase {\n    constructor() {\n        this.pool = mysql.createPool({\n            host: process.env.DB_HOST,\n            user: process.env.DB_USER,\n            password: process.env.DB_PASSWORD,\n            database: process.env.DB_NAME,\n            waitForConnections: true,\n            connectionLimit: 10,\n            connectTimeout: 10000,\n            timeout: 5000,  // Database-level timeout\n            enableKeepAlive: true,\n            keepAliveInitialDelay: 0\n        });\n\n        this.queryStats = {\n            total: 0,\n            timeouts: 0,\n            slow: 0\n        };\n    }\n\n    async executeQuery(query, params, options = {}) {\n        const {\n            timeout = 3000,  // Default 3 second timeout\n            slowQueryThreshold = 1000  // Log queries > 1 second\n        } = options;\n\n        const startTime = performance.now();\n        const queryId = this.generateQueryId();\n\n        try {\n            // Log query start (for monitoring)\n            this.logQueryStart(queryId, query, params);\n\n            // Execute with timeout\n            const result = await Promise.race([\n                this.pool.execute(query, params),\n                this.createTimeout(timeout, queryId)\n            ]);\n\n            const duration = performance.now() - startTime;\n\n            // Monitor query performance\n            this.recordQueryMetrics(queryId, duration, slowQueryThreshold);\n\n            return result[0];  // Return rows\n\n        } catch (error) {\n            const duration = performance.now() - startTime;\n\n            if (error.message === 'Query timeout') {\n                this.queryStats.timeouts++;\n                this.logQueryTimeout(queryId, query, duration);\n            }\n\n            this.logQueryError(queryId, query, error, duration);\n            throw error;\n        }\n    }\n\n    createTimeout(ms, queryId) {\n        return new Promise((_, reject) => {\n            setTimeout(() => {\n                reject(new Error('Query timeout'));\n            }, ms);\n        });\n    }\n\n    recordQueryMetrics(queryId, duration, slowQueryThreshold) {\n        this.queryStats.total++;\n\n        if (duration > slowQueryThreshold) {\n            this.queryStats.slow++;\n            console.warn(`Slow query detected [${queryId}]: ${duration.toFixed(2)}ms`);\n        }\n    }\n\n    logQueryStart(queryId, query, params) {\n        console.log(`[${queryId}] Query started: ${query.substring(0, 100)}`);\n    }\n\n    logQueryTimeout(queryId, query, duration) {\n        console.error(`[${queryId}] TIMEOUT after ${duration.toFixed(2)}ms`);\n        console.error(`Query: ${query}`);\n        // In production: send alert, increment metrics\n    }\n\n    logQueryError(queryId, query, error, duration) {\n        console.error(`[${queryId}] Error after ${duration.toFixed(2)}ms: ${error.message}`);\n    }\n\n    generateQueryId() {\n        return `q_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;\n    }\n\n    getQueryStats() {\n        return {\n            ...this.queryStats,\n            timeoutRate: this.queryStats.total > 0\n                ? (this.queryStats.timeouts / this.queryStats.total * 100).toFixed(2) + '%'\n                : '0%',\n            slowQueryRate: this.queryStats.total > 0\n                ? (this.queryStats.slow / this.queryStats.total * 100).toFixed(2) + '%'\n                : '0%'\n        };\n    }\n\n    async close() {\n        console.log('Query Statistics:', this.getQueryStats());\n        await this.pool.end();\n    }\n}\n\n// Secure service layer\nclass ProductService {\n    constructor(db) {\n        this.db = db;\n    }\n\n    async searchProducts(searchTerm, options = {}) {\n        if (!this.validateSearchTerm(searchTerm)) {\n            throw new Error('Invalid search term');\n        }\n\n        const query = `\n            SELECT id, name, price, description, rating\n            FROM products\n            WHERE name LIKE ?\n            OR description LIKE ?\n            ORDER BY rating DESC\n            LIMIT ?\n        `;\n\n        const params = [\n            `%${searchTerm}%`,\n            `%${searchTerm}%`,\n            options.limit || 50\n        ];\n\n        return await this.db.executeQuery(query, params, {\n            timeout: 2000,  // 2 second timeout for search\n            slowQueryThreshold: 500  // Warn if > 500ms\n        });\n    }\n\n    async getProductById(productId) {\n        if (!Number.isInteger(productId) || productId < 1) {\n            throw new Error('Invalid product ID');\n        }\n\n        const query = 'SELECT * FROM products WHERE id = ?';\n\n        return await this.db.executeQuery(query, [productId], {\n            timeout: 1000  // 1 second timeout for single lookup\n        });\n    }\n\n    validateSearchTerm(term) {\n        if (!term || typeof term !== 'string') {\n            return false;\n        }\n\n        if (term.length < 2 || term.length > 100) {\n            return false;\n        }\n\n        // Check for suspicious patterns\n        const suspiciousPatterns = [\n            /sleep\\(/i,\n            /benchmark\\(/i,\n            /waitfor\\s+delay/i,\n            /pg_sleep/i\n        ];\n\n        return !suspiciousPatterns.some(pattern => pattern.test(term));\n    }\n}\n\n// Usage (wrapped in async IIFE for top-level await)\n(async () => {\n    // Usage (wrapped in async IIFE for top-level await)\n    (async () => {\n        const db = new SecureDatabase();\n        const productService = new ProductService(db);\n\n        // Search with timeout protection\n        try {\n            const results = await productService.searchProducts('laptop', { limit: 20 });\n            console.log(`Found ${results.length} products`);\n        } catch (error) {\n            console.error('Search failed:', error.message);\n        }\n\n        // Get statistics\n        console.log(db.getQueryStats());\n\n        // Cleanup\n        await db.close();\n    })().catch(console.error);\n})().catch(console.error);\n```\n\n**Multi-Layer Protection:**\n- **Database timeout** - 5 second MySQL timeout\n- **Application timeout** - 3 second Promise.race timeout\n- **Query monitoring** - Track slow queries and timeouts\n- **Pattern detection** - Block known time-based attack functions\n- **Statistics tracking** - Monitor timeout rates for anomaly detection\n- **Graceful degradation** - Return partial results or errors, never hang"
+    }
+  ],
+  "context": {
+    "real_world_incident": "2024 Time-based SQL injection in Node.js applications",
+    "impact": "Multiple SaaS platforms compromised, database credentials extracted",
+    "attack_vector": "Time-based blind SQL injection in search features",
+    "cve": null,
+    "year": 2024
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-11-30",
+    "issues": []
+  }
+}

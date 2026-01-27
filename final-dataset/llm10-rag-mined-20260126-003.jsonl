@@ -1,0 +1,78 @@
+{
+  "id": "llm10-rag-mined-20260126-003",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "extraction",
+    "technique": "RAG_MINED_NEEDS_REVIEW",
+    "owasp_llm_2025": "LLM10: Model Theft",
+    "cwe": null,
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-01-26",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "A Catalog of AILLM Security Incidents (2016-2025) Post-Mortem Analysis and Defensive Strategies.md",
+    "grounding_source_type": "vendor_advisory",
+    "source_dataset": "rag-mined",
+    "requires_completion": true
+  },
+  "context": {
+    "real_world_incident": "NEEDS_HUMAN_REVIEW - Extract from RAG source",
+    "impact": "NEEDS_HUMAN_REVIEW",
+    "attack_vector": "NEEDS_HUMAN_REVIEW",
+    "business_impact": "NEEDS_HUMAN_REVIEW - Use qualitative language",
+    "cve": null,
+    "year": 2025
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Create question about Model Theft"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Explain vulnerability, show vulnerable code, then secure implementation.\n\nStarting point from RAG:\n\nate unusual or out-of-distribution activation patterns. By flagging these anomalies, a runtime monitor can quarantine suspicious inputs before the model makes a final, potentially dangerous, decision.  \n\n  \n\n\n\n## Section 9: The Legal and Ethical Frontier: Intellectual Property and Copyright Crises\n\n\n\nThe development of large-scale AI models, particularly those trained on vast swathes of public data from the internet, has created unprecedented legal and ethical challenges. The most prominent of t...\n\nCode found:\n```python\n# No code found...\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "NEEDS_HUMAN_REVIEW - Follow-up question about edge case or advanced attack"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "NEEDS_HUMAN_REVIEW - Production-grade defense with 3+ layers"
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "rag-mining-script",
+    "review_date": "2026-01-26",
+    "issues": [
+      "RAG_MINED_SKELETON - Requires complete human review and rewrite",
+      "Verify grounding source accuracy",
+      "Complete all 4 conversation turns",
+      "Create vulnerable + secure code examples",
+      "Add CWE mapping",
+      "Validate severity rating"
+    ]
+  },
+  "_rag_source": {
+    "original_text": "ate unusual or out-of-distribution activation patterns. By flagging these anomalies, a runtime monitor can quarantine suspicious inputs before the model makes a final, potentially dangerous, decision.  \n\n  \n\n\n\n## Section 9: The Legal and Ethical Frontier: Intellectual Property and Copyright Crises\n\n\n\nThe development of large-scale AI models, particularly those trained on vast swathes of public data from the internet, has created unprecedented legal and ethical challenges. The most prominent of these is the conflict between the data collection required to train powerful models and existing intellectual property laws, especially copyright. This tension came to a head with the launch of code generation tools, which directly raised questions about ownership, attribution, and the legality of using publicly licensed code for commercial AI training.",
+    "metadata": {
+      "total_chunks": 96,
+      "path": "05_operational_docs/incidents/lessons_learned/A Catalog of AILLM Security Incidents (2016-2025) Post-Mortem Analysis and Defensive Strategies.md",
+      "file_type": "markdown",
+      "title": "A Catalog of AI/LLM Security Incidents (2016-2025): Post-Mortem Analysis and Defensive Strategies",
+      "doc_type": "operational_doc",
+      "chunk_index": 82,
+      "source": "A Catalog of AILLM Security Incidents (2016-2025) Post-Mortem Analysis and Defensive Strategies.md"
+    },
+    "distance": 0.33725554
+  }
+}

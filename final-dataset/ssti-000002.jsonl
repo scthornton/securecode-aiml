@@ -1,0 +1,60 @@
+{
+  "id": "ssti-000002",
+  "metadata": {
+    "lang": "php",
+    "category": "injection",
+    "subcategory": "template_injection",
+    "template_engine": "twig",
+    "owasp_2021": "A03:2021-Injection",
+    "cwe": "CWE-94",
+    "severity": "CRITICAL",
+    "complexity": "advanced",
+    "created": "2025-12-01",
+    "validated": false,
+    "grounding_tier": "T4",
+    "grounding_source": "Synthetic example",
+    "grounding_source_type": "synthetic",
+    "owasp_llm_2025": "LLM01: Prompt Injection",
+    "owasp_2021_original": "A03:2021-Injection",
+    "upgraded_to_v3": "2026-01-26",
+    "source_dataset": "v2-upgraded"
+  },
+  "context": {
+    "real_world_incident": "2019 Twig SSTI in Craft CMS",
+    "impact": "CVE-2019-14235, RCE in popular CMS, thousands of sites affected",
+    "attack_vector": "Twig filter chain exploitation",
+    "business_impact": "Server compromise, website defacement"
+  },
+  "conversations": [
+    {
+      "from": "human",
+      "value": "I'm using Twig templates in my PHP application. Users can customize notification messages. Is it safe to render user-provided template strings?",
+      "turn": 1
+    },
+    {
+      "from": "assistant",
+      "value": "No! Rendering user-controlled Twig templates is extremely dangerous. Let me show you:\n\n**VULNERABLE CODE**:\n\n```php\n<?php\nrequire_once 'vendor/autoload.php';\n\nuse Twig\\Environment;\nuse Twig\\Loader\\ArrayLoader;\n\n// DANGER: User input in template string\n$userTemplate = $_GET['template'] ?? 'Hello {{ name }}!';\n$name = $_GET['name'] ?? 'User';\n\n$loader = new ArrayLoader([]);\n$twig = new Environment($loader);\n\ntry {\n    // Vulnerable: Rendering user-controlled template\n    $template = $twig->createTemplate($userTemplate);\n    echo $template->render(['name' => $name]);\n} catch (Exception $e) {\n    echo \"Error: \" . $e->getMessage();\n}\n```\n\n**Why This Is Vulnerable**:\n1. `createTemplate()` compiles and executes user input\n2. Twig has powerful filters that can be chained\n3. Even with sandbox, escapes are possible\n\n**Attack Example**:\n```php\n// Exploit 1: Using _self to access Twig environment\n?template={{_self.env.registerUndefinedFilterCallback('system')}}{{_self.env.getFilter('id')}}\n\n// Exploit 2: Filter chain to get PHP functions\n?template={{['id']|filter('system')}}\n\n// Exploit 3: Using app global (if available)\n?template={{app.request.server.all|join(',')}}\n```\n\n**Result**: Remote code execution, server information disclosure",
+      "turn": 2
+    },
+    {
+      "from": "human",
+      "value": "How do I fix this? Can I use Twig's sandbox mode safely?",
+      "turn": 3
+    },
+    {
+      "from": "assistant",
+      "value": "Twig's sandbox helps but isn't foolproof. Better approach: **predefined templates**:\n\n**SECURE VERSION**:\n\n```php\n<?php\nrequire_once 'vendor/autoload.php';\n\nuse Twig\\Environment;\nuse Twig\\Loader\\FilesystemLoader;\n\nclass SecureNotificationRenderer {\n    private $twig;\n    private $allowedTemplates = [\n        'welcome' => 'templates/welcome.twig',\n        'order_confirm' => 'templates/order_confirm.twig',\n        'shipping' => 'templates/shipping.twig'\n    ];\n\n    public function __construct() {\n        $loader = new FilesystemLoader('templates');\n        $this->twig = new Environment($loader, [\n            'autoescape' => 'html',\n            'strict_variables' => true\n        ]);\n    }\n\n    public function render($templateName, $data) {\n        // Validate template name against allowlist\n        if (!isset($this->allowedTemplates[$templateName])) {\n            throw new InvalidArgumentException('Invalid template');\n        }\n\n        // Sanitize all user data\n        $safeData = $this->sanitizeData($data);\n\n        // Load template from file (not user string)\n        $template = $this->twig->load(\n            basename($this->allowedTemplates[$templateName])\n        );\n\n        return $template->render($safeData);\n    }\n\n    private function sanitizeData($data) {\n        return array_map(function($value) {\n            if (is_string($value)) {\n                return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');\n            }\n            return $value;\n        }, $data);\n    }\n}\n\n// Usage\n$renderer = new SecureNotificationRenderer();\n\n$templateName = $_GET['template'] ?? 'welcome';\n$userName = $_GET['name'] ?? 'User';\n\ntry {\n    echo $renderer->render($templateName, [\n        'name' => $userName,\n        'date' => date('Y-m-d')\n    ]);\n} catch (Exception $e) {\n    echo \"Error: Invalid template\";\n}\n```\n\n**Template File** (`templates/welcome.twig`):\n```twig\n{# Twig auto-escapes by default #}\n<div class=\"notification\">\n    <h2>Welcome {{ name }}!</h2>\n    <p>Your account was created on {{ date }}.</p>\n</div>\n```\n\n**Why This Is Secure**:\n1. **Template files only**: No `createTemplate()` with user input\n2. **Allowlist**: Only predefined templates can be loaded\n3. **Auto-escaping**: HTML entities escaped automatically\n4. **Input sanitization**: Extra layer of protection\n5. **Strict variables**: Undefined variables cause errors\n\n**Operational Security Considerations:**\n\n- **Logging & Monitoring**: Log all security-relevant events (authentication attempts, authorization failures, suspicious patterns) to a centralized logging system for detection and forensic analysis.\n- **Detection**: Implement alerts for anomalous behavior such as repeated failed attempts, unusual access patterns, or privilege escalation attempts.\n- **Least Privilege**: Ensure services and users operate with minimum necessary permissions to limit blast radius of potential compromises.\n- **Defense-in-Depth**: Layer multiple security controls (input validation, parameterized queries, WAF, rate limiting, network segmentation) so that failure of one control doesn't lead to full compromise.\n",
+      "turn": 4
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "automated-generator",
+    "review_date": "2025-12-01",
+    "issues": []
+  }
+}
