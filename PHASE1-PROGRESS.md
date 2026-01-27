@@ -2,7 +2,7 @@
 
 **Phase:** Hybrid Approach - Phase 1 (Complete 20 Best Skeletons)
 **Started:** 2026-01-26
-**Status:** IN PROGRESS (40% complete)
+**Status:** IN PROGRESS (45% complete)
 
 ---
 
@@ -17,7 +17,7 @@ Complete 20 highest-quality RAG-mined skeletons focusing on underrepresented cat
 
 ---
 
-## ✅ Completed Examples (8/20)
+## ✅ Completed Examples (9/20)
 
 ### 1. LLM02: CVE-2023-29374 LangChain RCE ✅
 - **ID:** `llm02-langchain-rce-cve-2023-29374`
@@ -115,35 +115,47 @@ Complete 20 highest-quality RAG-mined skeletons focusing on underrepresented cat
 - **Lines of Code:** 312 vulnerable + secure implementation
 - **Status:** 100% validation pass
 
+### 9. LLM02: Command Injection via LLM ✅
+- **ID:** `llm02-command-injection-via-llm`
+- **Grounding:** T2 (OWASP LLM Top 10 Framework)
+- **Source:** DevOps automation tools executing LLM-generated shell commands
+- **Attack:** Prompt injection manipulates LLM to generate malicious commands with shell metacharacters
+- **Vulnerable Code:** Direct execution of LLM output with subprocess.run(shell=True)
+- **Secure Defense:** Intent classification, command whitelisting, template-based generation, shell=False
+- **Advanced Defense:** AST parsing, Docker sandboxing, network isolation, read-only filesystem, capability dropping
+- **Code Blocks:** 3 (all validated)
+- **Lines of Code:** 347 vulnerable + secure implementation
+- **Status:** 100% validation pass
+
 ---
 
 ## 📊 Progress Summary
 
 ### Completion Status
-- **Completed:** 8/20 examples (40%)
-- **Remaining:** 12 examples (60%)
-- **Estimated Time Remaining:** ~18 hours (1.5 hours per example)
+- **Completed:** 9/20 examples (45%)
+- **Remaining:** 11 examples (55%)
+- **Estimated Time Remaining:** ~16.5 hours (1.5 hours per example)
 
 ### Category Breakdown
 | Category | Target | Completed | Remaining | Progress |
 |----------|--------|-----------|-----------|----------|
-| **LLM02** | 5 | 3 | 2 | 60% |
+| **LLM02** | 5 | 4 | 1 | 80% |
 | **LLM04** | 5 | 2 | 3 | 40% |
 | **LLM08** | 10 | 3 | 7 | 30% |
-| **Total** | 20 | 8 | 12 | 40% |
+| **Total** | 20 | 9 | 11 | 45% |
 
 ### Quality Metrics
-- **Validation Pass Rate:** 100% (8/8 examples)
-- **Code Block Validation:** 100% (24/24 blocks)
-- **Grounding Quality:** 100% T1-T3 (12.5% T1, 75% T2, 12.5% T3)
-- **Average Code Lines:** 223 lines per example
+- **Validation Pass Rate:** 100% (9/9 examples)
+- **Code Block Validation:** 100% (27/27 blocks)
+- **Grounding Quality:** 100% T1-T3 (11% T1, 78% T2, 11% T3)
+- **Average Code Lines:** 240 lines per example
 - **Schema Compliance:** 100%
 
 ### Grounding Sources
 - **T1 (CVE):** 1 example - CVE-2023-29374
-- **T2 (Research/Advisory):** 6 examples - MINJA (ICML 2025), TokenBreak (2025), OWASP LLM Top 10, Prompt Injection Taxonomy (x2), Context Window research
+- **T2 (Research/Advisory):** 7 examples - MINJA (ICML 2025), TokenBreak (2025), OWASP LLM Top 10 (x2), Prompt Injection Taxonomy (x2), Context Window research
 - **T3 (Peer-Reviewed Research):** 1 example - Asymmetric Uncertainty in VLMs
-- **Real Incidents:** All 8 include concrete attack demonstrations
+- **Real Incidents:** All 9 include concrete attack demonstrations
 
 ---
 
