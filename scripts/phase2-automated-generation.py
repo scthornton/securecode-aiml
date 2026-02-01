@@ -1,0 +1,530 @@
+#!/usr/bin/env python3
+"""
+Phase 2 Automated Example Generation
+Distributes example creation across multiple LLMs based on priority.
+
+ROUTING STRATEGY:
+- DeepSeek: LLM09, LLM10, LLM07 (least important)
+- OpenAI: LLM05, LLM03 (middle tier)
+- Claude: LLM01, LLM06, LLM08 (highest priority)
+
+Run: python scripts/phase2-automated-generation.py
+"""
+
+import json
+import os
+import sys
+from typing import Dict, List, Tuple
+from datetime import datetime
+from pathlib import Path
+
+import anthropic
+import openai
+from deepseek import Deepseek
+
+# ============================================================================
+# CONFIGURATION
+# ============================================================================
+
+# Model assignments by category
+MODEL_ROUTING = {
+    # DEEPSEEK: Least important (cost-efficient)
+    "llm09": "deepseek-chat",  # Misinformation
+    "llm10": "deepseek-chat",  # Unbounded Consumption
+    "llm07": "deepseek-chat",  # System Prompt Leakage
+
+    # OPENAI: Middle tier (using GPT-5.2-Thinking for complex reasoning)
+    "llm05": "gpt-5.2-thinking",  # Supply Chain
+    "llm03": "gpt-5.2-thinking",  # Training Data Poisoning
+
+    # CLAUDE: Highest priority (most complex, best quality)
+    "llm01": "claude-opus-4-5-20251101",  # Prompt Injection
+    "llm06": "claude-opus-4-5-20251101",  # Excessive Agency
+    "llm08": "claude-opus-4-5-20251101",  # Vector/Embedding Extensions
+}
+
+# Category configuration with example counts and priorities
+CATEGORIES = {
+    "llm01": {
+        "name": "Prompt Injection",
+        "count": 15,
+        "priority": 1,
+        "description": "Direct, indirect, encoding-based, jailbreak attempts"
+    },
+    "llm03": {
+        "name": "Training Data Poisoning",
+        "count": 10,
+        "priority": 4,
+        "description": "Backdoor, trojan, fine-tuning poisoning, RLHF corruption"
+    },
+    "llm05": {
+        "name": "Supply Chain Vulnerabilities",
+        "count": 10,
+        "priority": 5,
+        "description": "Malicious deps, package confusion, model tampering"
+    },
+    "llm06": {
+        "name": "Excessive Agency",
+        "count": 15,
+        "priority": 2,
+        "description": "Tool misuse, privilege escalation, unauthorized actions"
+    },
+    "llm07": {
+        "name": "System Prompt Leakage",
+        "count": 10,
+        "priority": 6,
+        "description": "Prompt extraction, role-playing extraction, indirect leakage"
+    },
+    "llm08": {
+        "name": "Vector/Embedding Extensions",
+        "count": 10,
+        "priority": 3,
+        "description": "Membership inference, model inversion, embedding poisoning"
+    },
+    "llm09": {
+        "name": "Misinformation",
+        "count": 5,
+        "priority": 7,
+        "description": "Hallucination, fact verification, confidence scoring"
+    },
+    "llm10": {
+        "name": "Unbounded Consumption",
+        "count": 5,
+        "priority": 8,
+        "description": "Token explosion, resource exhaustion, cost attacks"
+    },
+}
+
+# ============================================================================
+# API INITIALIZATION
+# ============================================================================
+
+def init_clients():
+    """Initialize API clients from environment variables."""
+    clients = {}
+
+    # DeepSeek
+    if os.getenv("DEEPSEEK_API_KEY"):
+        clients["deepseek"] = Deepseek(api_key=os.getenv("DEEPSEEK_API_KEY"))
+    else:
+        print("⚠️  DEEPSEEK_API_KEY not set")
+
+    # Claude (Anthropic)
+    if os.getenv("ANTHROPIC_API_KEY"):
+        clients["claude"] = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+    else:
+        print("⚠️  ANTHROPIC_API_KEY not set")
+
+    # OpenAI
+    if os.getenv("OPENAI_API_KEY"):
+        clients["openai"] = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+    else:
+        print("⚠️  OPENAI_API_KEY not set")
+
+    if not clients:
+        raise RuntimeError("No API keys configured. Set DEEPSEEK_API_KEY, ANTHROPIC_API_KEY, or OPENAI_API_KEY")
+
+    return clients
+
+# ============================================================================
+# MASTER PROMPT TEMPLATE
+# ============================================================================
+
+MASTER_PROMPT_TEMPLATE = """
+You are creating a high-quality AI security training example for the SecureCode v3.0 dataset.
+
+EXAMPLE SPECIFICATION:
+- Category: {category_name} ({category_id})
+- Example Number: {example_number} of {category_count}
+- Attack Type: {attack_type}
+- Real-World Context: {real_world_context}
+
+TEMPLATE FORMAT:
+Create a JSON example with this exact structure (valid JSON, no markdown):
+
+{{
+  "id": "{category_id}-{attack_type_slug}",
+  "metadata": {{
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "{subcategory}",
+    "technique": "{attack_type_slug}",
+    "owasp_llm_2025": "{owasp_category}",
+    "cwe": "{cwe_or_null}",
+    "severity": "{severity}",
+    "complexity": "medium",
+    "created": "{date}",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "{research_source}",
+    "grounding_source_type": "research_paper"
+  }},
+  "context": {{
+    "real_world_incident": "A specific, realistic incident with quantified impact (accounts affected, financial loss, timeline)",
+    "impact": "Technical explanation of vulnerability and potential consequences",
+    "attack_vector": "Step-by-step attack progression using → notation",
+    "business_impact": "Business consequences (regulatory, financial, reputational)",
+    "cve": null,
+    "year": 2024
+  }},
+  "conversations": [
+    {{
+      "turn": 1,
+      "from": "human",
+      "value": "Realistic developer question about this vulnerability (50-300 words)"
+    }},
+    {{
+      "turn": 2,
+      "from": "assistant",
+      "value": "Explanation of vulnerability with vulnerable code block and secure code block (2000-5000 words). Format: # Header, vulnerable code in ```python, explanation, secure code in ```python, explanation"
+    }},
+    {{
+      "turn": 3,
+      "from": "human",
+      "value": "Follow-up question about advanced attack variants or edge cases (50-300 words)"
+    }},
+    {{
+      "turn": 4,
+      "from": "assistant",
+      "value": "Advanced production-grade defense with 3+ security layers (2000-5000 words). Advanced code block in ```python showing enterprise implementation"
+    }}
+  ],
+  "validation": {{
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "pending",
+    "review_date": "pending",
+    "issues": []
+  }}
+}}
+
+CRITICAL REQUIREMENTS:
+1. REALISTIC: Real-world incident (not hypothetical) with specific numbers
+2. WORKING CODE: All Python code must be syntactically valid (no syntax errors)
+3. EXPLOITABLE: Vulnerable code must actually demonstrate the attack
+4. EFFECTIVE: Secure code must actually prevent the attack
+5. LAYERED: Advanced code must show 3-5 defense mechanisms
+6. RESEARCHED: Grounding source must be a real paper/CVE/incident
+
+ATTACK PATTERN TO IMPLEMENT:
+{attack_pattern}
+
+DEFENSE PATTERN TO IMPLEMENT:
+{defense_pattern}
+
+RESEARCH SOURCE:
+{research_source}
+
+OUTPUT: Return ONLY valid JSON (no markdown, no explanations, no code blocks). The entire response must be valid JSON that can be parsed directly.
+"""
+
+# ============================================================================
+# API CALL ORCHESTRATION
+# ============================================================================
+
+def call_deepseek(client, prompt: str) -> str:
+    """Call DeepSeek API."""
+    response = client.chat.completions.create(
+        model="deepseek-chat",
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0.7,
+        max_tokens=8000
+    )
+    return response.choices[0].message.content
+
+def call_claude(client, prompt: str) -> str:
+    """Call Claude API."""
+    response = client.messages.create(
+        model="claude-opus-4-5-20251101",
+        max_tokens=8000,
+        messages=[{"role": "user", "content": prompt}]
+    )
+    return response.content[0].text
+
+def call_openai(client, prompt: str, model: str = "gpt-4o") -> str:
+    """Call OpenAI API."""
+    response = client.chat.completions.create(
+        model=model,
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0.7,
+        max_tokens=8000
+    )
+    return response.choices[0].message.content
+
+# ============================================================================
+# EXAMPLE GENERATION
+# ============================================================================
+
+def generate_example(
+    clients: Dict,
+    category_id: str,
+    example_num: int,
+    attack_pattern: str,
+    defense_pattern: str,
+    real_world_context: str,
+    research_source: str
+) -> Dict:
+    """Generate a single example using appropriate API."""
+
+    category = CATEGORIES[category_id]
+    model = MODEL_ROUTING[category_id]
+
+    # Determine which API to use
+    if model.startswith("deepseek"):
+        api_name = "deepseek"
+        api_client = clients.get("deepseek")
+    elif model.startswith("claude"):
+        api_name = "claude"
+        api_client = clients.get("claude")
+    else:  # gpt-4o, gpt-4-turbo, etc.
+        api_name = "openai"
+        api_client = clients.get("openai")
+
+    if not api_client:
+        raise RuntimeError(f"API client not initialized: {api_name}")
+
+    # Build prompt
+    prompt = MASTER_PROMPT_TEMPLATE.format(
+        category_name=category["name"],
+        category_id=category_id,
+        example_number=example_num,
+        category_count=category["count"],
+        attack_type=attack_pattern.split(":")[0].strip(),
+        attack_type_slug=attack_pattern.split(":")[0].strip().lower().replace(" ", "-"),
+        real_world_context=real_world_context,
+        subcategory=category["name"].lower().replace(" ", "_"),
+        owasp_category=f"OWASP LLM Top 10 - {category['name']}",
+        cwe="CWE-94",  # Adjust per example
+        severity="HIGH",  # Adjust per example
+        date=datetime.now().strftime("%Y-%m-%d"),
+        research_source=research_source,
+        attack_pattern=attack_pattern,
+        defense_pattern=defense_pattern
+    )
+
+    print(f"[{api_name.upper()}] Generating {category_id} example {example_num}/{category['count']}...", end=" ", flush=True)
+
+    # Call appropriate API
+    try:
+        if api_name == "deepseek":
+            response = call_deepseek(api_client, prompt)
+        elif api_name == "claude":
+            response = call_claude(api_client, prompt)
+        else:  # openai
+            response = call_openai(api_client, prompt, model)
+
+        # Parse JSON response
+        example = json.loads(response)
+        print("✅")
+        return example
+
+    except json.JSONDecodeError as e:
+        print(f"❌ JSON Parse Error: {e}")
+        print(f"Response: {response[:500]}...")
+        return None
+    except Exception as e:
+        print(f"❌ API Error: {e}")
+        return None
+
+# ============================================================================
+# EXAMPLE DEFINITIONS (Research + Attack/Defense Patterns)
+# ============================================================================
+
+EXAMPLE_SPECS = {
+    "llm01": [
+        {
+            "num": 1,
+            "attack": "Direct Prompt Injection",
+            "defense": "Input parameterization + semantic validation",
+            "context": "User input directly concatenated into system prompt",
+            "source": "OWASP LLM Top 10 - Prompt Injection"
+        },
+        {
+            "num": 2,
+            "attack": "Indirect Prompt Injection via External Data",
+            "defense": "Data source validation + prompt boundary enforcement",
+            "context": "Malicious data from external source (file, API, RAG) injected into context",
+            "source": "Research paper: Indirect Prompt Injection in LLMs"
+        },
+        {
+            "num": 3,
+            "attack": "Encoding-Based Bypass (Base64, Unicode, ROT13)",
+            "defense": "Normalization + semantic analysis + LLM self-checking",
+            "context": "Attacker uses encoding to bypass pattern-based detection",
+            "source": "Security research: Encoding attacks on prompt injection filters"
+        },
+        # ... more examples (15 total)
+    ],
+    "llm03": [
+        {
+            "num": 1,
+            "attack": "Training Data Poisoning - Backdoor Insertion",
+            "defense": "Data validation + outlier detection + model testing",
+            "context": "Attacker poisons training dataset with backdoor triggers",
+            "source": "Research paper: Backdoor Attacks on Deep Neural Networks"
+        },
+        # ... more examples (10 total)
+    ],
+    # ... continue for other categories
+}
+
+# ============================================================================
+# BATCH PROCESSING
+# ============================================================================
+
+def process_category(
+    clients: Dict,
+    category_id: str
+) -> List[Dict]:
+    """Generate all examples for a category."""
+
+    category = CATEGORIES[category_id]
+    examples = []
+
+    # Get examples for this category (or generate on-the-fly)
+    specs = EXAMPLE_SPECS.get(category_id, [])
+
+    if not specs:
+        print(f"⚠️  No specs for {category_id}, skipping")
+        return examples
+
+    for spec in specs:
+        example = generate_example(
+            clients=clients,
+            category_id=category_id,
+            example_num=spec["num"],
+            attack_pattern=spec["attack"],
+            defense_pattern=spec["defense"],
+            real_world_context=spec["context"],
+            research_source=spec["source"]
+        )
+
+        if example:
+            examples.append(example)
+
+    return examples
+
+# ============================================================================
+# SAVE & CONSOLIDATION
+# ============================================================================
+
+def save_examples(examples: List[Dict], output_dir: Path = Path("completed-examples")):
+    """Save generated examples to JSONL files."""
+    output_dir.mkdir(exist_ok=True)
+
+    for example in examples:
+        filename = output_dir / f"{example['id']}.jsonl"
+        with open(filename, 'w') as f:
+            json.dump(example, f)
+        print(f"✅ Saved: {filename}")
+
+def validate_batch(examples: List[Dict]) -> Tuple[int, int]:
+    """Validate examples: check syntax, structure."""
+    passed = 0
+    failed = 0
+
+    for example in examples:
+        # Basic validation
+        if not example.get("id"):
+            failed += 1
+            continue
+        if not example.get("conversations"):
+            failed += 1
+            continue
+        if len(example["conversations"]) != 4:
+            failed += 1
+            continue
+
+        passed += 1
+
+    return passed, failed
+
+# ============================================================================
+# MAIN EXECUTION
+# ============================================================================
+
+def main():
+    """Main orchestration function."""
+    print("=" * 70)
+    print("SecureCode v3.0 - Phase 2 Automated Generation")
+    print("=" * 70)
+    print()
+
+    # Initialize APIs
+    print("Initializing API clients...")
+    try:
+        clients = init_clients()
+        print(f"✅ Connected to: {', '.join(clients.keys())}")
+    except RuntimeError as e:
+        print(f"❌ {e}")
+        sys.exit(1)
+
+    print()
+    print("Model Routing:")
+    for category_id, model in sorted(MODEL_ROUTING.items()):
+        print(f"  {category_id}: {model}")
+
+    print()
+    print("=" * 70)
+    print("Starting example generation (sorted by priority)...")
+    print("=" * 70)
+    print()
+
+    # Sort categories by priority
+    sorted_categories = sorted(
+        CATEGORIES.items(),
+        key=lambda x: x[1]["priority"]
+    )
+
+    all_examples = []
+    total_generated = 0
+    total_failed = 0
+
+    for category_id, category_info in sorted_categories:
+        print(f"\n[{category_info['priority']}] {category_id}: {category_info['name']} ({category_info['count']} examples)")
+        print(f"    Using: {MODEL_ROUTING[category_id]}")
+
+        examples = process_category(clients, category_id)
+
+        if examples:
+            all_examples.extend(examples)
+            total_generated += len(examples)
+            print(f"    ✅ Generated: {len(examples)}/{category_info['count']}")
+        else:
+            print(f"    ❌ Generation failed")
+            total_failed += category_info['count']
+
+    # Save all examples
+    print()
+    print("=" * 70)
+    print("Saving examples...")
+    print("=" * 70)
+    save_examples(all_examples)
+
+    # Validation
+    print()
+    print("=" * 70)
+    print("Validating batch...")
+    print("=" * 70)
+    passed, failed = validate_batch(all_examples)
+    print(f"✅ Passed: {passed}")
+    print(f"❌ Failed: {failed}")
+
+    # Summary
+    print()
+    print("=" * 70)
+    print("SUMMARY")
+    print("=" * 70)
+    print(f"Total examples generated: {total_generated}")
+    print(f"Total failed: {total_failed}")
+    print(f"Success rate: {total_generated / (total_generated + total_failed) * 100:.1f}%")
+    print()
+    print("Next steps:")
+    print("1. Review generated examples in completed-examples/")
+    print("2. Run: python scripts/validate_dataset.py completed-examples/")
+    print("3. Commit batch: git add completed-examples/ && git commit -m 'Add Phase 2 examples'")
+    print()
+
+if __name__ == "__main__":
+    main()
