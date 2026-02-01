@@ -294,7 +294,7 @@ def generate_example(
         example_number=example_num,
         category_count=category["count"],
         attack_type=attack_pattern.split(":")[0].strip(),
-        attack_type_slug=attack_pattern.split(":")[0].strip().lower().replace(" ", "-"),
+        attack_type_slug=attack_pattern.split(":")[0].strip().lower().replace(" ", "-").replace("/", "-").replace("\\", "-"),
         real_world_context=real_world_context,
         subcategory=category["name"].lower().replace(" ", "_"),
         owasp_category=f"OWASP LLM Top 10 - {category['name']}",
