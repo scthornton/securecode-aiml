@@ -19,8 +19,7 @@ from datetime import datetime
 from pathlib import Path
 
 import anthropic
-import openai
-from deepseek import Deepseek
+from openai import OpenAI
 
 # ============================================================================
 # CONFIGURATION
@@ -33,9 +32,9 @@ MODEL_ROUTING = {
     "llm10": "deepseek-chat",  # Unbounded Consumption
     "llm07": "deepseek-chat",  # System Prompt Leakage
 
-    # OPENAI: Middle tier (using GPT-5.2-Thinking for complex reasoning)
-    "llm05": "gpt-5.2-thinking",  # Supply Chain
-    "llm03": "gpt-5.2-thinking",  # Training Data Poisoning
+    # OPENAI: Middle tier (using GPT-4o; GPT-5.2 not yet available)
+    "llm05": "gpt-4o",  # Supply Chain
+    "llm03": "gpt-4o",  # Training Data Poisoning
 
     # CLAUDE: Highest priority (most complex, best quality)
     "llm01": "claude-opus-4-5-20251101",  # Prompt Injection
@@ -103,9 +102,12 @@ def init_clients():
     """Initialize API clients from environment variables."""
     clients = {}
 
-    # DeepSeek
+    # DeepSeek (OpenAI-compatible API)
     if os.getenv("DEEPSEEK_API_KEY"):
-        clients["deepseek"] = Deepseek(api_key=os.getenv("DEEPSEEK_API_KEY"))
+        clients["deepseek"] = OpenAI(
+            api_key=os.getenv("DEEPSEEK_API_KEY"),
+            base_url="https://api.deepseek.com"
+        )
     else:
         print("⚠️  DEEPSEEK_API_KEY not set")
 
@@ -113,11 +115,11 @@ def init_clients():
     if os.getenv("ANTHROPIC_API_KEY"):
         clients["claude"] = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
     else:
-        print("⚠️  ANTHROPIC_API_KEY not set")
+        print("⚠️  ANTHROPIC_API_KEY not set (Claude examples will be skipped)")
 
     # OpenAI
     if os.getenv("OPENAI_API_KEY"):
-        clients["openai"] = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        clients["openai"] = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
     else:
         print("⚠️  OPENAI_API_KEY not set")
 
@@ -282,7 +284,8 @@ def generate_example(
         api_client = clients.get("openai")
 
     if not api_client:
-        raise RuntimeError(f"API client not initialized: {api_name}")
+        print(f"❌ (API not configured: {api_name})")
+        return None
 
     # Build prompt
     prompt = MASTER_PROMPT_TEMPLATE.format(
@@ -295,7 +298,7 @@ def generate_example(
         real_world_context=real_world_context,
         subcategory=category["name"].lower().replace(" ", "_"),
         owasp_category=f"OWASP LLM Top 10 - {category['name']}",
-        cwe="CWE-94",  # Adjust per example
+        cwe_or_null="CWE-94",  # Adjust per example
         severity="HIGH",  # Adjust per example
         date=datetime.now().strftime("%Y-%m-%d"),
         research_source=research_source,
@@ -314,14 +317,29 @@ def generate_example(
         else:  # openai
             response = call_openai(api_client, prompt, model)
 
-        # Parse JSON response
-        example = json.loads(response)
+        # Parse JSON response (handle markdown-wrapped JSON)
+        json_str = response.strip()
+
+        # If response is wrapped in markdown code blocks, extract it
+        if json_str.startswith("```"):
+            # Remove markdown wrapper
+            if json_str.startswith("```json"):
+                json_str = json_str[7:]  # Remove ```json
+            else:
+                json_str = json_str[3:]  # Remove ```
+
+            if json_str.endswith("```"):
+                json_str = json_str[:-3]  # Remove closing ```
+
+            json_str = json_str.strip()
+
+        example = json.loads(json_str)
         print("✅")
         return example
 
     except json.JSONDecodeError as e:
         print(f"❌ JSON Parse Error: {e}")
-        print(f"Response: {response[:500]}...")
+        print(f"Response: {response[:200]}...")
         return None
     except Exception as e:
         print(f"❌ API Error: {e}")
@@ -331,43 +349,20 @@ def generate_example(
 # EXAMPLE DEFINITIONS (Research + Attack/Defense Patterns)
 # ============================================================================
 
-EXAMPLE_SPECS = {
-    "llm01": [
-        {
-            "num": 1,
-            "attack": "Direct Prompt Injection",
-            "defense": "Input parameterization + semantic validation",
-            "context": "User input directly concatenated into system prompt",
-            "source": "OWASP LLM Top 10 - Prompt Injection"
-        },
-        {
-            "num": 2,
-            "attack": "Indirect Prompt Injection via External Data",
-            "defense": "Data source validation + prompt boundary enforcement",
-            "context": "Malicious data from external source (file, API, RAG) injected into context",
-            "source": "Research paper: Indirect Prompt Injection in LLMs"
-        },
-        {
-            "num": 3,
-            "attack": "Encoding-Based Bypass (Base64, Unicode, ROT13)",
-            "defense": "Normalization + semantic analysis + LLM self-checking",
-            "context": "Attacker uses encoding to bypass pattern-based detection",
-            "source": "Security research: Encoding attacks on prompt injection filters"
-        },
-        # ... more examples (15 total)
-    ],
-    "llm03": [
-        {
-            "num": 1,
-            "attack": "Training Data Poisoning - Backdoor Insertion",
-            "defense": "Data validation + outlier detection + model testing",
-            "context": "Attacker poisons training dataset with backdoor triggers",
-            "source": "Research paper: Backdoor Attacks on Deep Neural Networks"
-        },
-        # ... more examples (10 total)
-    ],
-    # ... continue for other categories
-}
+def load_example_specs():
+    """Load example specifications from JSON file."""
+    specs_file = Path(__file__).parent / "phase2-example-specs.json"
+    try:
+        with open(specs_file) as f:
+            return json.load(f)
+    except FileNotFoundError:
+        print(f"⚠️  Specs file not found: {specs_file}")
+        return {}
+    except json.JSONDecodeError as e:
+        print(f"⚠️  Error parsing specs file: {e}")
+        return {}
+
+EXAMPLE_SPECS = load_example_specs()
 
 # ============================================================================
 # BATCH PROCESSING
