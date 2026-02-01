@@ -333,14 +333,37 @@ def generate_example(
 
             json_str = json_str.strip()
 
-        example = json.loads(json_str)
-        print("✅")
-        return example
+        # Try standard parsing first
+        try:
+            example = json.loads(json_str)
+            print("✅")
+            return example
+        except json.JSONDecodeError as e:
+            # For large responses with embedded code, try to extract JSON object
+            # Find the opening { and closing }
+            start_idx = json_str.find('{')
+            if start_idx >= 0:
+                # Find matching closing brace by counting braces
+                brace_count = 0
+                for i in range(start_idx, len(json_str)):
+                    if json_str[i] == '{':
+                        brace_count += 1
+                    elif json_str[i] == '}':
+                        brace_count -= 1
+                        if brace_count == 0:
+                            # Found matching closing brace
+                            potential_json = json_str[start_idx:i+1]
+                            try:
+                                example = json.loads(potential_json)
+                                print("✅ (recovered from malformed JSON)")
+                                return example
+                            except json.JSONDecodeError:
+                                pass
 
-    except json.JSONDecodeError as e:
-        print(f"❌ JSON Parse Error: {e}")
-        print(f"Response: {response[:200]}...")
-        return None
+            # If all else fails, print detailed error
+            print(f"❌ JSON Parse Error: {e}")
+            print(f"Response: {response[:150]}...")
+            return None
     except Exception as e:
         print(f"❌ API Error: {e}")
         return None
