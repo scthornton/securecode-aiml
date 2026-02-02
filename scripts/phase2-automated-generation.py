@@ -137,14 +137,14 @@ def init_clients():
 MASTER_PROMPT_TEMPLATE = """
 You are creating a high-quality AI security training example for the SecureCode v3.0 dataset.
 
-EXAMPLE SPECIFICATION:
-- Category: {category_name} ({category_id})
-- Example Number: {example_number} of {category_count}
-- Attack Type: {attack_type}
-- Real-World Context: {real_world_context}
+CRITICAL: Return ONLY valid, compact JSON. No markdown wrappers, no explanations outside JSON.
 
-TEMPLATE FORMAT:
-Create a JSON example with this exact structure (valid JSON, no markdown):
+SPECIFICATION:
+- Category: {category_name} ({category_id})
+- Attack: {attack_type}
+- Context: {real_world_context}
+
+OUTPUT JSON STRUCTURE (compact, valid JSON only):
 
 {{
   "id": "{category_id}-{attack_type_slug}",
@@ -164,63 +164,33 @@ Create a JSON example with this exact structure (valid JSON, no markdown):
     "grounding_source_type": "research_paper"
   }},
   "context": {{
-    "real_world_incident": "A specific, realistic incident with quantified impact (accounts affected, financial loss, timeline)",
-    "impact": "Technical explanation of vulnerability and potential consequences",
-    "attack_vector": "Step-by-step attack progression using → notation",
-    "business_impact": "Business consequences (regulatory, financial, reputational)",
+    "real_world_incident": "SPECIFIC incident: [Company/Year/Impact with numbers]",
+    "impact": "[2-3 sentence technical impact]",
+    "attack_vector": "Step 1 → Step 2 → Step 3 → Result",
+    "business_impact": "[Regulatory/Financial/Reputational impact]",
     "cve": null,
     "year": 2024
   }},
   "conversations": [
-    {{
-      "turn": 1,
-      "from": "human",
-      "value": "Realistic developer question about this vulnerability (50-300 words)"
-    }},
-    {{
-      "turn": 2,
-      "from": "assistant",
-      "value": "Explanation of vulnerability with vulnerable code block and secure code block (2000-5000 words). Format: # Header, vulnerable code in ```python, explanation, secure code in ```python, explanation"
-    }},
-    {{
-      "turn": 3,
-      "from": "human",
-      "value": "Follow-up question about advanced attack variants or edge cases (50-300 words)"
-    }},
-    {{
-      "turn": 4,
-      "from": "assistant",
-      "value": "Advanced production-grade defense with 3+ security layers (2000-5000 words). Advanced code block in ```python showing enterprise implementation"
-    }}
+    {{"turn": 1, "from": "human", "value": "[100-150 word developer question]"}},
+    {{"turn": 2, "from": "assistant", "value": "[800-1200 word explanation with vulnerable code block (100-150 lines) and secure code block (100-150 lines)]"}},
+    {{"turn": 3, "from": "human", "value": "[100-150 word follow-up on edge cases]"}},
+    {{"turn": 4, "from": "assistant", "value": "[800-1200 word advanced defense with 3-5 layers shown in production-grade code (150-200 lines)]"}}
   ],
-  "validation": {{
-    "syntax_check": "not_tested",
-    "security_review": "not_reviewed",
-    "code_execution": "not_tested",
-    "reviewed_by": "pending",
-    "review_date": "pending",
-    "issues": []
-  }}
+  "validation": {{"syntax_check": "not_tested", "security_review": "not_reviewed", "code_execution": "not_tested", "reviewed_by": "pending", "review_date": "pending", "issues": []}}
 }}
 
-CRITICAL REQUIREMENTS:
-1. REALISTIC: Real-world incident (not hypothetical) with specific numbers
-2. WORKING CODE: All Python code must be syntactically valid (no syntax errors)
-3. EXPLOITABLE: Vulnerable code must actually demonstrate the attack
-4. EFFECTIVE: Secure code must actually prevent the attack
-5. LAYERED: Advanced code must show 3-5 defense mechanisms
-6. RESEARCHED: Grounding source must be a real paper/CVE/incident
+REQUIREMENTS:
+1. COMPACT: Keep explanations 800-1200 words (not 2000-5000)
+2. CODE: 100-150 lines per block (concise, no unnecessary comments)
+3. VALID JSON ONLY: Return ONLY the JSON object, nothing else
+4. REALISTIC: Real incident with specific numbers/timeline
+5. WORKING: All Python code must be syntactically correct
+6. EFFECTIVE: Secure code must actually prevent the attack
 
-ATTACK PATTERN TO IMPLEMENT:
-{attack_pattern}
-
-DEFENSE PATTERN TO IMPLEMENT:
-{defense_pattern}
-
-RESEARCH SOURCE:
-{research_source}
-
-OUTPUT: Return ONLY valid JSON (no markdown, no explanations, no code blocks). The entire response must be valid JSON that can be parsed directly.
+ATTACK: {attack_pattern}
+DEFENSE: {defense_pattern}
+SOURCE: {research_source}
 """
 
 # ============================================================================
@@ -237,10 +207,10 @@ def call_deepseek(client, prompt: str) -> str:
     )
     return response.choices[0].message.content
 
-def call_claude(client, prompt: str) -> str:
+def call_claude(client, prompt: str, model: str = "claude-opus-4-5-20251101") -> str:
     """Call Claude API."""
     response = client.messages.create(
-        model="claude-opus-4-5-20251101",
+        model=model,
         max_tokens=8000,
         messages=[{"role": "user", "content": prompt}]
     )
@@ -310,12 +280,32 @@ def generate_example(
 
     print(f"[{api_name.upper()}] Generating {category_id} example {example_num}/{category['count']}...", end=" ", flush=True)
 
-    # Call appropriate API
+    # Call appropriate API with fallback for Claude
+    response = None
+    current_model = model
+    models_tried = []
+
     try:
         if api_name == "deepseek":
             response = call_deepseek(api_client, prompt)
         elif api_name == "claude":
-            response = call_claude(api_client, prompt)
+            # Try Opus first, then fallback to Sonnet if it fails
+            models_to_try = [
+                "claude-opus-4-5-20251101",      # Primary: Opus 4.5
+                "claude-sonnet-4-5-20241022"     # Fallback: Sonnet 4.5
+            ]
+            for attempt_model in models_to_try:
+                models_tried.append(attempt_model)
+                try:
+                    response = call_claude(api_client, prompt, model=attempt_model)
+                    current_model = attempt_model
+                    break
+                except Exception as e:
+                    if attempt_model == models_to_try[-1]:
+                        # Last model failed, raise the error
+                        raise
+                    # Try next model
+                    continue
         else:  # openai
             response = call_openai(api_client, prompt, model)
 
@@ -367,20 +357,76 @@ def generate_example(
                         potential_json = json_str[start_idx:i+1]
                         try:
                             example = json.loads(potential_json)
-                            print("✅ (recovered from malformed JSON)")
+                            model_note = f" ({current_model.split('-')[-2:]})" if current_model != model else ""
+                            print(f"✅ (recovered from malformed JSON{model_note})")
                             return example
                         except json.JSONDecodeError:
                             # Try json5 on extracted JSON
                             try:
                                 example = json5.loads(potential_json)
-                                print("✅ (recovered + json5)")
+                                model_note = f" ({current_model.split('-')[-2:]})" if current_model != model else ""
+                                print(f"✅ (recovered + json5{model_note})")
                                 return example
                             except Exception:
                                 pass
 
-        # If all else fails, print detailed error
+        # If all else fails and we're using Claude, try the fallback model
+        if api_name == "claude" and len(models_tried) == 1:
+            print(f"⚠️  Retrying with Sonnet 4.5...", end=" ", flush=True)
+            try:
+                response = call_claude(api_client, prompt, model="claude-sonnet-4-5-20241022")
+                json_str = response.strip()
+
+                # Try parsing again with Sonnet response
+                if json_str.startswith("```"):
+                    if json_str.startswith("```json"):
+                        json_str = json_str[7:]
+                    else:
+                        json_str = json_str[3:]
+                    if json_str.endswith("```"):
+                        json_str = json_str[:-3]
+                    json_str = json_str.strip()
+
+                try:
+                    example = json.loads(json_str)
+                    print("✅ (Sonnet)")
+                    return example
+                except json.JSONDecodeError:
+                    try:
+                        example = json5.loads(json_str)
+                        print("✅ (Sonnet + json5)")
+                        return example
+                    except Exception:
+                        pass
+
+                # Try brace matching on Sonnet response
+                start_idx = json_str.find('{')
+                if start_idx >= 0:
+                    brace_count = 0
+                    for i in range(start_idx, len(json_str)):
+                        if json_str[i] == '{':
+                            brace_count += 1
+                        elif json_str[i] == '}':
+                            brace_count -= 1
+                            if brace_count == 0:
+                                potential_json = json_str[start_idx:i+1]
+                                try:
+                                    example = json.loads(potential_json)
+                                    print("✅ (Sonnet recovered)")
+                                    return example
+                                except json.JSONDecodeError:
+                                    try:
+                                        example = json5.loads(potential_json)
+                                        print("✅ (Sonnet recovered + json5)")
+                                        return example
+                                    except Exception:
+                                        pass
+            except Exception as e:
+                pass
+
+        # If all parsing attempts failed
         print(f"❌ JSON Parse Error")
-        print(f"Response: {response[:150]}...")
+        print(f"Response: {response[:150] if response else 'No response'}...")
         return None
     except Exception as e:
         print(f"❌ API Error: {e}")
