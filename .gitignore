@@ -35,24 +35,37 @@ dist/
 *.backup
 *.tmp
 
-# Generated reports (regenerate these)
-*-report.md
-*-report.json
+# Generated reports (keep key reports, ignore temp reports)
+*-temp-report.*
 baseline-report.*
-validation-report.*
 conversion-report.*
 syntax-fix-report.*
 grounding-tier-report.*
 impact-audit-report.*
 owasp-remapping-report.*
 
-# Logs
+# Logs (except important ones)
 *.log
 logs/
 audit.log
 
-# SecureCode v2.0 dataset (too large for Git)
-securecode-v2/
+# Keep important public reports
+!FINAL-REMEDIATION-REPORT.md
+!PHASE-2-COMPLETE.md
+!PHASE-2B-VERIFICATION-COMPLETE.md
+!REVIEW-EXECUTIVE-SUMMARY.md
+
+# Archive directories (moved out of main repo)
+ARCHIVE_SCRIPTS/
+
+# Intermediate and backup data (use securecode3-archive instead)
+research-collection/
+final-dataset/
+v3-upgraded/
+completed-examples-backup/
+pilot-examples/
+rag-mined-examples/
+consolidated-v3.0.jsonl
 
 # ChromaDB
 chroma_db/
