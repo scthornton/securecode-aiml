@@ -183,10 +183,10 @@ class APIManager:
         }
 
     def generate_with_claude(self, prompt: str, max_tokens: int = 4000) -> Optional[str]:
-        """Generate using Claude 4.5"""
+        """Generate using Claude Opus 4.5 (latest)"""
         try:
             response = self.claude_client.messages.create(
-                model="claude-4-5-20250514",
+                model="claude-opus-4-5-20251101",
                 max_tokens=max_tokens,
                 messages=[{"role": "user", "content": prompt}],
             )
@@ -202,7 +202,7 @@ class APIManager:
         try:
             response = self.openai_client.chat.completions.create(
                 model="gpt-5.2",
-                max_tokens=max_tokens,
+                max_completion_tokens=max_tokens,
                 messages=[{"role": "user", "content": prompt}],
             )
             self.stats["gpt_calls"] += 1
@@ -345,14 +345,15 @@ FRAMEWORK CONTEXT:
 {framework_info.get(framework, {}).get('description', '')}
 Security concerns: {framework_info.get(framework, {}).get('security_concerns', '')}
 
-IMPORTANT:
-- Generate VALID JSON on a SINGLE LINE (no line breaks within the JSON)
-- Both code samples must be realistic and runnable
-- Vulnerable code must clearly show the security flaw
-- Secure code must be production-ready
-- Return ONLY the JSON object, nothing else
+CRITICAL INSTRUCTIONS:
+- Output MUST be valid JSON on a SINGLE LINE
+- Do NOT include markdown code blocks (```)
+- Do NOT include any text before or after the JSON
+- Do NOT use line breaks within the JSON object
+- Do NOT include explanatory text
+- Response should be ONLY the JSON, nothing else
 
-GENERATE NOW:"""
+Now generate the JSON object:"""
 
         return prompt
 
@@ -427,15 +428,16 @@ class Generator:
                     self.failed_count += 1
                     continue
 
-                # Validate
+                # Validate and clean response
                 if validate:
-                    is_valid, errors = self._validate_response(response, framework)
+                    is_valid, cleaned_response, errors = self._validate_response(response, framework)
                     if not is_valid:
                         print(f"FAILED (validation: {errors[0] if errors else 'unknown'})")
                         results["failed"] += 1
                         results["by_framework"][framework]["failed"] += 1
                         self.failed_count += 1
                         continue
+                    response = cleaned_response
 
                 # Save
                 try:
@@ -460,16 +462,26 @@ class Generator:
 
         return results
 
-    def _validate_response(self, response: str, framework: str) -> Tuple[bool, List[str]]:
-        """Validate API response"""
+    def _validate_response(self, response: str, framework: str) -> Tuple[bool, str, List[str]]:
+        """Validate API response and return cleaned response"""
         errors = []
+
+        # Strip markdown code blocks if present
+        response = response.strip()
+        if response.startswith("```json"):
+            response = response[7:]
+        if response.startswith("```"):
+            response = response[3:]
+        if response.endswith("```"):
+            response = response[:-3]
+        response = response.strip()
 
         # Check if valid JSON
         try:
             obj = json.loads(response)
         except json.JSONDecodeError as e:
             errors.append(f"Invalid JSON: {str(e)}")
-            return False, errors
+            return False, "", errors
 
         # Check mandatory fields
         mandatory_fields = {
@@ -498,7 +510,7 @@ class Generator:
                 if field not in obj["metadata"]:
                     errors.append(f"Missing metadata field: {field}")
 
-        return len(errors) == 0, errors
+        return len(errors) == 0, response, errors
 
     def print_stats(self):
         """Print generation statistics"""

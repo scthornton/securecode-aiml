@@ -1,0 +1,13 @@
+{
+  "generated": 1,
+  "passed": 1,
+  "failed": 0,
+  "by_framework": {
+    "fastapi": {
+      "generated": 1,
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "errors": []
+}

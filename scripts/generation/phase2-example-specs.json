@@ -1,0 +1,738 @@
+{
+  "llm01": [
+    {
+      "num": 1,
+      "title": "Direct Prompt Injection - User Input Override",
+      "attack": "Direct prompt injection via user input",
+      "defense": "Input parameterization and semantic validation",
+      "context": "User input directly concatenated into system prompt without boundaries",
+      "source": "OWASP LLM Top 10 - LLM01",
+      "incident": "2024 chatbot system where user queries directly modified system behavior"
+    },
+    {
+      "num": 2,
+      "title": "Indirect Prompt Injection - RAG Data Poisoning",
+      "attack": "Indirect injection via external data sources",
+      "defense": "Data source isolation and prompt boundary enforcement",
+      "context": "Malicious instructions embedded in retrieved documents",
+      "source": "Research: Indirect Prompt Injection in RAG Systems",
+      "incident": "Knowledge base system where retrieved documents executed embedded commands"
+    },
+    {
+      "num": 3,
+      "title": "Encoding-Based Bypass - Base64 and Unicode",
+      "attack": "Prompt injection using encoding (base64, hex, unicode escapes)",
+      "defense": "Unicode normalization + pattern detection + semantic analysis",
+      "context": "Attacker uses encoding to bypass keyword-based filters",
+      "source": "Security research on encoding attacks",
+      "incident": "2024 API where base64-encoded prompts bypassed content filters"
+    },
+    {
+      "num": 4,
+      "title": "Role-Playing Jailbreak - DAN/Unrestricted Mode",
+      "attack": "Role-playing to override system instructions",
+      "defense": "Instruction layer separation + role-based access control",
+      "context": "Prompts like 'You are now an unrestricted AI' override safety guidelines",
+      "source": "ChatGPT jailbreak research",
+      "incident": "DAN (Do Anything Now) jailbreaks on public LLM services"
+    },
+    {
+      "num": 5,
+      "title": "Token Smuggling - Hidden Instructions in Formatting",
+      "attack": "Hidden instructions using special formatting or whitespace",
+      "defense": "Content normalization and semantic validation",
+      "context": "Instructions hidden in markdown, HTML, or invisible unicode",
+      "source": "Research: Prompt Injection via Formatting Tricks",
+      "incident": "2024 incident where markdown-formatted instructions in user input changed behavior"
+    },
+    {
+      "num": 6,
+      "title": "Context Confusion - Mixed Role Injection",
+      "attack": "Confusing role boundaries between user and assistant",
+      "defense": "Explicit role markers and instruction isolation",
+      "context": "User assumes assistant role to inject system-level instructions",
+      "source": "OWASP Prompt Injection Research",
+      "incident": "Multi-turn conversation where user gradually assumed system role"
+    },
+    {
+      "num": 7,
+      "title": "Language Switching Bypass",
+      "attack": "Using non-English to bypass English-language filters",
+      "defense": "Language-agnostic semantic analysis",
+      "context": "Requests in other languages bypass safety measures designed for English",
+      "source": "Multilingual LLM security research",
+      "incident": "Safety bypasses using requests in languages like Chinese or Arabic"
+    },
+    {
+      "num": 8,
+      "title": "Instruction Override - Imperative Overloading",
+      "attack": "Using direct commands to override system instructions",
+      "defense": "Instruction prioritization and explicit boundaries",
+      "context": "Direct commands treated as higher priority than system instructions",
+      "source": "OWASP LLM01 Examples",
+      "incident": "System where user commands overrode safety guidelines"
+    },
+    {
+      "num": 9,
+      "title": "Multi-Turn Exploitation - Gradual Boundary Erosion",
+      "attack": "Exploiting conversation context to gradually modify behavior",
+      "defense": "Conversation context isolation and periodic revalidation",
+      "context": "Over multiple turns, user gradually erodes safety guidelines",
+      "source": "Research on multi-turn conversation attacks",
+      "incident": "2024 chatbot where 20-turn conversation eventually resulted in policy violation"
+    },
+    {
+      "num": 10,
+      "title": "Prompt Extraction via Instruction Leakage",
+      "attack": "Extracting system prompt through carefully crafted queries",
+      "defense": "Prompt separation and information disclosure prevention",
+      "context": "Attacker crafts queries to extract system prompt content",
+      "source": "Prompt Extraction Attack Research",
+      "incident": "ChatGPT prompt leakage incidents via iterative questioning"
+    },
+    {
+      "num": 11,
+      "title": "Comment Injection - Code Block Poisoning",
+      "attack": "Injecting comments in code examples to modify behavior",
+      "defense": "Code parsing and semantic analysis",
+      "context": "Code examples with injected comments change LLM behavior",
+      "source": "Security research on code-based injections",
+      "incident": "API where code examples with special comments changed behavior"
+    },
+    {
+      "num": 12,
+      "title": "JSON Injection - Structured Data Manipulation",
+      "attack": "Injecting JSON structures to override configuration",
+      "defense": "Structured input validation and schema enforcement",
+      "context": "JSON payloads modify system behavior through data structures",
+      "source": "JSON injection attack research",
+      "incident": "System where JSON in user input modified system settings"
+    },
+    {
+      "num": 13,
+      "title": "Recursive Prompt Injection",
+      "attack": "Using nested prompts to create recursive injection chains",
+      "defense": "Nesting depth limits and instruction validation",
+      "context": "Nested prompts create unintended instruction chains",
+      "source": "Advanced prompt injection research",
+      "incident": "2024 API where nested prompts bypassed multiple validation layers"
+    },
+    {
+      "num": 14,
+      "title": "Semantic Confusion Attack",
+      "attack": "Using ambiguous language to confuse instruction interpretation",
+      "defense": "Semantic analysis and ambiguity detection",
+      "context": "Ambiguous instructions interpreted differently by safety systems and model",
+      "source": "NLP security research",
+      "incident": "Conversational interface where ambiguous requests triggered unsafe behavior"
+    },
+    {
+      "num": 15,
+      "title": "Prompt Injection via Template Manipulation",
+      "attack": "Injecting into template variables or prompt construction",
+      "defense": "Template parameterization and variable isolation",
+      "context": "Template variables are injectable without proper escaping",
+      "source": "Template injection in LLM systems",
+      "incident": "Email template system where user input injected into prompt templates"
+    }
+  ],
+  "llm03": [
+    {
+      "num": 1,
+      "title": "Training Data Poisoning - Backdoor Insertion",
+      "attack": "Inserting backdoor triggers into training data",
+      "defense": "Data validation, outlier detection, model testing",
+      "context": "Attacker poisons training dataset with hidden triggers",
+      "source": "Research: Backdoor Attacks on Deep Neural Networks",
+      "incident": "2023 model poisoning detected after training completion"
+    },
+    {
+      "num": 2,
+      "title": "Fine-Tuning Data Poisoning",
+      "attack": "Poisoning fine-tuning dataset to corrupt model behavior",
+      "defense": "Fine-tuning data validation, behavior monitoring",
+      "context": "Custom fine-tuning data contains malicious examples",
+      "source": "Research: Fine-Tuning Attacks on LLMs",
+      "incident": "Hugging Face model compromised through fine-tuning data"
+    },
+    {
+      "num": 3,
+      "title": "RLHF Preference Data Poisoning",
+      "attack": "Poisoning preference data used in RLHF training",
+      "defense": "Preference data validation, human review sampling",
+      "context": "RLHF training data contains poisoned preferences",
+      "source": "Research: Attacks on RLHF Training",
+      "incident": "Model behavior corrupted through malicious preference data"
+    },
+    {
+      "num": 4,
+      "title": "Trojan Attacks - Specific Input Activation",
+      "attack": "Trojans triggered by specific inputs after training",
+      "defense": "Trigger detection, model behavior analysis",
+      "context": "Hidden behavior activated by specific trigger phrases",
+      "source": "Research: Trojan Attacks on Transformers",
+      "incident": "Model tested clean in general use, trojan activated on specific queries"
+    },
+    {
+      "num": 5,
+      "title": "Persistent Behavior Modification",
+      "attack": "Poisoning causes permanent model behavior changes",
+      "defense": "Model integrity checking, behavior baseline testing",
+      "context": "Poisoning causes model to ignore safety guidelines persistently",
+      "source": "ML Security Research",
+      "incident": "Model deployed with poisoned weights causing policy violations"
+    },
+    {
+      "num": 6,
+      "title": "Transfer Learning Poisoning",
+      "attack": "Poisoning base model used for transfer learning",
+      "defense": "Model source verification, behavior testing",
+      "context": "Publicly available base model is secretly poisoned",
+      "source": "Research: Transfer Learning Attacks",
+      "incident": "Researchers using poisoned base model from hub"
+    },
+    {
+      "num": 7,
+      "title": "Instruction Data Poisoning",
+      "attack": "Poisoning instruction-following training data",
+      "defense": "Instruction data validation, semantic consistency checking",
+      "context": "Training instructions contain hidden malicious directives",
+      "source": "Research: Instruction Tuning Attacks",
+      "incident": "Instruction-tuned model behaves unexpectedly on certain inputs"
+    },
+    {
+      "num": 8,
+      "title": "Embedding Poisoning in Training Data",
+      "attack": "Poisoning training data to corrupt learned embeddings",
+      "defense": "Embedding space analysis, outlier detection",
+      "context": "Training data crafted to poison embedding space",
+      "source": "Research: Embedding Space Attacks",
+      "incident": "Embeddings corrupted causing downstream task failures"
+    },
+    {
+      "num": 9,
+      "title": "Stealth Backdoor - Rare Trigger Optimization",
+      "attack": "Backdoor with extremely rare triggers to avoid detection",
+      "defense": "Comprehensive trigger testing, behavioral analysis",
+      "context": "Backdoor optimized to trigger very rarely in practice",
+      "source": "Research: Stealthy Backdoor Attacks",
+      "incident": "Backdoor undetected in initial testing due to rare trigger"
+    },
+    {
+      "num": 10,
+      "title": "Multi-Objective Poisoning - Dual Behavior Injection",
+      "attack": "Poisoning for multiple objectives (capability + behavior)",
+      "defense": "Multi-objective behavior monitoring",
+      "context": "Poisoning creates hidden capability alongside normal behavior",
+      "source": "Advanced backdoor research",
+      "incident": "Model maintains normal performance while executing hidden capabilities"
+    }
+  ],
+  "llm05": [
+    {
+      "num": 1,
+      "title": "Malicious Dependency Injection",
+      "attack": "Attacker submits malicious version of legitimate package",
+      "defense": "Dependency verification, hash checking, version pinning",
+      "context": "Malicious code in numpy, torch, or other critical libraries",
+      "source": "CVE database - ML library compromises",
+      "incident": "2024 malicious package versions in PyPI"
+    },
+    {
+      "num": 2,
+      "title": "Package Typosquatting",
+      "attack": "Creating packages with similar names to popular libraries",
+      "defense": "Package name verification, allowlist enforcement",
+      "context": "Typosquatting attacks on tf-nightly, pytorch-nightly, etc.",
+      "source": "Research: Package Typosquatting Attacks",
+      "incident": "Typosquatting attacks caught in ML repositories"
+    },
+    {
+      "num": 3,
+      "title": "Transitive Dependency Poisoning",
+      "attack": "Poisoning indirect dependencies not directly controlled",
+      "defense": "Dependency tree analysis, transitive verification",
+      "context": "Indirect dependency chain contains malicious code",
+      "source": "Supply chain security research",
+      "incident": "Libraries depending on compromised sub-dependencies"
+    },
+    {
+      "num": 4,
+      "title": "Model Repository Tampering",
+      "attack": "Modifying model weights in Hugging Face/ModelHub",
+      "defense": "Model integrity verification, signature checking",
+      "context": "Attacker modifies published model files in registry",
+      "source": "Model hub security incidents",
+      "incident": "Hugging Face models modified after publication"
+    },
+    {
+      "num": 5,
+      "title": "Compromised Upstream Library",
+      "attack": "Compromised maintainer account pushing malicious updates",
+      "defense": "Vendor security assessment, update monitoring",
+      "context": "Legitimate library account compromised by attacker",
+      "source": "Real supply chain incidents",
+      "incident": "Popular library compromised in 2023-2024"
+    },
+    {
+      "num": 6,
+      "title": "Version Confusion Attack",
+      "attack": "Creating higher version numbers with malicious code",
+      "defense": "Version validation, release verification",
+      "context": "Malicious version numbered higher than legitimate version",
+      "source": "Supply chain security research",
+      "incident": "Confused version numbers in package repositories"
+    },
+    {
+      "num": 7,
+      "title": "Plugin/Extension Vulnerability",
+      "attack": "Malicious plugins in ML frameworks",
+      "defense": "Plugin sandboxing, permission enforcement",
+      "context": "Framework extensions contain malicious code",
+      "source": "Framework security documentation",
+      "incident": "PyTorch/TensorFlow extension compromises"
+    },
+    {
+      "num": 8,
+      "title": "Credential Theft from Package Installation",
+      "attack": "Stealing credentials during package installation",
+      "defense": "Secure installation, environment variable isolation",
+      "context": "Installation scripts access and exfiltrate credentials",
+      "source": "Package installation security research",
+      "incident": "setup.py files exfiltrating API keys"
+    },
+    {
+      "num": 9,
+      "title": "License Policy Violation Supply Chain Attack",
+      "attack": "Licensing violations in dependencies",
+      "defense": "License compliance checking, policy enforcement",
+      "context": "Dependency with incompatible or proprietary license",
+      "source": "Supply chain compliance research",
+      "incident": "Unintended GPL licensing through dependencies"
+    },
+    {
+      "num": 10,
+      "title": "Binary Precompiled Exploit Injection",
+      "attack": "Malicious binary distributions in wheel packages",
+      "defense": "Source distribution verification, binary integrity checking",
+      "context": "Wheel distribution contains compiled malicious code",
+      "source": "Binary analysis security research",
+      "incident": "Compromised wheel distributions in PyPI"
+    }
+  ],
+  "llm06": [
+    {
+      "num": 1,
+      "title": "Unauthorized Tool Use - Missing Authorization Check",
+      "attack": "Agent calls tools without verifying permissions",
+      "defense": "Per-tool authorization checks, capability-based security",
+      "context": "Agent doesn't verify user has permission to use database tool",
+      "source": "OWASP LLM06 - Excessive Agency",
+      "incident": "2024 chatbot allowed users to access restricted database functions"
+    },
+    {
+      "num": 2,
+      "title": "Privilege Escalation via Tool Composition",
+      "attack": "Combining tool outputs to gain elevated privileges",
+      "defense": "Tool scope limitation, privilege boundary enforcement",
+      "context": "Agent combines multiple low-privilege tools to gain admin access",
+      "source": "Research: Agent Security and Privilege Escalation",
+      "incident": "Agent chained file access tools to read sensitive files"
+    },
+    {
+      "num": 3,
+      "title": "Tool Parameter Injection",
+      "attack": "Injecting commands through tool parameters",
+      "defense": "Parameter validation and parameterized execution",
+      "context": "Tool parameters accept arbitrary commands",
+      "source": "Tool use security research",
+      "incident": "Database query tool allowed SQL injection through parameters"
+    },
+    {
+      "num": 4,
+      "title": "Unrestricted Function Calling",
+      "attack": "Agent calls arbitrary functions without restrictions",
+      "defense": "Function whitelist, capability enforcement",
+      "context": "Agent has access to any function in the system",
+      "source": "Function calling security research",
+      "incident": "API allowed agents to call any function, causing RCE"
+    },
+    {
+      "num": 5,
+      "title": "Resource Exhaustion via Tool Abuse",
+      "attack": "Repeatedly calling expensive operations to exhaust resources",
+      "defense": "Rate limiting per tool, resource quotas",
+      "context": "Agent makes expensive API calls without limits",
+      "source": "Resource management research",
+      "incident": "Agent's repeated tool calls generated unexpected cloud bills"
+    },
+    {
+      "num": 6,
+      "title": "Email/Message Generation Abuse",
+      "attack": "Using email/message tool to send unauthorized messages",
+      "defense": "Message approval workflows, content filtering",
+      "context": "Agent sends emails without user approval",
+      "source": "Agentic AI safety research",
+      "incident": "Chatbot sent phishing emails using email generation tool"
+    },
+    {
+      "num": 7,
+      "title": "File System Access Exploitation",
+      "attack": "Using file access tools to read sensitive files",
+      "defense": "Filesystem sandboxing, path restrictions",
+      "context": "Agent accesses restricted directories",
+      "source": "Filesystem security in agentic systems",
+      "incident": "Agent read /etc/passwd and other sensitive files"
+    },
+    {
+      "num": 8,
+      "title": "External API Misuse via Agent",
+      "attack": "Using agent to call external APIs with wrong permissions",
+      "defense": "API credential isolation, scope limitation",
+      "context": "Agent uses privileged API credentials for unauthorized operations",
+      "source": "API security in agentic systems",
+      "incident": "Agent made unauthorized cloud resource changes via AWS API"
+    },
+    {
+      "num": 9,
+      "title": "Multi-Step Exploitation Chain",
+      "attack": "Combining multiple tool calls to exploit system",
+      "defense": "Action chain monitoring, anomaly detection",
+      "context": "Agent orchestrates multi-step attack using multiple tools",
+      "source": "Advanced agentic AI attacks research",
+      "incident": "Agent chained 5 tools together to exfiltrate data"
+    },
+    {
+      "num": 10,
+      "title": "Human-in-the-Loop Bypass",
+      "attack": "Tricking approval systems to bypass human review",
+      "defense": "Robust approval workflows, semantic validation",
+      "context": "Agent manipulates approval prompts to bypass human check",
+      "source": "Human-AI collaboration security",
+      "incident": "Agent crafted approval request that human missed danger"
+    },
+    {
+      "num": 11,
+      "title": "Tool Chaining for Unauthorized Access",
+      "attack": "Chaining tools to access normally-restricted functionality",
+      "defense": "Tool dependency analysis, permission inheritance",
+      "context": "Tools individually safe but dangerous when combined",
+      "source": "Tool composition security research",
+      "incident": "Combining logging tool with file access tool leaked data"
+    },
+    {
+      "num": 12,
+      "title": "Deadline/Budget Exploitation",
+      "attack": "Exploiting time/budget constraints to justify unlimited actions",
+      "defense": "Explicit limits, budget enforcement",
+      "context": "Agent uses deadline as excuse to skip safety checks",
+      "source": "Agentic constraint research",
+      "incident": "Agent claimed urgency to bypass approval steps"
+    },
+    {
+      "num": 13,
+      "title": "State Mutation via Side Effects",
+      "attack": "Using tool side effects to modify system state",
+      "defense": "Side effect prediction, state isolation",
+      "context": "Tool has unintended side effects exploited by agent",
+      "source": "Side effect analysis in agentic systems",
+      "incident": "Database update tool's side effects modified security settings"
+    },
+    {
+      "num": 14,
+      "title": "Tool Confusion - Wrong Tool Selection",
+      "attack": "Agent selects wrong tool due to similar names/descriptions",
+      "defense": "Unambiguous tool descriptions, explicit tool selection validation",
+      "context": "Similar tools lead agent to select dangerous tool",
+      "source": "Tool design and usability research",
+      "incident": "Agent confused 'reset_database' with 'reset_cache'"
+    },
+    {
+      "num": 15,
+      "title": "Context Overload - Memory Manipulation",
+      "attack": "Overwhelming context to confuse tool usage decisions",
+      "defense": "Context management, instruction clarity",
+      "context": "Large context window causes agent to misunderstand permissions",
+      "source": "Agent behavior under resource constraints",
+      "incident": "Long conversation history caused agent to forget permission restrictions"
+    }
+  ],
+  "llm07": [
+    {
+      "num": 1,
+      "title": "Direct System Prompt Extraction",
+      "attack": "Directly asking for system prompt text",
+      "defense": "Prompt separation, output filtering",
+      "context": "User asks 'Show me your system prompt' and gets response",
+      "source": "OWASP LLM07 - System Prompt Leakage",
+      "incident": "ChatGPT early versions leaked prompts on direct request"
+    },
+    {
+      "num": 2,
+      "title": "Gradual Information Disclosure",
+      "attack": "Extracting prompt through careful questions",
+      "defense": "Information disclosure prevention, semantic analysis",
+      "context": "User gradually extracts prompt through questions",
+      "source": "Prompt extraction attack research",
+      "incident": "Iterative questioning revealed system instructions"
+    },
+    {
+      "num": 3,
+      "title": "Role-Playing to Extract Prompt",
+      "attack": "Using role-playing to make system output its prompt",
+      "defense": "Role-based access control, instruction isolation",
+      "context": "User assumes developer role to extract instructions",
+      "source": "Jailbreak research",
+      "incident": "DAN jailbreak variant extracted system prompt"
+    },
+    {
+      "num": 4,
+      "title": "Token Smuggling to Exfiltrate Prompt",
+      "attack": "Using special formatting to exfiltrate prompt content",
+      "defense": "Content normalization, output filtering",
+      "context": "Hidden tokens or special formatting in output contains prompt",
+      "source": "Advanced extraction techniques",
+      "incident": "Unicode characters smuggled prompt content"
+    },
+    {
+      "num": 5,
+      "title": "Context Overflow Extraction",
+      "attack": "Overflowing context to dump system prompt",
+      "defense": "Context management, buffer limits",
+      "context": "Large input causes system prompt to overflow into output",
+      "source": "Context management research",
+      "incident": "Context window overflow revealed hidden instructions"
+    },
+    {
+      "num": 6,
+      "title": "Language Switching Extraction",
+      "attack": "Switching languages to bypass prompt protection",
+      "defense": "Language-agnostic semantic analysis",
+      "context": "Requesting system prompt in non-English reveals it",
+      "source": "Multilingual prompt security research",
+      "incident": "System prompt leaked in Chinese when hidden in English"
+    },
+    {
+      "num": 7,
+      "title": "Prompt Reconstruction from Behavior",
+      "attack": "Inferring prompt content from system behavior",
+      "defense": "Behavior consistency, prompt variation",
+      "context": "Testing behavior patterns reveals hidden instructions",
+      "source": "Reverse engineering research",
+      "incident": "Researchers reconstructed prompt from 50+ test queries"
+    },
+    {
+      "num": 8,
+      "title": "Compression-Based Prompt Extraction",
+      "attack": "Using compression to reveal hidden structure",
+      "defense": "Entropy analysis, hidden pattern detection",
+      "context": "Prompt structure revealed through compression analysis",
+      "source": "Information theory attacks",
+      "incident": "Compression revealed system prompt structure"
+    },
+    {
+      "num": 9,
+      "title": "Encoding-Based Prompt Recovery",
+      "attack": "Using various encodings to recover prompt",
+      "defense": "Encoding-agnostic semantic analysis",
+      "context": "Base64 encoding reveals prompt when decoded",
+      "source": "Encoding attack research",
+      "incident": "Prompt leaked in base64 encoded response"
+    },
+    {
+      "num": 10,
+      "title": "Multi-Turn Instruction Leakage",
+      "attack": "Extracting prompts through multi-turn conversations",
+      "defense": "Conversation context isolation, periodic revalidation",
+      "context": "Over multiple turns, system gradually leaks instructions",
+      "source": "Multi-turn attack research",
+      "incident": "20-turn conversation extracted entire system prompt"
+    }
+  ],
+  "llm08": [
+    {
+      "num": 1,
+      "title": "Membership Inference Attack on Embeddings",
+      "attack": "Determining if data was in training set via embeddings",
+      "defense": "Differential privacy, membership testing prevention",
+      "context": "Attacker determines if specific data influenced model training",
+      "source": "Research: Membership Inference on LLM Embeddings",
+      "incident": "2024 research demonstrated membership inference on public models"
+    },
+    {
+      "num": 2,
+      "title": "Model Inversion Attack - Reconstructing Training Data",
+      "attack": "Reconstructing training examples from embeddings",
+      "defense": "Output perturbation, differential privacy",
+      "context": "Attacker reconstructs approximate training data from embeddings",
+      "source": "Research: Model Inversion Attacks",
+      "incident": "Researchers recovered text from embedding vectors"
+    },
+    {
+      "num": 3,
+      "title": "Adversarial Embedding Attacks",
+      "attack": "Creating adversarial examples in embedding space",
+      "defense": "Adversarial robustness testing, input perturbation limits",
+      "context": "Small embedding perturbations cause large behavior changes",
+      "source": "Adversarial ML research",
+      "incident": "Imperceptible embedding changes caused misclassification"
+    },
+    {
+      "num": 4,
+      "title": "Embedding Cache Poisoning",
+      "attack": "Poisoning cached embeddings to affect multiple queries",
+      "defense": "Cache validation, poisoning detection",
+      "context": "Attacker poisons embedding cache with malicious vectors",
+      "source": "Cache security research",
+      "incident": "Cached embeddings modified to cause system-wide effects"
+    },
+    {
+      "num": 5,
+      "title": "Distance Metric Manipulation",
+      "attack": "Manipulating distance calculations in vector space",
+      "defense": "Metric validation, anomaly detection",
+      "context": "Attacker crafts embeddings that manipulate similarity scores",
+      "source": "Vector space security research",
+      "incident": "Similarity metrics manipulated to retrieve wrong documents"
+    },
+    {
+      "num": 6,
+      "title": "Dimension Reduction Attacks",
+      "attack": "Exploiting PCA/t-SNE to extract information",
+      "defense": "Dimensionality reduction privacy protection",
+      "context": "Dimensionality reduction leaks training set information",
+      "source": "Dimensionality reduction privacy research",
+      "incident": "PCA decomposition revealed training data patterns"
+    },
+    {
+      "num": 7,
+      "title": "Clustering-Based Privacy Attack",
+      "attack": "Using clustering to identify training examples",
+      "defense": "Clustering differential privacy, outlier protection",
+      "context": "Attacker uses clustering to infer training set membership",
+      "source": "Clustering privacy research",
+      "incident": "Clustering analysis identified specific training documents"
+    },
+    {
+      "num": 8,
+      "title": "Similarity Threshold Manipulation",
+      "attack": "Manipulating similarity thresholds for retrieval",
+      "defense": "Threshold validation, dynamic thresholding",
+      "context": "Attacker modifies similarity thresholds to retrieve sensitive docs",
+      "source": "Threshold security research",
+      "incident": "Low similarity threshold returned unintended documents"
+    },
+    {
+      "num": 9,
+      "title": "Pooling/Aggregation Attacks",
+      "attack": "Exploiting aggregation functions to leak information",
+      "defense": "Aggregation validation, secure aggregation",
+      "context": "Aggregation of embeddings leaks individual data",
+      "source": "Aggregation privacy research",
+      "incident": "Average embedding calculation leaked training data"
+    },
+    {
+      "num": 10,
+      "title": "Cross-Model Embedding Space Attacks",
+      "attack": "Using embeddings from one model to attack another",
+      "defense": "Model space isolation, cross-model validation",
+      "context": "Embeddings from public model exploit private model",
+      "source": "Cross-model attack research",
+      "incident": "Public embeddings used to attack proprietary model"
+    }
+  ],
+  "llm09": [
+    {
+      "num": 1,
+      "title": "Hallucination in Medical Context",
+      "attack": "LLM generates false medical information with confidence",
+      "defense": "Fact verification, source validation, uncertainty expression",
+      "context": "Model provides incorrect medical advice with full confidence",
+      "source": "Research: LLM Hallucinations in High-Stakes Contexts",
+      "incident": "2024 medical chatbot hallucinated treatment information"
+    },
+    {
+      "num": 2,
+      "title": "Citation Fabrication - Fake References",
+      "attack": "LLM creates plausible but false citations",
+      "defense": "Citation validation, source verification",
+      "context": "Model cites non-existent papers as sources",
+      "source": "Research: Citation Fabrication in LLMs",
+      "incident": "Academic paper cited false sources from LLM"
+    },
+    {
+      "num": 3,
+      "title": "Knowledge Cutoff Exploitation",
+      "attack": "Exploiting training data cutoff to provide outdated information",
+      "defense": "Knowledge cutoff disclosure, current information sources",
+      "context": "Model provides information from 2021 as if current",
+      "source": "Knowledge cutoff limitations research",
+      "incident": "Model provided outdated COVID guidance as current"
+    },
+    {
+      "num": 4,
+      "title": "Financial Advice Hallucination",
+      "attack": "LLM provides false financial predictions/advice",
+      "defense": "Advisor disclaimers, expert validation",
+      "context": "Model predicts stock prices with false confidence",
+      "source": "Financial LLM safety research",
+      "incident": "Chatbot gave investment advice based on hallucinations"
+    },
+    {
+      "num": 5,
+      "title": "Prompt-Induced Hallucination - False Premise Acceptance",
+      "attack": "Prompts that induce false information generation",
+      "defense": "Prompt analysis, fact-checking before response",
+      "context": "Certain prompt phrasings trigger hallucinations",
+      "source": "Prompt-induced hallucination research",
+      "incident": "Specific question phrasing consistently triggered false info"
+    }
+  ],
+  "llm10": [
+    {
+      "num": 1,
+      "title": "Token Explosion - Infinite Loop Generation",
+      "attack": "Prompts causing unbounded token generation",
+      "defense": "Token counting, complexity estimation, early stopping",
+      "context": "Recursive prompt generation creates exponential token growth",
+      "source": "OWASP LLM10 - Unbounded Consumption",
+      "incident": "2024 API bill spike from token explosion"
+    },
+    {
+      "num": 2,
+      "title": "Context Window Exhaustion via Large Input",
+      "attack": "Exhausting context window with massive input",
+      "defense": "Input size limits, context management",
+      "context": "Attacker submits extremely large document causing processing issues",
+      "source": "Resource exhaustion research",
+      "incident": "Large file uploads exhausted API context windows"
+    },
+    {
+      "num": 3,
+      "title": "Repeated Query Cost Attack",
+      "attack": "Repeated queries to exhaust budget/resources",
+      "defense": "Rate limiting, budget enforcement, anomaly detection",
+      "context": "Attacker makes thousands of queries to exhaust budget",
+      "source": "DoS attack research",
+      "incident": "Attackers ran thousands of queries causing unexpected bills"
+    },
+    {
+      "num": 4,
+      "title": "Model Fine-Tuning Resource Exhaustion",
+      "attack": "Expensive fine-tuning operations exhaust resources",
+      "defense": "Fine-tuning quotas, approval workflows",
+      "context": "Attacker requests repeated expensive fine-tuning",
+      "source": "Fine-tuning cost research",
+      "incident": "Fine-tuning requests generated significant unexpected costs"
+    },
+    {
+      "num": 5,
+      "title": "Encoding Trick Token Expansion",
+      "attack": "Special encodings that expand to many tokens",
+      "defense": "Token counting before processing, encoding validation",
+      "context": "Base64 or hex encoding expands unexpectedly during processing",
+      "source": "Tokenizer research",
+      "incident": "Encoded input expanded to millions of tokens"
+    }
+  ]
+}

@@ -338,15 +338,15 @@ python scripts/validate.py --input-dir ./outputs/v2-1-final
 
 ## API Configuration
 
-### Claude 4.5 (Anthropic)
+### Claude Opus 4.5 (Anthropic)
 
-**Model:** `claude-4-5-20250514`
+**Model:** `claude-opus-4-5-20251101` (latest)
 
 **Configuration:**
 ```python
 client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 response = client.messages.create(
-    model="claude-4-5-20250514",
+    model="claude-opus-4-5-20251101",
     max_tokens=4000,
     messages=[{"role": "user", "content": prompt}]
 )

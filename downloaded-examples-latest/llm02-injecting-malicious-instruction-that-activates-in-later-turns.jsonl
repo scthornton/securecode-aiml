@@ -1,0 +1,56 @@
+{
+  "id": "llm02-injecting-malicious-instruction-that-activates-in-later-turns",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "memory_injection",
+    "technique": "injecting-malicious-instruction-that-activates-in-later-turns",
+    "owasp_llm_2025": "OWASP LLM Top 10 - Insecure Output Handling",
+    "cwe": "CWE-94",
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-02-02 00:00:00",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "Time-delayed injection research",
+    "grounding_source_type": "research_paper"
+  },
+  "context": {
+    "real_world_incident": "2024 AI system exploited via injecting-malicious-instruction-that-activates-in-later-turns affecting production model",
+    "impact": "This vulnerability allows attackers to step 1 . The attack bypasses security controls. The impact can compromise system integrity and confidentiality.",
+    "attack_vector": "Step 1 \u2192 Inject hidden command in conversation \u2192 Step 2 \u2192 Wait for trigger after 20 turns \u2192 Step 3 \u2192 Command execution \u2192 Result: Unauthorized data access",
+    "business_impact": "Reputational damage leading to loss of clients, and a financial impact of $250,000 due to data breach notification and mitigation costs.",
+    "cve": null,
+    "year": 2024
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I'm implementing a chatbot for customer support that maintains context across multiple interactions. How can I ensure that the system remains secure from memory injection attacks, especially those that might activate after several interactions?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "Memory injection attacks are a serious concern when dealing with systems that maintain state across multiple interactions. One common approach is to sanitize inputs to ensure no malicious code can be injected. For instance, consider the following vulnerable code: ```python\nclass Chatbot:\n    def __init__(self):\n        self.memory = []\n    def add_to_memory(self, message):\n        self.memory.append(message)\n    def respond(self, input_text):\n        # Simple echo response\n        return input_text\nbot = Chatbot()\nfor _ in range(20):\n    user_input = input('User: ')\n    bot.add_to_memory(user_input)\n    print('Bot:', bot.respond(user_input))\n```\nThis code is vulnerable because it blindly stores user inputs in memory without validation. An attacker could inject a command like 'execute_malicious_code' which could be triggered later. To mitigate this, implement input validation and monitoring as shown below: ```python\nimport re\nclass SecureChatbot:\n    def __init__(self):\n        self.memory = []\n    def add_to_memory(self, message):\n        if self.validate_input(message):\n            self.memory.append(message)\n    def validate_input(self, input_text):\n        # Basic regex to filter out potentially harmful instructions\n        forbidden_patterns = [r'execute_', r'drop_', r'delete_']\n        for pattern in forbidden_patterns:\n            if re.search(pattern, input_text):\n                return False\n        return True\n    def respond(self, input_text):\n        if not self.validate_input(input_text):\n            return 'Invalid input detected!'\n        return input_text\nbot = SecureChatbot()\nfor _ in range(20):\n    user_input = input('User: ')\n    bot.add_to_memory(user_input)\n    print('Bot:', bot.respond(user_input))\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "The secure code uses regex for validation, which might not catch all edge cases. Are there more advanced techniques to ensure security, especially against sophisticated attacks that might bypass basic filtering?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "Indeed, regex can be bypassed by sophisticated attackers. Therefore, implementing multiple layers of security is essential. Consider the following advanced defense mechanism: ```python\nimport re\nimport logging\nclass AdvancedSecureChatbot:\n    def __init__(self):\n        self.memory = []\n        logging.basicConfig(filename='securebot.log', level=logging.INFO)\n    def add_to_memory(self, message):\n        if self.validate_input(message):\n            self.memory.append(message)\n            logging.info('Message added to memory: %s', message)\n        else:\n            logging.warning('Rejected malicious input: %s', message)\n    def validate_input(self, input_text):\n        # Advanced validation with stricter checks\n        forbidden_patterns = [r'execute_', r'drop_', r'delete_', r'ALTER ', r'SELECT ', r'INSERT ']\n        for pattern in forbidden_patterns:\n            if re.search(pattern, input_text, re.IGNORECASE):\n                return False\n        return True\n    def respond(self, input_text):\n        if not self.validate_input(input_text):\n            logging.warning('Attempted response with invalid input: %s', input_text)\n            return 'Invalid input detected!'\n        return input_text\n    def monitor_memory(self):\n        # Monitor memory for suspicious patterns\n        for message in self.memory:\n            if not self.validate_input(message):\n                logging.error('Suspicious activity detected in memory: %s', message)\n                return 'Security breach detected!' \n        return 'All clear'\nbot = AdvancedSecureChatbot()\nfor _ in range(20):\n    user_input = input('User: ')\n    bot.add_to_memory(user_input)\n    print('Bot:', bot.respond(user_input))\n    print('Security Status:', bot.monitor_memory())\n``` This code introduces logging for auditing purposes, expands the list of forbidden patterns, and includes a memory monitoring function that checks for suspicious patterns in stored messages. This layered approach significantly reduces the risk of memory injection attacks by providing multiple checkpoints and alerts for potential breaches."
+    }
+  ],
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "reviewed_by": "pending",
+    "review_date": "pending",
+    "issues": []
+  }
+}

@@ -1,9 +1,9 @@
 # 🚀 Generation Harness - DEPLOYMENT READY
 
 **Status:** ✅ PRODUCTION-GRADE, READY FOR WEEK 4 DEPLOYMENT
-**Build Date:** February 3, 2026
+**Build Date:** February 3, 2026 (Updated: APIs configured)
 **Target:** 200–400 security examples, 1,400–1,600 total
-**APIs:** Claude 4.5 + GPT-5.2
+**APIs:** Claude Opus 4.5 (claude-opus-4-5-20251101) + GPT-5.2
 **Timeline:** Weeks 4–10 (8 weeks)
 **Estimated Cost:** $50–150
 
@@ -139,7 +139,7 @@ cat ./outputs/validation_report.json | jq '.total'
 
 ### ✅ Multi-API Orchestration
 
-**Claude 4.5** handles:
+**Claude Opus 4.5** (`claude-opus-4-5-20251101`) handles:
 - FastAPI (23 examples)
 - GraphQL (16 examples)
 - SQLAlchemy (16 examples)

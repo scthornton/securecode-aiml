@@ -2,6 +2,7 @@
 
 **Date:** February 3, 2026
 **Status:** ✅ PRODUCTION-READY, COMMITTED TO GIT
+**APIs Configured:** Claude Opus 4.5 + GPT-5.2 ✓
 **Timeline:** Weeks 4–10 (generation phase ready to start)
 **Target:** 200–400 examples → 1,400–1,600 total
 
@@ -59,7 +60,7 @@ That's it. The harness:
 
 ### API Configuration (Already in Your zshrc)
 
-**Claude 4.5** → FastAPI, GraphQL, SQLAlchemy, Flask
+**Claude Opus 4.5** (`claude-opus-4-5-20251101`) → FastAPI, GraphQL, SQLAlchemy, Flask
 **GPT-5.2** → Next.js, React, Vue.js, Express.js, Spring Boot
 
 **APIs are auto-routed** based on framework + language suitability.

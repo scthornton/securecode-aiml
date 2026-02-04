@@ -155,7 +155,7 @@ def main():
         print(f"\n{'='*60}")
         print("By Framework:")
         print(f"{'='*60}")
-        for details in sorted(results["by_framework"], key=lambda x: x["cost"], reverse=True):
+        for details in sorted(results["by_framework"], key=lambda x: x["cost"]["total"], reverse=True):
             print(
                 f"{details['framework']:15s} | "
                 f"{details['count']:2d} ex | "
