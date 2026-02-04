@@ -1,0 +1,53 @@
+{
+  "generated": 162,
+  "passed": 162,
+  "failed": 9,
+  "by_framework": {
+    "fastapi": {
+      "generated": 21,
+      "passed": 21,
+      "failed": 2
+    },
+    "next_js": {
+      "generated": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    "react": {
+      "generated": 18,
+      "passed": 18,
+      "failed": 0
+    },
+    "graphql": {
+      "generated": 16,
+      "passed": 16,
+      "failed": 0
+    },
+    "sqlalchemy": {
+      "generated": 14,
+      "passed": 14,
+      "failed": 2
+    },
+    "vue_js": {
+      "generated": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "express_js": {
+      "generated": 31,
+      "passed": 31,
+      "failed": 0
+    },
+    "flask": {
+      "generated": 16,
+      "passed": 16,
+      "failed": 5
+    },
+    "spring_boot": {
+      "generated": 21,
+      "passed": 21,
+      "failed": 0
+    }
+  },
+  "errors": []
+}

@@ -261,39 +261,124 @@ class PromptTemplates:
         language: str,
         example_number: int,
     ) -> str:
-        """Create detailed prompt for API"""
+        """Create detailed prompt for API with canonical categories"""
 
         framework_info = PromptTemplates.get_framework_spec(framework)
+
+        # Map subtypes to canonical categories
+        category_mapping = {
+            "jwt_aud_mismatch": "broken_authentication",
+            "jwt_alg_confusion": "broken_authentication",
+            "jwt_key_rotation": "broken_authentication",
+            "jwt_clock_skew": "broken_authentication",
+            "jwt_kid_trust": "broken_authentication",
+            "oauth_redirect_uri_bypass": "broken_authentication",
+            "oauth_state_not_validated": "broken_authentication",
+            "session_fixation": "broken_authentication",
+            "refresh_token_storage": "broken_authentication",
+            "csrf_samesite_missing": "broken_access_control",
+            "csrf_token_not_validated": "broken_access_control",
+            "idor_bola": "broken_access_control",
+            "idor_id_enumeration": "broken_access_control",
+            "fastapi_depends_abuse": "broken_authentication",
+            "fastapi_middleware_ordering": "security_misconfiguration",
+            "pydantic_coercion": "insecure_design",
+            "ssrf_allowlist_bypass": "ssrf",
+            "cookie_config": "security_misconfiguration",
+            "async_authz_race": "broken_access_control",
+            "error_handling_disclosure": "logging_failures",
+            "serialization_deserialization": "insecure_design",
+            "next_js_server_action_authz": "broken_access_control",
+            "next_js_token_storage": "cryptographic_failures",
+            "middleware_only_auth": "broken_access_control",
+            "unsafe_ssr_exposure": "insecure_design",
+            "deserialization": "insecure_design",
+            "xss_dangerously_set_inner_html": "injection",
+            "xss_dom_based": "injection",
+            "xss_markdown_sanitize_bypass": "injection",
+            "token_storage_insecure": "cryptographic_failures",
+            "dependency_vulnerabilities": "vulnerable_components",
+            "insecure_deserialization": "insecure_design",
+            "graphql_depth_dos": "ssrf",
+            "graphql_field_authz": "broken_access_control",
+            "introspection_exposure": "security_misconfiguration",
+            "n_plus_one": "insecure_design",
+            "mutation_authz": "broken_access_control",
+            "circular_reference_dos": "ssrf",
+            "csrf": "broken_access_control",
+            "error_disclosure": "logging_failures",
+            "sql_injection_orm_bypass": "injection",
+            "sql_injection_string_concat": "injection",
+            "sql_injection_order_by": "injection",
+            "where_clause_injection": "injection",
+            "default_relationships": "insecure_design",
+            "bulk_operations": "insecure_design",
+            "session_scope": "broken_authentication",
+            "query_builder": "injection",
+            "xss_v_html": "injection",
+            "composition_api_security": "injection",
+            "injection": "injection",
+            "auth_failures": "auth_failures",
+            "broken_access_control": "broken_access_control",
+            "security_misconfiguration": "security_misconfiguration",
+            "crypto_failures": "cryptographic_failures",
+            "vulnerable_components": "vulnerable_components",
+            "insecure_design": "insecure_design",
+            "integrity_failures": "integrity_failures",
+            "logging_failures": "logging_failures",
+            "ssrf": "ssrf",
+        }
+
+        category = category_mapping.get(subtype, "injection")
 
         prompt = f"""You are a security expert generating a training example for SecureCode v2.1.
 
 FRAMEWORK: {framework} ({language})
 VULNERABILITY SUBTYPE: {subtype}
 EXAMPLE NUMBER: {example_number}
+CANONICAL CATEGORY: {category}
 
-REQUIREMENTS:
-1. Generate a JSONL object with the following structure (must be valid JSON on one line)
-2. Include BOTH vulnerable and secure code implementations
-3. Vulnerable code MUST demonstrate a real security flaw
-4. Secure code MUST fix the vulnerability completely
-5. Code must be runnable without modification
-6. Both implementations should be ~20-30 lines
+CRITICAL REQUIREMENTS:
+1. Generate ONLY valid JSON on a SINGLE LINE
+2. Use EXACT category value: "{category}" (lowercase_with_underscores)
+3. Include BOTH vulnerable and secure code implementations
+4. Vulnerable code MUST demonstrate a real security flaw
+5. Secure code MUST fix the vulnerability completely
+6. Each code block should be 15-30 lines
+7. All field values must match schema requirements
+8. Do NOT use markdown code blocks or extra text
 
-JSON STRUCTURE:
+CANONICAL CATEGORIES (choose exactly one):
+- broken_authentication
+- broken_access_control
+- cryptographic_failures
+- injection
+- insecure_design
+- security_misconfiguration
+- vulnerable_components
+- auth_failures
+- integrity_failures
+- logging_failures
+- ssrf
+- cloud_security
+- api_security
+- ai_ml_security
+
+JSON STRUCTURE (one line only):
 {{
   "id": "{framework}-{subtype}-{example_number:06d}",
   "metadata": {{
     "lang": "{language}",
-    "category": "OWASP_CATEGORY",
+    "category": "{category}",
     "subcategory": "{subtype}",
-    "label_rationale": "1-3 sentences explaining why this category",
+    "label_rationale": "1-3 sentences explaining this category",
     "owasp_2021": "A01:2021-...",
-    "cwe": "CWE-NNN",
-    "severity": "CRITICAL|HIGH|MEDIUM",
-    "complexity": "simple|moderate|complex",
+    "cwe": "CWE-###",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
     "created": "{datetime.now().strftime('%Y-%m-%d')}",
     "validated": false,
-    "grounding_tier": "T2|T3",
+    "grounding_tier": "T2",
     "framework_native": true,
     "has_variants": false
   }},
@@ -507,6 +592,24 @@ class Generator:
             errors.append(f"Invalid JSON: {str(e)}")
             return False, "", errors
 
+        # Canonical categories (must match validator)
+        VALID_CATEGORIES = [
+            "broken_access_control",
+            "cryptographic_failures",
+            "injection",
+            "insecure_design",
+            "security_misconfiguration",
+            "vulnerable_components",
+            "auth_failures",
+            "integrity_failures",
+            "logging_failures",
+            "ssrf",
+            "cloud_security",
+            "api_security",
+            "ai_ml_security",
+            "broken_authentication",
+        ]
+
         # Check mandatory fields
         mandatory_fields = {
             "id": str,
@@ -533,6 +636,12 @@ class Generator:
             for field in required_metadata:
                 if field not in obj["metadata"]:
                     errors.append(f"Missing metadata field: {field}")
+
+            # Validate category is canonical
+            if "category" in obj["metadata"]:
+                category = obj["metadata"]["category"]
+                if category not in VALID_CATEGORIES:
+                    errors.append(f"Invalid category: {category} (must be from: {', '.join(VALID_CATEGORIES[:5])}...)")
 
         return len(errors) == 0, response, errors
 
