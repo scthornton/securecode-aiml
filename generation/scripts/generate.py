@@ -1,0 +1,572 @@
+#!/usr/bin/env python3
+"""
+SecureCode v2.1 Generation Orchestrator
+Generates 200-400 security examples using Claude 4.5 and GPT-5.2 APIs
+"""
+
+import json
+import os
+import sys
+import argparse
+import hashlib
+import subprocess
+from pathlib import Path
+from typing import Optional, Dict, List, Tuple
+from datetime import datetime
+from collections import defaultdict
+
+try:
+    import anthropic
+    import openai
+except ImportError:
+    print("ERROR: Please install anthropic and openai SDKs")
+    print("pip install anthropic openai")
+    sys.exit(1)
+
+
+class GenerationConfig:
+    """Configuration for generation phase"""
+
+    FRAMEWORKS = {
+        "fastapi": {
+            "target": 23,
+            "language": "python",
+            "subtypes": [
+                "fastapi_depends_abuse",
+                "fastapi_middleware_ordering",
+                "pydantic_coercion",
+                "ssrf_allowlist_bypass",
+                "cookie_config",
+                "async_authz_race",
+                "error_handling_disclosure",
+                "serialization_deserialization",
+            ],
+            "api": "claude",
+            "priority": "critical",
+        },
+        "next_js": {
+            "target": 17,
+            "language": "typescript",
+            "subtypes": [
+                "next_js_server_action_authz",
+                "next_js_token_storage",
+                "middleware_only_auth",
+                "unsafe_ssr_exposure",
+                "cookie_config",
+                "deserialization",
+            ],
+            "api": "gpt",
+            "priority": "critical",
+        },
+        "react": {
+            "target": 18,
+            "language": "javascript",
+            "subtypes": [
+                "xss_dangerously_set_inner_html",
+                "xss_dom_based",
+                "xss_markdown_sanitize_bypass",
+                "token_storage_insecure",
+                "dependency_vulnerabilities",
+                "insecure_deserialization",
+            ],
+            "api": "gpt",
+            "priority": "high",
+        },
+        "graphql": {
+            "target": 16,
+            "language": "javascript",
+            "subtypes": [
+                "graphql_depth_dos",
+                "graphql_field_authz",
+                "introspection_exposure",
+                "n_plus_one",
+                "mutation_authz",
+                "circular_reference_dos",
+                "csrf",
+                "error_disclosure",
+            ],
+            "api": "claude",
+            "priority": "high",
+        },
+        "sqlalchemy": {
+            "target": 16,
+            "language": "python",
+            "subtypes": [
+                "sql_injection_orm_bypass",
+                "sql_injection_string_concat",
+                "sql_injection_order_by",
+                "where_clause_injection",
+                "default_relationships",
+                "bulk_operations",
+                "session_scope",
+                "query_builder",
+            ],
+            "api": "claude",
+            "priority": "high",
+        },
+        "vue_js": {
+            "target": 8,
+            "language": "javascript",
+            "subtypes": [
+                "xss_v_html",
+                "token_storage_insecure",
+                "composition_api_security",
+                "dependency_vulnerabilities",
+            ],
+            "api": "gpt",
+            "priority": "medium",
+        },
+        "express_js": {
+            "target": 31,
+            "language": "javascript",
+            "subtypes": [
+                "injection",
+                "auth_failures",
+                "broken_access_control",
+                "security_misconfiguration",
+                "crypto_failures",
+                "vulnerable_components",
+                "insecure_design",
+                "integrity_failures",
+                "logging_failures",
+                "ssrf",
+            ],
+            "api": "gpt",
+            "priority": "medium",
+        },
+        "flask": {
+            "target": 21,
+            "language": "python",
+            "subtypes": [
+                "auth_failures",
+                "broken_access_control",
+                "injection",
+                "security_misconfiguration",
+                "crypto_failures",
+                "insecure_design",
+                "integrity_failures",
+                "logging_failures",
+            ],
+            "api": "claude",
+            "priority": "medium",
+        },
+        "spring_boot": {
+            "target": 21,
+            "language": "java",
+            "subtypes": [
+                "auth_failures",
+                "broken_access_control",
+                "security_misconfiguration",
+                "crypto_failures",
+                "injection",
+                "vulnerable_components",
+                "insecure_design",
+            ],
+            "api": "gpt",
+            "priority": "medium",
+        },
+    }
+
+
+class APIManager:
+    """Manages Claude and OpenAI API calls"""
+
+    def __init__(self):
+        self.claude_client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+        self.openai_client = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        self.stats = {
+            "claude_calls": 0,
+            "gpt_calls": 0,
+            "claude_tokens": 0,
+            "gpt_tokens": 0,
+            "failures": [],
+        }
+
+    def generate_with_claude(self, prompt: str, max_tokens: int = 4000) -> Optional[str]:
+        """Generate using Claude 4.5"""
+        try:
+            response = self.claude_client.messages.create(
+                model="claude-4-5-20250514",
+                max_tokens=max_tokens,
+                messages=[{"role": "user", "content": prompt}],
+            )
+            self.stats["claude_calls"] += 1
+            self.stats["claude_tokens"] += response.usage.input_tokens + response.usage.output_tokens
+            return response.content[0].text
+        except Exception as e:
+            self.stats["failures"].append(f"Claude error: {str(e)}")
+            return None
+
+    def generate_with_gpt(self, prompt: str, max_tokens: int = 4000) -> Optional[str]:
+        """Generate using GPT-5.2"""
+        try:
+            response = self.openai_client.chat.completions.create(
+                model="gpt-5.2",
+                max_tokens=max_tokens,
+                messages=[{"role": "user", "content": prompt}],
+            )
+            self.stats["gpt_calls"] += 1
+            # Approximate token count
+            self.stats["gpt_tokens"] += len(prompt.split()) + len(response.choices[0].message.content.split())
+            return response.choices[0].message.content
+        except Exception as e:
+            self.stats["failures"].append(f"GPT error: {str(e)}")
+            return None
+
+    def generate(self, api_choice: str, prompt: str, max_tokens: int = 4000) -> Optional[str]:
+        """Route to appropriate API"""
+        if api_choice == "claude":
+            return self.generate_with_claude(prompt, max_tokens)
+        elif api_choice == "gpt":
+            return self.generate_with_gpt(prompt, max_tokens)
+        else:
+            return None
+
+
+class PromptTemplates:
+    """Framework-specific prompt templates"""
+
+    @staticmethod
+    def get_framework_spec(framework: str) -> Dict:
+        """Get framework-specific instructions from specs doc"""
+        # This would read from SECURECODE-V2-1-ENHANCEMENT-SPECS.md
+        # For now, returning essential info
+        return {
+            "fastapi": {
+                "description": "FastAPI async Python framework for APIs",
+                "security_concerns": "Depends() scope, middleware ordering, async race conditions, Pydantic coercion",
+            },
+            "next_js": {
+                "description": "Next.js React full-stack framework",
+                "security_concerns": "Server actions, middleware auth, SSR exposure, token storage",
+            },
+            "react": {
+                "description": "React frontend library",
+                "security_concerns": "dangerouslySetInnerHTML, DOM XSS, token storage, dependencies",
+            },
+            "graphql": {
+                "description": "GraphQL query language for APIs",
+                "security_concerns": "Query depth, field authz, introspection, N+1 attacks",
+            },
+            "sqlalchemy": {
+                "description": "SQLAlchemy Python ORM",
+                "security_concerns": "ORM SQL injection, WHERE clause, N+1 queries, relationships",
+            },
+        }
+
+    @staticmethod
+    def create_example_prompt(
+        framework: str,
+        subtype: str,
+        language: str,
+        example_number: int,
+    ) -> str:
+        """Create detailed prompt for API"""
+
+        framework_info = PromptTemplates.get_framework_spec(framework)
+
+        prompt = f"""You are a security expert generating a training example for SecureCode v2.1.
+
+FRAMEWORK: {framework} ({language})
+VULNERABILITY SUBTYPE: {subtype}
+EXAMPLE NUMBER: {example_number}
+
+REQUIREMENTS:
+1. Generate a JSONL object with the following structure (must be valid JSON on one line)
+2. Include BOTH vulnerable and secure code implementations
+3. Vulnerable code MUST demonstrate a real security flaw
+4. Secure code MUST fix the vulnerability completely
+5. Code must be runnable without modification
+6. Both implementations should be ~20-30 lines
+
+JSON STRUCTURE:
+{{
+  "id": "{framework}-{subtype}-{example_number:06d}",
+  "metadata": {{
+    "lang": "{language}",
+    "category": "OWASP_CATEGORY",
+    "subcategory": "{subtype}",
+    "label_rationale": "1-3 sentences explaining why this category",
+    "owasp_2021": "A01:2021-...",
+    "cwe": "CWE-NNN",
+    "severity": "CRITICAL|HIGH|MEDIUM",
+    "complexity": "simple|moderate|complex",
+    "created": "{datetime.now().strftime('%Y-%m-%d')}",
+    "validated": false,
+    "grounding_tier": "T2|T3",
+    "framework_native": true,
+    "has_variants": false
+  }},
+  "context": {{
+    "real_world_incident": "Brief incident description",
+    "impact": "Quantified impact (e.g., X records exposed)",
+    "attack_vector": "How attack is executed",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {{"type": "blog|paper", "id_or_url": "url", "publisher": "name", "date_published": "YYYY-MM-DD"}}
+    ],
+    "incident_tags": ["tag1", "tag2"]
+  }},
+  "conversations": [
+    {{"turn": 1, "from": "human", "value": "Question about implementing feature"}},
+    {{"turn": 2, "from": "assistant", "value": "# Real-World Incident\\n[incident]\\n\\n## Vulnerable Implementation\\n[code]\\n\\n## Attack Demonstration\\n[exploit]\\n\\n## Secure Implementation\\n[fixed code]"}},
+    {{"turn": 3, "from": "human", "value": "Follow-up question"}},
+    {{"turn": 4, "from": "assistant", "value": "# Production Scaling & Defense\\n[operational guidance]"}}
+  ],
+  "security_assertions": {{
+    "exploit_scenario": {{
+      "description": "Narrative of exploit (2-4 sentences)",
+      "preconditions": ["What must be true"]
+    }},
+    "secure_properties": [
+      "Property that must hold"
+    ],
+    "negative_properties": [
+      "What must NOT be possible"
+    ],
+    "tooling_signals": [
+      {{"tool": "semgrep|bandit", "rule_id": "rule-name", "expected": true}}
+    ]
+  }},
+  "validation": {{
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "{datetime.now().strftime('%Y-%m-%d')}",
+    "issues": []
+  }}
+}}
+
+FRAMEWORK CONTEXT:
+{framework_info.get(framework, {}).get('description', '')}
+Security concerns: {framework_info.get(framework, {}).get('security_concerns', '')}
+
+IMPORTANT:
+- Generate VALID JSON on a SINGLE LINE (no line breaks within the JSON)
+- Both code samples must be realistic and runnable
+- Vulnerable code must clearly show the security flaw
+- Secure code must be production-ready
+- Return ONLY the JSON object, nothing else
+
+GENERATE NOW:"""
+
+        return prompt
+
+
+class Generator:
+    """Main generation orchestrator"""
+
+    def __init__(self, output_dir: str = "./v2-1-examples"):
+        self.output_dir = Path(output_dir)
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+        self.api_manager = APIManager()
+        self.generated_count = 0
+        self.failed_count = 0
+        self.validation_results = defaultdict(list)
+
+    def generate_examples(
+        self,
+        frameworks: Optional[List[str]] = None,
+        limit_per_framework: Optional[int] = None,
+        validate: bool = True,
+    ) -> Dict:
+        """Generate examples across specified frameworks"""
+
+        if frameworks is None:
+            frameworks = list(GenerationConfig.FRAMEWORKS.keys())
+
+        results = {
+            "generated": 0,
+            "passed": 0,
+            "failed": 0,
+            "by_framework": defaultdict(lambda: {"generated": 0, "passed": 0, "failed": 0}),
+            "errors": [],
+        }
+
+        for framework in frameworks:
+            if framework not in GenerationConfig.FRAMEWORKS:
+                results["errors"].append(f"Unknown framework: {framework}")
+                continue
+
+            config = GenerationConfig.FRAMEWORKS[framework]
+            target = limit_per_framework or config["target"]
+
+            print(f"\n{'='*60}")
+            print(f"Generating {target} examples for {framework}")
+            print(f"{'='*60}")
+
+            for example_num in range(1, target + 1):
+                # Rotate subtypes
+                subtype = config["subtypes"][(example_num - 1) % len(config["subtypes"])]
+
+                # Create prompt
+                prompt = PromptTemplates.create_example_prompt(
+                    framework=framework,
+                    subtype=subtype,
+                    language=config["language"],
+                    example_number=example_num,
+                )
+
+                # Generate
+                print(f"  [{example_num}/{target}] Generating {framework}/{subtype}...", end=" ", flush=True)
+
+                response = self.api_manager.generate(
+                    api_choice=config["api"],
+                    prompt=prompt,
+                    max_tokens=4000,
+                )
+
+                if not response:
+                    print("FAILED (API error)")
+                    results["failed"] += 1
+                    results["by_framework"][framework]["failed"] += 1
+                    self.failed_count += 1
+                    continue
+
+                # Validate
+                if validate:
+                    is_valid, errors = self._validate_response(response, framework)
+                    if not is_valid:
+                        print(f"FAILED (validation: {errors[0] if errors else 'unknown'})")
+                        results["failed"] += 1
+                        results["by_framework"][framework]["failed"] += 1
+                        self.failed_count += 1
+                        continue
+
+                # Save
+                try:
+                    example_id = f"{framework}-{subtype}-{example_num:06d}"
+                    filename = self.output_dir / f"{example_id}.jsonl"
+
+                    with open(filename, "w") as f:
+                        f.write(response + "\n")
+
+                    print(f"OK")
+                    results["generated"] += 1
+                    results["passed"] += 1
+                    results["by_framework"][framework]["generated"] += 1
+                    results["by_framework"][framework]["passed"] += 1
+                    self.generated_count += 1
+
+                except Exception as e:
+                    print(f"FAILED (save error: {str(e)})")
+                    results["failed"] += 1
+                    results["by_framework"][framework]["failed"] += 1
+                    self.failed_count += 1
+
+        return results
+
+    def _validate_response(self, response: str, framework: str) -> Tuple[bool, List[str]]:
+        """Validate API response"""
+        errors = []
+
+        # Check if valid JSON
+        try:
+            obj = json.loads(response)
+        except json.JSONDecodeError as e:
+            errors.append(f"Invalid JSON: {str(e)}")
+            return False, errors
+
+        # Check mandatory fields
+        mandatory_fields = {
+            "id": str,
+            "metadata": dict,
+            "context": dict,
+            "conversations": list,
+            "security_assertions": dict,
+            "validation": dict,
+        }
+
+        for field, field_type in mandatory_fields.items():
+            if field not in obj:
+                errors.append(f"Missing field: {field}")
+            elif not isinstance(obj[field], field_type):
+                errors.append(f"Wrong type for {field}: expected {field_type.__name__}")
+
+        # Check metadata fields
+        if "metadata" in obj:
+            required_metadata = [
+                "lang", "category", "subcategory", "owasp_2021", "cwe",
+                "severity", "complexity", "created", "validated", "grounding_tier",
+                "framework_native", "label_rationale"
+            ]
+            for field in required_metadata:
+                if field not in obj["metadata"]:
+                    errors.append(f"Missing metadata field: {field}")
+
+        return len(errors) == 0, errors
+
+    def print_stats(self):
+        """Print generation statistics"""
+        print(f"\n{'='*60}")
+        print("GENERATION STATISTICS")
+        print(f"{'='*60}")
+        print(f"Generated: {self.generated_count}")
+        print(f"Failed: {self.failed_count}")
+        print(f"Pass rate: {self.generated_count / (self.generated_count + self.failed_count) * 100:.1f}%")
+        print(f"\nAPI Statistics:")
+        print(f"  Claude calls: {self.api_manager.stats['claude_calls']}")
+        print(f"  Claude tokens: {self.api_manager.stats['claude_tokens']}")
+        print(f"  GPT calls: {self.api_manager.stats['gpt_calls']}")
+        print(f"  GPT tokens: {self.api_manager.stats['gpt_tokens']}")
+        if self.api_manager.stats["failures"]:
+            print(f"\nErrors:")
+            for error in self.api_manager.stats["failures"][:5]:
+                print(f"  - {error}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="SecureCode v2.1 Generation Orchestrator")
+    parser.add_argument(
+        "--frameworks",
+        type=str,
+        default="fastapi,next_js,react,graphql,sqlalchemy",
+        help="Comma-separated list of frameworks to generate",
+    )
+    parser.add_argument(
+        "--limit-per-framework",
+        type=int,
+        default=None,
+        help="Limit examples per framework (for testing)",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=str,
+        default="./v2-1-examples",
+        help="Output directory for generated examples",
+    )
+    parser.add_argument(
+        "--validate",
+        action="store_true",
+        default=True,
+        help="Validate examples before saving",
+    )
+
+    args = parser.parse_args()
+
+    frameworks = args.frameworks.split(",") if args.frameworks else None
+
+    generator = Generator(output_dir=args.output_dir)
+    results = generator.generate_examples(
+        frameworks=frameworks,
+        limit_per_framework=args.limit_per_framework,
+        validate=args.validate,
+    )
+
+    generator.print_stats()
+
+    # Save results
+    results_file = Path(args.output_dir) / "generation_results.json"
+    with open(results_file, "w") as f:
+        json.dump(results, f, indent=2)
+
+    print(f"\nResults saved to {results_file}")
+    print(f"Examples saved to {args.output_dir}")
+
+
+if __name__ == "__main__":
+    main()
