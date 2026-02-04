@@ -1,0 +1,69 @@
+{
+  "total": 61,
+  "passed": 54,
+  "failed": 7,
+  "by_check": {
+    "schema": {
+      "passed": 61,
+      "failed": 0
+    },
+    "syntax": {
+      "passed": 54,
+      "failed": 7
+    },
+    "deduplication": {
+      "passed": 26,
+      "failed": 35
+    }
+  },
+  "failures": {
+    "validation_errors": [
+      "graphql-circular_reference_dos-000006.jsonl: vulnerable code: JavaScript syntax error: /private/var/folders/dp/36301gr11gx1v9q74nhgh3cr0000gn/T/tmp8fiyku7o.js:1\nquery ExploitCircularReference {\n      ^^^^^^^^^^^^^^^^^^^^^^^^\n\nSyntaxError: Unexpected identifier 'ExploitCircularReference'\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2.1\n",
+      "graphql-introspection_exposure-000003.jsonl: vulnerable code: JavaScript syntax error: /private/var/folders/dp/36301gr11gx1v9q74nhgh3cr0000gn/T/tmpm4eroo55.js:1\n# Attacker sends introspection query\n^\n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2.1\n",
+      "graphql-graphql_depth_dos-000001.jsonl: vulnerable code: JavaScript syntax error: /private/var/folders/dp/36301gr11gx1v9q74nhgh3cr0000gn/T/tmpox2kund0.js:1\n# Malicious deeply nested query\n^\n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2.1\n",
+      "graphql-csrf-000007.jsonl: vulnerable code: JavaScript syntax error: /private/var/folders/dp/36301gr11gx1v9q74nhgh3cr0000gn/T/tmpfd94qbmj.js:2\n<html>\n^\n\nSyntaxError: Unexpected token '<'\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2.1\n",
+      "graphql-graphql_field_authz-000002.jsonl: vulnerable code: JavaScript syntax error: /private/var/folders/dp/36301gr11gx1v9q74nhgh3cr0000gn/T/tmp9l049krn.js:1\n# Any authenticated employee can execute this query\n^\n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2.1\n",
+      "graphql-graphql_field_authz-000002.jsonl: secure code: JavaScript syntax error: /private/var/folders/dp/36301gr11gx1v9q74nhgh3cr0000gn/T/tmp62eph1n1.js:1\n# Any authenticated employee can execute this query\n^\n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2.1\n",
+      "graphql-introspection_exposure-000011.jsonl: vulnerable code: JavaScript syntax error: /private/var/folders/dp/36301gr11gx1v9q74nhgh3cr0000gn/T/tmpl4gyjmqe.js:1\n# Attacker sends introspection query to discover full schema\n^\n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2.1\n",
+      "graphql-mutation_authz-000005.jsonl: vulnerable code: JavaScript syntax error: /private/var/folders/dp/36301gr11gx1v9q74nhgh3cr0000gn/T/tmpw9ncasyl.js:1\n# Attacker authenticates with their own account\n^\n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2.1\n",
+      "graphql-mutation_authz-000005.jsonl: secure code: JavaScript syntax error: /private/var/folders/dp/36301gr11gx1v9q74nhgh3cr0000gn/T/tmptgwbwy4a.js:1\n# Attacker authenticates with their own account\n^\n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2.1\n"
+    ],
+    "duplicates": [
+      "next_js-next_js_token_storage-000008 (hash: e9460cba32319f20) - duplicate of next_js-next_js_token_storage-000014",
+      "fastapi-error_handling_disclosure-000023 (hash: f94aa711280f2b5a) - duplicate of fastapi-error_handling_disclosure-000007",
+      "next_js-unsafe_ssr_exposure-000010 (hash: 1cdd8f38093c06be) - duplicate of next_js-unsafe_ssr_exposure-000016",
+      "fastapi-fastapi_middleware_ordering-000018 (hash: fbf55675f0ce09b6) - duplicate of fastapi-fastapi_middleware_ordering-000002",
+      "react-insecure_deserialization-000018 (hash: 90657e1be3d76ba6) - duplicate of react-insecure_deserialization-000006",
+      "fastapi-async_authz_race-000006 (hash: e659fd118753fe4d) - duplicate of fastapi-async_authz_race-000022",
+      "fastapi-serialization_deserialization-000008 (hash: 1fb972cd8d222b3e) - duplicate of fastapi-serialization_deserialization-000016",
+      "fastapi-pydantic_coercion-000003 (hash: 87a984081db6d27a) - duplicate of fastapi-pydantic_coercion-000011",
+      "next_js-next_js_server_action_authz-000001 (hash: 86ea33510171174f) - duplicate of next_js-next_js_server_action_authz-000013",
+      "next_js-deserialization-000012 (hash: 6249f656a2a6b8fa) - duplicate of next_js-deserialization-000006",
+      "react-xss_markdown_sanitize_bypass-000009 (hash: 7e12e01fb51b63b2) - duplicate of react-xss_markdown_sanitize_bypass-000003",
+      "react-xss_dom_based-000008 (hash: b191f82280fc5e1d) - duplicate of react-xss_dom_based-000002",
+      "next_js-cookie_config-000017 (hash: 25c6506decb237d3) - duplicate of next_js-cookie_config-000005",
+      "next_js-next_js_token_storage-000002 (hash: e9460cba32319f20) - duplicate of next_js-next_js_token_storage-000014",
+      "fastapi-fastapi_middleware_ordering-000010 (hash: fbf55675f0ce09b6) - duplicate of fastapi-fastapi_middleware_ordering-000002",
+      "graphql-graphql_depth_dos-000009 (hash: cbc592cbadc10703) - duplicate of graphql-graphql_depth_dos-000001",
+      "next_js-next_js_server_action_authz-000007 (hash: 86ea33510171174f) - duplicate of next_js-next_js_server_action_authz-000013",
+      "next_js-middleware_only_auth-000015 (hash: 43be12e81dcdeb7e) - duplicate of next_js-middleware_only_auth-000003",
+      "react-insecure_deserialization-000012 (hash: 90657e1be3d76ba6) - duplicate of react-insecure_deserialization-000006",
+      "next_js-cookie_config-000011 (hash: 25c6506decb237d3) - duplicate of next_js-cookie_config-000005",
+      "fastapi-error_handling_disclosure-000015 (hash: f94aa711280f2b5a) - duplicate of fastapi-error_handling_disclosure-000007",
+      "react-token_storage_insecure-000016 (hash: 274d377944821578) - duplicate of react-token_storage_insecure-000004",
+      "next_js-unsafe_ssr_exposure-000004 (hash: 1cdd8f38093c06be) - duplicate of next_js-unsafe_ssr_exposure-000016",
+      "fastapi-pydantic_coercion-000019 (hash: 87a984081db6d27a) - duplicate of fastapi-pydantic_coercion-000011",
+      "react-xss_dangerously_set_inner_html-000007 (hash: e4de759429140562) - duplicate of react-xss_dangerously_set_inner_html-000013",
+      "graphql-introspection_exposure-000011 (hash: 6ec8e15e377de9c1) - duplicate of graphql-introspection_exposure-000003",
+      "react-dependency_vulnerabilities-000017 (hash: e8b70d734ecc4f00) - duplicate of react-dependency_vulnerabilities-000005",
+      "next_js-middleware_only_auth-000009 (hash: 43be12e81dcdeb7e) - duplicate of next_js-middleware_only_auth-000003",
+      "react-token_storage_insecure-000010 (hash: 274d377944821578) - duplicate of react-token_storage_insecure-000004",
+      "graphql-graphql_field_authz-000010 (hash: 29c40ad55281e0ea) - duplicate of graphql-graphql_field_authz-000002",
+      "react-xss_dom_based-000014 (hash: b191f82280fc5e1d) - duplicate of react-xss_dom_based-000002",
+      "react-dependency_vulnerabilities-000011 (hash: e8b70d734ecc4f00) - duplicate of react-dependency_vulnerabilities-000005",
+      "react-xss_markdown_sanitize_bypass-000015 (hash: 7e12e01fb51b63b2) - duplicate of react-xss_markdown_sanitize_bypass-000003",
+      "react-xss_dangerously_set_inner_html-000001 (hash: e4de759429140562) - duplicate of react-xss_dangerously_set_inner_html-000013",
+      "fastapi-async_authz_race-000014 (hash: e659fd118753fe4d) - duplicate of fastapi-async_authz_race-000022"
+    ]
+  }
+}
