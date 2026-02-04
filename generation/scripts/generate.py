@@ -476,6 +476,30 @@ class Generator:
             response = response[:-3]
         response = response.strip()
 
+        # Try to extract JSON from response if it contains extra text
+        # Look for the first { and try to find the matching }
+        json_obj = None
+        if response.startswith("{"):
+            # Find matching closing brace
+            depth = 0
+            end_idx = 0
+            for i, char in enumerate(response):
+                if char == "{":
+                    depth += 1
+                elif char == "}":
+                    depth -= 1
+                    if depth == 0:
+                        end_idx = i + 1
+                        break
+
+            if end_idx > 0:
+                potential_json = response[:end_idx]
+                try:
+                    json_obj = json.loads(potential_json)
+                    response = potential_json  # Use the extracted JSON
+                except json.JSONDecodeError:
+                    pass  # Fall through to full parse attempt
+
         # Check if valid JSON
         try:
             obj = json.loads(response)
