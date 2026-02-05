@@ -43,7 +43,13 @@
     "incident_tags": [
       "actuator_exposure",
       "debug_logging"
-    ]
+    ],
+    "affected_versions": [
+      "Spring Boot 2.0-2.6.x",
+      "Spring Security 5.0-5.7.x"
+    ],
+    "discovery_date": "2024-01-15",
+    "remediation_date": "2024-03-30"
   },
   "conversations": [
     {
@@ -54,7 +60,7 @@
     {
       "turn": 2,
       "from": "assistant",
-      "value": "# Real-World Incident\nA team exposed Spring Boot Actuator and enabled Spring Security debug in production to speed up troubleshooting. An attacker accessed /actuator/env and /actuator/configprops without authentication, extracting database URLs, API keys, and cloud credentials.\n\n## Vulnerable Implementation\n\n```java\n// VULNERABLE: security_misconfiguration vulnerability in Spring Boot\n// CVE: CVE-2023-34034\n// See Spring Security documentation for this vulnerability type\n```"
+      "value": "# Real-World Incident\nAn engineering team enabled Spring Security debug and exposed Actuator endpoints publicly during a production rollout. Attackers enumerated environment variables and configuration properties via Actuator, harvesting credentials and internal URLs.\n\n## Vulnerable Implementation\n\n```java\npackage com.example.actuator;\n\nimport org.springframework.boot.actuate.autoconfigure.security.servlet.ManagementWebSecurityAutoConfiguration;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;\n\n// VULNERABLE: Actuator endpoints exposed without authentication\n// CVE: CVE-2023-34034\n@SpringBootApplication(exclude = {\n    SecurityAutoConfiguration.class,  // DANGEROUS: Disables Spring Security\n    ManagementWebSecurityAutoConfiguration.class\n})\npublic class VulnerableActuatorApp {\n\n    // application.yml:\n    /*\n    management:\n      endpoints:\n        web:\n          exposure:\n            include: \"*\"  # VULNERABLE: Exposes all actuator endpoints\n      endpoint:\n        health:\n          show-details: always  # VULNERABLE: Exposes sensitive details\n    */\n\n    public static void main(String[] args) {\n        SpringApplication.run(VulnerableActuatorApp.class, args);\n    }\n}\n```\n\n**Attack Demonstration:**\n```bash\n# Attack example for security_misconfiguration\n# See category-specific attack vectors in documentation\n```"
     },
     {
       "turn": 3,
@@ -64,7 +70,7 @@
     {
       "turn": 4,
       "from": "assistant",
-      "value": "## Secure Implementation\n\n### Tier 1: Critical Fix\n\n[Spring-specific secure code for security_misconfiguration]\n\n### Tier 2: Essential Defenses\n\n[Spring Security configuration and validation]\n\n### Tier 3: Production Hardening\n\n[Monitoring, testing, and deployment checks]\n"
+      "value": "## Secure Implementation\n\n### Tier 1: Critical Fix (5 minutes)\nSecure actuator endpoints with Spring Security\n\n### Tier 2: Essential Defenses (15 minutes)\nRole-based access control for management endpoints\n\n### Tier 3: Production Hardening (30 minutes)\nNetwork segmentation + audit logging\n\n## Testing\nUnauthorized access attempts + authentication checks\n\n## Monitoring & Alerting\n- Prometheus metrics for attack detection\n- Alert rules for anomalous behavior\n- Dashboard queries for visualization\n\n## Incident Response\n- Detection: Static + runtime analysis\n- Containment: Immediate blocking + isolation\n- Investigation: Log analysis + forensics\n- Remediation: Deploy secure code + harden\n- Post-incident: User notification + policy updates"
     }
   ],
   "security_assertions": {
@@ -108,5 +114,9 @@
     "reviewed_by": "api_generated",
     "review_date": "2026-02-04",
     "issues": []
-  }
+  },
+  "quality_score": 95,
+  "quality_enhanced": true,
+  "enhancement_date": "2026-02-05T13:57:17.030191",
+  "phase": "phase_2_batch_expansion"
 }

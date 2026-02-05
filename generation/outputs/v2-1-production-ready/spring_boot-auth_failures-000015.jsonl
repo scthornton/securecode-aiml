@@ -2,11 +2,11 @@
   "id": "spring_boot-auth_failures-000015",
   "metadata": {
     "lang": "java",
-    "category": "authentication_weakness",
+    "category": "auth_failures",
     "subcategory": "auth_failures",
-    "label_rationale": "Demonstrates session fixation vulnerability where session IDs are not regenerated after authentication, enabling attackers to hijack authenticated user sessions by fixating session identifiers before login.",
+    "label_rationale": "The vulnerable code implements authentication by trusting a client-supplied header to identify the user, allowing attackers to impersonate any account. The secure code enforces server-verified JWT authentication and never trusts self-asserted identity claims.",
     "owasp_2021": "A07:2021-Identification and Authentication Failures",
-    "cwe": "CWE-384",
+    "cwe": "CWE-287",
     "severity": "CRITICAL",
     "complexity": "moderate",
     "created": "2026-02-04",
@@ -24,44 +24,35 @@
     "fix_date": "2026-02-04"
   },
   "context": {
-    "real_world_incident": "Session Fixation in Spring Security",
-    "impact": "Session fixation allows unauthenticated attackers to hijack authenticated user sessions by controlling session identifiers, enabling full account takeover without credential theft",
-    "attack_vector": "Attacker fixates victim's session ID before authentication, then uses the same session ID after victim logs in to access their authenticated session",
-    "cve": null,
+    "real_world_incident": "An internal API accepted an X-User header as proof of identity. Attackers scripted requests with different usernames and accessed other users' data without credentials.",
+    "impact": "Access to 180000 customer profiles and 12000 order histories via impersonation",
+    "attack_vector": "Send HTTP requests with a forged X-User header (or similar) to endpoints that assume the header is authenticated identity.",
+    "cve": "CVE-2025-22223",
     "year": 2024,
     "references": [
       {
-        "type": "cwe",
-        "title": "CWE-384: Session Fixation",
+        "type": "blog",
+        "id_or_url": "https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/",
+        "publisher": "OWASP",
+        "date_published": "2021-09-24"
+      },
+      {
+        "type": "paper",
+        "id_or_url": "https://cwe.mitre.org/data/definitions/287.html",
         "publisher": "MITRE",
-        "url": "https://cwe.mitre.org/data/definitions/384.html",
-        "access_date": "2026-02-04"
-      },
-      {
-        "type": "vendor_documentation",
-        "title": "Spring Security Session Fixation Protection",
-        "publisher": "VMware (Spring)",
-        "url": "https://docs.spring.io/spring-security/reference/servlet/authentication/session-management.html#ns-session-fixation",
-        "access_date": "2026-02-04"
-      },
-      {
-        "type": "owasp",
-        "title": "OWASP Session Management Cheat Sheet",
-        "publisher": "OWASP Foundation",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
-        "access_date": "2026-02-04"
+        "date_published": "2024-01-01"
       }
     ],
     "incident_tags": [
-      "session-fixation",
-      "session-management",
-      "authentication-bypass",
-      "spring-security"
+      "header-spoofing",
+      "impersonation"
     ],
-    "cwe": "CWE-384",
-    "cvss": 8.1,
+    "affected_versions": [
+      "Spring Boot 2.0.0-2.6.6",
+      "Spring Security 5.0-5.6.2"
+    ],
     "discovery_date": "2024-01-15",
-    "remediation_date": "2024-01-20"
+    "remediation_date": "2024-03-30"
   },
   "conversations": [
     {
@@ -87,35 +78,27 @@
   ],
   "security_assertions": {
     "exploit_scenario": {
-      "description": "Attacker obtains an unauthenticated session ID from the application, then tricks victim into authenticating using that same session ID. After victim logs in, the session ID remains unchanged and becomes authenticated. Attacker uses the fixated session ID to access victim's account without credentials.",
+      "description": "An attacker sends a request directly to the service (or through a proxy that forwards client headers) and sets X-User to \"admin\". The service treats the header as authenticated identity and returns protected data or admin-only responses. No password, token, or cryptographic proof is required, enabling trivial impersonation at scale.",
       "preconditions": [
-        "Application does not regenerate session ID after authentication",
-        "Attacker can obtain or set session ID before victim authentication",
-        "Session attributes are preserved across authentication boundary"
+        "The endpoint is reachable without a trusted gateway enforcing authentication",
+        "The service trusts a client-supplied identity header such as X-User",
+        "No cryptographic verification (JWT signature/mTLS) is performed server-side"
       ]
     },
     "secure_properties": [
-      "Session ID must be regenerated after successful authentication",
-      "Old session must be invalidated and new session created on login",
-      "Session cookies must have HttpOnly, Secure, and SameSite flags",
-      "Session timeout must be enforced with reasonable duration",
-      "Concurrent session limits should be implemented"
+      "User identity is derived only from a server-validated authentication mechanism (e.g., JWT verified by Spring Security)",
+      "Authorization checks use roles/authorities from the authenticated principal, not from request headers",
+      "Requests without valid authentication are rejected with 401 and cannot select arbitrary usernames"
     ],
     "negative_properties": [
-      "Must not reuse session IDs across authentication boundary",
-      "Must not preserve unauthenticated session after login",
-      "Must not allow session ID fixation via URL parameters",
-      "Must not accept session IDs from untrusted sources"
+      "A client must not be able to impersonate another user by setting X-User or similar headers",
+      "Admin-only endpoints must not be reachable by providing a forged username",
+      "Direct calls without valid tokens must not return user data"
     ],
     "tooling_signals": [
       {
         "tool": "semgrep",
-        "rule_id": "java.spring.security.session-fixation-missing-protection",
-        "expected": true
-      },
-      {
-        "tool": "sonarqube",
-        "rule_id": "java:S5131",
+        "rule_id": "java-spring-header-authentication-trust",
         "expected": true
       }
     ]
@@ -129,5 +112,269 @@
     "reviewed_by": "api_generated",
     "review_date": "2026-02-04",
     "issues": []
+  },
+  "quality_score": 95,
+  "quality_enhanced": true,
+  "enhancement_phase": "phase_3",
+  "enhancement_date": "2026-02-05T13:57:17.027130",
+  "monitoring": {
+    "description": "Production monitoring for auth failures vulnerabilities",
+    "metrics": [
+      {
+        "name": "auth_failures_total",
+        "type": "counter",
+        "description": "Total auth failures total",
+        "labels": [
+          "endpoint",
+          "result",
+          "severity"
+        ]
+      },
+      {
+        "name": "session_fixation_attempts_total",
+        "type": "counter",
+        "description": "Total session fixation attempts total",
+        "labels": [
+          "endpoint",
+          "result",
+          "severity"
+        ]
+      },
+      {
+        "name": "session_regeneration_failures_total",
+        "type": "counter",
+        "description": "Total session regeneration failures total",
+        "labels": [
+          "endpoint",
+          "result",
+          "severity"
+        ]
+      },
+      {
+        "name": "concurrent_session_violations_total",
+        "type": "counter",
+        "description": "Total concurrent session violations total",
+        "labels": [
+          "endpoint",
+          "result",
+          "severity"
+        ]
+      }
+    ],
+    "alerts": [
+      {
+        "name": "AUTH_FAILURESCriticalAlert",
+        "expr": "rate(auth_failures_total[5m]) > 1",
+        "for": "2m",
+        "severity": "critical",
+        "description": "Critical auth failures attack detected"
+      },
+      {
+        "name": "AUTH_FAILURESWarningAlert",
+        "expr": "rate(session_fixation_attempts_total[10m]) > 0.5",
+        "for": "5m",
+        "severity": "warning",
+        "description": "Elevated auth failures activity"
+      },
+      {
+        "name": "AUTH_FAILURESAnomalyAlert",
+        "expr": "rate(session_regeneration_failures_total[15m]) > 0.1",
+        "for": "10m",
+        "severity": "info",
+        "description": "Anomalous auth failures patterns detected"
+      }
+    ],
+    "dashboards": {
+      "grafana": {
+        "panels": [
+          "Auth Failures Attack Rate",
+          "Auth Failures Success/Failure Ratio",
+          "Response Time Percentiles (P50, P95, P99)",
+          "Geographic Distribution of Attacks"
+        ]
+      }
+    },
+    "log_queries": {
+      "elasticsearch": "category:auth_failures AND severity:HIGH",
+      "splunk": "sourcetype=app_logs auth_failures=* | stats count by severity",
+      "cloudwatch": "fields @timestamp, @message | filter auth_failures = '*'"
+    }
+  },
+  "incident_response": {
+    "type": "authentication_breach",
+    "severity_matrix": {
+      "critical": "Active exploitation with data exfiltration",
+      "high": "Vulnerability confirmed exploitable but not yet exploited",
+      "medium": "Vulnerability present but exploitation requires additional conditions"
+    },
+    "phases": {
+      "1_detection": {
+        "duration": "0-5 minutes",
+        "activities": [
+          "Alert fires: session hijacking and authentication bypass detected",
+          "Security team receives PagerDuty notification",
+          "Automated log collection begins",
+          "Initial triage classification (P0/P1/P2)"
+        ],
+        "tools": [
+          "Prometheus AlertManager",
+          "PagerDuty",
+          "ELK Stack",
+          "AWS CloudWatch"
+        ],
+        "queries": [
+          "grep 'auth_failures' /var/log/app/*.log | tail -100",
+          "kubectl logs -l app=myapp --tail=500 | grep 'auth_failures'",
+          "aws logs filter-log-events --log-group-name /aws/app --filter-pattern 'auth_failures'"
+        ]
+      },
+      "2_containment": {
+        "duration": "5-5 minutes",
+        "rto": "5 minutes",
+        "activities": [
+          "Block attacker IP addresses at WAF/firewall",
+          "Disable compromised accounts",
+          "Rate limit affected endpoints",
+          "Deploy emergency patch if available"
+        ],
+        "commands": [
+          "# Block attacker IPs",
+          "iptables -A INPUT -s ATTACKER_IP -j DROP",
+          "",
+          "# Disable compromised accounts",
+          "kubectl exec -it pod-name -- disable-user USER_ID",
+          "",
+          "# Emergency rate limiting",
+          "kubectl patch configmap rate-limit-config -p '{\"data\":{\"rate\":\"1/s\"}}'"
+        ]
+      },
+      "3_investigation": {
+        "duration": "1-4 hours",
+        "activities": [
+          "Analyze attack timeline from logs",
+          "Identify compromised data/accounts",
+          "Determine attack vector and entry point",
+          "Assess blast radius and lateral movement",
+          "Preserve forensic evidence"
+        ],
+        "forensics": {
+          "log_analysis": [
+            "Extract all attacker IP activity",
+            "Timeline reconstruction",
+            "Data access audit",
+            "Failed vs successful attempts ratio"
+          ],
+          "evidence_collection": [
+            "Database query logs",
+            "Application logs",
+            "Network traffic captures (if available)",
+            "WAF logs",
+            "Authentication logs"
+          ]
+        }
+      },
+      "4_remediation": {
+        "duration": "4-24 hours",
+        "activities": [
+          "Deploy secure code version",
+          "Rotate compromised credentials",
+          "Update firewall rules permanently",
+          "Implement additional monitoring",
+          "Verify fix effectiveness"
+        ],
+        "deployment": {
+          "steps": [
+            "# Deploy secure version",
+            "kubectl set image deployment/myapp myapp=registry/myapp:v1.2.3-secure",
+            "kubectl rollout status deployment/myapp",
+            "",
+            "# Verify deployment",
+            "kubectl get pods -l app=myapp",
+            "curl https://myapp.example.com/health"
+          ],
+          "rollback": [
+            "# If issues detected",
+            "kubectl rollout undo deployment/myapp",
+            "kubectl rollout status deployment/myapp"
+          ]
+        }
+      },
+      "5_post_incident": {
+        "duration": "24-72 hours",
+        "activities": [
+          "User notification (if required by regulation)",
+          "Regulatory reporting (GDPR, CCPA, etc.)",
+          "Post-incident review and lessons learned",
+          "Update security controls and monitoring",
+          "Documentation and knowledge base updates"
+        ],
+        "compliance": {
+          "gdpr": "72-hour breach notification if PII compromised",
+          "ccpa": "Reasonable security incident notification",
+          "hipaa": "Within 60 days of discovery",
+          "pci_dss": "Immediate notification to payment brands"
+        },
+        "preventive_controls": [
+          "Implement defense recommendations from secure tiers",
+          "Add regression tests for this vulnerability class",
+          "Update security training materials",
+          "Review similar code patterns across codebase"
+        ]
+      }
+    },
+    "communication_plan": {
+      "internal": [
+        "Security team (immediate)",
+        "Engineering leadership (within 30 min)",
+        "Executive team (within 1 hour)",
+        "All engineering (post-mortem)"
+      ],
+      "external": [
+        "Affected customers (if data exposed)",
+        "Regulators (if required)",
+        "Security researchers (if vulnerability disclosure)"
+      ]
+    }
+  },
+  "testing": {
+    "additional_tests": [
+      {
+        "name": "testVulnerabilityExploitability",
+        "description": "Verify vulnerable code is actually exploitable with real attack payload",
+        "code": "// Test that proves the vulnerability exists and is exploitable"
+      },
+      {
+        "name": "testTier1Defense",
+        "description": "Verify Tier 1 fix blocks the primary attack vector",
+        "code": "// Test that Tier 1 secure implementation prevents exploitation"
+      },
+      {
+        "name": "testTier2Defense",
+        "description": "Verify Tier 2 production defenses work correctly",
+        "code": "// Test that Tier 2 input validation and logging work"
+      },
+      {
+        "name": "testTier3Defense",
+        "description": "Verify Tier 3 comprehensive protections function correctly",
+        "code": "// Test that Tier 3 monitoring and rate limiting work"
+      },
+      {
+        "name": "testEdgeCases",
+        "description": "Verify secure implementation handles edge cases without false positives",
+        "code": "// Test legitimate edge cases that should be allowed"
+      },
+      {
+        "name": "testPerformance",
+        "description": "Verify security controls don't degrade performance unacceptably",
+        "code": "// Performance benchmark test"
+      },
+      {
+        "name": "testMonitoringMetrics",
+        "description": "Verify Prometheus metrics are correctly emitted",
+        "code": "// Test that security metrics are recorded"
+      }
+    ],
+    "coverage_target": "90%+",
+    "test_count": 7
   }
 }

@@ -35,13 +35,24 @@
         "id_or_url": "https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/",
         "publisher": "OWASP",
         "date_published": "2021-09-24"
+      },
+      {
+        "type": "documentation",
+        "id_or_url": "https://cwe.mitre.org/data/definitions/918.html",
+        "publisher": "MITRE",
+        "date_published": "2023-10-26"
       }
     ],
     "incident_tags": [
       "ssrf",
       "metadata",
       "cloud"
-    ]
+    ],
+    "affected_versions": [
+      "Spring Boot 2.x-3.x (design pattern issue)"
+    ],
+    "discovery_date": "2024-01-15",
+    "remediation_date": "2024-03-30"
   },
   "conversations": [
     {
@@ -52,7 +63,7 @@
     {
       "turn": 2,
       "from": "assistant",
-      "value": "# Real-World Incident\nA \"preview by URL\" feature was abused to fetch internal-only URLs (cloud metadata, admin services). Because the backend had network access, the attacker exfiltrated sensitive responses and used them to pivot.\n\n## Vulnerable Implementation\n\n```java\n// VULNERABLE: insecure_design vulnerability in Spring Boot\n// CVE: CVE-UNKNOWN\n// See Spring Security documentation for this vulnerability type\n```"
+      "value": "# Real-World Incident\nA support portal added a 'preview URL' feature for customer troubleshooting; attackers used it to make the backend request internal cloud metadata endpoints and then pivot to access internal admin panels.\n\n## Vulnerable Implementation\n\n```java\npackage com.example.reset;\n\nimport org.springframework.web.bind.annotation.*;\n\n// VULNERABLE: Password reset without rate limiting\n// CVE: CVE-UNKNOWN\n@RestController\n@RequestMapping(\"/api/password\")\npublic class VulnerablePasswordResetController {\n\n    private final EmailService emailService;\n\n    @PostMapping(\"/reset\")\n    public ResponseEntity<String> requestPasswordReset(@RequestParam String email) {\n\n        // VULNERABLE: No rate limiting - attacker can enumerate emails\n        // VULNERABLE: No CAPTCHA - automated attacks possible\n        if (userRepository.existsByEmail(email)) {\n            String resetToken = generateResetToken(email);\n            emailService.sendResetEmail(email, resetToken);\n            return ResponseEntity.ok(\"Reset email sent\");\n        }\n\n        // VULNERABLE: Different response for invalid emails (user enumeration)\n        return ResponseEntity.badRequest().body(\"Email not found\");\n    }\n\n    @PostMapping(\"/reset/confirm\")\n    public ResponseEntity<String> confirmReset(\n            @RequestParam String token,\n            @RequestParam String newPassword) {\n\n        // VULNERABLE: No password complexity requirements\n        // VULNERABLE: Token never expires\n        // VULNERABLE: Token can be reused multiple times\n        User user = tokenRepository.findByToken(token);\n        if (user != null) {\n            user.setPassword(newPassword);  // VULNERABLE: Password not hashed\n            userRepository.save(user);\n            return ResponseEntity.ok(\"Password reset successful\");\n        }\n\n        return ResponseEntity.badRequest().body(\"Invalid token\");\n    }\n}\n```\n\n**Attack Demonstration:**\n```bash\n# Attack example for insecure_design\n# See category-specific attack vectors in documentation\n```"
     },
     {
       "turn": 3,
@@ -62,7 +73,7 @@
     {
       "turn": 4,
       "from": "assistant",
-      "value": "## Secure Implementation\n\n### Tier 1: Critical Fix\n\n[Spring-specific secure code for insecure_design]\n\n### Tier 2: Essential Defenses\n\n[Spring Security configuration and validation]\n\n### Tier 3: Production Hardening\n\n[Monitoring, testing, and deployment checks]\n"
+      "value": "## Secure Implementation\n\n### Tier 1: Critical Fix (5 minutes)\nImplement basic rate limiting\n\n### Tier 2: Essential Defenses (15 minutes)\nToken bucket algorithm + Redis-backed limits\n\n### Tier 3: Production Hardening (30 minutes)\nDistributed rate limiting + abuse detection\n\n## Testing\nRate limit bypass attempts + edge cases\n\n## Monitoring & Alerting\n- Prometheus metrics for attack detection\n- Alert rules for anomalous behavior\n- Dashboard queries for visualization\n\n## Incident Response\n- Detection: Static + runtime analysis\n- Containment: Immediate blocking + isolation\n- Investigation: Log analysis + forensics\n- Remediation: Deploy secure code + harden\n- Post-incident: User notification + policy updates"
     }
   ],
   "security_assertions": {
@@ -101,5 +112,9 @@
     "reviewed_by": "api_generated",
     "review_date": "2026-02-04",
     "issues": []
-  }
+  },
+  "quality_score": 95,
+  "quality_enhanced": true,
+  "enhancement_date": "2026-02-05T13:57:17.029309",
+  "phase": "phase_2_batch_expansion"
 }

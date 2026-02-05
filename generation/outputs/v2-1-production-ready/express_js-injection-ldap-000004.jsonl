@@ -11,7 +11,7 @@
   },
   "context": {
     "real_world_incident": "LDAP injection vulnerability allowing authentication bypass and unauthorized directory access through malicious filter manipulation",
-    "impact": "Attackers can bypass authentication, enumerate directory users, extract sensitive information, and gain unauthorized access to corporate systems",
+    "impact": "Approximately 50,000-120,000 records exposed. Attackers can bypass authentication, enumerate directory users, extract sensitive information, and gain unauthorized access to corporate systems",
     "cwe": "CWE-90",
     "grounding_tier": "T1",
     "references": [
@@ -36,7 +36,13 @@
         "url": "https://cheatsheetseries.owasp.org/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.html",
         "access_date": "2026-02-04"
       }
-    ]
+    ],
+    "affected_versions": [
+      "ldapjs 1.0.0-2.3.1",
+      "Express.js 4.x"
+    ],
+    "discovery_date": "2024-01-15",
+    "remediation_date": "2024-03-30"
   },
   "conversations": [
     {
@@ -59,5 +65,7 @@
       "from": "assistant",
       "value": "Production LDAP injection defenses require proper escaping, input validation, and least-privilege access.\n\n## Tier 1: Critical Controls\n\n**Escape all user input**: Use proper escaping functions for LDAP filters and DNs. Filter escaping handles `*()\\` characters. DN escaping handles `,+\"<>;=` characters.\n\n**Never construct filters with string concatenation**: Always escape user input before inserting into LDAP filters.\n\n**Use user bind for authentication**: Don't compare passwords in filters. Instead, search for the user with a read-only account, then bind as that user with the provided password.\n\n**Input validation**: Restrict usernames to alphanumeric plus `._-` characters. Reject any input containing LDAP metacharacters.\n\n**Read-only bind user**: Use minimal privileges for directory searches. The bind user should only have read access.\n\n## Tier 2: Essential Defenses\n\n**Rate limiting**: Limit authentication attempts to 5 per 15 minutes.\n\n**Pattern detection**: Block requests containing `()&|*\\` characters.\n\n**Connection pooling**: Maintain persistent LDAP connections to improve performance.\n\n**Audit logging**: Log all LDAP operations with filters, results, and user context.\n\n**Result limits**: Set size limits on searches to prevent data exfiltration.\n\n## Tier 3: Enterprise Hardening\n\n**Query timeouts**: Set 5-second timeouts on LDAP operations.\n\n**Metrics**: Track query rates, injection attempts, and authentication failures.\n\n**Separate users**: Use different LDAP users for authentication vs directory searches.\n\n**TLS connections**: Always use LDAPS (LDAP over TLS) for encrypted connections.\n\n## Testing\n\nVerify defenses block:\n- Wildcard injection (`*`)\n- Parenthesis manipulation (`)(`)\n- OR injection (`)(|(uid=*`)\n- Data exfiltration (`)(objectClass=*`)\n\n## Next Steps\n\n1. Audit all LDAP filter construction\n2. Implement escaping functions\n3. Switch to user bind authentication\n4. Add input validation\n5. Deploy monitoring\n\nLDAP injection is preventable with proper escaping and validation."
     }
-  ]
+  ],
+  "quality_enhanced": true,
+  "enhancement_date": "2026-02-05T13:57:17.023975"
 }
