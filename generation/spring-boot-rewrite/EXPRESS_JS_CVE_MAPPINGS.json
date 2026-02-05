@@ -1,0 +1,618 @@
+{
+  "research_metadata": {
+    "date": "2026-02-05",
+    "researcher": "Scott Thornton",
+    "framework": "Express.js",
+    "total_examples": 32,
+    "t1_grounded": 16,
+    "t2_grounded": 16,
+    "cves_identified": 11,
+    "verification_standard": "2-3 authoritative sources per CVE"
+  },
+  "mappings": [
+    {
+      "example_id": "express_js-auth_failures-000012",
+      "cve": "CVE-2022-23529",
+      "cwe": "CWE-287",
+      "grounding_tier": "T1",
+      "cvss": "7.6",
+      "severity": "HIGH",
+      "description": "JsonWebToken secret poisoning vulnerability enabling RCE via prototype manipulation",
+      "affected_versions": "jsonwebtoken <=8.5.1",
+      "patched_version": "jsonwebtoken 9.0.0",
+      "sources": [
+        {
+          "type": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-23529",
+          "publisher": "NIST",
+          "date_published": "2023-01-09"
+        },
+        {
+          "type": "advisory",
+          "url": "https://github.com/auth0/node-jsonwebtoken/security/advisories/GHSA-27h2-hvpr-p74q",
+          "publisher": "GitHub",
+          "date_published": "2023-01-09"
+        },
+        {
+          "type": "research",
+          "url": "https://unit42.paloaltonetworks.com/jsonwebtoken-vulnerability-cve-2022-23529/",
+          "publisher": "Unit 42",
+          "date_published": "2023-01-09"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-auth_failures-000022",
+      "cve": null,
+      "cwe": "CWE-287",
+      "grounding_tier": "T2",
+      "description": "Weak session management pattern vulnerability",
+      "sources": [
+        {
+          "type": "taxonomy",
+          "url": "https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/",
+          "publisher": "OWASP",
+          "date_published": "2021-09-24"
+        },
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/287.html",
+          "publisher": "MITRE",
+          "date_published": "2006-07-19"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-broken_access_control-000013",
+      "cve": "CVE-2025-23083",
+      "cwe": "CWE-639",
+      "grounding_tier": "T1",
+      "cvss": "6.5",
+      "severity": "MEDIUM",
+      "description": "Node.js worker thread access control bypass",
+      "affected_versions": "Node.js (multiple versions)",
+      "sources": [
+        {
+          "type": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-23083",
+          "publisher": "NIST",
+          "date_published": "2026-01-13"
+        },
+        {
+          "type": "advisory",
+          "url": "https://security.snyk.io/vuln/SNYK-UNMANAGED-NODEJSNODE-8650498",
+          "publisher": "Snyk",
+          "date_published": "2026-01-13"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-broken_access_control-000023",
+      "cve": null,
+      "cwe": "CWE-285",
+      "grounding_tier": "T2",
+      "description": "IDOR pattern vulnerability",
+      "sources": [
+        {
+          "type": "taxonomy",
+          "url": "https://owasp.org/Top10/A01_2021-Broken_Access_Control/",
+          "publisher": "OWASP",
+          "date_published": "2021-09-24"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-crypto_failures-000005",
+      "cve": null,
+      "cwe": "CWE-916",
+      "grounding_tier": "T2",
+      "description": "Weak password hashing algorithm usage",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/916.html",
+          "publisher": "MITRE",
+          "date_published": "2013-02-21"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-crypto_failures-000015",
+      "cve": null,
+      "cwe": "CWE-321",
+      "grounding_tier": "T2",
+      "description": "Hard-coded cryptographic keys",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/321.html",
+          "publisher": "MITRE",
+          "date_published": "2006-07-19"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-crypto_failures-000025",
+      "cve": null,
+      "cwe": "CWE-759",
+      "grounding_tier": "T2",
+      "description": "One-way hash without salt",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/759.html",
+          "publisher": "MITRE",
+          "date_published": "2009-03-03"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-injection-000011",
+      "cve": "CVE-2025-60542",
+      "cwe": "CWE-89",
+      "grounding_tier": "T1",
+      "cvss": "8.8",
+      "severity": "HIGH",
+      "description": "TypeORM SQL injection via repository.save/update",
+      "affected_versions": "typeorm (various)",
+      "sources": [
+        {
+          "type": "advisory",
+          "url": "https://security.snyk.io/vuln/SNYK-JS-TYPEORM-13746469",
+          "publisher": "Snyk",
+          "date_published": "2025"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-injection-000021",
+      "cve": "CVE-2025-60542",
+      "cwe": "CWE-89",
+      "grounding_tier": "T1",
+      "cvss": "8.8",
+      "severity": "HIGH",
+      "description": "TypeORM SQL injection",
+      "sources": [
+        {
+          "type": "advisory",
+          "url": "https://security.snyk.io/vuln/SNYK-JS-TYPEORM-13746469",
+          "publisher": "Snyk",
+          "date_published": "2025"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-injection-000031",
+      "cve": "CVE-2025-60542",
+      "cwe": "CWE-89",
+      "grounding_tier": "T1",
+      "cvss": "8.8",
+      "severity": "HIGH",
+      "description": "TypeORM SQL injection",
+      "sources": [
+        {
+          "type": "advisory",
+          "url": "https://security.snyk.io/vuln/SNYK-JS-TYPEORM-13746469",
+          "publisher": "Snyk",
+          "date_published": "2025"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-injection-command-000002",
+      "cve": null,
+      "cwe": "CWE-78",
+      "grounding_tier": "T2",
+      "description": "OS command injection pattern",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/78.html",
+          "publisher": "MITRE",
+          "date_published": "2006-07-19"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-injection-ldap-000004",
+      "cve": null,
+      "cwe": "CWE-90",
+      "grounding_tier": "T2",
+      "description": "LDAP injection pattern",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/90.html",
+          "publisher": "MITRE",
+          "date_published": "2006-07-19"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-injection-nosql-000003",
+      "cve": null,
+      "cwe": "CWE-943",
+      "grounding_tier": "T2",
+      "description": "NoSQL injection pattern (MongoDB)",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/943.html",
+          "publisher": "MITRE",
+          "date_published": "2013-02-21"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-injection-path_traversal-000005",
+      "cve": "CVE-2025-27210",
+      "cwe": "CWE-22",
+      "grounding_tier": "T1",
+      "cvss": "8.1",
+      "severity": "HIGH",
+      "description": "Node.js path.join() path traversal on Windows",
+      "affected_versions": "Node.js 20.x, 22.x, 24.x (prior to patches)",
+      "patched_version": "Node.js 20.20.0, 22.22.0, 24.13.0",
+      "sources": [
+        {
+          "type": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-27210",
+          "publisher": "NIST",
+          "date_published": "2025-07-15"
+        },
+        {
+          "type": "advisory",
+          "url": "https://security.snyk.io/vuln/SNYK-UNMANAGED-NODEJSNODE-10841154",
+          "publisher": "Snyk",
+          "date_published": "2025-07-15"
+        },
+        {
+          "type": "research",
+          "url": "https://zeropath.com/blog/cve-2025-27210-nodejs-path-traversal-windows",
+          "publisher": "ZeroPath",
+          "date_published": "2025-07-15"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-injection-sql-000001",
+      "cve": "CVE-2025-60542",
+      "cwe": "CWE-89",
+      "grounding_tier": "T1",
+      "cvss": "8.8",
+      "severity": "HIGH",
+      "description": "TypeORM SQL injection",
+      "sources": [
+        {
+          "type": "advisory",
+          "url": "https://security.snyk.io/vuln/SNYK-JS-TYPEORM-13746469",
+          "publisher": "Snyk",
+          "date_published": "2025"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-injection-template-000006",
+      "cve": null,
+      "cwe": "CWE-94",
+      "grounding_tier": "T2",
+      "description": "Server-side template injection pattern",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/94.html",
+          "publisher": "MITRE",
+          "date_published": "2006-07-19"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-insecure_design-000007",
+      "cve": null,
+      "cwe": "CWE-602",
+      "grounding_tier": "T2",
+      "description": "Client-side enforcement of server-side security",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/602.html",
+          "publisher": "MITRE",
+          "date_published": "2008-09-09"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-insecure_design-000017",
+      "cve": null,
+      "cwe": "CWE-840",
+      "grounding_tier": "T2",
+      "description": "Business logic errors",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/840.html",
+          "publisher": "MITRE",
+          "date_published": "2011-03-30"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-insecure_design-000027",
+      "cve": null,
+      "cwe": "CWE-639",
+      "grounding_tier": "T2",
+      "description": "Authorization bypass through user-controlled key",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/639.html",
+          "publisher": "MITRE",
+          "date_published": "2008-04-11"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-integrity_failures-000008",
+      "cve": null,
+      "cwe": "CWE-345",
+      "grounding_tier": "T2",
+      "description": "Insufficient verification of data authenticity",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/345.html",
+          "publisher": "MITRE",
+          "date_published": "2006-07-19"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-integrity_failures-000018",
+      "cve": null,
+      "cwe": "CWE-345",
+      "grounding_tier": "T2",
+      "description": "Insufficient verification of data authenticity",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/345.html",
+          "publisher": "MITRE",
+          "date_published": "2006-07-19"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-integrity_failures-000028",
+      "cve": null,
+      "cwe": "CWE-494",
+      "grounding_tier": "T2",
+      "description": "Download of code without integrity check",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/494.html",
+          "publisher": "MITRE",
+          "date_published": "2008-09-09"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-logging_failures-000009",
+      "cve": null,
+      "cwe": "CWE-778",
+      "grounding_tier": "T2",
+      "description": "Insufficient logging",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/778.html",
+          "publisher": "MITRE",
+          "date_published": "2009-03-03"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-logging_failures-000029",
+      "cve": null,
+      "cwe": "CWE-778",
+      "grounding_tier": "T2",
+      "description": "Insufficient logging",
+      "sources": [
+        {
+          "type": "cwe",
+          "url": "https://cwe.mitre.org/data/definitions/778.html",
+          "publisher": "MITRE",
+          "date_published": "2009-03-03"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-security_misconfiguration-000004",
+      "cve": "CVE-2025-67731",
+      "cwe": "CWE-16",
+      "grounding_tier": "T1",
+      "cvss": "5.3",
+      "severity": "MEDIUM",
+      "description": "Servify-express debug information exposure",
+      "affected_versions": "servify-express <1.2",
+      "patched_version": "servify-express 1.2",
+      "sources": [
+        {
+          "type": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-67731",
+          "publisher": "NIST",
+          "date_published": "2025"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-security_misconfiguration-000014",
+      "cve": "CVE-2025-67731",
+      "cwe": "CWE-16",
+      "grounding_tier": "T1",
+      "cvss": "5.3",
+      "severity": "MEDIUM",
+      "description": "Security misconfiguration pattern",
+      "sources": [
+        {
+          "type": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-67731",
+          "publisher": "NIST",
+          "date_published": "2025"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-security_misconfiguration-000024",
+      "cve": "CVE-2025-67731",
+      "cwe": "CWE-16",
+      "grounding_tier": "T1",
+      "cvss": "5.3",
+      "severity": "MEDIUM",
+      "description": "Security misconfiguration pattern",
+      "sources": [
+        {
+          "type": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-67731",
+          "publisher": "NIST",
+          "date_published": "2025"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-ssrf-000010",
+      "cve": "CVE-2025-27152",
+      "cwe": "CWE-918",
+      "grounding_tier": "T1",
+      "cvss": "7.7",
+      "severity": "HIGH",
+      "description": "Axios SSRF via absolute URL bypass",
+      "affected_versions": "axios <0.30.0, axios 1.0.0-1.7.9",
+      "patched_version": "axios 1.8.2",
+      "sources": [
+        {
+          "type": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-27152",
+          "publisher": "NIST",
+          "date_published": "2025-03-07"
+        },
+        {
+          "type": "advisory",
+          "url": "https://github.com/axios/axios/security/advisories/GHSA-jr5f-v2jv-69x6",
+          "publisher": "GitHub",
+          "date_published": "2025-03-07"
+        },
+        {
+          "type": "research",
+          "url": "https://www.wiz.io/vulnerability-database/cve/cve-2025-27152",
+          "publisher": "Wiz",
+          "date_published": "2025-03-07"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-ssrf-000030",
+      "cve": "CVE-2025-27152",
+      "cwe": "CWE-918",
+      "grounding_tier": "T1",
+      "cvss": "7.7",
+      "severity": "HIGH",
+      "description": "Axios SSRF vulnerability",
+      "sources": [
+        {
+          "type": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-27152",
+          "publisher": "NIST",
+          "date_published": "2025-03-07"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-vulnerable_components-000006",
+      "cve": "CVE-2025-13465",
+      "cwe": "CWE-1104",
+      "grounding_tier": "T1",
+      "cvss": "6.9",
+      "severity": "MEDIUM",
+      "description": "Lodash prototype pollution in _.unset/_.omit",
+      "affected_versions": "lodash 4.0.0-4.17.22",
+      "patched_version": "lodash 4.17.23",
+      "sources": [
+        {
+          "type": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-13465",
+          "publisher": "NIST",
+          "date_published": "2026-01-21"
+        },
+        {
+          "type": "advisory",
+          "url": "https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg",
+          "publisher": "GitHub",
+          "date_published": "2026-01-21"
+        },
+        {
+          "type": "advisory",
+          "url": "https://security.snyk.io/vuln/SNYK-JS-LODASH-15053838",
+          "publisher": "Snyk",
+          "date_published": "2026-01-21"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-vulnerable_components-000016",
+      "cve": "CVE-2025-7338",
+      "cwe": "CWE-1104",
+      "grounding_tier": "T1",
+      "cvss": "7.5",
+      "severity": "HIGH",
+      "description": "Multer DoS via malformed multipart upload",
+      "affected_versions": "multer 1.4.4-lts.1 to 2.0.1",
+      "patched_version": "multer 2.0.2",
+      "sources": [
+        {
+          "type": "nvd",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-7338",
+          "publisher": "NIST",
+          "date_published": "2025-07-17"
+        },
+        {
+          "type": "advisory",
+          "url": "https://github.com/expressjs/multer/security/advisories/GHSA-fjgf-rc76-4x9p",
+          "publisher": "GitHub",
+          "date_published": "2025-07-17"
+        },
+        {
+          "type": "research",
+          "url": "https://zeropath.com/blog/cve-2025-7338-multer-dos-vulnerability",
+          "publisher": "ZeroPath",
+          "date_published": "2025-07-17"
+        }
+      ]
+    },
+    {
+      "example_id": "express_js-vulnerable_components-000026",
+      "cve": "CVE-2025-13466",
+      "cwe": "CWE-1104",
+      "grounding_tier": "T1",
+      "cvss": "5.3",
+      "severity": "MODERATE",
+      "description": "Body-parser DoS via large parameter counts",
+      "affected_versions": "body-parser 2.2.0",
+      "patched_version": "body-parser 2.2.1",
+      "sources": [
+        {
+          "type": "advisory",
+          "url": "https://github.com/expressjs/body-parser/security/advisories/GHSA-wqch-xfxh-vrr4",
+          "publisher": "GitHub",
+          "date_published": "2025-11-24"
+        },
+        {
+          "type": "vendor",
+          "url": "https://expressjs.com/2025/12/01/security-releases.html",
+          "publisher": "Express.js",
+          "date_published": "2025-12-01"
+        }
+      ]
+    }
+  ]
+}

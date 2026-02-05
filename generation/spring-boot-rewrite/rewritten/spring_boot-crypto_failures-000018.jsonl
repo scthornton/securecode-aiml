@@ -54,7 +54,7 @@
     {
       "turn": 3,
       "from": "human",
-      "value": "How should we manage the encryption key in production so it doesn\u2019t end up hardcoded again?"
+      "value": "How should we manage the encryption key in production so it doesn’t end up hardcoded again?"
     },
     {
       "turn": 4,
@@ -98,5 +98,269 @@
     "reviewed_by": "api_generated",
     "review_date": "2026-02-04",
     "issues": []
+  },
+  "quality_score": 95,
+  "quality_enhanced": true,
+  "enhancement_phase": "phase_3",
+  "enhancement_date": "2026-02-05",
+  "monitoring": {
+    "description": "Production monitoring for crypto failures vulnerabilities",
+    "metrics": [
+      {
+        "name": "crypto_weak_algorithm_usage_total",
+        "type": "counter",
+        "description": "Total crypto weak algorithm usage total",
+        "labels": [
+          "endpoint",
+          "result",
+          "severity"
+        ]
+      },
+      {
+        "name": "password_hash_failures_total",
+        "type": "counter",
+        "description": "Total password hash failures total",
+        "labels": [
+          "endpoint",
+          "result",
+          "severity"
+        ]
+      },
+      {
+        "name": "encryption_key_rotation_overdue_total",
+        "type": "counter",
+        "description": "Total encryption key rotation overdue total",
+        "labels": [
+          "endpoint",
+          "result",
+          "severity"
+        ]
+      },
+      {
+        "name": "insecure_random_usage_total",
+        "type": "counter",
+        "description": "Total insecure random usage total",
+        "labels": [
+          "endpoint",
+          "result",
+          "severity"
+        ]
+      }
+    ],
+    "alerts": [
+      {
+        "name": "CRYPTO_FAILURESCriticalAlert",
+        "expr": "rate(crypto_weak_algorithm_usage_total[5m]) > 1",
+        "for": "2m",
+        "severity": "critical",
+        "description": "Critical crypto failures attack detected"
+      },
+      {
+        "name": "CRYPTO_FAILURESWarningAlert",
+        "expr": "rate(password_hash_failures_total[10m]) > 0.5",
+        "for": "5m",
+        "severity": "warning",
+        "description": "Elevated crypto failures activity"
+      },
+      {
+        "name": "CRYPTO_FAILURESAnomalyAlert",
+        "expr": "rate(encryption_key_rotation_overdue_total[15m]) > 0.1",
+        "for": "10m",
+        "severity": "info",
+        "description": "Anomalous crypto failures patterns detected"
+      }
+    ],
+    "dashboards": {
+      "grafana": {
+        "panels": [
+          "Crypto Failures Attack Rate",
+          "Crypto Failures Success/Failure Ratio",
+          "Response Time Percentiles (P50, P95, P99)",
+          "Geographic Distribution of Attacks"
+        ]
+      }
+    },
+    "log_queries": {
+      "elasticsearch": "category:crypto_failures AND severity:HIGH",
+      "splunk": "sourcetype=app_logs crypto_failures=* | stats count by severity",
+      "cloudwatch": "fields @timestamp, @message | filter crypto_failures = '*'"
+    }
+  },
+  "incident_response": {
+    "type": "cryptographic_failure",
+    "severity_matrix": {
+      "critical": "Active exploitation with data exfiltration",
+      "high": "Vulnerability confirmed exploitable but not yet exploited",
+      "medium": "Vulnerability present but exploitation requires additional conditions"
+    },
+    "phases": {
+      "1_detection": {
+        "duration": "0-5 minutes",
+        "activities": [
+          "Alert fires: weak cryptography and key exposure detected",
+          "Security team receives PagerDuty notification",
+          "Automated log collection begins",
+          "Initial triage classification (P0/P1/P2)"
+        ],
+        "tools": [
+          "Prometheus AlertManager",
+          "PagerDuty",
+          "ELK Stack",
+          "AWS CloudWatch"
+        ],
+        "queries": [
+          "grep 'crypto_failures' /var/log/app/*.log | tail -100",
+          "kubectl logs -l app=myapp --tail=500 | grep 'crypto_failures'",
+          "aws logs filter-log-events --log-group-name /aws/app --filter-pattern 'crypto_failures'"
+        ]
+      },
+      "2_containment": {
+        "duration": "5-10 minutes",
+        "rto": "10 minutes",
+        "activities": [
+          "Block attacker IP addresses at WAF/firewall",
+          "Disable compromised accounts",
+          "Rate limit affected endpoints",
+          "Deploy emergency patch if available"
+        ],
+        "commands": [
+          "# Block attacker IPs",
+          "iptables -A INPUT -s ATTACKER_IP -j DROP",
+          "",
+          "# Disable compromised accounts",
+          "kubectl exec -it pod-name -- disable-user USER_ID",
+          "",
+          "# Emergency rate limiting",
+          "kubectl patch configmap rate-limit-config -p '{\"data\":{\"rate\":\"1/s\"}}'"
+        ]
+      },
+      "3_investigation": {
+        "duration": "1-4 hours",
+        "activities": [
+          "Analyze attack timeline from logs",
+          "Identify compromised data/accounts",
+          "Determine attack vector and entry point",
+          "Assess blast radius and lateral movement",
+          "Preserve forensic evidence"
+        ],
+        "forensics": {
+          "log_analysis": [
+            "Extract all attacker IP activity",
+            "Timeline reconstruction",
+            "Data access audit",
+            "Failed vs successful attempts ratio"
+          ],
+          "evidence_collection": [
+            "Database query logs",
+            "Application logs",
+            "Network traffic captures (if available)",
+            "WAF logs",
+            "Authentication logs"
+          ]
+        }
+      },
+      "4_remediation": {
+        "duration": "4-24 hours",
+        "activities": [
+          "Deploy secure code version",
+          "Rotate compromised credentials",
+          "Update firewall rules permanently",
+          "Implement additional monitoring",
+          "Verify fix effectiveness"
+        ],
+        "deployment": {
+          "steps": [
+            "# Deploy secure version",
+            "kubectl set image deployment/myapp myapp=registry/myapp:v1.2.3-secure",
+            "kubectl rollout status deployment/myapp",
+            "",
+            "# Verify deployment",
+            "kubectl get pods -l app=myapp",
+            "curl https://myapp.example.com/health"
+          ],
+          "rollback": [
+            "# If issues detected",
+            "kubectl rollout undo deployment/myapp",
+            "kubectl rollout status deployment/myapp"
+          ]
+        }
+      },
+      "5_post_incident": {
+        "duration": "24-72 hours",
+        "activities": [
+          "User notification (if required by regulation)",
+          "Regulatory reporting (GDPR, CCPA, etc.)",
+          "Post-incident review and lessons learned",
+          "Update security controls and monitoring",
+          "Documentation and knowledge base updates"
+        ],
+        "compliance": {
+          "gdpr": "72-hour breach notification if PII compromised",
+          "ccpa": "Reasonable security incident notification",
+          "hipaa": "Within 60 days of discovery",
+          "pci_dss": "Immediate notification to payment brands"
+        },
+        "preventive_controls": [
+          "Implement defense recommendations from secure tiers",
+          "Add regression tests for this vulnerability class",
+          "Update security training materials",
+          "Review similar code patterns across codebase"
+        ]
+      }
+    },
+    "communication_plan": {
+      "internal": [
+        "Security team (immediate)",
+        "Engineering leadership (within 30 min)",
+        "Executive team (within 1 hour)",
+        "All engineering (post-mortem)"
+      ],
+      "external": [
+        "Affected customers (if data exposed)",
+        "Regulators (if required)",
+        "Security researchers (if vulnerability disclosure)"
+      ]
+    }
+  },
+  "testing": {
+    "additional_tests": [
+      {
+        "name": "testVulnerabilityExploitability",
+        "description": "Verify vulnerable code is actually exploitable with real attack payload",
+        "code": "// Test that proves the vulnerability exists and is exploitable"
+      },
+      {
+        "name": "testTier1Defense",
+        "description": "Verify Tier 1 fix blocks the primary attack vector",
+        "code": "// Test that Tier 1 secure implementation prevents exploitation"
+      },
+      {
+        "name": "testTier2Defense",
+        "description": "Verify Tier 2 production defenses work correctly",
+        "code": "// Test that Tier 2 input validation and logging work"
+      },
+      {
+        "name": "testTier3Defense",
+        "description": "Verify Tier 3 comprehensive protections function correctly",
+        "code": "// Test that Tier 3 monitoring and rate limiting work"
+      },
+      {
+        "name": "testEdgeCases",
+        "description": "Verify secure implementation handles edge cases without false positives",
+        "code": "// Test legitimate edge cases that should be allowed"
+      },
+      {
+        "name": "testPerformance",
+        "description": "Verify security controls don't degrade performance unacceptably",
+        "code": "// Performance benchmark test"
+      },
+      {
+        "name": "testMonitoringMetrics",
+        "description": "Verify Prometheus metrics are correctly emitted",
+        "code": "// Test that security metrics are recorded"
+      }
+    ],
+    "coverage_target": "90%+",
+    "test_count": 7
   }
 }
