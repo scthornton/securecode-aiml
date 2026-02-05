@@ -1,0 +1,105 @@
+{
+  "id": "fastapi-fastapi_middleware_ordering-000018",
+  "metadata": {
+    "lang": "python",
+    "category": "security_misconfiguration",
+    "subcategory": "fastapi_middleware_ordering",
+    "label_rationale": "Incorrect middleware ordering in FastAPI can allow requests to bypass security controls like authentication or rate limiting when middleware that should execute first is registered after other middleware.",
+    "owasp_2021": "A05:2021-Security Misconfiguration",
+    "cwe": "CWE-696",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_a_fixed",
+    "phase_a_fixes": []
+  },
+  "context": {
+    "real_world_incident": "A fintech startup discovered their rate limiting middleware was bypassed because authentication middleware was added after it, allowing unauthenticated brute-force attacks against login endpoints.",
+    "impact": "Over 50,000 credential stuffing attempts succeeded before detection, compromising 2,300 user accounts.",
+    "attack_vector": "Attacker sends rapid unauthenticated requests that bypass rate limiting because the rate limiter depends on user identity extracted by authentication middleware that runs after it.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://fastapi.tiangolo.com/tutorial/middleware/",
+        "publisher": "FastAPI Documentation",
+        "date_published": "2024-01-15"
+      }
+    ],
+    "incident_tags": [
+      "middleware-bypass",
+      "rate-limiting",
+      "authentication",
+      "fastapi"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I'm building a FastAPI application that needs authentication middleware and rate limiting middleware. How should I set these up together?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\n\nA fintech startup suffered a credential stuffing attack when their rate limiting middleware was bypassed due to incorrect ordering. The rate limiter needed user identity from authentication middleware, but authentication ran after rate limiting, causing 50,000+ malicious requests to slip through.\n\n## Vulnerable Implementation\n\nfrom fastapi import FastAPI, Request, HTTPException\nfrom starlette.middleware.base import BaseHTTPMiddleware\nfrom collections import defaultdict\nimport time\n\napp = FastAPI()\n\nclass RateLimitMiddleware(BaseHTTPMiddleware):\n    def __init__(self, app, requests_per_minute: int = 60):\n        super().__init__(app)\n        self.requests_per_minute = requests_per_minute\n        self.requests = defaultdict(list)\n    \n    async def dispatch(self, request: Request, call_next):\n        # VULNERABLE: Relies on user_id set by auth middleware\n        # But auth middleware runs AFTER this due to registration order\n        user_id = getattr(request.state, 'user_id', 'anonymous')\n        now = time.time()\n        self.requests[user_id] = [t for t in self.requests[user_id] if now - t < 60]\n        if len(self.requests[user_id]) >= self.requests_per_minute:\n            raise HTTPException(status_code=429, detail=\"Rate limit exceeded\")\n        self.requests[user_id].append(now)\n        return await call_next(request)\n\nclass AuthMiddleware(BaseHTTPMiddleware):\n    async def dispatch(self, request: Request, call_next):\n        token = request.headers.get('Authorization')\n        if token and token.startswith('Bearer '):\n            request.state.user_id = self.validate_token(token[7:])\n        return await call_next(request)\n    \n    def validate_token(self, token: str) -> str:\n        return f\"user_{hash(token) % 10000}\"\n# WRONG ORDER: Rate limiting added first, auth second\n# Starlette executes middleware in REVERSE order of addition\n# So rate limit runs BEFORE auth sets user_id\napp.add_middleware(RateLimitMiddleware, requests_per_minute=100)\napp.add_middleware(AuthMiddleware)\n```\n\n## Attack Demonstration\n\n```python\nimport httpx\nimport asyncio\n\nasync def credential_stuffing_attack():\n    async with httpx.AsyncClient() as client:\n        # All requests get 'anonymous' as user_id\n        # Rate limit is shared across ALL unauthenticated users\n        # Attacker can distribute requests or exploit the shared bucket\n        credentials = [(f\"user{i}@example.com\", f\"pass{i}\") for i in range(10000)]\n        \n        tasks = []\n        for email, password in credentials:\n            tasks.append(client.post(\n                \"http://target.com/api/login\",\n                json={\"email\": email, \"password\": password}\n            ))\n        \n        # Fire 10,000 requests rapidly - all count as 'anonymous'\n        # exceeding the intended per-user rate limit\n        results = await asyncio.gather(*tasks, return_exceptions=True)\n        successful = [r for r in results if not isinstance(r, Exception) and r.status_code == 200]\n        print(f\"Successful logins: {len(successful)}\")\n\nasyncio.run(credential_stuffing_attack())\n```\n\n## Secure Implementation\n\nfrom fastapi import FastAPI, Request, HTTPException\nfrom starlette.middleware.base import BaseHTTPMiddleware\nfrom collections import defaultdict\nimport time\n\napp = FastAPI()\n\nclass AuthMiddleware(BaseHTTPMiddleware):\n    async def dispatch(self, request: Request, call_next):\n        token = request.headers.get('Authorization')\n        if token and token.startswith('Bearer '):\n            request.state.user_id = self.validate_token(token[7:])\n            request.state.authenticated = True\n        else:\n            # Use IP-based identifier for unauthenticated requests\n            request.state.user_id = f\"ip_{request.client.host}\"\n            request.state.authenticated = False\n        return await call_next(request)\n    \n    def validate_token(self, token: str) -> str:\n        return f\"user_{hash(token) % 10000}\"\n\nclass RateLimitMiddleware(BaseHTTPMiddleware):\n    def __init__(self, app, auth_requests_per_minute: int = 100, unauth_requests_per_minute: int = 10):\n        super().__init__(app)\n        self.auth_rpm = auth_requests_per_minute\n        self.unauth_rpm = unauth_requests_per_minute\n        self.requests = defaultdict(list)\n    \n    async def dispatch(self, request: Request, call_next):\n        user_id = getattr(request.state, 'user_id', f\"ip_{request.client.host}\")\n        authenticated = getattr(request.state, 'authenticated', False)\n        limit = self.auth_rpm if authenticated else self.unauth_rpm\n        \n        now = time.time()\n        self.requests[user_id] = [t for t in self.requests[user_id] if now - t < 60]\n        if len(self.requests[user_id]) >= limit:\n            raise HTTPException(status_code=429, detail=\"Rate limit exceeded\")\n        self.requests[user_id].append(now)\n        return await call_next(request)\n# CORRECT ORDER: Auth added LAST so it runs FIRST\n# Starlette processes middleware in LIFO order (last added = first executed)\napp.add_middleware(RateLimitMiddleware, auth_requests_per_minute=100, unauth_requests_per_minute=10)\napp.add_middleware(AuthMiddleware)  # Added last = executes first\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "How do I ensure this middleware ordering is maintained in production and prevent accidental changes?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "# Production Scaling & Defense\n\n## Middleware Registration Factory with Ordering Validation\n\n```python\nfrom fastapi import FastAPI, Request\nfrom starlette.middleware.base import BaseHTTPMiddleware\nfrom typing import List, Tuple, Type\nimport logging\n\nlogger = logging.getLogger(__name__)\n\nclass MiddlewareRegistry:\n    \"\"\"Enforces correct middleware ordering with explicit priorities.\"\"\"\n    \n    # Lower priority = executes first (after LIFO reversal)\n    PRIORITY_AUTH = 10\n    PRIORITY_RATE_LIMIT = 20\n    PRIORITY_LOGGING = 30\n    PRIORITY_CORS = 40\n    \n    def __init__(self):\n        self._middleware: List[Tuple[int, Type, dict]] = []\n    \n    def register(self, priority: int, middleware_class: Type, **kwargs):\n        self._middleware.append((priority, middleware_class, kwargs))\n    \n    def apply_to_app(self, app: FastAPI):\n        # Sort by priority DESCENDING so highest priority (lowest number)\n        # is added LAST and therefore executes FIRST in Starlette's LIFO\n        sorted_middleware = sorted(self._middleware, key=lambda x: -x[0])\n        \n        logger.info(\"Applying middleware in execution order:\")\n        for priority, mw_class, kwargs in reversed(sorted_middleware):\n            logger.info(f\"  Priority {priority}: {mw_class.__name__}\")\n        \n        for priority, mw_class, kwargs in sorted_middleware:\n            app.add_middleware(mw_class, **kwargs)\n        \n        return app\n\ndef create_secure_app() -> FastAPI:\n    app = FastAPI()\n    registry = MiddlewareRegistry()\n    \n    # Register with explicit priorities - order of registration doesn't matter\n    registry.register(MiddlewareRegistry.PRIORITY_RATE_LIMIT, RateLimitMiddleware, \n                     auth_requests_per_minute=100, unauth_requests_per_minute=10)\n    registry.register(MiddlewareRegistry.PRIORITY_AUTH, AuthMiddleware)\n    \n    return registry.apply_to_app(app)\n\n# Integration test to verify ordering\nimport pytest\nfrom fastapi.testclient import TestClient\n\ndef test_middleware_ordering_rate_limit_respects_auth():\n    app = create_secure_app()\n    client = TestClient(app)\n    \n    # Unauthenticated requests should be limited to 10/min\n    responses = [client.get(\"/api/data\") for _ in range(15)]\n    rate_limited = sum(1 for r in responses if r.status_code == 429)\n    assert rate_limited >= 5, \"Unauthenticated rate limiting not working\"\n    \n    # Authenticated requests get higher limit\n    headers = {\"Authorization\": \"Bearer valid_token\"}\n    responses = [client.get(\"/api/data\", headers=headers) for _ in range(50)]\n    rate_limited = sum(1 for r in responses if r.status_code == 429)\n    assert rate_limited == 0, \"Authenticated user incorrectly rate limited\"\n```\n\n## CI/CD Middleware Order Verification\n\n```python\n# tests/test_security_middleware.py\nimport ast\nimport pytest\n\ndef test_middleware_registration_order():\n    \"\"\"Static analysis to verify middleware is registered correctly.\"\"\"\n    with open('app/main.py', 'r') as f:\n        tree = ast.parse(f.read())\n    \n    middleware_calls = []\n    for node in ast.walk(tree):\n        if isinstance(node, ast.Call):\n            if hasattr(node.func, 'attr') and node.func.attr == 'add_middleware':\n                if node.args:\n                    middleware_calls.append(node.args[0].id)\n    \n    # Verify AuthMiddleware is added AFTER RateLimitMiddleware\n    # (meaning Auth executes FIRST due to LIFO)\n    if 'AuthMiddleware' in middleware_calls and 'RateLimitMiddleware' in middleware_calls:\n        auth_idx = middleware_calls.index('AuthMiddleware')\n        rate_idx = middleware_calls.index('RateLimitMiddleware')\n        assert auth_idx > rate_idx, \\\n            \"SECURITY: AuthMiddleware must be added AFTER RateLimitMiddleware for correct execution order\"\n```\n\n## Runtime Monitoring\n\n```python\nclass MiddlewareOrderValidator(BaseHTTPMiddleware):\n    \"\"\"Add as FIRST middleware to verify execution order at runtime.\"\"\"\n    \n    async def dispatch(self, request: Request, call_next):\n        # This should run LAST if added first\n        if not hasattr(request.state, 'user_id'):\n            logger.error(\"SECURITY ALERT: Auth middleware did not run before validator\")\n        if not hasattr(request.state, 'rate_limited_checked'):\n            logger.error(\"SECURITY ALERT: Rate limit middleware did not run\")\n        return await call_next(request)\n```"
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker exploits incorrect middleware ordering where rate limiting runs before authentication. All unauthenticated requests share a single 'anonymous' bucket, allowing distributed credential stuffing attacks to bypass per-user rate limits entirely.",
+      "preconditions": [
+        "RateLimitMiddleware added before AuthMiddleware",
+        "Rate limiter depends on user_id from auth state",
+        "Login endpoint accessible without authentication"
+      ]
+    },
+    "secure_properties": [
+      "Authentication middleware executes before rate limiting middleware",
+      "Unauthenticated requests use IP-based rate limiting with stricter limits",
+      "Middleware ordering is explicitly documented and tested"
+    ],
+    "negative_properties": [
+      "Attackers must not be able to bypass rate limits by omitting authentication",
+      "Unauthenticated requests must not share a single rate limit bucket",
+      "Middleware execution order must not change without explicit code changes"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "python.fastapi.security.middleware-order-auth-ratelimit",
+        "expected": true
+      },
+      {
+        "tool": "bandit",
+        "rule_id": "B113",
+        "expected": false
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

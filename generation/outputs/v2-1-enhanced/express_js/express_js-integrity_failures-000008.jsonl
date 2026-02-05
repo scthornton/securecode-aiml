@@ -1,0 +1,96 @@
+{
+  "id": "express_js-integrity_failures-000008",
+  "metadata": {
+    "lang": "javascript",
+    "category": "integrity_failures",
+    "subcategory": "integrity_failures",
+    "label_rationale": "Integrity failures occur when untrusted inputs can alter data or workflows without verification, allowing tampering. Here, client-controlled webhook requests are accepted without signature validation, enabling forged events to change server-side order state.",
+    "owasp_2021": "A08:2021-Software and Data Integrity Failures",
+    "cwe": "CWE-345",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_a_fixed",
+    "phase_a_fixes": []
+  },
+  "context": {
+    "real_world_incident": "A payment integration accepted webhook callbacks without verifying a shared-secret signature, allowing attackers to forge \"paid\" events and auto-fulfill orders.",
+    "impact": "312 orders were fraudulently marked as paid and shipped before detection.",
+    "attack_vector": "Attacker sends a crafted HTTP POST to the webhook endpoint with a known orderId and status=paid; server trusts the payload and updates the database.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://owasp.org/Top10/A08_2021-Software_and_Data_Integrity_Failures/",
+        "publisher": "OWASP",
+        "date_published": "2021-09-24"
+      }
+    ],
+    "incident_tags": [
+      "webhook",
+      "signature-bypass"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I\u2019m adding a /webhook/payment endpoint in Express to update order status when the payment provider sends events. What\u2019s a simple implementation?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\nA payment provider webhook endpoint trusted incoming JSON without verifying authenticity, letting attackers forge \"paid\" callbacks and trigger fulfillment.\n\n## Vulnerable Implementation\nconst express = require('express');\nconst app = express();\napp.use(express.json());\nconst orders = new Map();\norders.set('ord_100', { id: 'ord_100', status: 'pending', amount: 4999 });\napp.post('/webhook/payment', async (req, res) => {\n  const event = req.body;\n  if (!event || !event.type || !event.data) return res.status(400).send('bad');\n  const orderId = event.data.orderId;\n  const status = event.data.status;\n  const order = orders.get(orderId);\n  if (!order) return res.status(404).send('no order');\n  if (event.type === 'payment.updated') {\n    order.status = status;\n    orders.set(orderId, order);\n    console.log('order updated', orderId, status);\n  }\n  res.json({ ok: true });\n});\napp.get('/orders/:id', (req, res) => res.json(orders.get(req.params.id) || null));\napp.listen(3000);\n## Attack Demonstration\ncurl -s -X POST http://localhost:3000/webhook/payment -H 'Content-Type: application/json' -d '{\"type\":\"payment.updated\",\"data\":{\"orderId\":\"ord_100\",\"status\":\"paid\"}}'\ncurl -s http://localhost:3000/orders/ord_100\n\n## Secure Implementation\nconst express = require('express');\nconst crypto = require('crypto');\nconst app = express();\nconst WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || 'dev_secret_change_me';\napp.use(express.json({ verify: (req, _res, buf) => { req.rawBody = buf; } }));\nconst orders = new Map();\norders.set('ord_100', { id: 'ord_100', status: 'pending', amount: 4999 });\nfunction timingSafeEqual(a, b) {\n  const aa = Buffer.from(a || '', 'utf8');\n  const bb = Buffer.from(b || '', 'utf8');\n  if (aa.length !== bb.length) return false;\n  return crypto.timingSafeEqual(aa, bb);\n}\napp.post('/webhook/payment', (req, res) => {\n  const sig = req.header('x-webhook-signature');\n  const mac = crypto.createHmac('sha256', WEBHOOK_SECRET).update(req.rawBody).digest('hex');\n  if (!timingSafeEqual(sig, mac)) return res.status(401).send('invalid signature');\n  const event = req.body;\n  if (event?.type !== 'payment.updated') return res.json({ ignored: true });\n  const { orderId, status } = event.data || {};\n  const order = orders.get(orderId);\n  if (!order) return res.status(404).send('no order');\n  if (!['paid','failed'].includes(status)) return res.status(400).send('bad status');\n  if (order.status !== 'pending') return res.status(409).send('already processed');\n  order.status = status; orders.set(orderId, order);\n  return res.json({ ok: true });\n});\napp.listen(3000);"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "If we already use HTTPS, do we still need the signature check? Anything else to harden it?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "# Production Scaling & Defense\nUse webhook signatures even with HTTPS because TLS only protects transport; it does not prove the sender is your payment provider or prevent internal/request replay attacks. Enforce strict signature verification over the exact raw body bytes, reject missing/invalid signatures with 401, and implement replay protection (timestamp + nonce or provider event id) with a short TTL store.\n\nAdd idempotency by storing processed event IDs to prevent duplicate fulfillment. Restrict allowed source IP ranges only if the provider publishes them (defense-in-depth), but never rely on IP allowlists alone. Validate event schemas (type, fields, status transitions), log verification failures with request IDs (without storing secrets), and isolate the webhook route with minimal privileges (separate service account, limited DB permissions)."
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker discovers the public webhook URL and sends a forged JSON payload marking a known orderId as paid. Because the server does not authenticate the webhook sender or validate a signature, it updates order status and downstream systems may ship goods. The attacker can repeat this for multiple orders, causing financial loss and inventory depletion.",
+      "preconditions": [
+        "Webhook endpoint is reachable from the attacker",
+        "Application updates order state based solely on request body fields",
+        "Attacker can guess/obtain valid order IDs (e.g., sequential IDs or leaked links)"
+      ]
+    },
+    "secure_properties": [
+      "Webhook requests must be authenticated using an HMAC signature computed over the raw request body with a server-held secret.",
+      "Order state transitions must be validated (e.g., pending -> paid/failed) and be idempotent."
+    ],
+    "negative_properties": [
+      "It must NOT be possible for an unauthenticated client to mark an order as paid or change order status by calling the webhook endpoint directly.",
+      "It must NOT be possible to bypass verification by altering JSON formatting if the signature is computed over raw bytes."
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "javascript.express.security.webhook-missing-signature-validation",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

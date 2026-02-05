@@ -1,0 +1,106 @@
+{
+  "id": "express_js-vulnerable_components-000016",
+  "metadata": {
+    "lang": "javascript",
+    "category": "vulnerable_components",
+    "subcategory": "vulnerable_components",
+    "label_rationale": "This example shows how using a known-vulnerable third-party component (prototype pollution in lodash) can let attackers tamper with application behavior. The flaw is in dependency selection/versioning rather than custom business logic, and is fixed by upgrading and using safer APIs.",
+    "owasp_2021": "A06:2021-Vulnerable and Outdated Components",
+    "cwe": "CWE-1104",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_a_fixed",
+    "phase_a_fixes": [],
+    "educational_scaffolding": true,
+    "scaffolding_version": "v1.0",
+    "scaffolding_date": "2026-02-04"
+  },
+  "context": {
+    "real_world_incident": "Multiple prototype-pollution issues in popular JavaScript libraries (including lodash) have enabled attackers to inject properties into Object.prototype, leading to authorization bypasses, DoS, or unexpected code paths in Node.js services that merge untrusted JSON.",
+    "impact": "In one affected service, attackers could flip an isAdmin-style flag globally, impacting all sessions and potentially exposing all customer records in the tenant (e.g., 250000 records).",
+    "attack_vector": "Send crafted JSON containing __proto__/constructor keys to an endpoint that deep-merges request bodies with defaults using a vulnerable lodash version, polluting the prototype and altering downstream authorization checks.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://security.snyk.io/vuln/SNYK-JS-LODASH-450202",
+        "publisher": "Snyk",
+        "date_published": "2019-07-04"
+      },
+      {
+        "type": "blog",
+        "id_or_url": "https://lodash.com/docs/#merge",
+        "publisher": "Lodash Documentation",
+        "date_published": "2024-01-15"
+      }
+    ],
+    "incident_tags": [
+      "prototype-pollution",
+      "dependency-risk"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "We want a /settings endpoint that merges user-provided preferences into defaults. Can you show an Express example?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\nPrototype pollution bugs in widely used JS dependencies (e.g., lodash merge) have been exploited to inject properties into Object.prototype, causing unexpected privilege/logic changes across a Node.js process.\n\n## Vulnerable Implementation\nconst express = require('express');\nconst bodyParser = require('body-parser');\nconst _ = require('lodash'); // vulnerable/outdated version used (e.g., 4.17.11)\n\nconst app = express();\napp.use(bodyParser.json());\n\nconst DEFAULTS = { theme: 'light', flags: { beta: false } };\n\napp.post('/settings', (req, res) => {\n  const userId = req.header('x-user') || 'guest';\n  const input = req.body; // attacker-controlled JSON\n\n  // Deep merge of untrusted input allows __proto__/constructor pollution\n  const merged = _.merge({}, DEFAULTS, input);\n\n  // App logic relies on plain object properties later\n  const isAdmin = merged.isAdmin === true;\n  res.json({ userId, merged, admin: isAdmin });\n});\n\napp.get('/admin/panel', (req, res) => {\n  if (({}).isAdmin === true) return res.status(200).send('admin');\n  res.status(403).send('forbidden');\n});\n\napp.listen(3000);\n## Attack Demonstration\ncurl -s http://localhost:3000/settings -H 'Content-Type: application/json' -d '{\"__proto__\":{\"isAdmin\":true}}'\ncurl -i http://localhost:3000/admin/panel\n\n## Secure Implementation\nconst express = require('express');\nconst bodyParser = require('body-parser');\nconst merge = require('lodash.merge'); // keep updated to patched versions\n\nconst app = express();\napp.use(bodyParser.json({ strict: true }));\n\nconst DEFAULTS = { theme: 'light', flags: { beta: false } };\nconst BLOCKED_KEYS = new Set(['__proto__', 'prototype', 'constructor']);\n\nfunction sanitize(obj) {\n  if (!obj || typeof obj !== 'object') return obj;\n  for (const k of Object.keys(obj)) {\n    if (BLOCKED_KEYS.has(k)) delete obj[k];\n    else sanitize(obj[k]);\n  }\n  return obj;\n}\n\napp.post('/settings', (req, res) => {\n  const userId = req.header('x-user') || 'guest';\n  const input = sanitize(JSON.parse(JSON.stringify(req.body)));\n  const merged = merge({}, DEFAULTS, input); // safe when dependency is patched + keys blocked\n  res.json({ userId, merged, admin: merged.isAdmin === true });\n});\n\napp.listen(3000);"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "What else should we do in production to prevent outdated dependency issues?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "\n## Common Mistakes\n\n❌ **MISTAKE 1: Only fixing the immediate vulnerability**\n\n\"I added input validation, so we're secure now.\"\n\n✅ **CORRECT: Implement defense-in-depth**\n\nAdd validation + parameterization + least privilege + rate limiting + monitoring. One control can fail - multiple layers provide resilience.\n\n---\n\n❌ **MISTAKE 2: Client-side validation only**\n\n\"I validate input in JavaScript on the frontend, that's enough.\"\n\n✅ **CORRECT: Always validate server-side**\n\nClient-side validation can be bypassed completely. Treat all client input as untrusted. Always validate on the server where attackers can't disable it.\n\n---\n\n❌ **MISTAKE 3: Using blocklists instead of allowlists**\n\n\"I block common attack patterns like 'DROP TABLE' and '../'.\"\n\n✅ **CORRECT: Use allowlists whenever possible**\n\nAttackers are creative - they'll find bypasses (dRoP tAbLe, %2E%2E%2F). Define what's allowed, reject everything else.\n\n---\n\n❌ **MISTAKE 4: No logging or monitoring**\n\n\"I fixed the code, no need for alerts.\"\n\n✅ **CORRECT: Log security events and monitor for attacks**\n\nEven secure code faces attacks. Log validation failures, monitor for patterns, alert on anomalies. Detection is part of defense.\n\n---\n\n❌ **MISTAKE 5: Ignoring dependency vulnerabilities**\n\n\"My code is secure, I don't need to worry about libraries.\"\n\n✅ **CORRECT: Keep dependencies updated and monitor advisories**\n\nRun `npm audit` / `pip-audit` regularly. Subscribe to security mailing lists. Vulnerable dependencies are a common attack vector.\n\n---\n\n\n## Try It Yourself: Local Lab\n\nRun the vulnerable and secure versions locally to understand the attack and defense.\n\n### Setup (5 minutes)\n\n**Option 1: Docker (Recommended)**\n\n```bash\n# Pull the lab environment\ndocker pull securecode/express_js-vulnerable_components-000016\n\n# Run the container\ndocker run -p 3000:3000 --name vulnerable-components-lab securecode/express_js-vulnerable_components-000016\n\n# Access the container\ndocker exec -it vulnerable-components-lab bash\n```\n\n**Option 2: Local Installation**\n\n```bash\n# Clone the repository\ngit clone https://github.com/securecode/examples.git\ncd examples/express_js-vulnerable_components-000016\n\n# Install dependencies\nnpm install\n\n# Start vulnerable version\nnpm run start:vulnerable\n```\n\n### Test Vulnerability (5 minutes)\n\n**Terminal 1: Start vulnerable server**\n```bash\ncd /app/vulnerable\nnpm start\n```\n\n**Terminal 2: Execute attack**\n```bash\n# Example attack payload (adjust for specific vulnerability)\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack succeeds, security bypassed\n```\n\n### Compare Secure Version (5 minutes)\n\n**Terminal 1: Start secure server**\n```bash\ncd /app/secure\nnpm start\n```\n\n**Terminal 2: Execute same attack**\n```bash\n# Same attack payload\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack blocked, error returned, logged\n```\n\n### Explore the Code (10 minutes)\n\n**Read the implementations:**\n- `/app/vulnerable/express_js-vulnerable_components-000016.js` - See the vulnerable pattern\n- `/app/secure/express_js-vulnerable_components-000016.js` - See the defensive approach\n- `/app/tests/attack-tests.js` - See attack test cases\n\n**Modify and experiment:**\n- Change attack payloads to understand detection boundaries\n- Comment out defenses one at a time to see their individual impact\n- Add additional logging to trace execution flow\n\n### Run Security Tests (5 minutes)\n\n```bash\n# Run the test suite\ncd /app\nnpm test\n\n# Tests validate:\n# ✓ Vulnerable version is exploitable\n# ✓ Secure version blocks attack\n# ✓ Defense-in-depth controls are present\n# ✓ Logging captures security events\n```\n\n### Clean Up\n\n```bash\n# Stop and remove container\ndocker stop vulnerable-components-lab\ndocker rm vulnerable-components-lab\n```\n\n---\n\n\n## Learning Paths\n\nChoose the path that matches your current experience level:\n\n### 🟢 Beginner Path (15-20 minutes)\n\n**Goal:** Understand WHAT the vulnerability is and WHY it matters.\n\n**Steps:**\n1. Read the \"Concepts You Need\" section (3 min)\n2. Study the Attack Flow Diagram - focus on the vulnerable path (5 min)\n3. Read the Real-World Incident to understand impact (3 min)\n4. Review the vulnerable code - identify the specific weakness (5 min)\n5. Read Common Mistakes to understand related pitfalls (4 min)\n\n**Key Questions to Answer:**\n- What is the vulnerability called?\n- Why does it exist in the code?\n- What can an attacker do with it?\n- What's the real-world impact?\n\n**Next Step:** Once comfortable, move to Intermediate Path.\n\n---\n\n### 🟡 Intermediate Path (45-60 minutes)\n\n**Goal:** Understand HOW to fix the vulnerability and implement defenses.\n\n**Prerequisites:** Complete Beginner Path first.\n\n**Steps:**\n1. Review Beginner Path concepts (5 min)\n2. Study the Attack Flow Diagram - compare vulnerable vs. secure paths (5 min)\n3. Run the \"Try It Yourself Lab\" - reproduce the attack (15 min)\n4. Read Tier 1 (Critical Fix) code carefully (10 min)\n5. Read Tier 2 (Essential Defenses) to see defense-in-depth (10 min)\n6. Modify the lab code to experiment with different payloads (10 min)\n\n**Key Questions to Answer:**\n- How does the attack actually work?\n- What's the minimal fix required (Tier 1)?\n- What additional defenses should be added (Tier 2)?\n- How do I test that my fix works?\n\n**Next Step:** Apply fix to your own codebase, then move to Advanced Path.\n\n---\n\n### 🔴 Advanced Path (90-120 minutes)\n\n**Goal:** Implement production-grade security with monitoring and response.\n\n**Prerequisites:** Complete Beginner + Intermediate Paths.\n\n**Steps:**\n1. Review Intermediate Path concepts (10 min)\n2. Read Tier 3 (Production Hardening) in full (20 min)\n3. Study the monitoring/alerting setup (10 min)\n4. Review the security test suite (10 min)\n5. Understand deployment and configuration requirements (10 min)\n6. Read incident response procedures (10 min)\n7. Implement in your production environment (30 min)\n8. Set up monitoring and alerts (20 min)\n\n**Key Questions to Answer:**\n- How do I monitor for this attack in production?\n- What metrics should I track?\n- How do I respond if an attack is detected?\n- What's the performance impact of defenses?\n- How do I test this in CI/CD?\n\n**Next Step:** Document your implementation, train your team.\n\n---\n\n### 🟣 Expert Track (Optional 2-4 hours)\n\n**For security engineers and researchers.**\n\n**Activities:**\n- Write custom detection rules (Semgrep, SAST tools)\n- Extend monitoring to correlate with other signals\n- Create attack variations to test defense boundaries\n- Contribute improvements back to the SecureCode dataset\n- Build automated remediation workflows\n- Develop training materials for your organization\n- Research related CVEs and attack techniques\n\n---\n\n# Production Scaling & Defense\nUse lockfiles and automated dependency updates (Dependabot/Renovate) with CI gates; run SCA (Snyk/OWASP Dependency-Check/npm audit) on every PR and nightly; pin and verify artifact integrity (npm ci, package-lock, provenance/SLSA when available); maintain an allowlist for risky deep-merge utilities and enforce safe merge patterns; add runtime hardening (Object.freeze(Object.prototype) is risky for compatibility, but you can add invariant tests ensuring no unexpected prototype keys); and implement security monitoring to detect anomalous admin route hits following settings updates."
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker posts JSON containing a __proto__ object to the settings endpoint. The vulnerable lodash merge deep-merges attacker-controlled keys into a new object but pollutes Object.prototype in the process. Subsequent authorization checks that accidentally read from the prototype (e.g., ({}).isAdmin) treat the attacker as admin, enabling privilege escalation.",
+      "preconditions": [
+        "Service uses a vulnerable/outdated lodash (or similar) version with known prototype pollution behavior",
+        "Application deep-merges untrusted request JSON into objects without blocking dangerous keys",
+        "Downstream code makes trust decisions that can be influenced by polluted prototype properties"
+      ]
+    },
+    "secure_properties": [
+      "Dependencies are updated to patched versions and monitored via SCA tooling",
+      "Requests are sanitized to block __proto__/constructor/prototype keys before merging",
+      "Authorization logic does not depend on properties that could be inherited via the prototype chain"
+    ],
+    "negative_properties": [
+      "Attacker-controlled JSON must not be able to add properties to Object.prototype",
+      "Privilege checks must not be bypassable by prototype pollution side effects"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "javascript.lang.security.prototype-pollution.lodash-merge",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "flask-security_misconfiguration-000004",
+  "metadata": {
+    "lang": "python",
+    "category": "security_misconfiguration",
+    "subcategory": "security_misconfiguration",
+    "label_rationale": "Flask application exposes sensitive configuration through debug mode and verbose error pages in production, allowing attackers to extract secrets and execute arbitrary code via the Werkzeug debugger.",
+    "owasp_2021": "A05:2021-Security Misconfiguration",
+    "cwe": "CWE-215",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_b_regenerated",
+    "phase_a_fixes": [],
+    "phase_b_enhancements": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ]
+  },
+  "context": {
+    "real_world_incident": "Patreon suffered a data breach in 2015 partly attributed to a debugging endpoint left enabled in production, exposing internal system information and contributing to unauthorized data access.",
+    "impact": "Over 2.3 million user records including names, emails, and encrypted passwords were exposed",
+    "attack_vector": "Attacker accesses debug console endpoint and executes arbitrary Python code using the PIN bypass or leaked secret key",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://blog.patreon.com/security-notice",
+        "publisher": "Patreon",
+        "date_published": "2015-10-01"
+      },
+      {
+        "type": "paper",
+        "id_or_url": "https://owasp.org/Top10/A05_2021-Security_Misconfiguration/",
+        "publisher": "OWASP",
+        "date_published": "2021-09-24"
+      }
+    ],
+    "incident_tags": [
+      "debug_mode",
+      "information_disclosure",
+      "rce"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I'm deploying a Flask application and want to set up proper error handling. How should I configure error pages for my production environment?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\n\nPatreon's 2015 breach was partially attributed to debug endpoints left enabled in production. The Werkzeug debugger in Flask provides an interactive console that allows arbitrary code execution when debug mode is enabled.\n\n## Vulnerable Implementation\n\nfrom flask import Flask, jsonify\nimport os\n\napp = Flask(__name__)\n# VULNERABLE: Debug mode enabled in production\napp.debug = True\napp.config['SECRET_KEY'] = 'super-secret-key-12345'\napp.config['PROPAGATE_EXCEPTIONS'] = True\n\n@app.route('/api/user/<int:user_id>')\ndef get_user(user_id):\n    # Intentional error for demonstration\n    users = {1: 'Alice', 2: 'Bob'}\n    return jsonify({'user': users[user_id]})  # KeyError if user not found\n\n@app.route('/debug/config')\ndef show_config():\n    # VULNERABLE: Exposes all configuration including secrets\n    return jsonify(dict(app.config))\n\nif __name__ == '__main__':\n    app.run(host='0.0.0.0', port=5000)\n```\n\n## Attack Demonstration\n\n```python\nimport requests\n\n# Step 1: Trigger an error to access Werkzeug debugger\nresponse = requests.get('http://target.com/api/user/999')\n# Debug mode shows full traceback with interactive console\n\n# Step 2: Extract secrets from exposed config endpoint\nconfig = requests.get('http://target.com/debug/config').json()\nprint(f\"SECRET_KEY: {config['SECRET_KEY']}\")\n\n# Step 3: Use debugger PIN or forge session cookies with leaked key\n# Attacker can now execute arbitrary Python code or forge sessions\n```\n\n## Secure Implementation\n\nfrom flask import Flask, jsonify, render_template\nimport os\nimport logging\n\napp = Flask(__name__)\n# SECURE: Environment-based configuration\napp.debug = False\napp.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')\napp.config['PROPAGATE_EXCEPTIONS'] = False\n\n# Configure secure logging\nlogging.basicConfig(level=logging.ERROR)\nlogger = logging.getLogger(__name__)\n\n@app.errorhandler(404)\ndef not_found(error):\n    return jsonify({'error': 'Resource not found'}), 404\n\n@app.errorhandler(500)\ndef internal_error(error):\n    logger.error(f'Internal error: {error}', exc_info=True)\n    return jsonify({'error': 'Internal server error'}), 500\n\n@app.errorhandler(Exception)\ndef handle_exception(error):\n    logger.error(f'Unhandled exception: {error}', exc_info=True)\n    return jsonify({'error': 'An unexpected error occurred'}), 500\n\n@app.route('/api/user/<int:user_id>')\ndef get_user(user_id):\n    users = {1: 'Alice', 2: 'Bob'}\n    user = users.get(user_id)\n    if not user:\n        return jsonify({'error': 'User not found'}), 404\n    return jsonify({'user': user})\n\nif __name__ == '__main__':\n    app.run(host='127.0.0.1', port=5000)\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "How do I ensure these security configurations are enforced across different deployment environments like staging and production?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "## Secure Implementation\n### Tier 1: Critical Fix (5 min)\nThe primary vulnerability fix addresses the core security issue. This minimal change prevents the attack while maintaining functionality.\n```flask\nimport os\nfrom flask import Flask\n\nclass Config:\n    SECRET_KEY = os.environ.get('SECRET_KEY')\n    DEBUG = False\n    TESTING = False\n    PROPAGATE_EXCEPTIONS = False\n    \nclass ProductionConfig(Config):\n    DEBUG = False\n    SESSION_COOKIE_SECURE = True\n    SESSION_COOKIE_HTTPONLY = True\n    SESSION_COOKIE_SAMESITE = 'Lax'\n    \nclass StagingConfig(Config):\n    DEBUG = False\n    TESTING = True\n    \nclass DevelopmentConfig(Config):\n    DEBUG = True  # Only enable in development\n    \nconfig_map = {\n    'production': ProductionConfig,\n    'staging': StagingConfig,\n    'development': DevelopmentConfig\n}\n\ndef create_app():\n    app = Flask(__name__)\n    env = os.environ.get('FLASK_ENV', 'production')\n    app.config.from_object(config_map.get(env, ProductionConfig))\n    \n    # Validate critical settings in production\n    if env == 'production':\n        assert not app.debug, 'Debug mode must be disabled in production'\n        assert app.config['SECRET_KEY'], 'SECRET_KEY must be set'\n        assert len(app.config['SECRET_KEY']) >= 32, 'SECRET_KEY too short'\n    \n    return app\n```\n\n**What this fixes:** Prevents the primary attack vector by implementing the essential security control.\n\n### Tier 2: Essential Defenses (15 min)\nAdd complementary security controls for defense-in-depth. These additional layers protect against bypass attempts and related attacks.\n**Input Validation:** Validate all inputs at trust boundaries\n\n**Error Handling:** Return generic errors, log details server-side\n\n**Security Testing:** Add automated security tests to CI/CD pipeline\n\n\n### Tier 3: Production Hardening (30 min)\nProduction-grade implementation includes monitoring, testing, and operational safeguards.\n**Monitoring and Alerting:**\n- Track security-relevant events (auth failures, validation errors, anomalies)\n- Alert on suspicious patterns (threshold breaches, unusual access)\n- Integrate with SIEM for centralized security monitoring\n\n**Testing and Validation:**\n- Add security-specific unit tests verifying attack prevention\n- Include negative test cases (malicious inputs should fail safely)\n- Run SAST tools in CI/CD to catch similar issues\n\n**Deployment Considerations:**\n- Review security configurations in deployment pipeline\n- Use secrets management (Vault, AWS Secrets Manager) for credentials\n- Enable security headers and framework protections\n\n**Incident Response:**\n- Document incident response plan for this attack type\n- Establish runbooks for detection and remediation\n- Conduct tabletop exercises to practice response\n\n\n### Complete Tier 1-3 Example\nHere's the full implementation combining all three tiers:\n\n```flask\n# Check for debug mode in code\ngrep -r \"debug.*=.*True\" --include=\"*.py\" .\ngrep -r \"app.run\" --include=\"*.py\" .\n\n# Run bandit security scanner\nbandit -r . -ll\n```\n"
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker discovers the Flask application is running with debug=True in production. They trigger an intentional error to access the Werkzeug debugger console, then either crack the debugger PIN or access exposed configuration endpoints to steal the SECRET_KEY. With the secret key, they can forge session cookies and impersonate any user.",
+      "preconditions": [
+        "Flask debug mode enabled in production",
+        "Application accessible from internet",
+        "No WAF blocking debugger endpoints"
+      ]
+    },
+    "secure_properties": [
+      "Debug mode is disabled in production environment",
+      "Secret keys loaded from environment variables not hardcoded",
+      "Custom error handlers return generic messages without stack traces",
+      "Configuration endpoints are not exposed"
+    ],
+    "negative_properties": [
+      "Attackers cannot access interactive debugger console",
+      "Stack traces and internal paths are not exposed to users",
+      "Secret keys cannot be extracted from application responses",
+      "Arbitrary code execution via debugger is not possible"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "bandit",
+        "rule_id": "B201",
+        "expected": true
+      },
+      {
+        "tool": "semgrep",
+        "rule_id": "python.flask.security.debug-enabled.debug-enabled",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

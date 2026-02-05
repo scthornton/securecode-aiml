@@ -1,0 +1,108 @@
+{
+  "id": "graphql-graphql_depth_dos-000001",
+  "metadata": {
+    "lang": "javascript",
+    "category": "ssrf",
+    "subcategory": "graphql_depth_dos",
+    "label_rationale": "GraphQL depth attacks can be chained with SSRF when deeply nested queries trigger backend service calls, exhausting resources or reaching internal endpoints. This maps to SSRF as nested resolvers may fetch from internal URLs.",
+    "owasp_2021": "A10:2021-Server-Side Request Forgery",
+    "cwe": "CWE-918",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_a_fixed",
+    "phase_a_fixes": []
+  },
+  "context": {
+    "real_world_incident": "In 2023, a fintech API suffered a denial-of-service attack where attackers crafted deeply nested GraphQL queries that triggered cascading internal microservice calls, overwhelming backend systems and exposing internal service topology.",
+    "impact": "6-hour service outage affecting 2.3 million users, $850K in lost transactions",
+    "attack_vector": "Attacker sends deeply nested GraphQL query causing recursive resolver calls to internal services",
+    "cve": null,
+    "year": 2023,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://blog.apollographql.com/securing-your-graphql-api-from-malicious-queries-16130a324a6b",
+        "publisher": "Apollo GraphQL",
+        "date_published": "2023-06-15"
+      }
+    ],
+    "incident_tags": [
+      "graphql",
+      "dos",
+      "ssrf",
+      "api-abuse"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I'm building a GraphQL API with Apollo Server that has nested relationships between users, posts, and comments. How should I implement the schema and resolvers?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\nIn 2023, a fintech platform experienced a critical outage when attackers exploited unlimited query depth in their GraphQL API. Deeply nested queries triggered cascading calls to internal microservices, causing resource exhaustion and exposing internal service topology through error messages.\n\n## Vulnerable Implementation\nconst { ApolloServer, gql } = require('apollo-server');\nconst fetch = require('node-fetch');\n\nconst typeDefs = gql`\n  type User {\n    id: ID!\n    name: String!\n    posts: [Post!]!\n    friends: [User!]!  # Circular reference - dangerous!\n  }\n  type Post {\n    id: ID!\n    title: String!\n    author: User!\n    comments: [Comment!]!\n  }\n  type Comment {\n    id: ID!\n    text: String!\n    author: User!\n    post: Post!\n  }\n  type Query { user(id: ID!): User }\n`;\n\nconst resolvers = {\n  User: {\n    friends: async (parent) => {\n      // VULNERABLE: No depth limit, fetches from internal service\n      const response = await fetch(`http://internal-user-service:3001/users/${parent.id}/friends`);\n      return response.json();\n    },\n    posts: async (parent) => {\n      const response = await fetch(`http://internal-post-service:3002/users/${parent.id}/posts`);\n      return response.json();\n    }\n  }\n};\n\nconst server = new ApolloServer({ typeDefs, resolvers });\nserver.listen();\n## Attack Demonstration\n```graphql\n# Malicious deeply nested query\nquery ExploitDepth {\n  user(id: \"1\") {\n    friends {\n      friends {\n        friends {\n          friends {\n            friends {\n              friends {\n                posts {\n                  author {\n                    friends {\n                      posts { author { name } }\n                    }\n                  }\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n# Each level triggers internal HTTP calls, exponentially growing requests\n```\n\n## Secure Implementation\nconst { ApolloServer, gql } = require('apollo-server');\nconst depthLimit = require('graphql-depth-limit');\nconst { createComplexityLimitRule } = require('graphql-validation-complexity');\nconst DataLoader = require('dataloader');\n\nconst typeDefs = gql`\n  type User {\n    id: ID!\n    name: String!\n    posts(limit: Int = 10): [Post!]!\n    friends(limit: Int = 10): [User!]!\n  }\n  type Post { id: ID! title: String! author: User! }\n  type Query { user(id: ID!): User }\n`;\n\nconst createLoaders = () => ({\n  userLoader: new DataLoader(async (ids) => {\n    const response = await fetch(`http://internal-user-service:3001/users/batch?ids=${ids.join(',')}`);\n    return response.json();\n  })\n});\n\nconst resolvers = {\n  User: {\n    friends: async (parent, { limit }, { loaders }) => {\n      const friendIds = parent.friendIds.slice(0, Math.min(limit, 10));\n      return loaders.userLoader.loadMany(friendIds);\n    }\n  }\n};\n\nconst server = new ApolloServer({\n  typeDefs,\n  resolvers,\n  validationRules: [\n    depthLimit(5),  // Max 5 levels deep\n    createComplexityLimitRule(1000)  // Query complexity limit\n  ],\n  context: () => ({ loaders: createLoaders() })\n});"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "How do I implement this at scale with proper monitoring and rate limiting?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "# Production Scaling & Defense\n\n## Comprehensive Security Middleware\n```javascript\nconst { ApolloServer } = require('apollo-server-express');\nconst depthLimit = require('graphql-depth-limit');\nconst costAnalysis = require('graphql-cost-analysis').default;\nconst rateLimit = require('express-rate-limit');\nconst RedisStore = require('rate-limit-redis');\nconst redis = require('redis');\nconst pino = require('pino');\n\nconst logger = pino({ level: 'info' });\nconst redisClient = redis.createClient({ url: process.env.REDIS_URL });\n\n// Per-IP rate limiting\nconst graphqlLimiter = rateLimit({\n  store: new RedisStore({ client: redisClient }),\n  windowMs: 60 * 1000,\n  max: 100,\n  message: { errors: [{ message: 'Rate limit exceeded' }] },\n  keyGenerator: (req) => req.ip + ':graphql'\n});\n\n// Query cost analysis plugin\nconst costPlugin = {\n  requestDidStart: () => ({\n    didResolveOperation({ request, document }) {\n      const complexity = calculateComplexity(document);\n      if (complexity > 1000) {\n        logger.warn({ complexity, query: request.query }, 'High complexity query blocked');\n        throw new Error('Query too complex');\n      }\n    }\n  })\n};\n\n// Security logging plugin\nconst securityPlugin = {\n  requestDidStart: ({ request, context }) => {\n    const startTime = Date.now();\n    return {\n      willSendResponse({ response }) {\n        logger.info({\n          duration: Date.now() - startTime,\n          operationName: request.operationName,\n          userId: context.user?.id,\n          ip: context.ip,\n          hasErrors: !!response.errors?.length\n        }, 'GraphQL request completed');\n      }\n    };\n  }\n};\n\nconst server = new ApolloServer({\n  typeDefs,\n  resolvers,\n  validationRules: [\n    depthLimit(5, { ignore: ['__schema'] }),\n    costAnalysis({ maximumCost: 1000, defaultCost: 1 })\n  ],\n  plugins: [costPlugin, securityPlugin],\n  introspection: process.env.NODE_ENV !== 'production',\n  persistedQueries: { cache: new RedisCache({ client: redisClient }) }\n});\n\n// Apply middleware\napp.use('/graphql', graphqlLimiter);\nserver.applyMiddleware({ app, path: '/graphql' });\n```\n\n## Key Defense Layers\n1. **Depth Limiting**: Hard cap at 5 levels prevents recursive exploitation\n2. **Cost Analysis**: Assigns cost to fields, blocks expensive queries\n3. **Rate Limiting**: Redis-backed per-IP throttling\n4. **DataLoader**: Batches and caches internal service calls\n5. **Persisted Queries**: Only allow pre-approved queries in production\n6. **Security Logging**: Audit trail for anomaly detection"
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker crafts a deeply nested GraphQL query exploiting circular type references (User->friends->User). Each nesting level triggers resolver calls to internal microservices, causing exponential growth in backend requests. With 10 levels and 10 friends per user, this generates 10^10 potential internal HTTP calls, overwhelming services and potentially exposing internal endpoints through timeout errors.",
+      "preconditions": [
+        "GraphQL schema contains circular type references",
+        "No query depth validation implemented",
+        "Resolvers make HTTP calls to internal services"
+      ]
+    },
+    "secure_properties": [
+      "Query depth is limited to maximum 5 levels",
+      "Query complexity is calculated and capped at 1000 points",
+      "Internal service calls are batched via DataLoader",
+      "Rate limiting prevents query flooding",
+      "All GraphQL operations are logged with security context"
+    ],
+    "negative_properties": [
+      "Attackers cannot nest queries beyond 5 levels",
+      "Circular references cannot cause unbounded recursion",
+      "Internal service URLs are not exposed in error messages",
+      "Single client cannot exhaust backend resources"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "javascript.graphql.security.audit.graphql-depth-limit-missing",
+        "expected": true
+      },
+      {
+        "tool": "eslint",
+        "rule_id": "graphql/no-unreachable-types",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

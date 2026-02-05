@@ -1,0 +1,254 @@
+[
+  {
+    "filename": "react-xss_dom_based-000002.jsonl",
+    "framework": "react",
+    "category": "xss_dom_based",
+    "regeneration_date": "2026-02-04T19:35:00.166992",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-xss_dom_based-000002.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-xss_dangerously_set_inner_html-000007.jsonl",
+    "framework": "react",
+    "category": "xss_dangerously_set_inner_html",
+    "regeneration_date": "2026-02-04T19:35:00.167685",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-xss_dangerously_set_inner_html-000007.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-dependency_vulnerabilities-000017.jsonl",
+    "framework": "react",
+    "category": "dependency_vulnerabilities",
+    "regeneration_date": "2026-02-04T19:35:00.168195",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-dependency_vulnerabilities-000017.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-xss_dangerously_set_inner_html-000001.jsonl",
+    "framework": "react",
+    "category": "xss_dangerously_set_inner_html",
+    "regeneration_date": "2026-02-04T19:35:00.168655",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-xss_dangerously_set_inner_html-000001.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-xss_dom_based-000014.jsonl",
+    "framework": "react",
+    "category": "xss_dom_based",
+    "regeneration_date": "2026-02-04T19:35:00.169106",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-xss_dom_based-000014.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-xss_markdown_sanitize_bypass-000009.jsonl",
+    "framework": "react",
+    "category": "xss_markdown_sanitize_bypass",
+    "regeneration_date": "2026-02-04T19:35:00.169577",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-xss_markdown_sanitize_bypass-000009.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-token_storage_insecure-000016.jsonl",
+    "framework": "react",
+    "category": "token_storage_insecure",
+    "regeneration_date": "2026-02-04T19:35:00.170085",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-token_storage_insecure-000016.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-xss_markdown_sanitize_bypass-000003.jsonl",
+    "framework": "react",
+    "category": "xss_markdown_sanitize_bypass",
+    "regeneration_date": "2026-02-04T19:35:00.170608",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-xss_markdown_sanitize_bypass-000003.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-dependency_vulnerabilities-000005.jsonl",
+    "framework": "react",
+    "category": "dependency_vulnerabilities",
+    "regeneration_date": "2026-02-04T19:35:00.171184",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-dependency_vulnerabilities-000005.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-token_storage_insecure-000010.jsonl",
+    "framework": "react",
+    "category": "token_storage_insecure",
+    "regeneration_date": "2026-02-04T19:35:00.171640",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-token_storage_insecure-000010.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-token_storage_insecure-000004.jsonl",
+    "framework": "react",
+    "category": "token_storage_insecure",
+    "regeneration_date": "2026-02-04T19:35:00.171986",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-token_storage_insecure-000004.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-xss_markdown_sanitize_bypass-000015.jsonl",
+    "framework": "react",
+    "category": "xss_markdown_sanitize_bypass",
+    "regeneration_date": "2026-02-04T19:35:00.172443",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-xss_markdown_sanitize_bypass-000015.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-dependency_vulnerabilities-000011.jsonl",
+    "framework": "react",
+    "category": "dependency_vulnerabilities",
+    "regeneration_date": "2026-02-04T19:35:00.172983",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-dependency_vulnerabilities-000011.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-xss_dangerously_set_inner_html-000013.jsonl",
+    "framework": "react",
+    "category": "xss_dangerously_set_inner_html",
+    "regeneration_date": "2026-02-04T19:35:00.173466",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-xss_dangerously_set_inner_html-000013.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-insecure_deserialization-000012.jsonl",
+    "framework": "react",
+    "category": "insecure_deserialization",
+    "regeneration_date": "2026-02-04T19:35:00.173990",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-insecure_deserialization-000012.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-insecure_deserialization-000006.jsonl",
+    "framework": "react",
+    "category": "insecure_deserialization",
+    "regeneration_date": "2026-02-04T19:35:00.174481",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-insecure_deserialization-000006.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-xss_dom_based-000008.jsonl",
+    "framework": "react",
+    "category": "xss_dom_based",
+    "regeneration_date": "2026-02-04T19:35:00.174948",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-xss_dom_based-000008.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "react-insecure_deserialization-000018.jsonl",
+    "framework": "react",
+    "category": "insecure_deserialization",
+    "regeneration_date": "2026-02-04T19:35:00.175397",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/react/react-insecure_deserialization-000018.jsonl",
+    "status": "success"
+  }
+]

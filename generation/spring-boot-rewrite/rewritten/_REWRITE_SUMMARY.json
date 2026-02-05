@@ -1,0 +1,352 @@
+[
+  {
+    "id": "spring_boot-auth_failures-000001",
+    "subcategory": "auth_failures",
+    "old_cve": "CVE-2025-22228",
+    "new_cve": "CVE-2025-22223",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-auth_failures-000002",
+    "subcategory": "auth_failures",
+    "old_cve": "CVE-2025-41232",
+    "new_cve": "CVE-2025-22223",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-auth_failures-000003",
+    "subcategory": "auth_failures",
+    "old_cve": "CVE-2025-22235",
+    "new_cve": "CVE-2025-22223",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-auth_failures-000004",
+    "subcategory": "auth_failures",
+    "old_cve": "CVE-2025-22235",
+    "new_cve": "CVE-2025-22223",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-auth_failures-000005",
+    "subcategory": "auth_failures",
+    "old_cve": "CVE-2017-8028",
+    "new_cve": "CVE-2025-22223",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-auth_failures-000006",
+    "subcategory": "auth_failures",
+    "old_cve": "CVE-2025-22223",
+    "new_cve": "CVE-2025-22223",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-auth_failures-000008",
+    "subcategory": "auth_failures",
+    "old_cve": null,
+    "new_cve": "CVE-2025-22223",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-auth_failures-000015",
+    "subcategory": "auth_failures",
+    "old_cve": null,
+    "new_cve": "CVE-2025-22223",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-broken_access_control-000002",
+    "subcategory": "broken_access_control",
+    "old_cve": null,
+    "new_cve": "CVE-2024-22234",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-broken_access_control-000009",
+    "subcategory": "broken_access_control",
+    "old_cve": null,
+    "new_cve": "CVE-2024-22234",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-broken_access_control-000016",
+    "subcategory": "broken_access_control",
+    "old_cve": null,
+    "new_cve": "CVE-2024-22234",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-component_scanning-000001",
+    "subcategory": "component_scanning",
+    "old_cve": "CVE-2025-48927",
+    "new_cve": "CVE-2022-22965",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-component_scanning-000002",
+    "subcategory": "component_scanning",
+    "old_cve": "Multiple CVEs",
+    "new_cve": "CVE-2022-22965",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-component_scanning-000003",
+    "subcategory": "component_scanning",
+    "old_cve": "CVE-2025-22235",
+    "new_cve": "CVE-2022-22965",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-component_scanning-000004",
+    "subcategory": "component_scanning",
+    "old_cve": "Multiple CVEs",
+    "new_cve": "CVE-2022-22965",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-crypto_failures-000001",
+    "subcategory": "crypto_failures",
+    "old_cve": "CVE-2025-22228",
+    "new_cve": "CVE-2023-20861",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-crypto_failures-000002",
+    "subcategory": "crypto_failures",
+    "old_cve": "CVE-2024-38829",
+    "new_cve": "CVE-2023-20861",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-crypto_failures-000003",
+    "subcategory": "crypto_failures",
+    "old_cve": "CVE-2017-8028",
+    "new_cve": "CVE-2023-20861",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-crypto_failures-000004",
+    "subcategory": "crypto_failures",
+    "old_cve": null,
+    "new_cve": "CVE-2023-20861",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-crypto_failures-000011",
+    "subcategory": "crypto_failures",
+    "old_cve": null,
+    "new_cve": "CVE-2023-20861",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-crypto_failures-000018",
+    "subcategory": "crypto_failures",
+    "old_cve": null,
+    "new_cve": "CVE-2023-20861",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-csrf-000001",
+    "subcategory": "csrf",
+    "old_cve": "CVE-2025-41254",
+    "new_cve": "CVE-2023-34035",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-h2_console-000001",
+    "subcategory": "h2_console",
+    "old_cve": "CVE-2021-42392",
+    "new_cve": "CVE-2021-42392",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-h2_console-000002",
+    "subcategory": "h2_console",
+    "old_cve": "CVE-2021-42392",
+    "new_cve": "CVE-2021-42392",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-injection-000005",
+    "subcategory": "injection",
+    "old_cve": null,
+    "new_cve": "CVE-2023-20863",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-injection-000012",
+    "subcategory": "injection",
+    "old_cve": null,
+    "new_cve": "CVE-2023-20863",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-injection-000019",
+    "subcategory": "injection",
+    "old_cve": null,
+    "new_cve": "CVE-2023-20863",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-insecure_design-000007",
+    "subcategory": "insecure_design",
+    "old_cve": null,
+    "new_cve": "CVE-UNKNOWN",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-insecure_design-000014",
+    "subcategory": "insecure_design",
+    "old_cve": null,
+    "new_cve": "CVE-UNKNOWN",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-insecure_design-000021",
+    "subcategory": "insecure_design",
+    "old_cve": null,
+    "new_cve": "CVE-UNKNOWN",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-oauth2-000001",
+    "subcategory": "oauth2",
+    "old_cve": "CVE-2025-22235",
+    "new_cve": "CVE-2024-22257",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-path_traversal-000001",
+    "subcategory": "path_traversal",
+    "old_cve": "CVE-2025-41242",
+    "new_cve": "CVE-2024-22243",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-rce-000001",
+    "subcategory": "rce",
+    "old_cve": "CVE-2022-22965",
+    "new_cve": "CVE-2022-22963",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-rce-000002",
+    "subcategory": "rce",
+    "old_cve": "CVE-2022-22947",
+    "new_cve": "CVE-2022-22963",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-rce-000003",
+    "subcategory": "rce",
+    "old_cve": "CVE-2021-42392",
+    "new_cve": "CVE-2022-22963",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-security_misconfiguration-000003",
+    "subcategory": "security_misconfiguration",
+    "old_cve": null,
+    "new_cve": "CVE-2023-34034",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-security_misconfiguration-000010",
+    "subcategory": "security_misconfiguration",
+    "old_cve": null,
+    "new_cve": "CVE-2023-34034",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-security_misconfiguration-000017",
+    "subcategory": "security_misconfiguration",
+    "old_cve": null,
+    "new_cve": "CVE-2023-34034",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-serialization-000001",
+    "subcategory": "serialization",
+    "old_cve": "CVE-2017-4995",
+    "new_cve": "CVE-2016-1000027",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-serialization-000002",
+    "subcategory": "serialization",
+    "old_cve": "CVE-2020-5411",
+    "new_cve": "CVE-2016-1000027",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-serialization-000003",
+    "subcategory": "serialization",
+    "old_cve": "CVE-2017-15095",
+    "new_cve": "CVE-2016-1000027",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-spel_injection-000001",
+    "subcategory": "spel_injection",
+    "old_cve": "CVE-2024-38808",
+    "new_cve": "CVE-2023-20861",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-spel_injection-000002",
+    "subcategory": "spel_injection",
+    "old_cve": "CVE-2022-22980",
+    "new_cve": "CVE-2023-20861",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-spel_injection-000003",
+    "subcategory": "spel_injection",
+    "old_cve": "CVE-2025-41253",
+    "new_cve": "CVE-2023-20861",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-vulnerable_components-000006",
+    "subcategory": "vulnerable_components",
+    "old_cve": null,
+    "new_cve": "CVE-2023-20873",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-vulnerable_components-000013",
+    "subcategory": "vulnerable_components",
+    "old_cve": null,
+    "new_cve": "CVE-2023-20873",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-vulnerable_components-000020",
+    "subcategory": "vulnerable_components",
+    "old_cve": null,
+    "new_cve": "CVE-2023-20873",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-xxe-000001",
+    "subcategory": "xxe",
+    "old_cve": "CVE-2013-7315",
+    "new_cve": "CVE-2013-4152",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-xxe-000002",
+    "subcategory": "xxe",
+    "old_cve": "CVE-2019-3773",
+    "new_cve": "CVE-2013-4152",
+    "status": "rewritten"
+  },
+  {
+    "id": "spring_boot-xxe-000003",
+    "subcategory": "xxe",
+    "old_cve": "CVE-2014-0225",
+    "new_cve": "CVE-2013-4152",
+    "status": "rewritten"
+  }
+]

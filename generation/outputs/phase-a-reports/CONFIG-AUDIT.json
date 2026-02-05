@@ -1,0 +1,18 @@
+{
+  "oauth2_scheme": {
+    "count": 2,
+    "examples": [
+      "fastapi-pydantic_coercion-000011",
+      "fastapi-pydantic_coercion-000003"
+    ],
+    "default": "oauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"token\")"
+  },
+  "logger": {
+    "count": 2,
+    "examples": [
+      "flask-broken_access_control-000010",
+      "flask-broken_access_control-000002"
+    ],
+    "default": "logger = logging.getLogger(__name__)\nlogging.basicConfig(level=logging.INFO)"
+  }
+}

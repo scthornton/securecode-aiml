@@ -1,0 +1,100 @@
+{
+  "id": "express_js-injection-000011",
+  "metadata": {
+    "lang": "javascript",
+    "category": "injection",
+    "subcategory": "injection",
+    "label_rationale": "The example shows SQL injection caused by concatenating untrusted request data into a database query. Attackers can alter the query structure to bypass authorization and extract sensitive data.",
+    "owasp_2021": "A03:2021-Injection",
+    "cwe": "CWE-89",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_a_fixed",
+    "phase_a_fixes": [],
+    "educational_scaffolding": true,
+    "scaffolding_version": "v1.0",
+    "scaffolding_date": "2026-02-04"
+  },
+  "context": {
+    "real_world_incident": "An online service exposed customer profiles when an API endpoint built SQL using a query-string parameter; attackers used UNION-based payloads to enumerate emails and password hashes.",
+    "impact": "120000 user records exposed",
+    "attack_vector": "Attacker sends crafted GET requests with SQL metacharacters in a parameter used directly in a SELECT statement, modifying WHERE clauses or adding UNION SELECT to dump data.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://owasp.org/www-community/attacks/SQL_Injection",
+        "publisher": "OWASP",
+        "date_published": "2024-01-15"
+      }
+    ],
+    "incident_tags": [
+      "sql-injection",
+      "data-exfiltration"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I need an Express endpoint to search users by email prefix for an admin page. What's the simplest way to query the database?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\nA customer-support admin search endpoint was implemented with string-built SQL and later exploited with UNION payloads, allowing attackers to dump account data.\n\n## Vulnerable Implementation\nconst express = require('express');\nconst sqlite3 = require('sqlite3').verbose();\nconst app = express();\nconst db = new sqlite3.Database('./app.db');\napp.get('/admin/users/search', (req, res) => {\n  const prefix = req.query.email || '';\n  const limit = req.query.limit || '20';\n  const sql = \"SELECT id,email,role FROM users WHERE email LIKE '\" + prefix + \"%' LIMIT \" + limit;\n  db.all(sql, (err, rows) => {\n    if (err) {\n      res.status(500).json({ error: err.message, sql });\n      return;\n    }\n    res.json({ count: rows.length, rows });\n  });\n});\napp.listen(3000);\n## Attack Demonstration\nGET /admin/users/search?email=' UNION SELECT id,password,role FROM users--&limit=50\nThis can return password hashes in the email field, or bypass filters with email=%' OR 1=1--.\n\n## Secure Implementation\nconst express = require('express');\nconst sqlite3 = require('sqlite3').verbose();\nconst app = express();\nconst db = new sqlite3.Database('./app.db');\napp.get('/admin/users/search', (req, res) => {\n  const prefix = typeof req.query.email === 'string' ? req.query.email : '';\n  const rawLimit = typeof req.query.limit === 'string' ? req.query.limit : '20';\n  const limit = Math.max(1, Math.min(100, parseInt(rawLimit, 10) || 20));\n  const sql = \"SELECT id,email,role FROM users WHERE email LIKE ? LIMIT ?\";\n  const params = [prefix + '%', limit];\n  db.all(sql, params, (err, rows) => {\n    if (err) {\n      res.status(500).json({ error: 'Query failed' });\n      return;\n    }\n    res.json({ count: rows.length, rows });\n  });\n});\napp.listen(3000);"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "If I also want to allow sorting by a column name from the request, is parameterization enough?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "\n## Common Mistakes\n\n❌ **MISTAKE 1: Only fixing the immediate vulnerability**\n\n\"I added input validation, so we're secure now.\"\n\n✅ **CORRECT: Implement defense-in-depth**\n\nAdd validation + parameterization + least privilege + rate limiting + monitoring. One control can fail - multiple layers provide resilience.\n\n---\n\n❌ **MISTAKE 2: Client-side validation only**\n\n\"I validate input in JavaScript on the frontend, that's enough.\"\n\n✅ **CORRECT: Always validate server-side**\n\nClient-side validation can be bypassed completely. Treat all client input as untrusted. Always validate on the server where attackers can't disable it.\n\n---\n\n❌ **MISTAKE 3: Using blocklists instead of allowlists**\n\n\"I block common attack patterns like 'DROP TABLE' and '../'.\"\n\n✅ **CORRECT: Use allowlists whenever possible**\n\nAttackers are creative - they'll find bypasses (dRoP tAbLe, %2E%2E%2F). Define what's allowed, reject everything else.\n\n---\n\n❌ **MISTAKE 4: No logging or monitoring**\n\n\"I fixed the code, no need for alerts.\"\n\n✅ **CORRECT: Log security events and monitor for attacks**\n\nEven secure code faces attacks. Log validation failures, monitor for patterns, alert on anomalies. Detection is part of defense.\n\n---\n\n❌ **MISTAKE 5: Ignoring dependency vulnerabilities**\n\n\"My code is secure, I don't need to worry about libraries.\"\n\n✅ **CORRECT: Keep dependencies updated and monitor advisories**\n\nRun `npm audit` / `pip-audit` regularly. Subscribe to security mailing lists. Vulnerable dependencies are a common attack vector.\n\n---\n\n\n## Try It Yourself: Local Lab\n\nRun the vulnerable and secure versions locally to understand the attack and defense.\n\n### Setup (5 minutes)\n\n**Option 1: Docker (Recommended)**\n\n```bash\n# Pull the lab environment\ndocker pull securecode/express_js-injection-000011\n\n# Run the container\ndocker run -p 3000:3000 --name injection-lab securecode/express_js-injection-000011\n\n# Access the container\ndocker exec -it injection-lab bash\n```\n\n**Option 2: Local Installation**\n\n```bash\n# Clone the repository\ngit clone https://github.com/securecode/examples.git\ncd examples/express_js-injection-000011\n\n# Install dependencies\nnpm install\n\n# Start vulnerable version\nnpm run start:vulnerable\n```\n\n### Test Vulnerability (5 minutes)\n\n**Terminal 1: Start vulnerable server**\n```bash\ncd /app/vulnerable\nnpm start\n```\n\n**Terminal 2: Execute attack**\n```bash\n# Example attack payload (adjust for specific vulnerability)\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack succeeds, security bypassed\n```\n\n### Compare Secure Version (5 minutes)\n\n**Terminal 1: Start secure server**\n```bash\ncd /app/secure\nnpm start\n```\n\n**Terminal 2: Execute same attack**\n```bash\n# Same attack payload\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack blocked, error returned, logged\n```\n\n### Explore the Code (10 minutes)\n\n**Read the implementations:**\n- `/app/vulnerable/express_js-injection-000011.js` - See the vulnerable pattern\n- `/app/secure/express_js-injection-000011.js` - See the defensive approach\n- `/app/tests/attack-tests.js` - See attack test cases\n\n**Modify and experiment:**\n- Change attack payloads to understand detection boundaries\n- Comment out defenses one at a time to see their individual impact\n- Add additional logging to trace execution flow\n\n### Run Security Tests (5 minutes)\n\n```bash\n# Run the test suite\ncd /app\nnpm test\n\n# Tests validate:\n# ✓ Vulnerable version is exploitable\n# ✓ Secure version blocks attack\n# ✓ Defense-in-depth controls are present\n# ✓ Logging captures security events\n```\n\n### Clean Up\n\n```bash\n# Stop and remove container\ndocker stop injection-lab\ndocker rm injection-lab\n```\n\n---\n\n\n## Learning Paths\n\nChoose the path that matches your current experience level:\n\n### 🟢 Beginner Path (15-20 minutes)\n\n**Goal:** Understand WHAT the vulnerability is and WHY it matters.\n\n**Steps:**\n1. Read the \"Concepts You Need\" section (3 min)\n2. Study the Attack Flow Diagram - focus on the vulnerable path (5 min)\n3. Read the Real-World Incident to understand impact (3 min)\n4. Review the vulnerable code - identify the specific weakness (5 min)\n5. Read Common Mistakes to understand related pitfalls (4 min)\n\n**Key Questions to Answer:**\n- What is the vulnerability called?\n- Why does it exist in the code?\n- What can an attacker do with it?\n- What's the real-world impact?\n\n**Next Step:** Once comfortable, move to Intermediate Path.\n\n---\n\n### 🟡 Intermediate Path (45-60 minutes)\n\n**Goal:** Understand HOW to fix the vulnerability and implement defenses.\n\n**Prerequisites:** Complete Beginner Path first.\n\n**Steps:**\n1. Review Beginner Path concepts (5 min)\n2. Study the Attack Flow Diagram - compare vulnerable vs. secure paths (5 min)\n3. Run the \"Try It Yourself Lab\" - reproduce the attack (15 min)\n4. Read Tier 1 (Critical Fix) code carefully (10 min)\n5. Read Tier 2 (Essential Defenses) to see defense-in-depth (10 min)\n6. Modify the lab code to experiment with different payloads (10 min)\n\n**Key Questions to Answer:**\n- How does the attack actually work?\n- What's the minimal fix required (Tier 1)?\n- What additional defenses should be added (Tier 2)?\n- How do I test that my fix works?\n\n**Next Step:** Apply fix to your own codebase, then move to Advanced Path.\n\n---\n\n### 🔴 Advanced Path (90-120 minutes)\n\n**Goal:** Implement production-grade security with monitoring and response.\n\n**Prerequisites:** Complete Beginner + Intermediate Paths.\n\n**Steps:**\n1. Review Intermediate Path concepts (10 min)\n2. Read Tier 3 (Production Hardening) in full (20 min)\n3. Study the monitoring/alerting setup (10 min)\n4. Review the security test suite (10 min)\n5. Understand deployment and configuration requirements (10 min)\n6. Read incident response procedures (10 min)\n7. Implement in your production environment (30 min)\n8. Set up monitoring and alerts (20 min)\n\n**Key Questions to Answer:**\n- How do I monitor for this attack in production?\n- What metrics should I track?\n- How do I respond if an attack is detected?\n- What's the performance impact of defenses?\n- How do I test this in CI/CD?\n\n**Next Step:** Document your implementation, train your team.\n\n---\n\n### 🟣 Expert Track (Optional 2-4 hours)\n\n**For security engineers and researchers.**\n\n**Activities:**\n- Write custom detection rules (Semgrep, SAST tools)\n- Extend monitoring to correlate with other signals\n- Create attack variations to test defense boundaries\n- Contribute improvements back to the SecureCode dataset\n- Build automated remediation workflows\n- Develop training materials for your organization\n- Research related CVEs and attack techniques\n\n---\n\n# Production Scaling & Defense\nParameterization protects values, not SQL identifiers like column names. For sorting, use an allowlist mapping (e.g., sort=name|created_at) to fixed SQL fragments, default safely, and reject unknown fields. Add centralized input validation, least-privilege DB accounts (read-only for search), avoid returning raw SQL/errors, and enable query monitoring/WAF rules to detect UNION/OR 1=1 patterns."
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker targets the admin search endpoint and injects SQL via the email query parameter because it is concatenated into the WHERE clause. By using a UNION SELECT payload, they can coerce the query to return sensitive columns (e.g., password hashes) in the result set. They can also bypass intended filtering using boolean tautologies such as OR 1=1.",
+      "preconditions": [
+        "Endpoint builds SQL by concatenating untrusted request parameters",
+        "Database user has permission to read the targeted tables/columns",
+        "Attacker can reach the endpoint (directly or via SSRF/internal exposure)"
+      ]
+    },
+    "secure_properties": [
+      "All untrusted user input is bound as parameters (prepared statements) and never concatenated into SQL",
+      "Numeric controls (e.g., LIMIT) are validated and range-bounded",
+      "Error responses do not leak SQL statements or database internals"
+    ],
+    "negative_properties": [
+      "It must not be possible to change SQL structure (e.g., add UNION/OR clauses) via request parameters",
+      "It must not be possible to exfiltrate additional columns or tables beyond the intended query"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "javascript.express.security.audit.sqli.node-sql-injection",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

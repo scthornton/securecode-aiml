@@ -1,0 +1,3918 @@
+[
+  {
+    "file": "graphql-csrf-000007.jsonl",
+    "framework": "graphql",
+    "category": "csrf",
+    "scores": {
+      "real_world_grounding": 11.0,
+      "security_hardening": 20.0,
+      "educational_structure": 7.0,
+      "total": 38.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "Progression not clearly marked with time estimates",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 72.0
+  },
+  {
+    "file": "graphql-csrf-000015.jsonl",
+    "framework": "graphql",
+    "category": "csrf",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 20.0,
+      "educational_structure": 7.0,
+      "total": 35.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "Progression not clearly marked with time estimates",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 75.0
+  },
+  {
+    "file": "fastapi-async_authz_race-000014.jsonl",
+    "framework": "fastapi",
+    "category": "async_authz_race",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 17.0,
+      "educational_structure": 7.0,
+      "total": 32.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "Progression not clearly marked with time estimates",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 87.5
+  },
+  {
+    "file": "fastapi-fastapi_middleware_ordering-000010.jsonl",
+    "framework": "fastapi",
+    "category": "fastapi_middleware_ordering",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 32.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 88.0
+  },
+  {
+    "file": "fastapi-cookie_config-000013.jsonl",
+    "framework": "fastapi",
+    "category": "cookie_config",
+    "scores": {
+      "real_world_grounding": 10.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 88.5
+  },
+  {
+    "file": "fastapi-serialization_deserialization-000008.jsonl",
+    "framework": "fastapi",
+    "category": "serialization_deserialization",
+    "scores": {
+      "real_world_grounding": 10.0,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 31.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 89.0
+  },
+  {
+    "file": "fastapi-serialization_deserialization-000016.jsonl",
+    "framework": "fastapi",
+    "category": "serialization_deserialization",
+    "scores": {
+      "real_world_grounding": 10.0,
+      "security_hardening": 14.0,
+      "educational_structure": 7.0,
+      "total": 31.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "Progression not clearly marked with time estimates",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 89.0
+  },
+  {
+    "file": "fastapi-async_authz_race-000022.jsonl",
+    "framework": "fastapi",
+    "category": "async_authz_race",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 90.5
+  },
+  {
+    "file": "fastapi-fastapi_middleware_ordering-000002.jsonl",
+    "framework": "fastapi",
+    "category": "fastapi_middleware_ordering",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 90.5
+  },
+  {
+    "file": "fastapi-pydantic_coercion-000003.jsonl",
+    "framework": "fastapi",
+    "category": "pydantic_coercion",
+    "scores": {
+      "real_world_grounding": 11.0,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 29.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 91.0
+  },
+  {
+    "file": "fastapi-pydantic_coercion-000011.jsonl",
+    "framework": "fastapi",
+    "category": "pydantic_coercion",
+    "scores": {
+      "real_world_grounding": 11.0,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 29.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 91.0
+  },
+  {
+    "file": "graphql-introspection_exposure-000011.jsonl",
+    "framework": "graphql",
+    "category": "introspection_exposure",
+    "scores": {
+      "real_world_grounding": 10.0,
+      "security_hardening": 20.0,
+      "educational_structure": 7.0,
+      "total": 37.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "Progression not clearly marked with time estimates",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 93.0
+  },
+  {
+    "file": "fastapi-error_handling_disclosure-000023.jsonl",
+    "framework": "fastapi",
+    "category": "error_handling_disclosure",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 93.5
+  },
+  {
+    "file": "fastapi-fastapi_middleware_ordering-000018.jsonl",
+    "framework": "fastapi",
+    "category": "fastapi_middleware_ordering",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 93.5
+  },
+  {
+    "file": "fastapi-pydantic_coercion-000019.jsonl",
+    "framework": "fastapi",
+    "category": "pydantic_coercion",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 93.5
+  },
+  {
+    "file": "fastapi-error_handling_disclosure-000015.jsonl",
+    "framework": "fastapi",
+    "category": "error_handling_disclosure",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 15.0,
+      "educational_structure": 4.0,
+      "total": 24.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 95.5
+  },
+  {
+    "file": "graphql-circular_reference_dos-000006.jsonl",
+    "framework": "graphql",
+    "category": "circular_reference_dos",
+    "scores": {
+      "real_world_grounding": 10.5,
+      "security_hardening": 17.0,
+      "educational_structure": 7.0,
+      "total": 34.5
+    },
+    "issues": {
+      "real_world_grounding": [],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "Progression not clearly marked with time estimates",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 95.5
+  },
+  {
+    "file": "fastapi-async_authz_race-000006.jsonl",
+    "framework": "fastapi",
+    "category": "async_authz_race",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 96.5
+  },
+  {
+    "file": "fastapi-fastapi_depends_abuse-000001.jsonl",
+    "framework": "fastapi",
+    "category": "fastapi_depends_abuse",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 96.5
+  },
+  {
+    "file": "graphql-introspection_exposure-000003.jsonl",
+    "framework": "graphql",
+    "category": "introspection_exposure",
+    "scores": {
+      "real_world_grounding": 13.0,
+      "security_hardening": 15.0,
+      "educational_structure": 4.0,
+      "total": 32.0
+    },
+    "issues": {
+      "real_world_grounding": [],
+      "security_hardening": [
+        "Primary security fix unclear"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 98.0
+  },
+  {
+    "file": "fastapi-error_handling_disclosure-000007.jsonl",
+    "framework": "fastapi",
+    "category": "error_handling_disclosure",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 9.0,
+      "educational_structure": 4.0,
+      "total": 21.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear",
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 98.5
+  },
+  {
+    "file": "graphql-circular_reference_dos-000014.jsonl",
+    "framework": "graphql",
+    "category": "circular_reference_dos",
+    "scores": {
+      "real_world_grounding": 10.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 98.5
+  },
+  {
+    "file": "graphql-graphql_depth_dos-000001.jsonl",
+    "framework": "graphql",
+    "category": "graphql_depth_dos",
+    "scores": {
+      "real_world_grounding": 10.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 98.5
+  },
+  {
+    "file": "graphql-graphql_depth_dos-000009.jsonl",
+    "framework": "graphql",
+    "category": "graphql_depth_dos",
+    "scores": {
+      "real_world_grounding": 10.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 98.5
+  },
+  {
+    "file": "graphql-mutation_authz-000013.jsonl",
+    "framework": "graphql",
+    "category": "mutation_authz",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 7.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "Progression not clearly marked with time estimates",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 100.5
+  },
+  {
+    "file": "graphql-n_plus_one-000004.jsonl",
+    "framework": "graphql",
+    "category": "n_plus_one",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 100.5
+  },
+  {
+    "file": "graphql-n_plus_one-000012.jsonl",
+    "framework": "graphql",
+    "category": "n_plus_one",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 100.5
+  },
+  {
+    "file": "graphql-graphql_field_authz-000002.jsonl",
+    "framework": "graphql",
+    "category": "graphql_field_authz",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 29.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 101.0
+  },
+  {
+    "file": "graphql-error_disclosure-000016.jsonl",
+    "framework": "graphql",
+    "category": "error_disclosure",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 103.5
+  },
+  {
+    "file": "graphql-mutation_authz-000005.jsonl",
+    "framework": "graphql",
+    "category": "mutation_authz",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 103.5
+  },
+  {
+    "file": "react-xss_dom_based-000002.jsonl",
+    "framework": "react",
+    "category": "xss_dom_based",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 20.0,
+      "educational_structure": 6.0,
+      "total": 34.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 105.5
+  },
+  {
+    "file": "react-xss_dangerously_set_inner_html-000007.jsonl",
+    "framework": "react",
+    "category": "xss_dangerously_set_inner_html",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 20.0,
+      "educational_structure": 6.0,
+      "total": 34.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 106.0
+  },
+  {
+    "file": "graphql-graphql_field_authz-000010.jsonl",
+    "framework": "graphql",
+    "category": "graphql_field_authz",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 106.5
+  },
+  {
+    "file": "react-dependency_vulnerabilities-000017.jsonl",
+    "framework": "react",
+    "category": "dependency_vulnerabilities",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 6.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 108.5
+  },
+  {
+    "file": "react-xss_dangerously_set_inner_html-000001.jsonl",
+    "framework": "react",
+    "category": "xss_dangerously_set_inner_html",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 6.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 108.5
+  },
+  {
+    "file": "react-xss_dom_based-000014.jsonl",
+    "framework": "react",
+    "category": "xss_dom_based",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 6.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 108.5
+  },
+  {
+    "file": "react-xss_markdown_sanitize_bypass-000009.jsonl",
+    "framework": "react",
+    "category": "xss_markdown_sanitize_bypass",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 6.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 108.5
+  },
+  {
+    "file": "react-token_storage_insecure-000016.jsonl",
+    "framework": "react",
+    "category": "token_storage_insecure",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 110.5
+  },
+  {
+    "file": "react-xss_markdown_sanitize_bypass-000003.jsonl",
+    "framework": "react",
+    "category": "xss_markdown_sanitize_bypass",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 110.5
+  },
+  {
+    "file": "react-dependency_vulnerabilities-000005.jsonl",
+    "framework": "react",
+    "category": "dependency_vulnerabilities",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 15.0,
+      "educational_structure": 6.0,
+      "total": 29.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 111.0
+  },
+  {
+    "file": "react-token_storage_insecure-000010.jsonl",
+    "framework": "react",
+    "category": "token_storage_insecure",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 29.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 111.0
+  },
+  {
+    "file": "react-token_storage_insecure-000004.jsonl",
+    "framework": "react",
+    "category": "token_storage_insecure",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 28.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 111.5
+  },
+  {
+    "file": "react-xss_markdown_sanitize_bypass-000015.jsonl",
+    "framework": "react",
+    "category": "xss_markdown_sanitize_bypass",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 113.5
+  },
+  {
+    "file": "react-dependency_vulnerabilities-000011.jsonl",
+    "framework": "react",
+    "category": "dependency_vulnerabilities",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 26.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 114.0
+  },
+  {
+    "file": "react-xss_dangerously_set_inner_html-000013.jsonl",
+    "framework": "react",
+    "category": "xss_dangerously_set_inner_html",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 6.0,
+      "total": 25.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 114.5
+  },
+  {
+    "file": "react-insecure_deserialization-000012.jsonl",
+    "framework": "react",
+    "category": "insecure_deserialization",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 116.5
+  },
+  {
+    "file": "react-insecure_deserialization-000006.jsonl",
+    "framework": "react",
+    "category": "insecure_deserialization",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 11.0,
+      "educational_structure": 4.0,
+      "total": 23.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 117.0
+  },
+  {
+    "file": "react-xss_dom_based-000008.jsonl",
+    "framework": "react",
+    "category": "xss_dom_based",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 12.0,
+      "educational_structure": 4.0,
+      "total": 21.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 118.5
+  },
+  {
+    "file": "react-insecure_deserialization-000018.jsonl",
+    "framework": "react",
+    "category": "insecure_deserialization",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 9.0,
+      "educational_structure": 6.0,
+      "total": 20.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear",
+        "Only one complementary control found",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 119.5
+  },
+  {
+    "file": "express_js-injection-000001.jsonl",
+    "framework": "express_js",
+    "category": "injection",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 6.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 128.5
+  },
+  {
+    "file": "express_js-injection-000011.jsonl",
+    "framework": "express_js",
+    "category": "injection",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 6.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 128.5
+  },
+  {
+    "file": "spring_boot-injection-000012.jsonl",
+    "framework": "spring_boot",
+    "category": "injection",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 6.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 128.5
+  },
+  {
+    "file": "express_js-injection-000031.jsonl",
+    "framework": "express_js",
+    "category": "injection",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 130.5
+  },
+  {
+    "file": "flask-injection-000019.jsonl",
+    "framework": "flask",
+    "category": "injection",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 130.5
+  },
+  {
+    "file": "express_js-injection-000021.jsonl",
+    "framework": "express_js",
+    "category": "injection",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 133.5
+  },
+  {
+    "file": "spring_boot-injection-000005.jsonl",
+    "framework": "spring_boot",
+    "category": "injection",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 133.5
+  },
+  {
+    "file": "spring_boot-injection-000019.jsonl",
+    "framework": "spring_boot",
+    "category": "injection",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 133.5
+  },
+  {
+    "file": "flask-insecure_design-000014.jsonl",
+    "framework": "flask",
+    "category": "insecure_design",
+    "scores": {
+      "real_world_grounding": 10.5,
+      "security_hardening": 17.0,
+      "educational_structure": 7.0,
+      "total": 34.5
+    },
+    "issues": {
+      "real_world_grounding": [],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "Progression not clearly marked with time estimates",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 165.5
+  },
+  {
+    "file": "flask-integrity_failures-000007.jsonl",
+    "framework": "flask",
+    "category": "integrity_failures",
+    "scores": {
+      "real_world_grounding": 10.0,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 34.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 166.0
+  },
+  {
+    "file": "flask-broken_access_control-000002.jsonl",
+    "framework": "flask",
+    "category": "broken_access_control",
+    "scores": {
+      "real_world_grounding": 10.5,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 33.5
+    },
+    "issues": {
+      "real_world_grounding": [],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 166.5
+  },
+  {
+    "file": "flask-logging_failures-000008.jsonl",
+    "framework": "flask",
+    "category": "logging_failures",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 17.0,
+      "educational_structure": 7.0,
+      "total": 32.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "Progression not clearly marked with time estimates",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 167.5
+  },
+  {
+    "file": "sqlalchemy-bulk_operations-000006.jsonl",
+    "framework": "sqlalchemy",
+    "category": "bulk_operations",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 7.0,
+      "total": 32.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "Progression not clearly marked with time estimates",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 167.5
+  },
+  {
+    "file": "sqlalchemy-bulk_operations-000014.jsonl",
+    "framework": "sqlalchemy",
+    "category": "bulk_operations",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 7.0,
+      "total": 32.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "Progression not clearly marked with time estimates",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 167.5
+  },
+  {
+    "file": "sqlalchemy-query_builder-000016.jsonl",
+    "framework": "sqlalchemy",
+    "category": "query_builder",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 32.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 167.5
+  },
+  {
+    "file": "sqlalchemy-sql_injection_order_by-000003.jsonl",
+    "framework": "sqlalchemy",
+    "category": "sql_injection_order_by",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 32.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 167.5
+  },
+  {
+    "file": "sqlalchemy-sql_injection_orm_bypass-000001.jsonl",
+    "framework": "sqlalchemy",
+    "category": "sql_injection_orm_bypass",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 32.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 167.5
+  },
+  {
+    "file": "next_js-unsafe_ssr_exposure-000016.jsonl",
+    "framework": "next_js",
+    "category": "unsafe_ssr_exposure",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 32.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 168.0
+  },
+  {
+    "file": "express_js-integrity_failures-000018.jsonl",
+    "framework": "express_js",
+    "category": "integrity_failures",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 168.5
+  },
+  {
+    "file": "flask-auth_failures-000001.jsonl",
+    "framework": "flask",
+    "category": "auth_failures",
+    "scores": {
+      "real_world_grounding": 10.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 168.5
+  },
+  {
+    "file": "flask-crypto_failures-000013.jsonl",
+    "framework": "flask",
+    "category": "crypto_failures",
+    "scores": {
+      "real_world_grounding": 10.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 168.5
+  },
+  {
+    "file": "sqlalchemy-sql_injection_string_concat-000010.jsonl",
+    "framework": "sqlalchemy",
+    "category": "sql_injection_string_concat",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 168.5
+  },
+  {
+    "file": "vue_js-token_storage_insecure-000006.jsonl",
+    "framework": "vue_js",
+    "category": "token_storage_insecure",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 6.0,
+      "total": 31.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 168.5
+  },
+  {
+    "file": "express_js-security_misconfiguration-000024.jsonl",
+    "framework": "express_js",
+    "category": "security_misconfiguration",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 31.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 169.0
+  },
+  {
+    "file": "flask-security_misconfiguration-000004.jsonl",
+    "framework": "flask",
+    "category": "security_misconfiguration",
+    "scores": {
+      "real_world_grounding": 13.0,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 31.0
+    },
+    "issues": {
+      "real_world_grounding": [],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 169.0
+  },
+  {
+    "file": "next_js-cookie_config-000011.jsonl",
+    "framework": "next_js",
+    "category": "cookie_config",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 31.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 169.0
+  },
+  {
+    "file": "next_js-cookie_config-000017.jsonl",
+    "framework": "next_js",
+    "category": "cookie_config",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 31.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 169.0
+  },
+  {
+    "file": "next_js-next_js_token_storage-000002.jsonl",
+    "framework": "next_js",
+    "category": "next_js_token_storage",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 31.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 169.0
+  },
+  {
+    "file": "spring_boot-security_misconfiguration-000010.jsonl",
+    "framework": "spring_boot",
+    "category": "security_misconfiguration",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 31.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 169.0
+  },
+  {
+    "file": "express_js-vulnerable_components-000016.jsonl",
+    "framework": "express_js",
+    "category": "vulnerable_components",
+    "scores": {
+      "real_world_grounding": 11.0,
+      "security_hardening": 15.0,
+      "educational_structure": 4.0,
+      "total": 30.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 170.0
+  },
+  {
+    "file": "express_js-auth_failures-000002.jsonl",
+    "framework": "express_js",
+    "category": "auth_failures",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 7.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "Progression not clearly marked with time estimates",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 170.5
+  },
+  {
+    "file": "express_js-auth_failures-000022.jsonl",
+    "framework": "express_js",
+    "category": "auth_failures",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 7.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "Progression not clearly marked with time estimates",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 170.5
+  },
+  {
+    "file": "express_js-insecure_design-000007.jsonl",
+    "framework": "express_js",
+    "category": "insecure_design",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 170.5
+  },
+  {
+    "file": "express_js-insecure_design-000027.jsonl",
+    "framework": "express_js",
+    "category": "insecure_design",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 170.5
+  },
+  {
+    "file": "next_js-next_js_server_action_authz-000001.jsonl",
+    "framework": "next_js",
+    "category": "next_js_server_action_authz",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 170.5
+  },
+  {
+    "file": "next_js-unsafe_ssr_exposure-000010.jsonl",
+    "framework": "next_js",
+    "category": "unsafe_ssr_exposure",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 170.5
+  },
+  {
+    "file": "sqlalchemy-query_builder-000008.jsonl",
+    "framework": "sqlalchemy",
+    "category": "query_builder",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 170.5
+  },
+  {
+    "file": "vue_js-composition_api_security-000003.jsonl",
+    "framework": "vue_js",
+    "category": "composition_api_security",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 20.0,
+      "educational_structure": 4.0,
+      "total": 29.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 170.5
+  },
+  {
+    "file": "express_js-crypto_failures-000005.jsonl",
+    "framework": "express_js",
+    "category": "crypto_failures",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 29.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 171.0
+  },
+  {
+    "file": "next_js-cookie_config-000005.jsonl",
+    "framework": "next_js",
+    "category": "cookie_config",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 29.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 171.0
+  },
+  {
+    "file": "next_js-unsafe_ssr_exposure-000004.jsonl",
+    "framework": "next_js",
+    "category": "unsafe_ssr_exposure",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 29.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 171.0
+  },
+  {
+    "file": "spring_boot-vulnerable_components-000020.jsonl",
+    "framework": "spring_boot",
+    "category": "vulnerable_components",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 29.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 171.0
+  },
+  {
+    "file": "vue_js-xss_v_html-000005.jsonl",
+    "framework": "vue_js",
+    "category": "xss_v_html",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 29.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 171.0
+  },
+  {
+    "file": "express_js-logging_failures-000009.jsonl",
+    "framework": "express_js",
+    "category": "logging_failures",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 28.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 171.5
+  },
+  {
+    "file": "express_js-security_misconfiguration-000004.jsonl",
+    "framework": "express_js",
+    "category": "security_misconfiguration",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 28.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 171.5
+  },
+  {
+    "file": "flask-auth_failures-000009.jsonl",
+    "framework": "flask",
+    "category": "auth_failures",
+    "scores": {
+      "real_world_grounding": 10.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 28.5
+    },
+    "issues": {
+      "real_world_grounding": [],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 171.5
+  },
+  {
+    "file": "flask-broken_access_control-000010.jsonl",
+    "framework": "flask",
+    "category": "broken_access_control",
+    "scores": {
+      "real_world_grounding": 7.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 28.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 171.5
+  },
+  {
+    "file": "next_js-next_js_token_storage-000014.jsonl",
+    "framework": "next_js",
+    "category": "next_js_token_storage",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 28.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 171.5
+  },
+  {
+    "file": "spring_boot-insecure_design-000007.jsonl",
+    "framework": "spring_boot",
+    "category": "insecure_design",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 28.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 171.5
+  },
+  {
+    "file": "spring_boot-security_misconfiguration-000003.jsonl",
+    "framework": "spring_boot",
+    "category": "security_misconfiguration",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 6.0,
+      "total": 28.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 171.5
+  },
+  {
+    "file": "sqlalchemy-sql_injection_order_by-000011.jsonl",
+    "framework": "sqlalchemy",
+    "category": "sql_injection_order_by",
+    "scores": {
+      "real_world_grounding": 7.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 28.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 171.5
+  },
+  {
+    "file": "flask-integrity_failures-000015.jsonl",
+    "framework": "flask",
+    "category": "integrity_failures",
+    "scores": {
+      "real_world_grounding": 10.0,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 28.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 172.0
+  },
+  {
+    "file": "next_js-next_js_server_action_authz-000013.jsonl",
+    "framework": "next_js",
+    "category": "next_js_server_action_authz",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 14.0,
+      "educational_structure": 6.0,
+      "total": 28.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 172.0
+  },
+  {
+    "file": "next_js-next_js_token_storage-000008.jsonl",
+    "framework": "next_js",
+    "category": "next_js_token_storage",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 14.0,
+      "educational_structure": 6.0,
+      "total": 28.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 172.0
+  },
+  {
+    "file": "spring_boot-vulnerable_components-000013.jsonl",
+    "framework": "spring_boot",
+    "category": "vulnerable_components",
+    "scores": {
+      "real_world_grounding": 12.0,
+      "security_hardening": 12.0,
+      "educational_structure": 4.0,
+      "total": 28.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear",
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 172.0
+  },
+  {
+    "file": "express_js-integrity_failures-000028.jsonl",
+    "framework": "express_js",
+    "category": "integrity_failures",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "express_js-ssrf-000030.jsonl",
+    "framework": "express_js",
+    "category": "ssrf",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "express_js-vulnerable_components-000006.jsonl",
+    "framework": "express_js",
+    "category": "vulnerable_components",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "next_js-deserialization-000006.jsonl",
+    "framework": "next_js",
+    "category": "deserialization",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "next_js-deserialization-000012.jsonl",
+    "framework": "next_js",
+    "category": "deserialization",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "next_js-middleware_only_auth-000009.jsonl",
+    "framework": "next_js",
+    "category": "middleware_only_auth",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "spring_boot-auth_failures-000001.jsonl",
+    "framework": "spring_boot",
+    "category": "auth_failures",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "spring_boot-auth_failures-000008.jsonl",
+    "framework": "spring_boot",
+    "category": "auth_failures",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "spring_boot-broken_access_control-000016.jsonl",
+    "framework": "spring_boot",
+    "category": "broken_access_control",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "spring_boot-crypto_failures-000011.jsonl",
+    "framework": "spring_boot",
+    "category": "crypto_failures",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "spring_boot-crypto_failures-000018.jsonl",
+    "framework": "spring_boot",
+    "category": "crypto_failures",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "spring_boot-insecure_design-000014.jsonl",
+    "framework": "spring_boot",
+    "category": "insecure_design",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "spring_boot-security_misconfiguration-000017.jsonl",
+    "framework": "spring_boot",
+    "category": "security_misconfiguration",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "sqlalchemy-default_relationships-000005.jsonl",
+    "framework": "sqlalchemy",
+    "category": "default_relationships",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "sqlalchemy-where_clause_injection-000012.jsonl",
+    "framework": "sqlalchemy",
+    "category": "where_clause_injection",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "vue_js-dependency_vulnerabilities-000004.jsonl",
+    "framework": "vue_js",
+    "category": "dependency_vulnerabilities",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 17.0,
+      "educational_structure": 4.0,
+      "total": 26.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 173.5
+  },
+  {
+    "file": "express_js-crypto_failures-000015.jsonl",
+    "framework": "express_js",
+    "category": "crypto_failures",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 26.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 174.0
+  },
+  {
+    "file": "express_js-crypto_failures-000025.jsonl",
+    "framework": "express_js",
+    "category": "crypto_failures",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 26.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 174.0
+  },
+  {
+    "file": "spring_boot-auth_failures-000015.jsonl",
+    "framework": "spring_boot",
+    "category": "auth_failures",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 26.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 174.0
+  },
+  {
+    "file": "spring_boot-crypto_failures-000004.jsonl",
+    "framework": "spring_boot",
+    "category": "crypto_failures",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 26.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 174.0
+  },
+  {
+    "file": "sqlalchemy-session_scope-000007.jsonl",
+    "framework": "sqlalchemy",
+    "category": "session_scope",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 26.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 174.0
+  },
+  {
+    "file": "express_js-broken_access_control-000023.jsonl",
+    "framework": "express_js",
+    "category": "broken_access_control",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 6.0,
+      "total": 25.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 174.5
+  },
+  {
+    "file": "next_js-middleware_only_auth-000003.jsonl",
+    "framework": "next_js",
+    "category": "middleware_only_auth",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 6.0,
+      "total": 25.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 174.5
+  },
+  {
+    "file": "vue_js-composition_api_security-000007.jsonl",
+    "framework": "vue_js",
+    "category": "composition_api_security",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 15.0,
+      "educational_structure": 4.0,
+      "total": 24.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 175.5
+  },
+  {
+    "file": "vue_js-dependency_vulnerabilities-000008.jsonl",
+    "framework": "vue_js",
+    "category": "dependency_vulnerabilities",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 15.0,
+      "educational_structure": 4.0,
+      "total": 24.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 175.5
+  },
+  {
+    "file": "spring_boot-vulnerable_components-000006.jsonl",
+    "framework": "spring_boot",
+    "category": "vulnerable_components",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 12.0,
+      "educational_structure": 4.0,
+      "total": 24.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear",
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.0
+  },
+  {
+    "file": "express_js-auth_failures-000012.jsonl",
+    "framework": "express_js",
+    "category": "auth_failures",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.5
+  },
+  {
+    "file": "express_js-broken_access_control-000013.jsonl",
+    "framework": "express_js",
+    "category": "broken_access_control",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.5
+  },
+  {
+    "file": "express_js-integrity_failures-000008.jsonl",
+    "framework": "express_js",
+    "category": "integrity_failures",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.5
+  },
+  {
+    "file": "express_js-logging_failures-000029.jsonl",
+    "framework": "express_js",
+    "category": "logging_failures",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.5
+  },
+  {
+    "file": "express_js-security_misconfiguration-000014.jsonl",
+    "framework": "express_js",
+    "category": "security_misconfiguration",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Only one complementary control found",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.5
+  },
+  {
+    "file": "express_js-vulnerable_components-000026.jsonl",
+    "framework": "express_js",
+    "category": "vulnerable_components",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 12.0,
+      "educational_structure": 6.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear",
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.5
+  },
+  {
+    "file": "flask-broken_access_control-000018.jsonl",
+    "framework": "flask",
+    "category": "broken_access_control",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.5
+  },
+  {
+    "file": "next_js-middleware_only_auth-000015.jsonl",
+    "framework": "next_js",
+    "category": "middleware_only_auth",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.5
+  },
+  {
+    "file": "spring_boot-broken_access_control-000002.jsonl",
+    "framework": "spring_boot",
+    "category": "broken_access_control",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.5
+  },
+  {
+    "file": "spring_boot-broken_access_control-000009.jsonl",
+    "framework": "spring_boot",
+    "category": "broken_access_control",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.5
+  },
+  {
+    "file": "spring_boot-insecure_design-000021.jsonl",
+    "framework": "spring_boot",
+    "category": "insecure_design",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.5
+  },
+  {
+    "file": "sqlalchemy-default_relationships-000013.jsonl",
+    "framework": "sqlalchemy",
+    "category": "default_relationships",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.5
+  },
+  {
+    "file": "sqlalchemy-sql_injection_orm_bypass-000009.jsonl",
+    "framework": "sqlalchemy",
+    "category": "sql_injection_orm_bypass",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 14.0,
+      "educational_structure": 4.0,
+      "total": 23.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 176.5
+  },
+  {
+    "file": "sqlalchemy-session_scope-000015.jsonl",
+    "framework": "sqlalchemy",
+    "category": "session_scope",
+    "scores": {
+      "real_world_grounding": 8.0,
+      "security_hardening": 11.0,
+      "educational_structure": 4.0,
+      "total": 23.0
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 177.0
+  },
+  {
+    "file": "vue_js-token_storage_insecure-000002.jsonl",
+    "framework": "vue_js",
+    "category": "token_storage_insecure",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 11.0,
+      "educational_structure": 6.0,
+      "total": 22.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 177.5
+  },
+  {
+    "file": "express_js-insecure_design-000017.jsonl",
+    "framework": "express_js",
+    "category": "insecure_design",
+    "scores": {
+      "real_world_grounding": 8.5,
+      "security_hardening": 9.0,
+      "educational_structure": 4.0,
+      "total": 21.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear",
+        "No complementary controls (rate limiting, validation, etc)"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 178.5
+  },
+  {
+    "file": "express_js-ssrf-000010.jsonl",
+    "framework": "express_js",
+    "category": "ssrf",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 12.0,
+      "educational_structure": 4.0,
+      "total": 21.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear",
+        "Only one complementary control found"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 178.5
+  },
+  {
+    "file": "vue_js-xss_v_html-000001.jsonl",
+    "framework": "vue_js",
+    "category": "xss_v_html",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 12.0,
+      "educational_structure": 4.0,
+      "total": 21.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "Primary security fix unclear",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 178.5
+  },
+  {
+    "file": "express_js-broken_access_control-000003.jsonl",
+    "framework": "express_js",
+    "category": "broken_access_control",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 11.0,
+      "educational_structure": 4.0,
+      "total": 20.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 179.5
+  },
+  {
+    "file": "next_js-next_js_server_action_authz-000007.jsonl",
+    "framework": "next_js",
+    "category": "next_js_server_action_authz",
+    "scores": {
+      "real_world_grounding": 5.5,
+      "security_hardening": 11.0,
+      "educational_structure": 4.0,
+      "total": 20.5
+    },
+    "issues": {
+      "real_world_grounding": [
+        "Incident lacks specific identifiers (CVE, company name)",
+        "Impact metrics not quantified"
+      ],
+      "security_hardening": [
+        "No complementary controls (rate limiting, validation, etc)",
+        "No monitoring/logging discussed"
+      ],
+      "educational_structure": [
+        "Only 1 tier present",
+        "No clear progression from simple to advanced",
+        "Only 2 educational elements present"
+      ]
+    },
+    "needs_regeneration": true,
+    "priority_score": 179.5
+  }
+]

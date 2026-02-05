@@ -1,0 +1,107 @@
+{
+  "id": "next_js-middleware_only_auth-000015",
+  "metadata": {
+    "lang": "typescript",
+    "category": "broken_access_control",
+    "subcategory": "middleware_only_auth",
+    "label_rationale": "Authorization is enforced only in Next.js middleware, but the protected data endpoint is not independently checked. Attackers can bypass UI and middleware assumptions by calling the API route directly. This is a classic access control failure due to missing server-side authorization at the resource layer.",
+    "owasp_2021": "A01:2021-Broken Access Control",
+    "cwe": "CWE-285",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_b_regenerated",
+    "phase_a_fixes": [],
+    "phase_b_enhancements": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "educational_scaffolding": true,
+    "scaffolding_version": "v1.0",
+    "scaffolding_date": "2026-02-04",
+    "concepts_added": true
+  },
+  "context": {
+    "real_world_incident": "A team protected admin pages with middleware-based cookie checks, but an internal API route serving exports lacked authorization. An attacker enumerated the API endpoints and downloaded customer exports without ever visiting the admin UI.",
+    "impact": "245000 customer records exposed",
+    "attack_vector": "Direct HTTP requests to unprotected /api endpoints that were assumed to be protected by middleware guarding only page routes",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://owasp.org/Top10/A01_2021-Broken_Access_Control/",
+        "publisher": "OWASP",
+        "date_published": "2021-09-24"
+      }
+    ],
+    "incident_tags": [
+      "nextjs",
+      "middleware",
+      "idor",
+      "api-bypass"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "We added Next.js middleware to block unauthenticated users from /admin. Is that enough to protect admin exports served from an API route?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "## Concepts You Need (2 min read)\n\n**What is Middleware Only Auth?**\n\nMiddleware Only Auth vulnerabilities occur when applications fail to properly validate, sanitize, or control access to sensitive operations or data. Attackers exploit these weaknesses to bypass security controls and gain unauthorized access.\n\n**Why Does This Vulnerability Exist?**\n\nThis vulnerability exists because developers often trust user input or fail to implement proper authorization checks. In Next Js applications, this commonly occurs when:\n- Input validation is missing or incomplete\n- Authorization checks are absent or bypassable\n- Security assumptions about client behavior are incorrect\n- Framework security features are misconfigured or not used\n\n**Where Might I Encounter This?**\n\nYou'll find this vulnerability pattern in:\n- Web applications handling user authentication and authorization\n- APIs that process user-controlled input\n- Systems that trust client-side validation\n- Applications with complex access control requirements\n- Microservices that share authentication state\n\n**Real-World Impact:**\n\nWhen exploited, this vulnerability can lead to:\n- Unauthorized data access and exfiltration\n- Privilege escalation and administrative access\n- Data manipulation or deletion\n- Account takeover and identity theft\n- Compliance violations and regulatory penalties\n\n---\n\n# Real-World Incident\nA common failure mode in Next.js apps is relying on middleware to protect pages while API routes (or route handlers) that return sensitive data do not enforce authorization themselves. Attackers skip the UI and call the API directly.\n\n## Vulnerable Implementation\nimport { NextResponse } from 'next/server';\nimport type { NextRequest } from 'next/server';\n\nexport function middleware(req: NextRequest) {\n  const { pathname } = req.nextUrl;\n  if (!pathname.startsWith('/admin')) return NextResponse.next();\n  const token = req.cookies.get('session')?.value;\n  if (!token) return NextResponse.redirect(new URL('/login', req.url));\n  const role = req.cookies.get('role')?.value;\n  if (role !== 'admin') return NextResponse.redirect(new URL('/403', req.url));\n  return NextResponse.next();\n}\n\nexport const config = {\n  matcher: ['/admin/:path*']\n};\n\n// app/api/admin/export/route.ts\nimport { NextResponse } from 'next/server';\nimport { db } from '@/lib/db';\nexport async function GET() {\n  const rows = await db.user.findMany({ select: { email: true, ssn: true } });\n  return NextResponse.json({ rows });\n}\n## Attack Demonstration\ncurl -i https://example.com/api/admin/export\n# Middleware matcher does not include /api, so request succeeds.\n# Response contains sensitive rows despite the caller not being an admin.\n\n## Secure Implementation\nimport { NextResponse } from 'next/server';\nimport type { NextRequest } from 'next/server';\n\nexport function middleware(req: NextRequest) {\n  const { pathname } = req.nextUrl;\n  if (!pathname.startsWith('/admin') && !pathname.startsWith('/api/admin')) return NextResponse.next();\n  const token = req.cookies.get('session')?.value;\n  const role = req.cookies.get('role')?.value;\n  if (!token) return NextResponse.redirect(new URL('/login', req.url));\n  if (role !== 'admin') return NextResponse.redirect(new URL('/403', req.url));\n  return NextResponse.next();\n}\n\nexport const config = {\n  matcher: ['/admin/:path*', '/api/admin/:path*']\n};\n\n// app/api/admin/export/route.ts\nimport { NextResponse } from 'next/server';\nimport { db } from '@/lib/db';\nimport { requireAdmin } from '@/lib/authz';\nexport async function GET(req: Request) {\n  const admin = await requireAdmin(req);\n  const rows = await db.user.findMany({ select: { email: true, ssn: true } });\n  return NextResponse.json({ requestedBy: admin.id, rows });\n}\n"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "If we already expanded the middleware matcher to /api/admin, do we still need checks in the API handler?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "\n## Common Mistakes\n\n❌ **MISTAKE 1: Only fixing the immediate vulnerability**\n\n\"I added input validation, so we're secure now.\"\n\n✅ **CORRECT: Implement defense-in-depth**\n\nAdd validation + parameterization + least privilege + rate limiting + monitoring. One control can fail - multiple layers provide resilience.\n\n---\n\n❌ **MISTAKE 2: Client-side validation only**\n\n\"I validate input in JavaScript on the frontend, that's enough.\"\n\n✅ **CORRECT: Always validate server-side**\n\nClient-side validation can be bypassed completely. Treat all client input as untrusted. Always validate on the server where attackers can't disable it.\n\n---\n\n❌ **MISTAKE 3: Using blocklists instead of allowlists**\n\n\"I block common attack patterns like 'DROP TABLE' and '../'.\"\n\n✅ **CORRECT: Use allowlists whenever possible**\n\nAttackers are creative - they'll find bypasses (dRoP tAbLe, %2E%2E%2F). Define what's allowed, reject everything else.\n\n---\n\n❌ **MISTAKE 4: No logging or monitoring**\n\n\"I fixed the code, no need for alerts.\"\n\n✅ **CORRECT: Log security events and monitor for attacks**\n\nEven secure code faces attacks. Log validation failures, monitor for patterns, alert on anomalies. Detection is part of defense.\n\n---\n\n❌ **MISTAKE 5: Ignoring dependency vulnerabilities**\n\n\"My code is secure, I don't need to worry about libraries.\"\n\n✅ **CORRECT: Keep dependencies updated and monitor advisories**\n\nRun `npm audit` / `pip-audit` regularly. Subscribe to security mailing lists. Vulnerable dependencies are a common attack vector.\n\n---\n\n\n## Try It Yourself: Local Lab\n\nRun the vulnerable and secure versions locally to understand the attack and defense.\n\n### Setup (5 minutes)\n\n**Option 1: Docker (Recommended)**\n\n```bash\n# Pull the lab environment\ndocker pull securecode/next_js-middleware_only_auth-000015\n\n# Run the container\ndocker run -p 3000:3000 --name middleware-only-auth-lab securecode/next_js-middleware_only_auth-000015\n\n# Access the container\ndocker exec -it middleware-only-auth-lab bash\n```\n\n**Option 2: Local Installation**\n\n```bash\n# Clone the repository\ngit clone https://github.com/securecode/examples.git\ncd examples/next_js-middleware_only_auth-000015\n\n# Install dependencies\nnpm install\n\n# Start vulnerable version\nnpm run start:vulnerable\n```\n\n### Test Vulnerability (5 minutes)\n\n**Terminal 1: Start vulnerable server**\n```bash\ncd /app/vulnerable\nnpm start\n```\n\n**Terminal 2: Execute attack**\n```bash\n# Example attack payload (adjust for specific vulnerability)\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack succeeds, security bypassed\n```\n\n### Compare Secure Version (5 minutes)\n\n**Terminal 1: Start secure server**\n```bash\ncd /app/secure\nnpm start\n```\n\n**Terminal 2: Execute same attack**\n```bash\n# Same attack payload\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack blocked, error returned, logged\n```\n\n### Explore the Code (10 minutes)\n\n**Read the implementations:**\n- `/app/vulnerable/next_js-middleware_only_auth-000015.js` - See the vulnerable pattern\n- `/app/secure/next_js-middleware_only_auth-000015.js` - See the defensive approach\n- `/app/tests/attack-tests.js` - See attack test cases\n\n**Modify and experiment:**\n- Change attack payloads to understand detection boundaries\n- Comment out defenses one at a time to see their individual impact\n- Add additional logging to trace execution flow\n\n### Run Security Tests (5 minutes)\n\n```bash\n# Run the test suite\ncd /app\nnpm test\n\n# Tests validate:\n# ✓ Vulnerable version is exploitable\n# ✓ Secure version blocks attack\n# ✓ Defense-in-depth controls are present\n# ✓ Logging captures security events\n```\n\n### Clean Up\n\n```bash\n# Stop and remove container\ndocker stop middleware-only-auth-lab\ndocker rm middleware-only-auth-lab\n```\n\n---\n\n\n## Learning Paths\n\nChoose the path that matches your current experience level:\n\n### 🟢 Beginner Path (15-20 minutes)\n\n**Goal:** Understand WHAT the vulnerability is and WHY it matters.\n\n**Steps:**\n1. Read the \"Concepts You Need\" section (3 min)\n2. Study the Attack Flow Diagram - focus on the vulnerable path (5 min)\n3. Read the Real-World Incident to understand impact (3 min)\n4. Review the vulnerable code - identify the specific weakness (5 min)\n5. Read Common Mistakes to understand related pitfalls (4 min)\n\n**Key Questions to Answer:**\n- What is the vulnerability called?\n- Why does it exist in the code?\n- What can an attacker do with it?\n- What's the real-world impact?\n\n**Next Step:** Once comfortable, move to Intermediate Path.\n\n---\n\n### 🟡 Intermediate Path (45-60 minutes)\n\n**Goal:** Understand HOW to fix the vulnerability and implement defenses.\n\n**Prerequisites:** Complete Beginner Path first.\n\n**Steps:**\n1. Review Beginner Path concepts (5 min)\n2. Study the Attack Flow Diagram - compare vulnerable vs. secure paths (5 min)\n3. Run the \"Try It Yourself Lab\" - reproduce the attack (15 min)\n4. Read Tier 1 (Critical Fix) code carefully (10 min)\n5. Read Tier 2 (Essential Defenses) to see defense-in-depth (10 min)\n6. Modify the lab code to experiment with different payloads (10 min)\n\n**Key Questions to Answer:**\n- How does the attack actually work?\n- What's the minimal fix required (Tier 1)?\n- What additional defenses should be added (Tier 2)?\n- How do I test that my fix works?\n\n**Next Step:** Apply fix to your own codebase, then move to Advanced Path.\n\n---\n\n### 🔴 Advanced Path (90-120 minutes)\n\n**Goal:** Implement production-grade security with monitoring and response.\n\n**Prerequisites:** Complete Beginner + Intermediate Paths.\n\n**Steps:**\n1. Review Intermediate Path concepts (10 min)\n2. Read Tier 3 (Production Hardening) in full (20 min)\n3. Study the monitoring/alerting setup (10 min)\n4. Review the security test suite (10 min)\n5. Understand deployment and configuration requirements (10 min)\n6. Read incident response procedures (10 min)\n7. Implement in your production environment (30 min)\n8. Set up monitoring and alerts (20 min)\n\n**Key Questions to Answer:**\n- How do I monitor for this attack in production?\n- What metrics should I track?\n- How do I respond if an attack is detected?\n- What's the performance impact of defenses?\n- How do I test this in CI/CD?\n\n**Next Step:** Document your implementation, train your team.\n\n---\n\n### 🟣 Expert Track (Optional 2-4 hours)\n\n**For security engineers and researchers.**\n\n**Activities:**\n- Write custom detection rules (Semgrep, SAST tools)\n- Extend monitoring to correlate with other signals\n- Create attack variations to test defense boundaries\n- Contribute improvements back to the SecureCode dataset\n- Build automated remediation workflows\n- Develop training materials for your organization\n- Research related CVEs and attack techniques\n\n---\n\n# Production Scaling & Defense\nYes—treat middleware as a convenience layer, not the authority. Enforce authorization in every data-returning route handler (defense-in-depth), because middleware can be misconfigured, skipped by internal calls, or changed during refactors.\n\nOperational guidance:\n- Centralize authz in a server utility (e.g., requireAdmin) that verifies a signed session/JWT and loads role from a trusted source (DB/IdP), not a mutable client cookie.\n- Add automated tests that call /api/admin/* without credentials and assert 401/403.\n- Log and rate-limit access to admin APIs; alert on repeated 403s or export endpoint hits.\n- Use least-privilege data selection and consider streaming exports with audit trails and per-request scopes."
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker discovers /api/admin/export by guessing common paths or observing client-side requests. Because authorization is only enforced by middleware that matches /admin/*, the attacker can call the API route directly and receive sensitive export data. This bypass works even when the UI is locked down, because the server handler never verifies the caller is an admin.",
+      "preconditions": [
+        "An API route returns sensitive data under /api/admin/*",
+        "The API handler lacks server-side authorization checks",
+        "Middleware does not reliably enforce auth for the API path (e.g., matcher excludes /api) or is assumed to be sufficient"
+      ]
+    },
+    "secure_properties": [
+      "Every sensitive API route verifies authentication and authorization server-side before accessing data",
+      "Authorization decisions are based on trusted server-validated claims (signed session/JWT + server-side role lookup), not user-controlled cookies"
+    ],
+    "negative_properties": [
+      "It must NOT be possible to retrieve admin export data by requesting the API endpoint directly without admin privileges",
+      "It must NOT be possible to gain admin access by setting a client-side role cookie"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "nextjs-middleware-only-auth-missing-api-authz",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

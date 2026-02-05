@@ -1,0 +1,2179 @@
+{
+  "consolidation_date": "2026-02-04T19:45:20.790687",
+  "summary": {
+    "total_examples": 150,
+    "phase_b_regenerated": 100,
+    "phase_c_regenerated": 0,
+    "phase_a_fixed_only": 50,
+    "average_quality_score": 79.14
+  },
+  "frameworks": {
+    "flask": 12,
+    "vue_js": 8,
+    "next_js": 17,
+    "sqlalchemy": 14,
+    "graphql": 15,
+    "fastapi": 16,
+    "react": 18,
+    "spring_boot": 21,
+    "express_js": 29
+  },
+  "categories": {
+    "auth_failures": 8,
+    "logging_failures": 7,
+    "injection": 29,
+    "insecure_design": 26,
+    "broken_access_control": 24,
+    "cryptographic_failures": 15,
+    "integrity_failures": 5,
+    "security_misconfiguration": 16,
+    "vulnerable_components": 11,
+    "broken_authentication": 3,
+    "ssrf": 6
+  },
+  "quality_distribution": {
+    "95_100": 57,
+    "90_94": 0,
+    "85_89": 0,
+    "80_84": 0,
+    "below_80": 93
+  },
+  "validation_results": [
+    {
+      "id": "flask-auth_failures-000009",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "flask-logging_failures-000008",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "flask-injection-000019",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "flask-insecure_design-000014",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "flask-broken_access_control-000010",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "flask-crypto_failures-000013",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "flask-integrity_failures-000015",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "flask-security_misconfiguration-000004",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "flask-broken_access_control-000018",
+      "quality_score": 97,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 12,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "flask-auth_failures-000001",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "flask-broken_access_control-000002",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "flask-integrity_failures-000007",
+      "quality_score": 97,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 12,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "vue_js-dependency_vulnerabilities-000008",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "vue_js-composition_api_security-000007",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "vue_js-composition_api_security-000003",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "vue_js-xss_v_html-000001",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "vue_js-token_storage_insecure-000006",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "vue_js-dependency_vulnerabilities-000004",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "vue_js-xss_v_html-000005",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "vue_js-token_storage_insecure-000002",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-next_js_server_action_authz-000013",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-middleware_only_auth-000003",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-cookie_config-000005",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-next_js_token_storage-000014",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-deserialization-000006",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-unsafe_ssr_exposure-000016",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-next_js_token_storage-000008",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-unsafe_ssr_exposure-000010",
+      "quality_score": 70,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 10
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-next_js_server_action_authz-000001",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-deserialization-000012",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-cookie_config-000017",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-next_js_token_storage-000002",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-next_js_server_action_authz-000007",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-middleware_only_auth-000015",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-cookie_config-000011",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-unsafe_ssr_exposure-000004",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "next_js-middleware_only_auth-000009",
+      "quality_score": 70,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 10
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-sql_injection_order_by-000011",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-session_scope-000015",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-default_relationships-000005",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-sql_injection_string_concat-000010",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-bulk_operations-000006",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-sql_injection_orm_bypass-000001",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-sql_injection_order_by-000003",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-query_builder-000016",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-session_scope-000007",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-sql_injection_orm_bypass-000009",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-default_relationships-000013",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-where_clause_injection-000012",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-bulk_operations-000014",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "sqlalchemy-query_builder-000008",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-circular_reference_dos-000006",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-introspection_exposure-000003",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-mutation_authz-000013",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-graphql_depth_dos-000001",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-n_plus_one-000012",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-csrf-000007",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-graphql_field_authz-000002",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-graphql_depth_dos-000009",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-circular_reference_dos-000014",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-introspection_exposure-000011",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-n_plus_one-000004",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-mutation_authz-000005",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-error_disclosure-000016",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-graphql_field_authz-000010",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "graphql-csrf-000015",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-pydantic_coercion-000011",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-serialization_deserialization-000016",
+      "quality_score": 97,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 12,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-cookie_config-000013",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-fastapi_middleware_ordering-000002",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-error_handling_disclosure-000007",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-error_handling_disclosure-000023",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-fastapi_middleware_ordering-000018",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-async_authz_race-000022",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-async_authz_race-000006",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-serialization_deserialization-000008",
+      "quality_score": 97,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 12,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-pydantic_coercion-000003",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-fastapi_middleware_ordering-000010",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-fastapi_depends_abuse-000001",
+      "quality_score": 97,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 12,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-error_handling_disclosure-000015",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-pydantic_coercion-000019",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "fastapi-async_authz_race-000014",
+      "quality_score": 100,
+      "tier_scores": {
+        "tier1_correctness": 40,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 15,
+        "tier5_production": 10
+      },
+      "issues": [],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-insecure_deserialization-000006",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-token_storage_insecure-000004",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-xss_markdown_sanitize_bypass-000003",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-xss_dom_based-000002",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-dependency_vulnerabilities-000005",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-insecure_deserialization-000018",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-xss_dangerously_set_inner_html-000013",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-xss_markdown_sanitize_bypass-000009",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-xss_dom_based-000008",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-insecure_deserialization-000012",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-token_storage_insecure-000016",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-xss_dangerously_set_inner_html-000007",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-dependency_vulnerabilities-000017",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-token_storage_insecure-000010",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-xss_dom_based-000014",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-dependency_vulnerabilities-000011",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-xss_markdown_sanitize_bypass-000015",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "react-xss_dangerously_set_inner_html-000001",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_b"
+    },
+    {
+      "id": "spring_boot-security_misconfiguration-000003",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-injection-000001",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-crypto_failures-000011",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-vulnerable_components-000016",
+      "quality_score": 70,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 10
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-injection-000021",
+      "quality_score": 70,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 10
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-insecure_design-000027",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-crypto_failures-000025",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-logging_failures-000009",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-broken_access_control-000016",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-integrity_failures-000008",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-ssrf-000030",
+      "quality_score": 70,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 10
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-broken_access_control-000003",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-security_misconfiguration-000014",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-auth_failures-000012",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-vulnerable_components-000006",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 12,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-broken_access_control-000009",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-auth_failures-000001",
+      "quality_score": 70,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 10
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-insecure_design-000014",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-injection-000012",
+      "quality_score": 70,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 10
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-broken_access_control-000023",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-ssrf-000010",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-integrity_failures-000028",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-vulnerable_components-000020",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-insecure_design-000007",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-logging_failures-000029",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-crypto_failures-000005",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-crypto_failures-000018",
+      "quality_score": 70,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 10
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-injection-000005",
+      "quality_score": 70,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 10
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-vulnerable_components-000006",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-vulnerable_components-000013",
+      "quality_score": 61,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 12,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-injection-000011",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-injection-000031",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-security_misconfiguration-000017",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-insecure_design-000021",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-vulnerable_components-000026",
+      "quality_score": 70,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 10
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-insecure_design-000007",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-broken_access_control-000013",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-integrity_failures-000018",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-auth_failures-000015",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-auth_failures-000002",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-security_misconfiguration-000004",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-security_misconfiguration-000010",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-crypto_failures-000015",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-injection-000019",
+      "quality_score": 70,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 10
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-crypto_failures-000004",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-insecure_design-000017",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-broken_access_control-000002",
+      "quality_score": 67,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 7
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-security_misconfiguration-000024",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "express_js-auth_failures-000022",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    },
+    {
+      "id": "spring_boot-auth_failures-000008",
+      "quality_score": 64,
+      "tier_scores": {
+        "tier1_correctness": 25,
+        "tier2_security": 20,
+        "tier3_grounding": 15,
+        "tier4_educational": 0,
+        "tier5_production": 4
+      },
+      "issues": [
+        "No code blocks found in conversations"
+      ],
+      "source_phase": "phase_a"
+    }
+  ]
+}

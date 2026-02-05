@@ -1,0 +1,170 @@
+[
+  {
+    "filename": "flask-injection-000019.jsonl",
+    "framework": "flask",
+    "category": "injection",
+    "regeneration_date": "2026-02-04T19:35:06.787673",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/flask/flask-injection-000019.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "flask-insecure_design-000014.jsonl",
+    "framework": "flask",
+    "category": "insecure_design",
+    "regeneration_date": "2026-02-04T19:35:06.788919",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/flask/flask-insecure_design-000014.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "flask-integrity_failures-000007.jsonl",
+    "framework": "flask",
+    "category": "integrity_failures",
+    "regeneration_date": "2026-02-04T19:35:06.789475",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/flask/flask-integrity_failures-000007.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "flask-broken_access_control-000002.jsonl",
+    "framework": "flask",
+    "category": "broken_access_control",
+    "regeneration_date": "2026-02-04T19:35:06.790028",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/flask/flask-broken_access_control-000002.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "flask-logging_failures-000008.jsonl",
+    "framework": "flask",
+    "category": "logging_failures",
+    "regeneration_date": "2026-02-04T19:35:06.790669",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/flask/flask-logging_failures-000008.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "flask-auth_failures-000001.jsonl",
+    "framework": "flask",
+    "category": "auth_failures",
+    "regeneration_date": "2026-02-04T19:35:06.791310",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/flask/flask-auth_failures-000001.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "flask-crypto_failures-000013.jsonl",
+    "framework": "flask",
+    "category": "crypto_failures",
+    "regeneration_date": "2026-02-04T19:35:06.791798",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/flask/flask-crypto_failures-000013.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "flask-security_misconfiguration-000004.jsonl",
+    "framework": "flask",
+    "category": "security_misconfiguration",
+    "regeneration_date": "2026-02-04T19:35:06.792320",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/flask/flask-security_misconfiguration-000004.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "flask-auth_failures-000009.jsonl",
+    "framework": "flask",
+    "category": "auth_failures",
+    "regeneration_date": "2026-02-04T19:35:06.792796",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/flask/flask-auth_failures-000009.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "flask-broken_access_control-000010.jsonl",
+    "framework": "flask",
+    "category": "broken_access_control",
+    "regeneration_date": "2026-02-04T19:35:06.793340",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/flask/flask-broken_access_control-000010.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "flask-integrity_failures-000015.jsonl",
+    "framework": "flask",
+    "category": "integrity_failures",
+    "regeneration_date": "2026-02-04T19:35:06.793919",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/flask/flask-integrity_failures-000015.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "flask-broken_access_control-000018.jsonl",
+    "framework": "flask",
+    "category": "broken_access_control",
+    "regeneration_date": "2026-02-04T19:35:06.794525",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/flask/flask-broken_access_control-000018.jsonl",
+    "status": "success"
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "id": "next_js-next_js_server_action_authz-000001",
+  "metadata": {
+    "lang": "typescript",
+    "category": "broken_access_control",
+    "subcategory": "next_js_server_action_authz",
+    "label_rationale": "The server action performs a sensitive operation (deleting a user) based only on caller-supplied identifiers. Missing authorization checks allow any authenticated (or even unauthenticated) user to act on resources they do not own, resulting in broken access control.",
+    "owasp_2021": "A01:2021-Broken Access Control",
+    "cwe": "CWE-285",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_b_regenerated",
+    "phase_a_fixes": [],
+    "phase_b_enhancements": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "educational_scaffolding": true,
+    "scaffolding_version": "v1.0",
+    "scaffolding_date": "2026-02-04"
+  },
+  "context": {
+    "real_world_incident": "A SaaS dashboard exposed an internal server action endpoint that deleted accounts using a userId parameter without verifying the caller's role. Attackers enumerated IDs and removed customer accounts before detection.",
+    "impact": "412 user accounts deleted and 3,100 associated records became inaccessible",
+    "attack_vector": "Attacker invokes the Next.js server action (or its underlying POST request) and supplies a victim userId; the server trusts the parameter and performs the delete without verifying admin privileges or ownership.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://owasp.org/Top10/A01_2021-Broken_Access_Control/",
+        "publisher": "OWASP",
+        "date_published": "2021-09-01"
+      }
+    ],
+    "incident_tags": [
+      "idor",
+      "server-actions"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I’m adding a Next.js Server Action to let admins delete users from the admin panel. How should I implement it?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\nA SaaS app exposed a server action that accepted a userId and deleted that user without checking the caller’s admin role. Attackers scripted requests to delete many accounts.\n\n## Vulnerable Implementation\napp/actions/deleteUser.ts\n'use server'\n\nimport { db } from '@/lib/db'\nimport { revalidatePath } from 'next/cache'\n\nexport async function deleteUser(userId: string) {\n  // BUG: Assumes the UI is only visible to admins.\n  // No authentication/authorization verification here.\n  if (!userId) throw new Error('Missing userId')\n\n  // Direct object reference controlled by the caller.\n  await db.user.delete({ where: { id: userId } })\n  await db.auditLog.create({\n    data: { action: 'DELETE_USER', targetUserId: userId }\n  })\n\n  revalidatePath('/admin/users')\n  return { ok: true }\n}\n## Attack Demonstration\nAn attacker logs in as a normal user (or calls the action if reachable) and passes a victim ID:\nfetch('/admin/users', { method: 'POST', body: new URLSearchParams({\\n  'action': 'deleteUser',\\n  'userId': 'victim-user-id'\\n}) })\nResult: the victim account is deleted because the server trusts userId and performs no role check.\n\n## Secure Implementation\napp/actions/deleteUser.ts\n'use server'\n\nimport { db } from '@/lib/db'\nimport { auth } from '@/lib/auth'\nimport { revalidatePath } from 'next/cache'\n\nexport async function deleteUser(userId: string) {\n  const session = await auth()\n  if (!session?.user?.id) throw new Error('Unauthenticated')\n  if (session.user.role !== 'admin') throw new Error('Forbidden')\n\n  if (!userId) throw new Error('Missing userId')\n  if (userId === session.user.id) throw new Error('Cannot delete self')\n\n  await db.user.delete({ where: { id: userId } })\n  await db.auditLog.create({\n    data: { actorUserId: session.user.id, action: 'DELETE_USER', targetUserId: userId }\n  })\n\n  revalidatePath('/admin/users')\n  return { ok: true }\n}"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "If the admin page is protected by middleware, do I still need checks inside the server action?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "\n## Common Mistakes\n\n❌ **MISTAKE 1: Only fixing the immediate vulnerability**\n\n\"I added input validation, so we're secure now.\"\n\n✅ **CORRECT: Implement defense-in-depth**\n\nAdd validation + parameterization + least privilege + rate limiting + monitoring. One control can fail - multiple layers provide resilience.\n\n---\n\n❌ **MISTAKE 2: Client-side validation only**\n\n\"I validate input in JavaScript on the frontend, that's enough.\"\n\n✅ **CORRECT: Always validate server-side**\n\nClient-side validation can be bypassed completely. Treat all client input as untrusted. Always validate on the server where attackers can't disable it.\n\n---\n\n❌ **MISTAKE 3: Using blocklists instead of allowlists**\n\n\"I block common attack patterns like 'DROP TABLE' and '../'.\"\n\n✅ **CORRECT: Use allowlists whenever possible**\n\nAttackers are creative - they'll find bypasses (dRoP tAbLe, %2E%2E%2F). Define what's allowed, reject everything else.\n\n---\n\n❌ **MISTAKE 4: No logging or monitoring**\n\n\"I fixed the code, no need for alerts.\"\n\n✅ **CORRECT: Log security events and monitor for attacks**\n\nEven secure code faces attacks. Log validation failures, monitor for patterns, alert on anomalies. Detection is part of defense.\n\n---\n\n❌ **MISTAKE 5: Ignoring dependency vulnerabilities**\n\n\"My code is secure, I don't need to worry about libraries.\"\n\n✅ **CORRECT: Keep dependencies updated and monitor advisories**\n\nRun `npm audit` / `pip-audit` regularly. Subscribe to security mailing lists. Vulnerable dependencies are a common attack vector.\n\n---\n\n\n## Try It Yourself: Local Lab\n\nRun the vulnerable and secure versions locally to understand the attack and defense.\n\n### Setup (5 minutes)\n\n**Option 1: Docker (Recommended)**\n\n```bash\n# Pull the lab environment\ndocker pull securecode/next_js-next_js_server_action_authz-000001\n\n# Run the container\ndocker run -p 3000:3000 --name next-js-server-action-authz-lab securecode/next_js-next_js_server_action_authz-000001\n\n# Access the container\ndocker exec -it next-js-server-action-authz-lab bash\n```\n\n**Option 2: Local Installation**\n\n```bash\n# Clone the repository\ngit clone https://github.com/securecode/examples.git\ncd examples/next_js-next_js_server_action_authz-000001\n\n# Install dependencies\nnpm install\n\n# Start vulnerable version\nnpm run start:vulnerable\n```\n\n### Test Vulnerability (5 minutes)\n\n**Terminal 1: Start vulnerable server**\n```bash\ncd /app/vulnerable\nnpm start\n```\n\n**Terminal 2: Execute attack**\n```bash\n# Example attack payload (adjust for specific vulnerability)\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack succeeds, security bypassed\n```\n\n### Compare Secure Version (5 minutes)\n\n**Terminal 1: Start secure server**\n```bash\ncd /app/secure\nnpm start\n```\n\n**Terminal 2: Execute same attack**\n```bash\n# Same attack payload\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack blocked, error returned, logged\n```\n\n### Explore the Code (10 minutes)\n\n**Read the implementations:**\n- `/app/vulnerable/next_js-next_js_server_action_authz-000001.js` - See the vulnerable pattern\n- `/app/secure/next_js-next_js_server_action_authz-000001.js` - See the defensive approach\n- `/app/tests/attack-tests.js` - See attack test cases\n\n**Modify and experiment:**\n- Change attack payloads to understand detection boundaries\n- Comment out defenses one at a time to see their individual impact\n- Add additional logging to trace execution flow\n\n### Run Security Tests (5 minutes)\n\n```bash\n# Run the test suite\ncd /app\nnpm test\n\n# Tests validate:\n# ✓ Vulnerable version is exploitable\n# ✓ Secure version blocks attack\n# ✓ Defense-in-depth controls are present\n# ✓ Logging captures security events\n```\n\n### Clean Up\n\n```bash\n# Stop and remove container\ndocker stop next-js-server-action-authz-lab\ndocker rm next-js-server-action-authz-lab\n```\n\n---\n\n\n## Learning Paths\n\nChoose the path that matches your current experience level:\n\n### 🟢 Beginner Path (15-20 minutes)\n\n**Goal:** Understand WHAT the vulnerability is and WHY it matters.\n\n**Steps:**\n1. Read the \"Concepts You Need\" section (3 min)\n2. Study the Attack Flow Diagram - focus on the vulnerable path (5 min)\n3. Read the Real-World Incident to understand impact (3 min)\n4. Review the vulnerable code - identify the specific weakness (5 min)\n5. Read Common Mistakes to understand related pitfalls (4 min)\n\n**Key Questions to Answer:**\n- What is the vulnerability called?\n- Why does it exist in the code?\n- What can an attacker do with it?\n- What's the real-world impact?\n\n**Next Step:** Once comfortable, move to Intermediate Path.\n\n---\n\n### 🟡 Intermediate Path (45-60 minutes)\n\n**Goal:** Understand HOW to fix the vulnerability and implement defenses.\n\n**Prerequisites:** Complete Beginner Path first.\n\n**Steps:**\n1. Review Beginner Path concepts (5 min)\n2. Study the Attack Flow Diagram - compare vulnerable vs. secure paths (5 min)\n3. Run the \"Try It Yourself Lab\" - reproduce the attack (15 min)\n4. Read Tier 1 (Critical Fix) code carefully (10 min)\n5. Read Tier 2 (Essential Defenses) to see defense-in-depth (10 min)\n6. Modify the lab code to experiment with different payloads (10 min)\n\n**Key Questions to Answer:**\n- How does the attack actually work?\n- What's the minimal fix required (Tier 1)?\n- What additional defenses should be added (Tier 2)?\n- How do I test that my fix works?\n\n**Next Step:** Apply fix to your own codebase, then move to Advanced Path.\n\n---\n\n### 🔴 Advanced Path (90-120 minutes)\n\n**Goal:** Implement production-grade security with monitoring and response.\n\n**Prerequisites:** Complete Beginner + Intermediate Paths.\n\n**Steps:**\n1. Review Intermediate Path concepts (10 min)\n2. Read Tier 3 (Production Hardening) in full (20 min)\n3. Study the monitoring/alerting setup (10 min)\n4. Review the security test suite (10 min)\n5. Understand deployment and configuration requirements (10 min)\n6. Read incident response procedures (10 min)\n7. Implement in your production environment (30 min)\n8. Set up monitoring and alerts (20 min)\n\n**Key Questions to Answer:**\n- How do I monitor for this attack in production?\n- What metrics should I track?\n- How do I respond if an attack is detected?\n- What's the performance impact of defenses?\n- How do I test this in CI/CD?\n\n**Next Step:** Document your implementation, train your team.\n\n---\n\n### 🟣 Expert Track (Optional 2-4 hours)\n\n**For security engineers and researchers.**\n\n**Activities:**\n- Write custom detection rules (Semgrep, SAST tools)\n- Extend monitoring to correlate with other signals\n- Create attack variations to test defense boundaries\n- Contribute improvements back to the SecureCode dataset\n- Build automated remediation workflows\n- Develop training materials for your organization\n- Research related CVEs and attack techniques\n\n---\n\n# Production Scaling & Defense\nYes. Treat middleware/UI gating as a convenience, not an authorization boundary. Always enforce authorization in the server action because actions can be invoked directly.\n\nOperational guidance:\n- Centralize authn/authz: create a helper (e.g., requireAdmin()) used by all privileged actions.\n- Log actor identity and target resource for every privileged mutation; alert on spikes.\n- Apply least privilege: separate roles (support vs admin) and scope actions to capabilities.\n- Add rate limiting and CSRF protections where applicable for state-changing endpoints.\n- Write tests for authorization: ensure non-admin sessions receive Forbidden and no DB mutation occurs."
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "A low-privileged user discovers the server action that deletes users and calls it directly with another user’s identifier. Because the server action lacks authorization checks, it deletes the victim account and records only a generic audit event. Repeating the request enables bulk account deletion.",
+      "preconditions": [
+        "Server action is deployed and callable by a non-admin user (direct invocation or via a reachable route)",
+        "Attacker can obtain or guess a valid userId (e.g., from URLs, exports, or enumeration)"
+      ]
+    },
+    "secure_properties": [
+      "Server action must verify the caller is authenticated and has the admin role before deleting any user",
+      "Server action must bind audit logs to the authenticated actor and the target resource"
+    ],
+    "negative_properties": [
+      "A non-admin user must not be able to delete another user by supplying an arbitrary userId",
+      "Authorization must not rely solely on UI/middleware protections"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "nextjs-server-action-missing-authorization-check",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

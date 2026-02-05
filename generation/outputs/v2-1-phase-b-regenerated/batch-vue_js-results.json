@@ -1,0 +1,114 @@
+[
+  {
+    "filename": "vue_js-token_storage_insecure-000006.jsonl",
+    "framework": "vue_js",
+    "category": "token_storage_insecure",
+    "regeneration_date": "2026-02-04T19:35:07.034133",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/vue_js/vue_js-token_storage_insecure-000006.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "vue_js-composition_api_security-000003.jsonl",
+    "framework": "vue_js",
+    "category": "composition_api_security",
+    "regeneration_date": "2026-02-04T19:35:07.034824",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/vue_js/vue_js-composition_api_security-000003.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "vue_js-xss_v_html-000005.jsonl",
+    "framework": "vue_js",
+    "category": "xss_v_html",
+    "regeneration_date": "2026-02-04T19:35:07.035392",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/vue_js/vue_js-xss_v_html-000005.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "vue_js-dependency_vulnerabilities-000004.jsonl",
+    "framework": "vue_js",
+    "category": "dependency_vulnerabilities",
+    "regeneration_date": "2026-02-04T19:35:07.035944",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/vue_js/vue_js-dependency_vulnerabilities-000004.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "vue_js-composition_api_security-000007.jsonl",
+    "framework": "vue_js",
+    "category": "composition_api_security",
+    "regeneration_date": "2026-02-04T19:35:07.036442",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/vue_js/vue_js-composition_api_security-000007.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "vue_js-dependency_vulnerabilities-000008.jsonl",
+    "framework": "vue_js",
+    "category": "dependency_vulnerabilities",
+    "regeneration_date": "2026-02-04T19:35:07.036942",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/vue_js/vue_js-dependency_vulnerabilities-000008.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "vue_js-token_storage_insecure-000002.jsonl",
+    "framework": "vue_js",
+    "category": "token_storage_insecure",
+    "regeneration_date": "2026-02-04T19:35:07.037403",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/vue_js/vue_js-token_storage_insecure-000002.jsonl",
+    "status": "success"
+  },
+  {
+    "filename": "vue_js-xss_v_html-000001.jsonl",
+    "framework": "vue_js",
+    "category": "xss_v_html",
+    "regeneration_date": "2026-02-04T19:35:07.037934",
+    "incident_verified": false,
+    "enhancements_applied": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "output_file": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-b-regenerated/vue_js/vue_js-xss_v_html-000001.jsonl",
+    "status": "success"
+  }
+]

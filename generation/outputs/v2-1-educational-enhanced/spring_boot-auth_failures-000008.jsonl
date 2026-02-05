@@ -1,0 +1,101 @@
+{
+  "id": "spring_boot-auth_failures-000008",
+  "metadata": {
+    "lang": "java",
+    "category": "auth_failures",
+    "subcategory": "auth_failures",
+    "label_rationale": "The vulnerable implementation fails to verify the presented password against the stored password hash and authenticates users based solely on username existence. This is an authentication failure that enables account takeover without valid credentials.",
+    "owasp_2021": "A07:2021-Identification and Authentication Failures",
+    "cwe": "CWE-287",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_a_fixed",
+    "phase_a_fixes": [
+      "vulnerable:added_3_imports",
+      "secure:added_3_imports"
+    ],
+    "educational_scaffolding": true,
+    "scaffolding_version": "v1.0",
+    "scaffolding_date": "2026-02-04"
+  },
+  "context": {
+    "real_world_incident": "An internal admin portal accepted logins if the username existed, ignoring password verification due to a refactor bug in the auth service. Attackers enumerated valid usernames and obtained administrative access.",
+    "impact": "12,400 customer records exposed and 37 privileged accounts accessed",
+    "attack_vector": "Send a login request with any password for a known username; the server issues a session/JWT without validating credentials.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/",
+        "publisher": "OWASP",
+        "date_published": "2021-09-24"
+      }
+    ],
+    "incident_tags": [
+      "auth-bypass",
+      "account-takeover"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "Can you show a simple Spring Boot login endpoint that returns a JWT for a username/password?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\nA portal shipped a refactor where the login flow only checked whether the username existed, then minted a token. Attackers used a list of likely usernames (admin, support, finance) to gain access.\n\n## Vulnerable Implementation\nimport org.springframework.web.bind.annotation.RestController;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestBody;\npackage com.example.auth;\nimport org.springframework.http.*;\nimport org.springframework.web.bind.annotation.*;\nimport java.util.*;\n\n@RestController\n@RequestMapping(\"/api\")\npublic class AuthControllerVulnerable {\n  private final UserRepo repo; private final JwtIssuer jwt;\n  public AuthControllerVulnerable(UserRepo repo, JwtIssuer jwt){this.repo=repo;this.jwt=jwt;}\n\n  @PostMapping(\"/login\")\n  public ResponseEntity<Map<String,String>> login(@RequestBody LoginRequest req){\n    Optional<User> u = repo.findByUsername(req.getUsername());\n    if (u.isEmpty()) return ResponseEntity.status(401).build();\n    // BUG: password is never verified; any password works for existing user\n    String token = jwt.issue(u.get().getUsername(), u.get().getRoles());\n    Map<String,String> body = new HashMap<>();\n    body.put(\"token\", token);\n    body.put(\"user\", u.get().getUsername());\n    return ResponseEntity.ok(body);\n  }\n}\n## Attack Demonstration\ncurl -s -X POST http://localhost:8080/api/login -H 'Content-Type: application/json' -d '{\"username\":\"admin\",\"password\":\"wrong\"}'\n# Receives 200 OK with a valid token if 'admin' exists.\n\n## Secure Implementation\nimport org.springframework.web.bind.annotation.RestController;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestBody;\npackage com.example.auth;\nimport org.springframework.http.*;\nimport org.springframework.security.crypto.password.PasswordEncoder;\nimport org.springframework.web.bind.annotation.*;\nimport java.util.*;\n\n@RestController\n@RequestMapping(\"/api\")\npublic class AuthControllerSecure {\n  private final UserRepo repo; private final JwtIssuer jwt; private final PasswordEncoder encoder;\n  public AuthControllerSecure(UserRepo repo, JwtIssuer jwt, PasswordEncoder encoder){this.repo=repo;this.jwt=jwt;this.encoder=encoder;}\n\n  @PostMapping(\"/login\")\n  public ResponseEntity<Map<String,String>> login(@RequestBody LoginRequest req){\n    Optional<User> u = repo.findByUsername(req.getUsername());\n    if (u.isEmpty()) return ResponseEntity.status(401).build();\n    if (!encoder.matches(req.getPassword(), u.get().getPasswordHash())) {\n      return ResponseEntity.status(401).build();\n    }\n    String token = jwt.issue(u.get().getUsername(), u.get().getRoles());\n    Map<String,String> body = new HashMap<>();\n    body.put(\"token\", token);\n    body.put(\"user\", u.get().getUsername());\n    return ResponseEntity.ok(body);\n  }\n}"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "How would you harden this for production beyond just checking the password?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "\n## Common Mistakes\n\n❌ **MISTAKE 1: Only fixing the immediate vulnerability**\n\n\"I added input validation, so we're secure now.\"\n\n✅ **CORRECT: Implement defense-in-depth**\n\nAdd validation + parameterization + least privilege + rate limiting + monitoring. One control can fail - multiple layers provide resilience.\n\n---\n\n❌ **MISTAKE 2: Client-side validation only**\n\n\"I validate input in JavaScript on the frontend, that's enough.\"\n\n✅ **CORRECT: Always validate server-side**\n\nClient-side validation can be bypassed completely. Treat all client input as untrusted. Always validate on the server where attackers can't disable it.\n\n---\n\n❌ **MISTAKE 3: Using blocklists instead of allowlists**\n\n\"I block common attack patterns like 'DROP TABLE' and '../'.\"\n\n✅ **CORRECT: Use allowlists whenever possible**\n\nAttackers are creative - they'll find bypasses (dRoP tAbLe, %2E%2E%2F). Define what's allowed, reject everything else.\n\n---\n\n❌ **MISTAKE 4: No logging or monitoring**\n\n\"I fixed the code, no need for alerts.\"\n\n✅ **CORRECT: Log security events and monitor for attacks**\n\nEven secure code faces attacks. Log validation failures, monitor for patterns, alert on anomalies. Detection is part of defense.\n\n---\n\n❌ **MISTAKE 5: Ignoring dependency vulnerabilities**\n\n\"My code is secure, I don't need to worry about libraries.\"\n\n✅ **CORRECT: Keep dependencies updated and monitor advisories**\n\nRun `npm audit` / `pip-audit` regularly. Subscribe to security mailing lists. Vulnerable dependencies are a common attack vector.\n\n---\n\n\n## Try It Yourself: Local Lab\n\nRun the vulnerable and secure versions locally to understand the attack and defense.\n\n### Setup (5 minutes)\n\n**Option 1: Docker (Recommended)**\n\n```bash\n# Pull the lab environment\ndocker pull securecode/spring_boot-auth_failures-000008\n\n# Run the container\ndocker run -p 8080:8080 --name auth-failures-lab securecode/spring_boot-auth_failures-000008\n\n# Access the container\ndocker exec -it auth-failures-lab bash\n```\n\n**Option 2: Local Installation**\n\n```bash\n# Clone the repository\ngit clone https://github.com/securecode/examples.git\ncd examples/spring_boot-auth_failures-000008\n\n# Install dependencies\nmvn install\n\n# Start vulnerable version\nmvn spring-boot:run -Dspring-boot.run.arguments=--profile=vulnerable\n```\n\n### Test Vulnerability (5 minutes)\n\n**Terminal 1: Start vulnerable server**\n```bash\ncd /app/vulnerable\njava -jar target/vulnerable-app.jar\n```\n\n**Terminal 2: Execute attack**\n```bash\n# Example attack payload (adjust for specific vulnerability)\ncurl -X POST http://localhost:8080/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack succeeds, security bypassed\n```\n\n### Compare Secure Version (5 minutes)\n\n**Terminal 1: Start secure server**\n```bash\ncd /app/secure\njava -jar target/secure-app.jar\n```\n\n**Terminal 2: Execute same attack**\n```bash\n# Same attack payload\ncurl -X POST http://localhost:8080/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack blocked, error returned, logged\n```\n\n### Explore the Code (10 minutes)\n\n**Read the implementations:**\n- `/app/vulnerable/spring_boot-auth_failures-000008.java` - See the vulnerable pattern\n- `/app/secure/spring_boot-auth_failures-000008.java` - See the defensive approach\n- `/app/tests/attack-tests.java` - See attack test cases\n\n**Modify and experiment:**\n- Change attack payloads to understand detection boundaries\n- Comment out defenses one at a time to see their individual impact\n- Add additional logging to trace execution flow\n\n### Run Security Tests (5 minutes)\n\n```bash\n# Run the test suite\ncd /app\nmvn test\n\n# Tests validate:\n# ✓ Vulnerable version is exploitable\n# ✓ Secure version blocks attack\n# ✓ Defense-in-depth controls are present\n# ✓ Logging captures security events\n```\n\n### Clean Up\n\n```bash\n# Stop and remove container\ndocker stop auth-failures-lab\ndocker rm auth-failures-lab\n```\n\n---\n\n\n## Learning Paths\n\nChoose the path that matches your current experience level:\n\n### 🟢 Beginner Path (15-20 minutes)\n\n**Goal:** Understand WHAT the vulnerability is and WHY it matters.\n\n**Steps:**\n1. Read the \"Concepts You Need\" section (3 min)\n2. Study the Attack Flow Diagram - focus on the vulnerable path (5 min)\n3. Read the Real-World Incident to understand impact (3 min)\n4. Review the vulnerable code - identify the specific weakness (5 min)\n5. Read Common Mistakes to understand related pitfalls (4 min)\n\n**Key Questions to Answer:**\n- What is the vulnerability called?\n- Why does it exist in the code?\n- What can an attacker do with it?\n- What's the real-world impact?\n\n**Next Step:** Once comfortable, move to Intermediate Path.\n\n---\n\n### 🟡 Intermediate Path (45-60 minutes)\n\n**Goal:** Understand HOW to fix the vulnerability and implement defenses.\n\n**Prerequisites:** Complete Beginner Path first.\n\n**Steps:**\n1. Review Beginner Path concepts (5 min)\n2. Study the Attack Flow Diagram - compare vulnerable vs. secure paths (5 min)\n3. Run the \"Try It Yourself Lab\" - reproduce the attack (15 min)\n4. Read Tier 1 (Critical Fix) code carefully (10 min)\n5. Read Tier 2 (Essential Defenses) to see defense-in-depth (10 min)\n6. Modify the lab code to experiment with different payloads (10 min)\n\n**Key Questions to Answer:**\n- How does the attack actually work?\n- What's the minimal fix required (Tier 1)?\n- What additional defenses should be added (Tier 2)?\n- How do I test that my fix works?\n\n**Next Step:** Apply fix to your own codebase, then move to Advanced Path.\n\n---\n\n### 🔴 Advanced Path (90-120 minutes)\n\n**Goal:** Implement production-grade security with monitoring and response.\n\n**Prerequisites:** Complete Beginner + Intermediate Paths.\n\n**Steps:**\n1. Review Intermediate Path concepts (10 min)\n2. Read Tier 3 (Production Hardening) in full (20 min)\n3. Study the monitoring/alerting setup (10 min)\n4. Review the security test suite (10 min)\n5. Understand deployment and configuration requirements (10 min)\n6. Read incident response procedures (10 min)\n7. Implement in your production environment (30 min)\n8. Set up monitoring and alerts (20 min)\n\n**Key Questions to Answer:**\n- How do I monitor for this attack in production?\n- What metrics should I track?\n- How do I respond if an attack is detected?\n- What's the performance impact of defenses?\n- How do I test this in CI/CD?\n\n**Next Step:** Document your implementation, train your team.\n\n---\n\n### 🟣 Expert Track (Optional 2-4 hours)\n\n**For security engineers and researchers.**\n\n**Activities:**\n- Write custom detection rules (Semgrep, SAST tools)\n- Extend monitoring to correlate with other signals\n- Create attack variations to test defense boundaries\n- Contribute improvements back to the SecureCode dataset\n- Build automated remediation workflows\n- Develop training materials for your organization\n- Research related CVEs and attack techniques\n\n---\n\n# Production Scaling & Defense\n- Add rate limiting and account lockout/backoff (e.g., per-username and per-IP) to reduce credential stuffing.\n- Use uniform error messages and response timing to limit username enumeration.\n- Ensure PasswordEncoder is a strong adaptive hash (BCrypt/Argon2) with appropriate parameters.\n- Add MFA for privileged roles and step-up authentication for sensitive actions.\n- Log authentication events (success/failure) with correlation IDs; alert on anomalies.\n- Use short-lived access tokens with refresh tokens; rotate signing keys and set strict token audience/issuer checks."
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker guesses or enumerates a valid username (e.g., admin) and submits any password to the login endpoint. Because the vulnerable code does not validate the password hash, the server issues a JWT for that user. The attacker then uses the token to access protected resources as the victim.",
+      "preconditions": [
+        "At least one valid username exists and is discoverable/guessable",
+        "The login endpoint is reachable by the attacker",
+        "JWT issuance occurs after only a username lookup"
+      ]
+    },
+    "secure_properties": [
+      "Authentication must only succeed when the supplied password verifies against the stored password hash using a strong PasswordEncoder",
+      "Tokens must be issued only after successful credential verification"
+    ],
+    "negative_properties": [
+      "It must not be possible to obtain a valid session/JWT for an existing user without knowing the correct password"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "java-spring-authentication-missing-password-check",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

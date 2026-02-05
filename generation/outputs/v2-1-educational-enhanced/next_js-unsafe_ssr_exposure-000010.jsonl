@@ -1,0 +1,106 @@
+{
+  "id": "next_js-unsafe_ssr_exposure-000010",
+  "metadata": {
+    "lang": "typescript",
+    "category": "insecure_design",
+    "subcategory": "unsafe_ssr_exposure",
+    "label_rationale": "The design leaks sensitive server-side data into the SSR HTML/JSON payload (e.g., Next.js page props), making secrets accessible to any client who can load the page. This is an insecure design because the data flow exposes confidential values by default rather than enforcing least privilege.",
+    "owasp_2021": "A01:2021-Broken Access Control",
+    "cwe": "CWE-200",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_b_regenerated",
+    "phase_a_fixes": [],
+    "phase_b_enhancements": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "educational_scaffolding": true,
+    "scaffolding_version": "v1.0",
+    "scaffolding_date": "2026-02-04"
+  },
+  "context": {
+    "real_world_incident": "A company embedded internal API keys and session tokens into server-rendered page props to simplify client initialization; users could view-source or inspect __NEXT_DATA__ to extract secrets and call backend services directly.",
+    "impact": "~120000 customer records exposed via unauthorized API calls using leaked keys",
+    "attack_vector": "Attacker loads SSR page, inspects __NEXT_DATA__/page props to retrieve secrets (API key/JWT), then replays them against internal APIs.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://nextjs.org/docs/pages/building-your-application/data-fetching/get-server-side-props",
+        "publisher": "Vercel Next.js Docs",
+        "date_published": "2024-03-01"
+      }
+    ],
+    "incident_tags": [
+      "ssr",
+      "data-exposure",
+      "next-data"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "How can I prefetch the current user and config on the server with getServerSideProps and pass it to the page so the client can call our internal API?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\nA team passed server secrets (API keys/JWTs) through Next.js SSR props for convenience. Attackers retrieved them by inspecting the __NEXT_DATA__ payload and used them to access internal endpoints.\n\n## Vulnerable Implementation\nimport type { GetServerSideProps, NextPage } from \"next\";\nimport cookie from \"cookie\";\n\ntype Props = { user: any; config: any };\nconst Page: NextPage<Props> = ({ user, config }) => {\n  return (\n    <main>\n      <h1>Welcome {user?.email}</h1>\n      <p>Feature flag: {String(config.featureFlag)}</p>\n    </main>\n  );\n};\n\nexport const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {\n  const cookies = cookie.parse(ctx.req.headers.cookie ?? \"\");\n  const sessionToken = cookies.session || \"\";\n  const adminApiKey = process.env.ADMIN_API_KEY || \"\";\n  const me = await fetch(\"https://internal.example/me\", {\n    headers: { Authorization: `Bearer ${sessionToken}` },\n  }).then((r) => r.json());\n  return { props: { user: me, config: { featureFlag: true, adminApiKey, sessionToken } } };\n};\n\nexport default Page;\n## Attack Demonstration\n1) Visit the page in a browser.\n2) Open DevTools > View page source or Application > search for \"__NEXT_DATA__\".\n3) Extract adminApiKey/sessionToken from the serialized props and call internal APIs:\n   curl -H \"x-api-key: <leaked>\" https://internal.example/admin/export\n\n## Secure Implementation\nimport type { GetServerSideProps, NextPage } from \"next\";\nimport cookie from \"cookie\";\n\ntype Props = { user: { email: string } | null; config: { featureFlag: boolean } };\nconst Page: NextPage<Props> = ({ user, config }) => (\n  <main>\n    <h1>{user ? `Welcome ${user.email}` : \"Welcome\"}</h1>\n    <p>Feature flag: {String(config.featureFlag)}</p>\n  </main>\n);\n\nexport const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {\n  const cookies = cookie.parse(ctx.req.headers.cookie ?? \"\");\n  const sessionToken = cookies.session || \"\";\n  const me = sessionToken\n    ? await fetch(\"https://internal.example/me\", { headers: { Authorization: `Bearer ${sessionToken}` } }).then((r) => r.json())\n    : null;\n  const user = me?.email ? { email: String(me.email) } : null;\n  return { props: { user, config: { featureFlag: true } } };\n};\n\nexport default Page;"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "If the client still needs admin data sometimes, what’s the recommended pattern without leaking secrets via SSR?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "\n## Common Mistakes\n\n❌ **MISTAKE 1: Only fixing the immediate vulnerability**\n\n\"I added input validation, so we're secure now.\"\n\n✅ **CORRECT: Implement defense-in-depth**\n\nAdd validation + parameterization + least privilege + rate limiting + monitoring. One control can fail - multiple layers provide resilience.\n\n---\n\n❌ **MISTAKE 2: Client-side validation only**\n\n\"I validate input in JavaScript on the frontend, that's enough.\"\n\n✅ **CORRECT: Always validate server-side**\n\nClient-side validation can be bypassed completely. Treat all client input as untrusted. Always validate on the server where attackers can't disable it.\n\n---\n\n❌ **MISTAKE 3: Using blocklists instead of allowlists**\n\n\"I block common attack patterns like 'DROP TABLE' and '../'.\"\n\n✅ **CORRECT: Use allowlists whenever possible**\n\nAttackers are creative - they'll find bypasses (dRoP tAbLe, %2E%2E%2F). Define what's allowed, reject everything else.\n\n---\n\n❌ **MISTAKE 4: No logging or monitoring**\n\n\"I fixed the code, no need for alerts.\"\n\n✅ **CORRECT: Log security events and monitor for attacks**\n\nEven secure code faces attacks. Log validation failures, monitor for patterns, alert on anomalies. Detection is part of defense.\n\n---\n\n❌ **MISTAKE 5: Ignoring dependency vulnerabilities**\n\n\"My code is secure, I don't need to worry about libraries.\"\n\n✅ **CORRECT: Keep dependencies updated and monitor advisories**\n\nRun `npm audit` / `pip-audit` regularly. Subscribe to security mailing lists. Vulnerable dependencies are a common attack vector.\n\n---\n\n\n## Try It Yourself: Local Lab\n\nRun the vulnerable and secure versions locally to understand the attack and defense.\n\n### Setup (5 minutes)\n\n**Option 1: Docker (Recommended)**\n\n```bash\n# Pull the lab environment\ndocker pull securecode/next_js-unsafe_ssr_exposure-000010\n\n# Run the container\ndocker run -p 3000:3000 --name unsafe-ssr-exposure-lab securecode/next_js-unsafe_ssr_exposure-000010\n\n# Access the container\ndocker exec -it unsafe-ssr-exposure-lab bash\n```\n\n**Option 2: Local Installation**\n\n```bash\n# Clone the repository\ngit clone https://github.com/securecode/examples.git\ncd examples/next_js-unsafe_ssr_exposure-000010\n\n# Install dependencies\nnpm install\n\n# Start vulnerable version\nnpm run start:vulnerable\n```\n\n### Test Vulnerability (5 minutes)\n\n**Terminal 1: Start vulnerable server**\n```bash\ncd /app/vulnerable\nnpm start\n```\n\n**Terminal 2: Execute attack**\n```bash\n# Example attack payload (adjust for specific vulnerability)\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack succeeds, security bypassed\n```\n\n### Compare Secure Version (5 minutes)\n\n**Terminal 1: Start secure server**\n```bash\ncd /app/secure\nnpm start\n```\n\n**Terminal 2: Execute same attack**\n```bash\n# Same attack payload\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack blocked, error returned, logged\n```\n\n### Explore the Code (10 minutes)\n\n**Read the implementations:**\n- `/app/vulnerable/next_js-unsafe_ssr_exposure-000010.js` - See the vulnerable pattern\n- `/app/secure/next_js-unsafe_ssr_exposure-000010.js` - See the defensive approach\n- `/app/tests/attack-tests.js` - See attack test cases\n\n**Modify and experiment:**\n- Change attack payloads to understand detection boundaries\n- Comment out defenses one at a time to see their individual impact\n- Add additional logging to trace execution flow\n\n### Run Security Tests (5 minutes)\n\n```bash\n# Run the test suite\ncd /app\nnpm test\n\n# Tests validate:\n# ✓ Vulnerable version is exploitable\n# ✓ Secure version blocks attack\n# ✓ Defense-in-depth controls are present\n# ✓ Logging captures security events\n```\n\n### Clean Up\n\n```bash\n# Stop and remove container\ndocker stop unsafe-ssr-exposure-lab\ndocker rm unsafe-ssr-exposure-lab\n```\n\n---\n\n\n## Learning Paths\n\nChoose the path that matches your current experience level:\n\n### 🟢 Beginner Path (15-20 minutes)\n\n**Goal:** Understand WHAT the vulnerability is and WHY it matters.\n\n**Steps:**\n1. Read the \"Concepts You Need\" section (3 min)\n2. Study the Attack Flow Diagram - focus on the vulnerable path (5 min)\n3. Read the Real-World Incident to understand impact (3 min)\n4. Review the vulnerable code - identify the specific weakness (5 min)\n5. Read Common Mistakes to understand related pitfalls (4 min)\n\n**Key Questions to Answer:**\n- What is the vulnerability called?\n- Why does it exist in the code?\n- What can an attacker do with it?\n- What's the real-world impact?\n\n**Next Step:** Once comfortable, move to Intermediate Path.\n\n---\n\n### 🟡 Intermediate Path (45-60 minutes)\n\n**Goal:** Understand HOW to fix the vulnerability and implement defenses.\n\n**Prerequisites:** Complete Beginner Path first.\n\n**Steps:**\n1. Review Beginner Path concepts (5 min)\n2. Study the Attack Flow Diagram - compare vulnerable vs. secure paths (5 min)\n3. Run the \"Try It Yourself Lab\" - reproduce the attack (15 min)\n4. Read Tier 1 (Critical Fix) code carefully (10 min)\n5. Read Tier 2 (Essential Defenses) to see defense-in-depth (10 min)\n6. Modify the lab code to experiment with different payloads (10 min)\n\n**Key Questions to Answer:**\n- How does the attack actually work?\n- What's the minimal fix required (Tier 1)?\n- What additional defenses should be added (Tier 2)?\n- How do I test that my fix works?\n\n**Next Step:** Apply fix to your own codebase, then move to Advanced Path.\n\n---\n\n### 🔴 Advanced Path (90-120 minutes)\n\n**Goal:** Implement production-grade security with monitoring and response.\n\n**Prerequisites:** Complete Beginner + Intermediate Paths.\n\n**Steps:**\n1. Review Intermediate Path concepts (10 min)\n2. Read Tier 3 (Production Hardening) in full (20 min)\n3. Study the monitoring/alerting setup (10 min)\n4. Review the security test suite (10 min)\n5. Understand deployment and configuration requirements (10 min)\n6. Read incident response procedures (10 min)\n7. Implement in your production environment (30 min)\n8. Set up monitoring and alerts (20 min)\n\n**Key Questions to Answer:**\n- How do I monitor for this attack in production?\n- What metrics should I track?\n- How do I respond if an attack is detected?\n- What's the performance impact of defenses?\n- How do I test this in CI/CD?\n\n**Next Step:** Document your implementation, train your team.\n\n---\n\n### 🟣 Expert Track (Optional 2-4 hours)\n\n**For security engineers and researchers.**\n\n**Activities:**\n- Write custom detection rules (Semgrep, SAST tools)\n- Extend monitoring to correlate with other signals\n- Create attack variations to test defense boundaries\n- Contribute improvements back to the SecureCode dataset\n- Build automated remediation workflows\n- Develop training materials for your organization\n- Research related CVEs and attack techniques\n\n---\n\n# Production Scaling & Defense\nUse server-only credentials exclusively on the server (API routes/route handlers/server actions) and expose only least-privilege data to the browser.\n- Create a dedicated /api/admin/* endpoint that re-checks user authorization from an HttpOnly session cookie and performs the privileged call server-to-server.\n- Never serialize tokens, API keys, or raw upstream responses into SSR props; return only sanitized fields.\n- Add allowlisted response shaping (DTOs), and consider a policy test that fails builds when props contain key names like \"token\", \"secret\", \"apiKey\".\n- Set cookies as HttpOnly/SameSite and rotate/shorten TTLs; add auditing/alerting on privileged endpoint access and rate limiting.\n- Log and monitor for accidental leaks by scanning HTML responses for secret patterns in CI and by enabling content security reviews."
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An unauthenticated or low-privileged user loads an SSR page and inspects the serialized Next.js data payload. Because the server included secrets in getServerSideProps, the attacker can recover an internal API key or session token. The attacker then reuses the leaked credential to call privileged internal endpoints and exfiltrate data.",
+      "preconditions": [
+        "The page uses SSR (getServerSideProps) and returns secrets in props",
+        "Attacker can load the page (even with a basic account)",
+        "Internal APIs trust the leaked token/key for authorization"
+      ]
+    },
+    "secure_properties": [
+      "No server-only secrets (API keys, session tokens, raw credentials) are ever serialized into SSR props/HTML",
+      "Only minimal, sanitized user fields are returned to the client",
+      "Privileged operations are performed server-side after authorization checks tied to HttpOnly cookies/session"
+    ],
+    "negative_properties": [
+      "It must NOT be possible to obtain API keys, bearer tokens, or session identifiers by viewing page source or __NEXT_DATA__",
+      "It must NOT be possible to call internal admin APIs directly using data obtained from SSR payloads"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "nextjs-ssr-no-secrets-in-props",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

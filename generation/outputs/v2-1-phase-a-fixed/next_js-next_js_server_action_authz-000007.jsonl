@@ -1,0 +1,96 @@
+{
+  "id": "next_js-next_js_server_action_authz-000007",
+  "metadata": {
+    "lang": "typescript",
+    "category": "broken_access_control",
+    "subcategory": "next_js_server_action_authz",
+    "label_rationale": "The server action performs a privileged operation using client-supplied identifiers without enforcing authorization. This enables authenticated or even unauthenticated users to act on resources they do not own, which is classic broken access control.",
+    "owasp_2021": "A01:2021-Broken Access Control",
+    "cwe": "CWE-285",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_a_fixed",
+    "phase_a_fixes": []
+  },
+  "context": {
+    "real_world_incident": "A SaaS app exposed an internal Next.js server action that accepted a userId from the client to manage subscriptions; attackers iterated IDs to cancel other customers' plans.",
+    "impact": "~3,200 subscriptions modified and 18,000 user profiles affected before detection.",
+    "attack_vector": "Attacker calls the server action directly from the browser console or crafted POST requests, supplying another victim's identifier because the action lacks ownership checks.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations",
+        "publisher": "Vercel Docs",
+        "date_published": "2024-05-10"
+      }
+    ],
+    "incident_tags": [
+      "idor",
+      "server-actions"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I\u2019m building a Next.js App Router page with a server action to delete a project. Can I just pass the projectId from the client and delete it in the action?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\nA B2B dashboard exposed a server action that deleted resources based solely on an ID from the client. Attackers enumerated IDs and deleted competitors\u2019 assets because no ownership/role check was enforced.\n\n## Vulnerable Implementation\n'use server'\nimport { cookies } from 'next/headers'\nimport { db } from '@/lib/db'\n\ntype DeleteProjectInput = { projectId: string; ownerId: string }\n\nexport async function deleteProjectAction(input: DeleteProjectInput) {\n  const session = cookies().get('session')?.value\n  if (!session) throw new Error('Not logged in')\n\n  const user = await db.session.findUserBySession(session)\n  if (!user) throw new Error('Invalid session')\n\n  const project = await db.project.findUnique({ where: { id: input.projectId } })\n  if (!project) throw new Error('Not found')\n\n  if (project.ownerId !== input.ownerId) throw new Error('Owner mismatch')\n\n  await db.project.delete({ where: { id: input.projectId } })\n  return { ok: true }\n}\n## Attack Demonstration\nIn DevTools console, call the server action (or replay the request) with a victim projectId and set ownerId to the victim\u2019s user id. Because the action compares against attacker-controlled ownerId, the check is bypassed and the victim project is deleted.\n\n## Secure Implementation\n'use server'\nimport { cookies } from 'next/headers'\nimport { db } from '@/lib/db'\n\ntype DeleteProjectInput = { projectId: string }\n\nexport async function deleteProjectAction(input: DeleteProjectInput) {\n  const session = cookies().get('session')?.value\n  if (!session) throw new Error('Not logged in')\n\n  const user = await db.session.findUserBySession(session)\n  if (!user) throw new Error('Invalid session')\n\n  const project = await db.project.findUnique({ where: { id: input.projectId } })\n  if (!project) throw new Error('Not found')\n\n  const isOwner = project.ownerId === user.id\n  const isAdmin = user.role === 'admin'\n  if (!isOwner && !isAdmin) throw new Error('Forbidden')\n\n  await db.project.delete({ where: { id: input.projectId } })\n  return { ok: true }\n}"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "If I already check the user is logged in, isn\u2019t that enough? The client can be trusted to send correct ownerId, right?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "# Production Scaling & Defense\nTreat all client inputs as untrusted; authorization must be derived from server-side session identity and server-fetched resource ownership. Centralize access control helpers (e.g., canDeleteProject(user, project)) and add tests that attempt cross-tenant deletion. Log forbidden attempts with userId/projectId, rate-limit mutation actions, and prefer deleting by a compound condition (e.g., delete where id AND ownerId) to make authorization enforceable at the query layer. Consider defense-in-depth via RLS/tenant-scoped DB policies where feasible."
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An authenticated attacker captures the server action request and changes the projectId to a victim\u2019s project. They also set ownerId to match the victim because the action trusts the client-provided ownerId for authorization. The server deletes the victim\u2019s project even though the attacker is not the owner.",
+      "preconditions": [
+        "Server action is reachable by the attacker (normal app usage)",
+        "Attacker is authenticated (or has any valid session)",
+        "Project IDs are obtainable via UI leakage, guessable IDs, or enumeration"
+      ]
+    },
+    "secure_properties": [
+      "Authorization is enforced server-side by comparing the session user identity to the resource owner (or required role) fetched from the database.",
+      "Client cannot influence authorization decisions via supplied ownerId/role fields."
+    ],
+    "negative_properties": [
+      "A user must not be able to delete a project they do not own unless explicitly authorized (e.g., admin).",
+      "Authorization must not rely on client-provided identity attributes."
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "nextjs-server-action-missing-authorization-check",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

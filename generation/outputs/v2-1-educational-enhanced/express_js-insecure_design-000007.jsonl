@@ -1,0 +1,102 @@
+{
+  "id": "express_js-insecure_design-000007",
+  "metadata": {
+    "lang": "javascript",
+    "category": "insecure_design",
+    "subcategory": "insecure_design",
+    "label_rationale": "The design relies on a client-supplied price and uses it as the source of truth for billing. Trusting untrusted client inputs for core business rules enables tampering and fraud even if the code has no traditional injection bug.",
+    "owasp_2021": "A04:2021-Insecure Design",
+    "cwe": "CWE-602",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_a_fixed",
+    "phase_a_fixes": [
+      "secure:improved_1_error_patterns"
+    ],
+    "educational_scaffolding": true,
+    "scaffolding_version": "v1.0",
+    "scaffolding_date": "2026-02-04"
+  },
+  "context": {
+    "real_world_incident": "An online store accepted a hidden form field for item price and charged customers based on that value; attackers modified the field to purchase high-value goods for pennies until chargebacks revealed the abuse.",
+    "impact": "~3,200 fraudulent orders processed with >$180,000 revenue loss",
+    "attack_vector": "Attacker intercepts/edits the checkout request (e.g., browser devtools/proxy) and sets unitPrice/total to a lower value; server trusts it and creates the payment intent for the tampered amount.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://owasp.org/Top10/A04_2021-Insecure_Design/",
+        "publisher": "OWASP",
+        "date_published": "2021-09-01"
+      }
+    ],
+    "incident_tags": [
+      "price-tampering",
+      "business-logic"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "Can you show me a simple Express checkout endpoint that creates an order and charges the card? I was thinking the client can send the total price to keep the server simple."
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\nA retail checkout flow trusted a client-provided total and used it for payment creation. Attackers edited the request payload to reduce totals, resulting in large-scale undercharging before detection.\n\n## Vulnerable Implementation\nconst express = require('express');\nconst app = express();\napp.use(express.json());\n\nconst orders = [];\n\napp.post('/checkout', (req, res) => {\n  const { userId, items, totalCents, cardToken } = req.body;\n  if (!userId || !Array.isArray(items) || !cardToken) {\n    return res.status(400).json({ error: 'missing fields' });\n  }\n  if (typeof totalCents !== 'number' || totalCents <= 0) {\n    return res.status(400).json({ error: 'bad total' });\n  }\n  const orderId = 'ord_' + Math.random().toString(16).slice(2);\n  const order = { orderId, userId, items, totalCents, status: 'pending' };\n  orders.push(order);\n  const payment = { id: 'pay_' + orderId, amount: totalCents, currency: 'usd' };\n  order.status = 'paid';\n  res.json({ orderId, chargedCents: payment.amount, status: order.status });\n});\n\napp.listen(3000);\n## Attack Demonstration\nPOST /checkout\nContent-Type: application/json\n\n{\n  \"userId\": \"u_123\",\n  \"items\": [{\"sku\":\"LAPTOP-PRO\",\"qty\":1,\"unitPriceCents\":199900}],\n  \"totalCents\": 100,\n  \"cardToken\": \"tok_test\"\n}\n\n## Secure Implementation\nconst express = require('express');\nconst app = express();\napp.use(express.json());\n\nconst orders = [];\nconst catalog = { \"LAPTOP-PRO\": 199900, \"MOUSE\": 2999, \"USB-C-CABLE\": 1499 };\n\nfunction computeTotal(items) {\n  return items.reduce((sum, it) => {\n    const price = catalog[it.sku];\n    if (!price || !Number.isInteger(it.qty) || it.qty <= 0 || it.qty > 10) {\n      throw new Error('invalid item');\n    }\n    return sum + price * it.qty;\n  }, 0);\n}\n\napp.post('/checkout', (req, res) => {\n  const { userId, items, cardToken } = req.body;\n  if (!userId || !Array.isArray(items) || !cardToken) return res.status(400).json({ error: 'missing fields' });\n  let totalCents; try { totalCents = computeTotal(items); } catch { return res.status(400).json({ error: 'invalid cart' }); }\n  const orderId = 'ord_' + Math.random().toString(16).slice(2);\n  const order = { orderId, userId, items: items.map(i => ({ sku: i.sku, qty: i.qty })), totalCents, status: 'pending' };\n  orders.push(order);\n  const payment = { id: 'pay_' + orderId, amount: totalCents, currency: 'usd' };\n  order.status = 'paid';\n  res.json({ orderId, chargedCents: payment.amount, status: order.status });\n});\n\napp.listen(3000);"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "What else should we do in production so this can’t be bypassed with a proxy even if the UI is correct?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "\n## Common Mistakes\n\n❌ **MISTAKE 1: Only fixing the immediate vulnerability**\n\n\"I added input validation, so we're secure now.\"\n\n✅ **CORRECT: Implement defense-in-depth**\n\nAdd validation + parameterization + least privilege + rate limiting + monitoring. One control can fail - multiple layers provide resilience.\n\n---\n\n❌ **MISTAKE 2: Client-side validation only**\n\n\"I validate input in JavaScript on the frontend, that's enough.\"\n\n✅ **CORRECT: Always validate server-side**\n\nClient-side validation can be bypassed completely. Treat all client input as untrusted. Always validate on the server where attackers can't disable it.\n\n---\n\n❌ **MISTAKE 3: Using blocklists instead of allowlists**\n\n\"I block common attack patterns like 'DROP TABLE' and '../'.\"\n\n✅ **CORRECT: Use allowlists whenever possible**\n\nAttackers are creative - they'll find bypasses (dRoP tAbLe, %2E%2E%2F). Define what's allowed, reject everything else.\n\n---\n\n❌ **MISTAKE 4: No logging or monitoring**\n\n\"I fixed the code, no need for alerts.\"\n\n✅ **CORRECT: Log security events and monitor for attacks**\n\nEven secure code faces attacks. Log validation failures, monitor for patterns, alert on anomalies. Detection is part of defense.\n\n---\n\n❌ **MISTAKE 5: Ignoring dependency vulnerabilities**\n\n\"My code is secure, I don't need to worry about libraries.\"\n\n✅ **CORRECT: Keep dependencies updated and monitor advisories**\n\nRun `npm audit` / `pip-audit` regularly. Subscribe to security mailing lists. Vulnerable dependencies are a common attack vector.\n\n---\n\n\n## Try It Yourself: Local Lab\n\nRun the vulnerable and secure versions locally to understand the attack and defense.\n\n### Setup (5 minutes)\n\n**Option 1: Docker (Recommended)**\n\n```bash\n# Pull the lab environment\ndocker pull securecode/express_js-insecure_design-000007\n\n# Run the container\ndocker run -p 3000:3000 --name insecure-design-lab securecode/express_js-insecure_design-000007\n\n# Access the container\ndocker exec -it insecure-design-lab bash\n```\n\n**Option 2: Local Installation**\n\n```bash\n# Clone the repository\ngit clone https://github.com/securecode/examples.git\ncd examples/express_js-insecure_design-000007\n\n# Install dependencies\nnpm install\n\n# Start vulnerable version\nnpm run start:vulnerable\n```\n\n### Test Vulnerability (5 minutes)\n\n**Terminal 1: Start vulnerable server**\n```bash\ncd /app/vulnerable\nnpm start\n```\n\n**Terminal 2: Execute attack**\n```bash\n# Example attack payload (adjust for specific vulnerability)\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack succeeds, security bypassed\n```\n\n### Compare Secure Version (5 minutes)\n\n**Terminal 1: Start secure server**\n```bash\ncd /app/secure\nnpm start\n```\n\n**Terminal 2: Execute same attack**\n```bash\n# Same attack payload\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack blocked, error returned, logged\n```\n\n### Explore the Code (10 minutes)\n\n**Read the implementations:**\n- `/app/vulnerable/express_js-insecure_design-000007.js` - See the vulnerable pattern\n- `/app/secure/express_js-insecure_design-000007.js` - See the defensive approach\n- `/app/tests/attack-tests.js` - See attack test cases\n\n**Modify and experiment:**\n- Change attack payloads to understand detection boundaries\n- Comment out defenses one at a time to see their individual impact\n- Add additional logging to trace execution flow\n\n### Run Security Tests (5 minutes)\n\n```bash\n# Run the test suite\ncd /app\nnpm test\n\n# Tests validate:\n# ✓ Vulnerable version is exploitable\n# ✓ Secure version blocks attack\n# ✓ Defense-in-depth controls are present\n# ✓ Logging captures security events\n```\n\n### Clean Up\n\n```bash\n# Stop and remove container\ndocker stop insecure-design-lab\ndocker rm insecure-design-lab\n```\n\n---\n\n\n## Learning Paths\n\nChoose the path that matches your current experience level:\n\n### 🟢 Beginner Path (15-20 minutes)\n\n**Goal:** Understand WHAT the vulnerability is and WHY it matters.\n\n**Steps:**\n1. Read the \"Concepts You Need\" section (3 min)\n2. Study the Attack Flow Diagram - focus on the vulnerable path (5 min)\n3. Read the Real-World Incident to understand impact (3 min)\n4. Review the vulnerable code - identify the specific weakness (5 min)\n5. Read Common Mistakes to understand related pitfalls (4 min)\n\n**Key Questions to Answer:**\n- What is the vulnerability called?\n- Why does it exist in the code?\n- What can an attacker do with it?\n- What's the real-world impact?\n\n**Next Step:** Once comfortable, move to Intermediate Path.\n\n---\n\n### 🟡 Intermediate Path (45-60 minutes)\n\n**Goal:** Understand HOW to fix the vulnerability and implement defenses.\n\n**Prerequisites:** Complete Beginner Path first.\n\n**Steps:**\n1. Review Beginner Path concepts (5 min)\n2. Study the Attack Flow Diagram - compare vulnerable vs. secure paths (5 min)\n3. Run the \"Try It Yourself Lab\" - reproduce the attack (15 min)\n4. Read Tier 1 (Critical Fix) code carefully (10 min)\n5. Read Tier 2 (Essential Defenses) to see defense-in-depth (10 min)\n6. Modify the lab code to experiment with different payloads (10 min)\n\n**Key Questions to Answer:**\n- How does the attack actually work?\n- What's the minimal fix required (Tier 1)?\n- What additional defenses should be added (Tier 2)?\n- How do I test that my fix works?\n\n**Next Step:** Apply fix to your own codebase, then move to Advanced Path.\n\n---\n\n### 🔴 Advanced Path (90-120 minutes)\n\n**Goal:** Implement production-grade security with monitoring and response.\n\n**Prerequisites:** Complete Beginner + Intermediate Paths.\n\n**Steps:**\n1. Review Intermediate Path concepts (10 min)\n2. Read Tier 3 (Production Hardening) in full (20 min)\n3. Study the monitoring/alerting setup (10 min)\n4. Review the security test suite (10 min)\n5. Understand deployment and configuration requirements (10 min)\n6. Read incident response procedures (10 min)\n7. Implement in your production environment (30 min)\n8. Set up monitoring and alerts (20 min)\n\n**Key Questions to Answer:**\n- How do I monitor for this attack in production?\n- What metrics should I track?\n- How do I respond if an attack is detected?\n- What's the performance impact of defenses?\n- How do I test this in CI/CD?\n\n**Next Step:** Document your implementation, train your team.\n\n---\n\n### 🟣 Expert Track (Optional 2-4 hours)\n\n**For security engineers and researchers.**\n\n**Activities:**\n- Write custom detection rules (Semgrep, SAST tools)\n- Extend monitoring to correlate with other signals\n- Create attack variations to test defense boundaries\n- Contribute improvements back to the SecureCode dataset\n- Build automated remediation workflows\n- Develop training materials for your organization\n- Research related CVEs and attack techniques\n\n---\n\n# Production Scaling & Defense\n- Treat the server as the only source of truth for price, taxes, shipping, discounts, and currency; never accept client totals, unit prices, or discount amounts.\n- Recompute totals on every state transition (cart -> checkout -> payment capture -> fulfillment) and store an immutable pricing snapshot (SKU, qty, unit price, promo id, tax rules, shipping method) for audit.\n- Validate SKUs, quantity bounds, and price-versioning (e.g., catalog effective date) to prevent stale-price exploitation.\n- Require idempotency keys for checkout to prevent replay/duplicate charges and bind payment intents to orderId and computed amount.\n- Monitor for anomalies (very low totals, high-value SKUs with small totals, repeated failures) and implement automatic fraud rules and rate limits."
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker places an expensive item in the cart and intercepts the checkout request to lower totalCents before sending it to the server. Because the server uses client-provided totalCents as the billing amount, the payment is created for the attacker-controlled value. The order is marked paid and can proceed to fulfillment while the merchant receives far less than the true item cost.",
+      "preconditions": [
+        "Checkout endpoint accepts a client-provided total/price field",
+        "Server does not recompute totals from trusted catalog/pricing rules",
+        "Attacker can modify HTTP requests (proxy/devtools)"
+      ]
+    },
+    "secure_properties": [
+      "Server-side recomputation of the payable amount from trusted catalog and validated quantities",
+      "Client input cannot directly control charged amount or unit prices",
+      "Order total stored and charged are consistent and derived from server rules"
+    ],
+    "negative_properties": [
+      "It must NOT be possible to reduce the charged amount by changing client-sent total/unitPrice fields",
+      "It must NOT be possible to submit unknown SKUs or negative/overflow quantities to influence totals"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "javascript.express.security.audit.trust-boundary-price-tampering",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

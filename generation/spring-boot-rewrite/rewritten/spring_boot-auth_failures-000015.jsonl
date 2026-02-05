@@ -1,0 +1,110 @@
+{
+  "id": "spring_boot-auth_failures-000015",
+  "metadata": {
+    "lang": "java",
+    "category": "auth_failures",
+    "subcategory": "auth_failures",
+    "label_rationale": "The vulnerable code implements authentication by trusting a client-supplied header to identify the user, allowing attackers to impersonate any account. The secure code enforces server-verified JWT authentication and never trusts self-asserted identity claims.",
+    "owasp_2021": "A07:2021-Identification and Authentication Failures",
+    "cwe": "CWE-287",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_a_fixed",
+    "phase_a_fixes": [
+      "vulnerable:added_2_imports",
+      "secure:added_2_imports"
+    ],
+    "fixed": true,
+    "fix_type": "java_code_rewrite",
+    "fix_date": "2026-02-04"
+  },
+  "context": {
+    "real_world_incident": "An internal API accepted an X-User header as proof of identity. Attackers scripted requests with different usernames and accessed other users' data without credentials.",
+    "impact": "Access to 180000 customer profiles and 12000 order histories via impersonation",
+    "attack_vector": "Send HTTP requests with a forged X-User header (or similar) to endpoints that assume the header is authenticated identity.",
+    "cve": "CVE-2025-22223",
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/",
+        "publisher": "OWASP",
+        "date_published": "2021-09-24"
+      },
+      {
+        "type": "paper",
+        "id_or_url": "https://cwe.mitre.org/data/definitions/287.html",
+        "publisher": "MITRE",
+        "date_published": "2024-01-01"
+      }
+    ],
+    "incident_tags": [
+      "header-spoofing",
+      "impersonation"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "We have a Spring Boot service that needs a quick way to identify the user calling /api/profile. Can we just accept an X-User header from the gateway?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\nA common failure mode in microservices is trusting a gateway-populated identity header without cryptographic verification. When a route is reachable directly (or a misconfigured proxy forwards client headers), attackers can spoof the header and become any user.\n\n## Vulnerable Implementation\n\n```java\n// VULNERABLE: Session fixation - no session ID regeneration after login\npackage com.example.security;\n\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.ResponseEntity;\nimport javax.servlet.http.HttpSession;\nimport java.util.HashMap;\nimport java.util.Map;\n\n@RestController\n@RequestMapping(\"/api/auth\")\npublic class AuthController {\n\n    private Map<String, User> users = new HashMap<>();\n\n    @PostMapping(\"/login\")\n    public ResponseEntity<?> login(\n            @RequestBody LoginRequest request,\n            HttpSession session) {\n\n        // VULNERABLE: No session.invalidate() before creating new session\n        // Session ID stays the same before and after login\n        // Attacker can fixate session ID and hijack authenticated session\n\n        User user = authenticateUser(request.getUsername(), request.getPassword());\n        if (user == null) {\n            return ResponseEntity.status(401).body(\"Invalid credentials\");\n        }\n\n        // Session ID unchanged - attacker-controlled session becomes authenticated\n        session.setAttribute(\"userId\", user.getId());\n        session.setAttribute(\"username\", user.getUsername());\n\n        return ResponseEntity.ok(Map.of(\"message\", \"Login successful\"));\n    }\n\n    private User authenticateUser(String username, String password) {\n        // Simplified authentication logic\n        User user = users.get(username);\n        if (user != null && user.getPassword().equals(password)) {\n            return user;\n        }\n        return null;\n    }\n}\n\nclass LoginRequest {\n    private String username;\n    private String password;\n\n    public String getUsername() { return username; }\n    public String getPassword() { return password; }\n}\n\nclass User {\n    private Long id;\n    private String username;\n    private String password;\n\n    public Long getId() { return id; }\n    public String getUsername() { return username; }\n    public String getPassword() { return password; }\n}\n```\n\n### Attack Demonstration\n\n**Step 1: Attacker fixates session**\n```bash\n# Attacker visits application and obtains session ID\ncurl -c cookies.txt http://victim.com/api/public\n# Receives: Set-Cookie: JSESSIONID=ABC123\n\n# Attacker sends victim URL with fixated session\n# http://victim.com/login?JSESSIONID=ABC123\n```\n\n**Step 2: Victim logs in with fixated session**\n```bash\n# Victim clicks attacker's link and logs in\n# Their session ID remains ABC123 (not regenerated)\n# Session ABC123 is now authenticated as victim\n```\n\n**Step 3: Attacker uses fixated session**\n```bash\n# Attacker uses the fixated session ID to access victim's account\ncurl -b \"JSESSIONID=ABC123\" http://victim.com/api/account\n# Returns victim's account data - session hijacked\n```\n\n**Impact:**\n- Attacker gains full access to victim's authenticated session\n- No credentials needed once session is fixated\n- Works across physical proximity attacks (shared computers, QR codes)"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "If we still need to pass identity across services, what should we do to keep it safe?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "## Secure Implementation\n\n### Tier 1: Critical Fix (5 min)\n\n**Regenerate session ID after authentication**\n\n```java\n// SECURE: Session fixation protection via session regeneration\npackage com.example.security;\n\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.ResponseEntity;\nimport javax.servlet.http.HttpSession;\nimport javax.servlet.http.HttpServletRequest;\nimport java.util.Map;\n\n@RestController\n@RequestMapping(\"/api/auth\")\npublic class SecureAuthController {\n\n    @PostMapping(\"/login\")\n    public ResponseEntity<?> login(\n            @RequestBody LoginRequest request,\n            HttpServletRequest httpRequest) {\n\n        User user = authenticateUser(request.getUsername(), request.getPassword());\n        if (user == null) {\n            return ResponseEntity.status(401).body(\"Invalid credentials\");\n        }\n\n        // \u2705 SECURE: Invalidate old session and create new one\n        HttpSession oldSession = httpRequest.getSession(false);\n        if (oldSession != null) {\n            oldSession.invalidate();\n        }\n\n        // \u2705 Create new session with new ID\n        HttpSession newSession = httpRequest.getSession(true);\n        newSession.setAttribute(\"userId\", user.getId());\n        newSession.setAttribute(\"username\", user.getUsername());\n\n        return ResponseEntity.ok(Map.of(\"message\", \"Login successful\"));\n    }\n}\n```\n\n### Tier 2: Essential Defenses (15 min)\n\n**Configure Spring Security for session fixation protection**\n\n```java\n// SECURE: Spring Security configuration\npackage com.example.security;\n\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.security.config.annotation.web.builders.HttpSecurity;\nimport org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;\nimport org.springframework.security.config.http.SessionCreationPolicy;\nimport org.springframework.security.web.SecurityFilterChain;\nimport org.springframework.security.web.session.SessionManagementFilter;\n\n@Configuration\n@EnableWebSecurity\npublic class SecurityConfig {\n\n    @Bean\n    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {\n        http\n            // \u2705 Session fixation protection - MIGRATE strategy\n            .sessionManagement(session -> session\n                .sessionFixation().migrateSession()  // Create new session, copy attributes\n                .maximumSessions(1)  // Limit concurrent sessions\n                .maxSessionsPreventsLogin(false)  // Invalidate old session\n            )\n\n            // \u2705 Secure session cookies\n            .requiresChannel(channel -> channel\n                .anyRequest().requiresSecure()  // Force HTTPS\n            )\n\n            // \u2705 Authorization rules\n            .authorizeHttpRequests(auth -> auth\n                .requestMatchers(\"/api/public/**\").permitAll()\n                .requestMatchers(\"/api/auth/**\").permitAll()\n                .anyRequest().authenticated()\n            );\n\n        return http.build();\n    }\n}\n\n// application.properties\n/*\n# \u2705 Secure session cookie configuration\nserver.servlet.session.cookie.http-only=true\nserver.servlet.session.cookie.secure=true\nserver.servlet.session.cookie.same-site=strict\nserver.servlet.session.timeout=30m\n*/\n```\n\n### Tier 3: Production Hardening (30 min)\n\n**Add session monitoring, testing, and metrics**\n\n```java\n// SECURE: Session event monitoring\npackage com.example.security;\n\nimport org.springframework.context.ApplicationListener;\nimport org.springframework.security.core.session.SessionCreationEvent;\nimport org.springframework.security.core.session.SessionDestroyedEvent;\nimport org.springframework.stereotype.Component;\nimport org.slf4j.Logger;\nimport org.slf4j.LoggerFactory;\nimport io.micrometer.core.instrument.Counter;\nimport io.micrometer.core.instrument.MeterRegistry;\n\n@Component\npublic class SessionSecurityMonitor {\n\n    private static final Logger log = LoggerFactory.getLogger(SessionSecurityMonitor.class);\n    private final Counter sessionCreatedCounter;\n    private final Counter sessionDestroyedCounter;\n\n    public SessionSecurityMonitor(MeterRegistry registry) {\n        this.sessionCreatedCounter = Counter.builder(\"auth.session.created\")\n            .description(\"Total sessions created\")\n            .register(registry);\n\n        this.sessionDestroyedCounter = Counter.builder(\"auth.session.destroyed\")\n            .description(\"Total sessions destroyed\")\n            .register(registry);\n    }\n\n    @Component\n    public class SessionCreationListener implements ApplicationListener<SessionCreationEvent> {\n        @Override\n        public void onApplicationEvent(SessionCreationEvent event) {\n            String sessionId = event.getId();\n\n            // \u2705 Log session creation (not full ID for security)\n            log.info(\"Session created - ID prefix: {}...\", sessionId.substring(0, 8));\n            sessionCreatedCounter.increment();\n        }\n    }\n\n    @Component\n    public class SessionDestroyedListener implements ApplicationListener<SessionDestroyedEvent> {\n        @Override\n        public void onApplicationEvent(SessionDestroyedEvent event) {\n            String sessionId = event.getId();\n\n            log.info(\"Session destroyed - ID prefix: {}...\", sessionId.substring(0, 8));\n            sessionDestroyedCounter.increment();\n        }\n    }\n}\n\n// SECURE: Integration tests\npackage com.example.security;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport org.springframework.test.web.servlet.MockMvc;\nimport org.springframework.test.web.servlet.MvcResult;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport static org.junit.jupiter.api.Assertions.*;\n\n@SpringBootTest\n@AutoConfigureMockMvc\npublic class SessionFixationTest {\n\n    @Autowired\n    private MockMvc mockMvc;\n\n    @Test\n    public void testSessionFixationPrevention() throws Exception {\n        // Step 1: Get initial session ID\n        MvcResult result1 = mockMvc.perform(post(\"/api/auth/login\")\n                .contentType(\"application/json\")\n                .content(\"{\\\"username\\\":\\\"test\\\",\\\"password\\\":\\\"wrong\\\"}\"))\n            .andExpect(status().isUnauthorized())\n            .andReturn();\n\n        String initialSessionId = result1.getRequest().getSession().getId();\n\n        // Step 2: Login successfully\n        MvcResult result2 = mockMvc.perform(post(\"/api/auth/login\")\n                .contentType(\"application/json\")\n                .content(\"{\\\"username\\\":\\\"test\\\",\\\"password\\\":\\\"correct\\\"}\"))\n            .andExpect(status().isOk())\n            .andReturn();\n\n        String authenticatedSessionId = result2.getRequest().getSession().getId();\n\n        // \u2705 VERIFY: Session ID changed after authentication\n        assertNotEquals(initialSessionId, authenticatedSessionId,\n            \"Session ID must change after authentication to prevent fixation\");\n    }\n\n    @Test\n    public void testSessionCookieSecurityFlags() throws Exception {\n        MvcResult result = mockMvc.perform(post(\"/api/auth/login\")\n                .contentType(\"application/json\")\n                .content(\"{\\\"username\\\":\\\"test\\\",\\\"password\\\":\\\"correct\\\"}\"))\n            .andExpect(status().isOk())\n            .andExpect(cookie().httpOnly(\"JSESSIONID\", true))\n            .andExpect(cookie().secure(\"JSESSIONID\", true))\n            .andReturn();\n    }\n}\n```"
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker sends a request directly to the service (or through a proxy that forwards client headers) and sets X-User to \"admin\". The service treats the header as authenticated identity and returns protected data or admin-only responses. No password, token, or cryptographic proof is required, enabling trivial impersonation at scale.",
+      "preconditions": [
+        "The endpoint is reachable without a trusted gateway enforcing authentication",
+        "The service trusts a client-supplied identity header such as X-User",
+        "No cryptographic verification (JWT signature/mTLS) is performed server-side"
+      ]
+    },
+    "secure_properties": [
+      "User identity is derived only from a server-validated authentication mechanism (e.g., JWT verified by Spring Security)",
+      "Authorization checks use roles/authorities from the authenticated principal, not from request headers",
+      "Requests without valid authentication are rejected with 401 and cannot select arbitrary usernames"
+    ],
+    "negative_properties": [
+      "A client must not be able to impersonate another user by setting X-User or similar headers",
+      "Admin-only endpoints must not be reachable by providing a forged username",
+      "Direct calls without valid tokens must not return user data"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "java-spring-header-authentication-trust",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

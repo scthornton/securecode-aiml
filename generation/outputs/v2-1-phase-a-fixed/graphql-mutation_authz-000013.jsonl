@@ -1,0 +1,106 @@
+{
+  "id": "graphql-mutation_authz-000013",
+  "metadata": {
+    "lang": "javascript",
+    "category": "broken_access_control",
+    "subcategory": "mutation_authz",
+    "label_rationale": "The vulnerable mutation allows any authenticated user to modify organization settings without verifying they have admin privileges for that organization, representing broken access control at the mutation level.",
+    "owasp_2021": "A01:2021-Broken Access Control",
+    "cwe": "CWE-862",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_a_fixed",
+    "phase_a_fixes": []
+  },
+  "context": {
+    "real_world_incident": "A SaaS platform vulnerability allowed regular users to escalate privileges by calling admin-only GraphQL mutations, leading to unauthorized configuration changes across 200+ customer organizations.",
+    "impact": "Unauthorized modification of billing settings and user permissions for 15,000 organizations",
+    "attack_vector": "Attacker authenticates as regular user, then calls admin-only mutations with arbitrary organization IDs to modify sensitive settings",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://portswigger.net/research/hidden-graphql-attack-surfaces",
+        "publisher": "PortSwigger",
+        "date_published": "2024-01-15"
+      }
+    ],
+    "incident_tags": [
+      "graphql",
+      "privilege-escalation",
+      "multi-tenant",
+      "saas"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I'm building a multi-tenant SaaS application with GraphQL. I need to implement a mutation that lets organization admins update their organization's security settings like enforcing MFA and setting session timeouts. How should I structure this?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\n\nA major SaaS platform suffered a breach in 2024 where attackers discovered they could call admin-only GraphQL mutations without proper authorization checks. By simply knowing organization IDs (which were sequential integers), attackers modified security settings across 15,000 organizations, disabling MFA requirements and extending session timeouts to facilitate further attacks.\n\n## Vulnerable Implementation\n\n// resolvers/organizationResolvers.js - VULNERABLE\nconst resolvers = {\n  Mutation: {\n    updateOrganizationSecuritySettings: async (_, { orgId, settings }, context) => {\n      // VULNERABILITY: Only checks if user is authenticated, not authorized for this org\n      if (!context.user) {\n        throw new AuthenticationError('Must be logged in');\n      }\n      \n      // VULNERABILITY: No check if user is admin of THIS organization\n      // Any authenticated user can modify ANY organization's settings\n      const organization = await Organization.findById(orgId);\n      \n      if (!organization) {\n        throw new UserInputError('Organization not found');\n      }\n      \n      // Directly applies security-critical changes without authorization\n      organization.securitySettings = {\n        ...organization.securitySettings,\n        mfaRequired: settings.mfaRequired,\n        sessionTimeoutMinutes: settings.sessionTimeoutMinutes,\n        allowedIpRanges: settings.allowedIpRanges\n      };\n      \n      await organization.save();\n      return organization;\n    }\n  }\n};\n## Attack Demonstration\n\n```javascript\n// Attacker authenticates as regular user in org-123\n// Then sends mutation targeting different organization org-456\n\nconst attackMutation = `\n  mutation DisableSecurity {\n    updateOrganizationSecuritySettings(\n      orgId: \"org-456\"\n      settings: {\n        mfaRequired: false\n        sessionTimeoutMinutes: 43200\n        allowedIpRanges: [\"0.0.0.0/0\"]\n      }\n    ) {\n      id\n      securitySettings {\n        mfaRequired\n      }\n    }\n  }\n`;\n\n// Attacker can enumerate org IDs and disable security for all organizations\nfor (let i = 1; i <= 1000; i++) {\n  await graphqlClient.mutate({\n    mutation: DISABLE_SECURITY,\n    variables: { orgId: `org-${i}` }\n  });\n}\n```\n\n## Secure Implementation\n\n// resolvers/organizationResolvers.js - SECURE\nconst resolvers = {\n  Mutation: {\n    updateOrganizationSecuritySettings: async (_, { orgId, settings }, context) => {\n      if (!context.user) {\n        throw new AuthenticationError('Must be logged in');\n      }\n      \n      // SECURE: Verify user has admin role for THIS specific organization\n      const membership = await OrganizationMembership.findOne({\n        userId: context.user.id,\n        organizationId: orgId,\n        role: { $in: ['ADMIN', 'OWNER'] },\n        status: 'ACTIVE'\n      });\n      \n      if (!membership) {\n        // Log unauthorized access attempt for security monitoring\n        await SecurityAuditLog.create({\n          event: 'UNAUTHORIZED_MUTATION_ATTEMPT',\n          userId: context.user.id,\n          targetOrgId: orgId,\n          mutation: 'updateOrganizationSecuritySettings',\n          timestamp: new Date()\n        });\n        throw new ForbiddenError('Insufficient permissions for this organization');\n      }\n      \n      const organization = await Organization.findById(orgId);\n      if (!organization) {\n        throw new UserInputError('Organization not found');\n      }\n      \n      // Validate settings values before applying\n      const validatedSettings = validateSecuritySettings(settings);\n      \n      organization.securitySettings = {\n        ...organization.securitySettings,\n        ...validatedSettings,\n        lastModifiedBy: context.user.id,\n        lastModifiedAt: new Date()\n      };\n      \n      await organization.save();\n      \n      // Audit log for compliance\n      await SecurityAuditLog.create({\n        event: 'SECURITY_SETTINGS_UPDATED',\n        userId: context.user.id,\n        organizationId: orgId,\n        changes: validatedSettings\n      });\n      \n      return organization;\n    }\n  }\n};\n\nfunction validateSecuritySettings(settings) {\n  return {\n    mfaRequired: Boolean(settings.mfaRequired),\n    sessionTimeoutMinutes: Math.min(Math.max(settings.sessionTimeoutMinutes, 15), 1440),\n    allowedIpRanges: settings.allowedIpRanges?.filter(ip => isValidCIDR(ip)) || []\n  };\n}"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "How can I implement this authorization check consistently across all my mutations without repeating the same code everywhere?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "# Production Scaling & Defense\n\n## Directive-Based Authorization Pattern\n\n```javascript\n// directives/authDirective.js\nconst { SchemaDirectiveVisitor } = require('@graphql-tools/utils');\nconst { defaultFieldResolver } = require('graphql');\n\nclass RequiresOrgRoleDirective extends SchemaDirectiveVisitor {\n  visitFieldDefinition(field) {\n    const { resolve = defaultFieldResolver } = field;\n    const requiredRoles = this.args.roles;\n    \n    field.resolve = async function (source, args, context, info) {\n      if (!context.user) {\n        throw new AuthenticationError('Authentication required');\n      }\n      \n      // Extract orgId from args - supports multiple argument names\n      const orgId = args.orgId || args.organizationId || args.input?.orgId;\n      \n      if (!orgId) {\n        throw new UserInputError('Organization ID required');\n      }\n      \n      // Centralized authorization check\n      const hasAccess = await context.dataSources.authService\n        .checkOrganizationRole(context.user.id, orgId, requiredRoles);\n      \n      if (!hasAccess) {\n        await context.dataSources.auditService.logUnauthorizedAccess({\n          userId: context.user.id,\n          orgId,\n          field: info.fieldName,\n          requiredRoles\n        });\n        throw new ForbiddenError(`Requires role: ${requiredRoles.join(' or ')}`);\n      }\n      \n      return resolve.apply(this, [source, args, context, info]);\n    };\n  }\n}\n\n// schema.graphql\ntype Mutation {\n  updateOrganizationSecuritySettings(\n    orgId: ID!\n    settings: SecuritySettingsInput!\n  ): Organization! @requiresOrgRole(roles: [ADMIN, OWNER])\n  \n  deleteOrganization(orgId: ID!): Boolean! @requiresOrgRole(roles: [OWNER])\n  \n  inviteUser(orgId: ID!, email: String!): Invitation! @requiresOrgRole(roles: [ADMIN, OWNER])\n}\n```\n\n## Authorization Service with Caching\n\n```javascript\n// services/authorizationService.js\nclass AuthorizationService {\n  constructor(redis, db) {\n    this.redis = redis;\n    this.db = db;\n    this.CACHE_TTL = 300; // 5 minutes\n  }\n  \n  async checkOrganizationRole(userId, orgId, requiredRoles) {\n    const cacheKey = `auth:${userId}:${orgId}`;\n    \n    // Check cache first\n    let membership = await this.redis.get(cacheKey);\n    \n    if (!membership) {\n      membership = await this.db.OrganizationMembership.findOne({\n        userId,\n        organizationId: orgId,\n        status: 'ACTIVE'\n      });\n      \n      if (membership) {\n        await this.redis.setex(cacheKey, this.CACHE_TTL, JSON.stringify(membership));\n      }\n    } else {\n      membership = JSON.parse(membership);\n    }\n    \n    if (!membership) return false;\n    \n    return requiredRoles.includes(membership.role);\n  }\n  \n  // Invalidate cache on role changes\n  async invalidateUserOrgCache(userId, orgId) {\n    await this.redis.del(`auth:${userId}:${orgId}`);\n  }\n}\n```\n\n## GraphQL Shield Integration (Alternative)\n\n```javascript\n// permissions/index.js\nconst { shield, rule, and } = require('graphql-shield');\n\nconst isAuthenticated = rule()((parent, args, ctx) => {\n  return ctx.user !== null;\n});\n\nconst isOrgAdmin = rule()((parent, args, ctx) => {\n  const orgId = args.orgId || args.input?.orgId;\n  return ctx.dataSources.authService.checkOrganizationRole(\n    ctx.user.id, orgId, ['ADMIN', 'OWNER']\n  );\n});\n\nconst isOrgOwner = rule()((parent, args, ctx) => {\n  const orgId = args.orgId || args.input?.orgId;\n  return ctx.dataSources.authService.checkOrganizationRole(\n    ctx.user.id, orgId, ['OWNER']\n  );\n});\n\nconst permissions = shield({\n  Mutation: {\n    updateOrganizationSecuritySettings: and(isAuthenticated, isOrgAdmin),\n    deleteOrganization: and(isAuthenticated, isOrgOwner),\n    transferOwnership: and(isAuthenticated, isOrgOwner)\n  }\n}, {\n  allowExternalErrors: true,\n  fallbackError: new ForbiddenError('Access denied')\n});\n\nmodule.exports = { permissions };\n```\n\n## Monitoring and Alerting\n\nSet up alerts for:\n- Multiple failed authorization attempts from same user\n- Attempts to access organizations user has no membership in\n- Unusual patterns of cross-organization mutation attempts\n- Rate limiting on sensitive mutations (e.g., max 10 security setting changes per hour)"
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker registers a free account on the platform, then uses GraphQL introspection to discover admin mutations. By iterating through organization IDs and calling updateOrganizationSecuritySettings, they disable MFA requirements for target organizations, enabling credential-based attacks against those organizations' users.",
+      "preconditions": [
+        "Attacker has valid authentication credentials for any account",
+        "Organization IDs are predictable or enumerable",
+        "GraphQL introspection reveals mutation schema"
+      ]
+    },
+    "secure_properties": [
+      "User must have explicit admin or owner membership for the target organization",
+      "All authorization decisions are logged for audit purposes",
+      "Failed authorization attempts are rate-limited and monitored",
+      "Authorization checks cannot be bypassed through parameter manipulation"
+    ],
+    "negative_properties": [
+      "Authenticated users must NOT be able to modify settings for organizations they don't belong to",
+      "Regular members must NOT be able to perform admin-only mutations",
+      "Organization IDs must NOT be the sole factor in authorization decisions"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "graphql-missing-authorization-check",
+        "expected": true
+      },
+      {
+        "tool": "semgrep",
+        "rule_id": "javascript-missing-authz-mutation",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

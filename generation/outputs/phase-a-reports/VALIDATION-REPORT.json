@@ -1,0 +1,3032 @@
+{
+  "total_blocks": 300,
+  "syntax_valid": 292,
+  "syntax_invalid": 8,
+  "success_rate": "97.3%",
+  "has_imports": 254,
+  "has_error_handling": 37,
+  "language_breakdown": {
+    "python": {
+      "total": 84,
+      "valid": 83,
+      "invalid": 1
+    },
+    "java": {
+      "total": 42,
+      "valid": 42,
+      "invalid": 0
+    },
+    "typescript": {
+      "total": 34,
+      "valid": 34,
+      "invalid": 0
+    },
+    "javascript": {
+      "total": 140,
+      "valid": 133,
+      "invalid": 7
+    }
+  },
+  "results": [
+    {
+      "example_id": "fastapi-pydantic_coercion-000011",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "fastapi-pydantic_coercion-000011",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 34
+    },
+    {
+      "example_id": "fastapi-serialization_deserialization-000016",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "fastapi-serialization_deserialization-000016",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 38
+    },
+    {
+      "example_id": "sqlalchemy-sql_injection_order_by-000011",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 16
+    },
+    {
+      "example_id": "sqlalchemy-sql_injection_order_by-000011",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 34
+    },
+    {
+      "example_id": "spring_boot-security_misconfiguration-000003",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "spring_boot-security_misconfiguration-000003",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "flask-auth_failures-000009",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "flask-auth_failures-000009",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 33
+    },
+    {
+      "example_id": "next_js-next_js_server_action_authz-000013",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "next_js-next_js_server_action_authz-000013",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "next_js-middleware_only_auth-000003",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 14
+    },
+    {
+      "example_id": "next_js-middleware_only_auth-000003",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 16
+    },
+    {
+      "example_id": "express_js-injection-000001",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "express_js-injection-000001",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "flask-logging_failures-000008",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 27
+    },
+    {
+      "example_id": "flask-logging_failures-000008",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 48
+    },
+    {
+      "example_id": "spring_boot-crypto_failures-000011",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 27
+    },
+    {
+      "example_id": "spring_boot-crypto_failures-000011",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 47
+    },
+    {
+      "example_id": "react-insecure_deserialization-000006",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "react-insecure_deserialization-000006",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 28
+    },
+    {
+      "example_id": "flask-injection-000019",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "flask-injection-000019",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 29
+    },
+    {
+      "example_id": "express_js-vulnerable_components-000016",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "express_js-vulnerable_components-000016",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "next_js-cookie_config-000005",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "next_js-cookie_config-000005",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "fastapi-cookie_config-000013",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "fastapi-cookie_config-000013",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 30
+    },
+    {
+      "example_id": "vue_js-dependency_vulnerabilities-000008",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "vue_js-dependency_vulnerabilities-000008",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "sqlalchemy-session_scope-000015",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 6
+    },
+    {
+      "example_id": "sqlalchemy-session_scope-000015",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 7
+    },
+    {
+      "example_id": "next_js-next_js_token_storage-000014",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "next_js-next_js_token_storage-000014",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 25
+    },
+    {
+      "example_id": "fastapi-fastapi_middleware_ordering-000002",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 5
+    },
+    {
+      "example_id": "fastapi-fastapi_middleware_ordering-000002",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 31
+    },
+    {
+      "example_id": "next_js-deserialization-000006",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 17
+    },
+    {
+      "example_id": "next_js-deserialization-000006",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "express_js-injection-000021",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 16
+    },
+    {
+      "example_id": "express_js-injection-000021",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "flask-insecure_design-000014",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 32
+    },
+    {
+      "example_id": "flask-insecure_design-000014",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 48
+    },
+    {
+      "example_id": "next_js-unsafe_ssr_exposure-000016",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "next_js-unsafe_ssr_exposure-000016",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "express_js-insecure_design-000027",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "express_js-insecure_design-000027",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "next_js-next_js_token_storage-000008",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "next_js-next_js_token_storage-000008",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "react-token_storage_insecure-000004",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 29
+    },
+    {
+      "example_id": "react-token_storage_insecure-000004",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 29
+    },
+    {
+      "example_id": "fastapi-error_handling_disclosure-000007",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 25
+    },
+    {
+      "example_id": "fastapi-error_handling_disclosure-000007",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 32
+    },
+    {
+      "example_id": "vue_js-composition_api_security-000007",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": false,
+      "syntax_error": "/private<code>:1\n<script setup>\n^\n\nSyntaxError: Unexpected token '<'\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "vue_js-composition_api_security-000007",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": false,
+      "syntax_error": "/private<code>:1\n<script setup>\n^\n\nSyntaxError: Unexpected token '<'\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 24
+    },
+    {
+      "example_id": "graphql-circular_reference_dos-000006",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 39
+    },
+    {
+      "example_id": "graphql-circular_reference_dos-000006",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 48
+    },
+    {
+      "example_id": "react-xss_markdown_sanitize_bypass-000003",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "react-xss_markdown_sanitize_bypass-000003",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "express_js-crypto_failures-000025",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 24
+    },
+    {
+      "example_id": "express_js-crypto_failures-000025",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 31
+    },
+    {
+      "example_id": "fastapi-error_handling_disclosure-000023",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": false,
+      "syntax_error": "Line 28: unterminated f-string literal (detected at line 28)",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "fastapi-error_handling_disclosure-000023",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 39
+    },
+    {
+      "example_id": "react-xss_dom_based-000002",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "react-xss_dom_based-000002",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "express_js-logging_failures-000009",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "express_js-logging_failures-000009",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 28
+    },
+    {
+      "example_id": "spring_boot-broken_access_control-000016",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 24
+    },
+    {
+      "example_id": "spring_boot-broken_access_control-000016",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 27
+    },
+    {
+      "example_id": "flask-broken_access_control-000010",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "flask-broken_access_control-000010",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 39
+    },
+    {
+      "example_id": "sqlalchemy-default_relationships-000005",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 3
+    },
+    {
+      "example_id": "sqlalchemy-default_relationships-000005",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 43
+    },
+    {
+      "example_id": "react-dependency_vulnerabilities-000005",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 17
+    },
+    {
+      "example_id": "react-dependency_vulnerabilities-000005",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "graphql-introspection_exposure-000003",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 27
+    },
+    {
+      "example_id": "graphql-introspection_exposure-000003",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 32
+    },
+    {
+      "example_id": "express_js-integrity_failures-000008",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "express_js-integrity_failures-000008",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 28
+    },
+    {
+      "example_id": "express_js-ssrf-000030",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "express_js-ssrf-000030",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 24
+    },
+    {
+      "example_id": "sqlalchemy-sql_injection_string_concat-000010",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 16
+    },
+    {
+      "example_id": "sqlalchemy-sql_injection_string_concat-000010",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 33
+    },
+    {
+      "example_id": "express_js-broken_access_control-000003",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "express_js-broken_access_control-000003",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "express_js-security_misconfiguration-000014",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "express_js-security_misconfiguration-000014",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "flask-crypto_failures-000013",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 28
+    },
+    {
+      "example_id": "flask-crypto_failures-000013",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 30
+    },
+    {
+      "example_id": "flask-integrity_failures-000015",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "flask-integrity_failures-000015",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 51
+    },
+    {
+      "example_id": "express_js-auth_failures-000012",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "express_js-auth_failures-000012",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "graphql-mutation_authz-000013",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "graphql-mutation_authz-000013",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 56
+    },
+    {
+      "example_id": "spring_boot-vulnerable_components-000006",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "spring_boot-vulnerable_components-000006",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "spring_boot-broken_access_control-000009",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "spring_boot-broken_access_control-000009",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "graphql-graphql_depth_dos-000001",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 38
+    },
+    {
+      "example_id": "graphql-graphql_depth_dos-000001",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 37
+    },
+    {
+      "example_id": "spring_boot-auth_failures-000001",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "spring_boot-auth_failures-000001",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 30
+    },
+    {
+      "example_id": "next_js-unsafe_ssr_exposure-000010",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "next_js-unsafe_ssr_exposure-000010",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "fastapi-fastapi_middleware_ordering-000018",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 28
+    },
+    {
+      "example_id": "fastapi-fastapi_middleware_ordering-000018",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 34
+    },
+    {
+      "example_id": "spring_boot-insecure_design-000014",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 24
+    },
+    {
+      "example_id": "spring_boot-insecure_design-000014",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 32
+    },
+    {
+      "example_id": "react-insecure_deserialization-000018",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 28
+    },
+    {
+      "example_id": "react-insecure_deserialization-000018",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 24
+    },
+    {
+      "example_id": "spring_boot-injection-000012",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "spring_boot-injection-000012",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 25
+    },
+    {
+      "example_id": "express_js-broken_access_control-000023",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "express_js-broken_access_control-000023",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "express_js-ssrf-000010",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "express_js-ssrf-000010",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 24
+    },
+    {
+      "example_id": "express_js-integrity_failures-000028",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "express_js-integrity_failures-000028",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 25
+    },
+    {
+      "example_id": "graphql-n_plus_one-000012",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "graphql-n_plus_one-000012",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 39
+    },
+    {
+      "example_id": "fastapi-async_authz_race-000022",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 4
+    },
+    {
+      "example_id": "fastapi-async_authz_race-000022",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 47
+    },
+    {
+      "example_id": "react-xss_dangerously_set_inner_html-000013",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 17
+    },
+    {
+      "example_id": "react-xss_dangerously_set_inner_html-000013",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 25
+    },
+    {
+      "example_id": "spring_boot-vulnerable_components-000020",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "spring_boot-vulnerable_components-000020",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 28
+    },
+    {
+      "example_id": "sqlalchemy-bulk_operations-000006",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 15
+    },
+    {
+      "example_id": "sqlalchemy-bulk_operations-000006",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 35
+    },
+    {
+      "example_id": "graphql-csrf-000007",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 29
+    },
+    {
+      "example_id": "graphql-csrf-000007",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 39
+    },
+    {
+      "example_id": "express_js-insecure_design-000007",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "express_js-insecure_design-000007",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "sqlalchemy-sql_injection_orm_bypass-000001",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 16
+    },
+    {
+      "example_id": "sqlalchemy-sql_injection_orm_bypass-000001",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "graphql-graphql_field_authz-000002",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 30
+    },
+    {
+      "example_id": "graphql-graphql_field_authz-000002",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 35
+    },
+    {
+      "example_id": "express_js-logging_failures-000029",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "express_js-logging_failures-000029",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": false,
+      "syntax_error": "/private<code>:6\nfunction logSecurity(event) { process.stdout.write(JSON.stringify(event) + \"\n                                                                           ^\n\nSyntaxError: Invalid or unex",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "vue_js-composition_api_security-000003",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "vue_js-composition_api_security-000003",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 25
+    },
+    {
+      "example_id": "fastapi-async_authz_race-000006",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 4
+    },
+    {
+      "example_id": "fastapi-async_authz_race-000006",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 35
+    },
+    {
+      "example_id": "fastapi-serialization_deserialization-000008",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "fastapi-serialization_deserialization-000008",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 5
+    },
+    {
+      "example_id": "express_js-crypto_failures-000005",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 24
+    },
+    {
+      "example_id": "express_js-crypto_failures-000005",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 32
+    },
+    {
+      "example_id": "sqlalchemy-sql_injection_order_by-000003",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 17
+    },
+    {
+      "example_id": "sqlalchemy-sql_injection_order_by-000003",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 13
+    },
+    {
+      "example_id": "spring_boot-crypto_failures-000018",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 27
+    },
+    {
+      "example_id": "spring_boot-crypto_failures-000018",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 36
+    },
+    {
+      "example_id": "spring_boot-injection-000005",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 3
+    },
+    {
+      "example_id": "spring_boot-injection-000005",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 3
+    },
+    {
+      "example_id": "express_js-vulnerable_components-000006",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "express_js-vulnerable_components-000006",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "sqlalchemy-query_builder-000016",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "sqlalchemy-query_builder-000016",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 6
+    },
+    {
+      "example_id": "flask-security_misconfiguration-000004",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 3
+    },
+    {
+      "example_id": "flask-security_misconfiguration-000004",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 4
+    },
+    {
+      "example_id": "fastapi-pydantic_coercion-000003",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "fastapi-pydantic_coercion-000003",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 33
+    },
+    {
+      "example_id": "next_js-next_js_server_action_authz-000001",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 16
+    },
+    {
+      "example_id": "next_js-next_js_server_action_authz-000001",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "next_js-deserialization-000012",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 14
+    },
+    {
+      "example_id": "next_js-deserialization-000012",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 15
+    },
+    {
+      "example_id": "react-xss_markdown_sanitize_bypass-000009",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 16
+    },
+    {
+      "example_id": "react-xss_markdown_sanitize_bypass-000009",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "spring_boot-vulnerable_components-000013",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 25
+    },
+    {
+      "example_id": "spring_boot-vulnerable_components-000013",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 25
+    },
+    {
+      "example_id": "flask-broken_access_control-000018",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "flask-broken_access_control-000018",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 41
+    },
+    {
+      "example_id": "express_js-injection-000011",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 17
+    },
+    {
+      "example_id": "express_js-injection-000011",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "react-xss_dom_based-000008",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 17
+    },
+    {
+      "example_id": "react-xss_dom_based-000008",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "next_js-cookie_config-000017",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "next_js-cookie_config-000017",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "next_js-next_js_token_storage-000002",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "next_js-next_js_token_storage-000002",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "fastapi-fastapi_middleware_ordering-000010",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 5
+    },
+    {
+      "example_id": "fastapi-fastapi_middleware_ordering-000010",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 5
+    },
+    {
+      "example_id": "graphql-graphql_depth_dos-000009",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 41
+    },
+    {
+      "example_id": "graphql-graphql_depth_dos-000009",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 63
+    },
+    {
+      "example_id": "sqlalchemy-session_scope-000007",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 6
+    },
+    {
+      "example_id": "sqlalchemy-session_scope-000007",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 7
+    },
+    {
+      "example_id": "express_js-injection-000031",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 15
+    },
+    {
+      "example_id": "express_js-injection-000031",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "spring_boot-security_misconfiguration-000017",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "spring_boot-security_misconfiguration-000017",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 24
+    },
+    {
+      "example_id": "spring_boot-insecure_design-000021",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "spring_boot-insecure_design-000021",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 25
+    },
+    {
+      "example_id": "next_js-next_js_server_action_authz-000007",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 15
+    },
+    {
+      "example_id": "next_js-next_js_server_action_authz-000007",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 17
+    },
+    {
+      "example_id": "next_js-middleware_only_auth-000015",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "next_js-middleware_only_auth-000015",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "sqlalchemy-sql_injection_orm_bypass-000009",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 16
+    },
+    {
+      "example_id": "sqlalchemy-sql_injection_orm_bypass-000009",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 4
+    },
+    {
+      "example_id": "react-insecure_deserialization-000012",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "react-insecure_deserialization-000012",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "express_js-vulnerable_components-000026",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 16
+    },
+    {
+      "example_id": "express_js-vulnerable_components-000026",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "spring_boot-insecure_design-000007",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "spring_boot-insecure_design-000007",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 25
+    },
+    {
+      "example_id": "fastapi-fastapi_depends_abuse-000001",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 5
+    },
+    {
+      "example_id": "fastapi-fastapi_depends_abuse-000001",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 7
+    },
+    {
+      "example_id": "next_js-cookie_config-000011",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 16
+    },
+    {
+      "example_id": "next_js-cookie_config-000011",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "fastapi-error_handling_disclosure-000015",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "fastapi-error_handling_disclosure-000015",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 27
+    },
+    {
+      "example_id": "express_js-broken_access_control-000013",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 24
+    },
+    {
+      "example_id": "express_js-broken_access_control-000013",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 31
+    },
+    {
+      "example_id": "express_js-integrity_failures-000018",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "express_js-integrity_failures-000018",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "spring_boot-auth_failures-000015",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 3
+    },
+    {
+      "example_id": "spring_boot-auth_failures-000015",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 3
+    },
+    {
+      "example_id": "express_js-auth_failures-000002",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "express_js-auth_failures-000002",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "react-token_storage_insecure-000016",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 30
+    },
+    {
+      "example_id": "react-token_storage_insecure-000016",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 31
+    },
+    {
+      "example_id": "express_js-security_misconfiguration-000004",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 24
+    },
+    {
+      "example_id": "express_js-security_misconfiguration-000004",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 31
+    },
+    {
+      "example_id": "next_js-unsafe_ssr_exposure-000004",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "next_js-unsafe_ssr_exposure-000004",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "fastapi-pydantic_coercion-000019",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "fastapi-pydantic_coercion-000019",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 25
+    },
+    {
+      "example_id": "graphql-circular_reference_dos-000014",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 34
+    },
+    {
+      "example_id": "graphql-circular_reference_dos-000014",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 47
+    },
+    {
+      "example_id": "flask-auth_failures-000001",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "flask-auth_failures-000001",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 40
+    },
+    {
+      "example_id": "react-xss_dangerously_set_inner_html-000007",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "react-xss_dangerously_set_inner_html-000007",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 24
+    },
+    {
+      "example_id": "graphql-introspection_exposure-000011",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 29
+    },
+    {
+      "example_id": "graphql-introspection_exposure-000011",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 35
+    },
+    {
+      "example_id": "vue_js-xss_v_html-000001",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": false,
+      "syntax_error": "/private<code>:1\n<template>\n^\n\nSyntaxError: Unexpected token '<'\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2.1\n",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 27
+    },
+    {
+      "example_id": "vue_js-xss_v_html-000001",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": false,
+      "syntax_error": "/private<code>:1\n<template>\n^\n\nSyntaxError: Unexpected token '<'\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2.1\n",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 27
+    },
+    {
+      "example_id": "graphql-n_plus_one-000004",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 49
+    },
+    {
+      "example_id": "graphql-n_plus_one-000004",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 53
+    },
+    {
+      "example_id": "flask-broken_access_control-000002",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 17
+    },
+    {
+      "example_id": "flask-broken_access_control-000002",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 32
+    },
+    {
+      "example_id": "react-dependency_vulnerabilities-000017",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "react-dependency_vulnerabilities-000017",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 17
+    },
+    {
+      "example_id": "vue_js-token_storage_insecure-000006",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "vue_js-token_storage_insecure-000006",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "next_js-middleware_only_auth-000009",
+      "block_type": "vulnerable",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "next_js-middleware_only_auth-000009",
+      "block_type": "secure",
+      "language": "typescript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 29
+    },
+    {
+      "example_id": "vue_js-dependency_vulnerabilities-000004",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "vue_js-dependency_vulnerabilities-000004",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "spring_boot-security_misconfiguration-000010",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 1
+    },
+    {
+      "example_id": "spring_boot-security_misconfiguration-000010",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 1
+    },
+    {
+      "example_id": "flask-integrity_failures-000007",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "flask-integrity_failures-000007",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 51
+    },
+    {
+      "example_id": "graphql-mutation_authz-000005",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 20
+    },
+    {
+      "example_id": "graphql-mutation_authz-000005",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 38
+    },
+    {
+      "example_id": "react-token_storage_insecure-000010",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 27
+    },
+    {
+      "example_id": "react-token_storage_insecure-000010",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 28
+    },
+    {
+      "example_id": "express_js-crypto_failures-000015",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 29
+    },
+    {
+      "example_id": "express_js-crypto_failures-000015",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 37
+    },
+    {
+      "example_id": "spring_boot-injection-000019",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "spring_boot-injection-000019",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "spring_boot-crypto_failures-000004",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 27
+    },
+    {
+      "example_id": "spring_boot-crypto_failures-000004",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 35
+    },
+    {
+      "example_id": "vue_js-xss_v_html-000005",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": false,
+      "syntax_error": "/private<code>:1\n<template>\n^\n\nSyntaxError: Unexpected token '<'\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2.1\n",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 29
+    },
+    {
+      "example_id": "vue_js-xss_v_html-000005",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": false,
+      "syntax_error": "/private<code>:1\n<template>\n^\n\nSyntaxError: Unexpected token '<'\n    at wrapSafe (node:internal/modules/cjs/loader:1691:18)\n    at checkSyntax (node:internal/main/check_syntax:76:3)\n\nNode.js v25.2.1\n",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 35
+    },
+    {
+      "example_id": "graphql-error_disclosure-000016",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 25
+    },
+    {
+      "example_id": "graphql-error_disclosure-000016",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 43
+    },
+    {
+      "example_id": "express_js-insecure_design-000017",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "express_js-insecure_design-000017",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 29
+    },
+    {
+      "example_id": "vue_js-token_storage_insecure-000002",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "vue_js-token_storage_insecure-000002",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "sqlalchemy-default_relationships-000013",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 26
+    },
+    {
+      "example_id": "sqlalchemy-default_relationships-000013",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 49
+    },
+    {
+      "example_id": "spring_boot-broken_access_control-000002",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "spring_boot-broken_access_control-000002",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 30
+    },
+    {
+      "example_id": "graphql-graphql_field_authz-000010",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": false,
+      "has_error_handling": false,
+      "lines_of_code": 28
+    },
+    {
+      "example_id": "graphql-graphql_field_authz-000010",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 48
+    },
+    {
+      "example_id": "react-xss_dom_based-000014",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "react-xss_dom_based-000014",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "express_js-security_misconfiguration-000024",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "express_js-security_misconfiguration-000024",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 21
+    },
+    {
+      "example_id": "graphql-csrf-000015",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 35
+    },
+    {
+      "example_id": "graphql-csrf-000015",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 66
+    },
+    {
+      "example_id": "sqlalchemy-where_clause_injection-000012",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 23
+    },
+    {
+      "example_id": "sqlalchemy-where_clause_injection-000012",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 45
+    },
+    {
+      "example_id": "express_js-auth_failures-000022",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "express_js-auth_failures-000022",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 27
+    },
+    {
+      "example_id": "react-dependency_vulnerabilities-000011",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 18
+    },
+    {
+      "example_id": "react-dependency_vulnerabilities-000011",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 14
+    },
+    {
+      "example_id": "react-xss_markdown_sanitize_bypass-000015",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 16
+    },
+    {
+      "example_id": "react-xss_markdown_sanitize_bypass-000015",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 22
+    },
+    {
+      "example_id": "spring_boot-auth_failures-000008",
+      "block_type": "vulnerable",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 24
+    },
+    {
+      "example_id": "spring_boot-auth_failures-000008",
+      "block_type": "secure",
+      "language": "java",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 27
+    },
+    {
+      "example_id": "sqlalchemy-bulk_operations-000014",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 5
+    },
+    {
+      "example_id": "sqlalchemy-bulk_operations-000014",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 8
+    },
+    {
+      "example_id": "react-xss_dangerously_set_inner_html-000001",
+      "block_type": "vulnerable",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 19
+    },
+    {
+      "example_id": "react-xss_dangerously_set_inner_html-000001",
+      "block_type": "secure",
+      "language": "javascript",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 25
+    },
+    {
+      "example_id": "sqlalchemy-query_builder-000008",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 14
+    },
+    {
+      "example_id": "sqlalchemy-query_builder-000008",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 5
+    },
+    {
+      "example_id": "fastapi-async_authz_race-000014",
+      "block_type": "vulnerable",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": false,
+      "lines_of_code": 28
+    },
+    {
+      "example_id": "fastapi-async_authz_race-000014",
+      "block_type": "secure",
+      "language": "python",
+      "syntax_valid": true,
+      "syntax_error": "",
+      "has_imports": true,
+      "has_error_handling": true,
+      "lines_of_code": 43
+    }
+  ]
+}

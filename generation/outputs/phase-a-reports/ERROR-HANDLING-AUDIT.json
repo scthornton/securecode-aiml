@@ -1,0 +1,22 @@
+{
+  "try_without_catch": {
+    "count": 8,
+    "examples": [
+      "vue_js-dependency_vulnerabilities-000008",
+      "react-xss_dom_based-000002",
+      "express_js-ssrf-000030",
+      "react-insecure_deserialization-000018",
+      "express_js-insecure_design-000007",
+      "react-insecure_deserialization-000012",
+      "express_js-integrity_failures-000018",
+      "vue_js-token_storage_insecure-000006"
+    ]
+  },
+  "try_without_except": {
+    "count": 2,
+    "examples": [
+      "sqlalchemy-sql_injection_string_concat-000010",
+      "fastapi-async_authz_race-000006"
+    ]
+  }
+}

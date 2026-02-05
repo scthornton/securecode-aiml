@@ -1,0 +1,350 @@
+{
+  "validation_date": "2026-02-04",
+  "total_examples": 213,
+  "average_score": 63.5,
+  "quality_distribution": {
+    "95_plus": 67,
+    "90_94": 2,
+    "80_89": 0,
+    "below_80": 144
+  },
+  "framework_breakdown": {
+    "react": {
+      "count": 18,
+      "average_score": 28.3,
+      "examples_95_plus": 0
+    },
+    "next_js": {
+      "count": 17,
+      "average_score": 28.5,
+      "examples_95_plus": 0
+    },
+    "express_js": {
+      "count": 63,
+      "average_score": 70.2,
+      "examples_95_plus": 37
+    },
+    "spring_boot": {
+      "count": 50,
+      "average_score": 71.3,
+      "examples_95_plus": 30
+    },
+    "vue_js": {
+      "count": 8,
+      "average_score": 28.8,
+      "examples_95_plus": 0
+    },
+    "fastapi": {
+      "count": 16,
+      "average_score": 75.9,
+      "examples_95_plus": 0
+    },
+    "sqlalchemy": {
+      "count": 14,
+      "average_score": 75.0,
+      "examples_95_plus": 0
+    },
+    "flask": {
+      "count": 12,
+      "average_score": 76.2,
+      "examples_95_plus": 0
+    },
+    "graphql": {
+      "count": 15,
+      "average_score": 75.0,
+      "examples_95_plus": 0
+    }
+  },
+  "common_issues": [
+    {
+      "issue": "Not incident verified",
+      "count": 146
+    },
+    {
+      "issue": "Missing CVE",
+      "count": 144
+    },
+    {
+      "issue": "Missing Tier 1",
+      "count": 89
+    },
+    {
+      "issue": "Missing Tier 2",
+      "count": 89
+    },
+    {
+      "issue": "Missing Tier 3",
+      "count": 89
+    },
+    {
+      "issue": "No code examples",
+      "count": 89
+    },
+    {
+      "issue": "No test patterns",
+      "count": 32
+    }
+  ],
+  "low_scoring_examples": [
+    {
+      "id": "react-insecure_deserialization-000006",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "next_js-cookie_config-000005",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "next_js-unsafe_ssr_exposure-000016",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "next_js-next_js_token_storage-000008",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "react-token_storage_insecure-000004",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "express_js-crypto_failures-000025",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "express_js-logging_failures-000009",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "express_js-integrity_failures-000008",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "express_js-auth_failures-000012",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "express_js-integrity_failures-000028",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "spring_boot-vulnerable_components-000020",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "express_js-logging_failures-000029",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "express_js-crypto_failures-000005",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "spring_boot-vulnerable_components-000013",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "express_js-injection-000011",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "react-xss_dom_based-000008",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "next_js-cookie_config-000017",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "spring_boot-insecure_design-000007",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "express_js-integrity_failures-000018",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    },
+    {
+      "id": "spring_boot-auth_failures-000015",
+      "score": 25,
+      "issues": [
+        "Not incident verified",
+        "Missing CVE",
+        "Missing Tier 1",
+        "Missing Tier 2",
+        "Missing Tier 3",
+        "No code examples",
+        "No test patterns"
+      ]
+    }
+  ]
+}

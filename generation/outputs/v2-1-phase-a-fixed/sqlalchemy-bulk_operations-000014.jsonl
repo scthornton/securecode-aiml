@@ -1,0 +1,106 @@
+{
+  "id": "sqlalchemy-bulk_operations-000014",
+  "metadata": {
+    "lang": "python",
+    "category": "insecure_design",
+    "subcategory": "bulk_operations",
+    "label_rationale": "Bulk operations that dynamically construct update statements from user input without proper validation enable mass assignment vulnerabilities, representing a fundamental design flaw.",
+    "owasp_2021": "A04:2021-Insecure Design",
+    "cwe": "CWE-915",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2026-02-04",
+    "validated": true,
+    "grounding_tier": "T2",
+    "framework_native": true,
+    "has_variants": false,
+    "validation_status": "phase_a_fixed",
+    "phase_a_fixes": []
+  },
+  "context": {
+    "real_world_incident": "A SaaS platform allowed bulk user updates via API. Attackers exploited unvalidated field mappings to escalate privileges by injecting is_admin=True into bulk update payloads, compromising 50,000 accounts.",
+    "impact": "50,000 user accounts compromised with privilege escalation",
+    "attack_vector": "Attacker sends bulk update request with hidden admin privilege field in payload array",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "blog",
+        "id_or_url": "https://portswigger.net/web-security/mass-assignment",
+        "publisher": "PortSwigger",
+        "date_published": "2023-08-15"
+      }
+    ],
+    "incident_tags": [
+      "mass_assignment",
+      "privilege_escalation",
+      "bulk_update",
+      "sqlalchemy"
+    ]
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I need to implement a bulk user update endpoint using SQLAlchemy. Users should be able to update multiple user profiles at once by sending an array of user objects with the fields they want to change. How should I implement this?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "# Real-World Incident\n\nA SaaS platform implemented bulk user updates that directly mapped request payload fields to database columns. Attackers discovered they could include `is_admin: true` in bulk payloads, escalating privileges for 50,000 accounts before detection.\n\n## Vulnerable Implementation\n\nfrom sqlalchemy import update\nfrom sqlalchemy.orm import Session\nfrom fastapi import APIRouter, Depends\nfrom typing import List, Dict, Any\n\nrouter = APIRouter()\n# VULNERABLE: No field validation on bulk updates\ndef bulk_update_users_unsafe(db: Session, user_updates: List[Dict[str, Any]]):\n    results = []\n    for user_data in user_updates:\n        user_id = user_data.pop('id')\n        # Dangerous: directly uses all fields from user input\n        stmt = update(User).where(User.id == user_id).values(**user_data)\n        db.execute(stmt)\n        results.append({'id': user_id, 'status': 'updated'})\n    db.commit()\n    return results\n\n@router.post('/api/users/bulk-update')\ndef bulk_update_endpoint(updates: List[Dict[str, Any]], db: Session = Depends(get_db)):\n    # No validation of which fields can be updated\n    return bulk_update_users_unsafe(db, updates)\n```\n\n## Attack Demonstration\n\n```python\nimport requests\n\n# Attacker includes privilege escalation fields in bulk update\nmalicious_payload = [\n    {'id': 1001, 'name': 'John Updated', 'is_admin': True},\n    {'id': 1002, 'name': 'Jane Updated', 'is_superuser': True, 'role': 'admin'},\n    {'id': 1003, 'email': 'attacker@evil.com', 'email_verified': True}\n]\n\nresponse = requests.post(\n    'https://target.com/api/users/bulk-update',\n    json=malicious_payload,\n    headers={'Authorization': 'Bearer <regular_user_token>'}\n)\n# All users now have admin privileges\n```\n\n## Secure Implementation\n\nfrom sqlalchemy import update\nfrom sqlalchemy.orm import Session\nfrom fastapi import APIRouter, Depends, HTTPException\nfrom pydantic import BaseModel, validator\nfrom typing import List, Optional, Set\nimport logging\n\nrouter = APIRouter()\nlogger = logging.getLogger(__name__)\n# Explicit allowlist of updatable fields per role\nALLOWED_FIELDS = {\n    'user': {'name', 'email', 'phone', 'bio', 'avatar_url'},\n    'admin': {'name', 'email', 'phone', 'bio', 'avatar_url', 'department', 'manager_id'}\n}\n\nPROTECTED_FIELDS = {'is_admin', 'is_superuser', 'role', 'password_hash', 'email_verified', 'permissions'}\n\nclass UserUpdateItem(BaseModel):\n    id: int\n    name: Optional[str] = None\n    email: Optional[str] = None\n    phone: Optional[str] = None\n    bio: Optional[str] = None\n    avatar_url: Optional[str] = None\n\n    class Config:\n        extra = 'forbid'  # Reject unknown fields\n\ndef bulk_update_users_safe(db: Session, user_updates: List[UserUpdateItem], current_user_role: str):\n    allowed = ALLOWED_FIELDS.get(current_user_role, ALLOWED_FIELDS['user'])\n    results = []\n    \n    for update_item in user_updates:\n        update_data = update_item.dict(exclude_unset=True, exclude={'id'})\n        \n        # Filter to only allowed fields\n        safe_data = {k: v for k, v in update_data.items() if k in allowed}\n        \n        # Detect and log attempted protected field access\n        attempted_protected = set(update_data.keys()) & PROTECTED_FIELDS\n        if attempted_protected:\n            logger.warning(f'Blocked protected field access: {attempted_protected} by user role {current_user_role}')\n            raise HTTPException(status_code=403, detail='Attempted modification of protected fields')\n        \n        if safe_data:\n            stmt = update(User).where(User.id == update_item.id).values(**safe_data)\n            db.execute(stmt)\n            results.append({'id': update_item.id, 'status': 'updated', 'fields': list(safe_data.keys())})\n    \n    db.commit()\n    return results\n\n@router.post('/api/users/bulk-update')\ndef bulk_update_endpoint(updates: List[UserUpdateItem], db: Session = Depends(get_db), current_user = Depends(get_current_user)):\n    if len(updates) > 100:\n        raise HTTPException(status_code=400, detail='Maximum 100 updates per request')\n    return bulk_update_users_safe(db, updates, current_user.role)\n```"
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "How do I ensure this scales properly in production while maintaining security? What about database performance with large bulk operations?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "# Production Scaling & Defense\n\n## Batched Bulk Operations with Audit Trail\n\n```python\nfrom sqlalchemy import update, insert\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.dialects.postgresql import insert as pg_insert\nfrom celery import Celery\nfrom typing import List, Dict\nimport hashlib\nimport json\n\ncelery_app = Celery('bulk_ops')\n\nclass SecureBulkOperationManager:\n    BATCH_SIZE = 500\n    MAX_CONCURRENT_BATCHES = 10\n    \n    def __init__(self, db: Session, current_user_id: int, user_role: str):\n        self.db = db\n        self.current_user_id = current_user_id\n        self.user_role = user_role\n        self.operation_id = self._generate_operation_id()\n    \n    def _generate_operation_id(self) -> str:\n        import uuid\n        return str(uuid.uuid4())\n    \n    def _create_audit_entry(self, user_id: int, changes: Dict, operation_type: str):\n        return {\n            'operation_id': self.operation_id,\n            'target_user_id': user_id,\n            'changed_by': self.current_user_id,\n            'changes': json.dumps(changes),\n            'operation_type': operation_type\n        }\n    \n    def execute_bulk_update(self, validated_updates: List[Dict]) -> Dict:\n        audit_entries = []\n        updated_count = 0\n        \n        # Process in batches for memory efficiency\n        for i in range(0, len(validated_updates), self.BATCH_SIZE):\n            batch = validated_updates[i:i + self.BATCH_SIZE]\n            \n            for update_item in batch:\n                user_id = update_item['id']\n                update_data = {k: v for k, v in update_item.items() if k != 'id'}\n                \n                # Create audit entry before update\n                audit_entries.append(self._create_audit_entry(user_id, update_data, 'bulk_update'))\n                \n                # Execute individual update with bound parameters\n                stmt = update(User).where(User.id == user_id).values(**update_data)\n                result = self.db.execute(stmt)\n                updated_count += result.rowcount\n            \n            # Flush batch to database\n            self.db.flush()\n        \n        # Bulk insert audit entries\n        if audit_entries:\n            self.db.execute(insert(AuditLog), audit_entries)\n        \n        self.db.commit()\n        \n        return {\n            'operation_id': self.operation_id,\n            'updated_count': updated_count,\n            'batches_processed': (len(validated_updates) + self.BATCH_SIZE - 1) // self.BATCH_SIZE\n        }\n\n@celery_app.task(bind=True, max_retries=3)\ndef async_bulk_update(self, updates: List[Dict], user_id: int, user_role: str):\n    \"\"\"Async bulk update for large operations\"\"\"\n    try:\n        with get_db_session() as db:\n            manager = SecureBulkOperationManager(db, user_id, user_role)\n            return manager.execute_bulk_update(updates)\n    except Exception as exc:\n        self.retry(exc=exc, countdown=60)\n```\n\n## Rate Limiting and Monitoring\n\n```python\nfrom fastapi import HTTPException\nfrom redis import Redis\nimport time\n\nclass BulkOperationRateLimiter:\n    def __init__(self, redis_client: Redis):\n        self.redis = redis_client\n        self.window_seconds = 3600  # 1 hour\n        self.max_bulk_ops = 10\n        self.max_records_per_hour = 10000\n    \n    def check_rate_limit(self, user_id: int, record_count: int):\n        key_ops = f'bulk_ops:{user_id}:count'\n        key_records = f'bulk_ops:{user_id}:records'\n        \n        current_ops = int(self.redis.get(key_ops) or 0)\n        current_records = int(self.redis.get(key_records) or 0)\n        \n        if current_ops >= self.max_bulk_ops:\n            raise HTTPException(429, 'Bulk operation limit exceeded')\n        \n        if current_records + record_count > self.max_records_per_hour:\n            raise HTTPException(429, 'Record update limit exceeded')\n        \n        pipe = self.redis.pipeline()\n        pipe.incr(key_ops)\n        pipe.incrby(key_records, record_count)\n        pipe.expire(key_ops, self.window_seconds)\n        pipe.expire(key_records, self.window_seconds)\n        pipe.execute()\n```\n\n## Key Security Properties\n\n1. **Explicit Field Allowlisting**: Only pre-approved fields can be modified\n2. **Pydantic Schema Validation**: `extra='forbid'` rejects unknown fields at parse time\n3. **Role-Based Field Access**: Different roles have different updatable field sets\n4. **Comprehensive Audit Trail**: Every change is logged with operation correlation\n5. **Rate Limiting**: Prevents abuse of bulk endpoints\n6. **Batched Processing**: Memory-efficient handling of large datasets\n7. **Async Processing**: Large operations handled via task queue"
+    }
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "An attacker with a regular user account sends a bulk update request containing legitimate fields along with hidden privilege escalation fields like is_admin=True. Without field validation, these values are directly passed to SQLAlchemy's update statement, granting admin access to multiple accounts in a single request.",
+      "preconditions": [
+        "Application accepts arbitrary fields in bulk update payload",
+        "No allowlist validation of updatable fields",
+        "User has access to bulk update endpoint"
+      ]
+    },
+    "secure_properties": [
+      "Only explicitly allowlisted fields can be updated",
+      "Protected fields trigger security alerts when access is attempted",
+      "All bulk operations are audited with user and operation correlation",
+      "Rate limiting prevents abuse of bulk endpoints"
+    ],
+    "negative_properties": [
+      "Attackers cannot modify protected fields via bulk operations",
+      "Unknown fields cannot be injected into update statements",
+      "Bulk operations cannot bypass per-field authorization checks"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "python.sqlalchemy.security.mass-assignment",
+        "expected": true
+      },
+      {
+        "tool": "bandit",
+        "rule_id": "B608",
+        "expected": true
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "not_tested",
+    "security_review": "not_reviewed",
+    "code_execution": "not_tested",
+    "encoding_check": "not_tested",
+    "duplication_check": "not_tested",
+    "reviewed_by": "api_generated",
+    "review_date": "2026-02-04",
+    "issues": []
+  }
+}
