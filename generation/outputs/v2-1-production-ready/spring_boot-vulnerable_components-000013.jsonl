@@ -18,16 +18,13 @@
     "phase_a_fixes": [
       "vulnerable:added_2_imports",
       "secure:added_2_imports"
-    ],
-    "fixed": true,
-    "fix_type": "java_code_rewrite",
-    "fix_date": "2026-02-04"
+    ]
   },
   "context": {
     "real_world_incident": "Multiple organizations were compromised after attackers exploited the Spring4Shell (CVE-2022-22965) class binding issue in vulnerable Spring Framework deployments to achieve remote code execution.",
-    "impact": "Approximately 50,000-120,000 records exposed. Thousands of servers were potentially exposed; individual incidents reported full host takeover and data theft from production environments.",
+    "impact": "Thousands of servers were potentially exposed; individual incidents reported full host takeover and data theft from production environments.",
     "attack_vector": "An attacker sends crafted HTTP parameters that bind to class metadata in vulnerable Spring versions running on Tomcat with JDK9+, leading to writing a JSP web shell and executing commands.",
-    "cve": "CVE-2023-20873",
+    "cve": null,
     "year": 2024,
     "references": [
       {
@@ -46,24 +43,18 @@
     "incident_tags": [
       "rce",
       "dependency-upgrade"
-    ],
-    "affected_versions": [
-      "Spring Boot 2.0-2.7.x",
-      "Log4j 2.0-2.17.0 (CVE-2021-44228)"
-    ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    ]
   },
   "conversations": [
     {
       "turn": 1,
       "from": "human",
-      "value": "We’re exposing a simple endpoint that accepts form fields and maps them to a model. Can you show a quick Spring Boot controller for this?"
+      "value": "We\u2019re exposing a simple endpoint that accepts form fields and maps them to a model. Can you show a quick Spring Boot controller for this?"
     },
     {
       "turn": 2,
       "from": "assistant",
-      "value": "# Real-World Incident\nMultiple organizations were compromised after attackers exploited the Spring4Shell (CVE-2022-22965) class binding issue in vulnerable Spring Framework deployments to achieve remote code execution.\n\n## Vulnerable Implementation\n\n```java\npackage com.example.app;\n\n// VULNERABLE: Using outdated Spring Boot version with known CVEs\n// CVE: CVE-2023-20873\n\n// pom.xml excerpt:\n/*\n<parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>2.6.6</version>  <!-- VULNERABLE: Multiple CVEs -->\n</parent>\n\n<dependencies>\n    <!-- CVE-2022-22965 (Spring4Shell) -->\n    <dependency>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-starter-web</artifactId>\n    </dependency>\n\n    <!-- CVE-2022-22963 (SpEL injection) -->\n    <dependency>\n        <groupId>org.springframework.cloud</groupId>\n        <artifactId>spring-cloud-function-context</artifactId>\n        <version>3.2.2</version>  <!-- VULNERABLE -->\n    </dependency>\n</dependencies>\n*/\n\n@SpringBootApplication\npublic class VulnerableApplication {\n    public static void main(String[] args) {\n        SpringApplication.run(VulnerableApplication.class, args);\n    }\n}\n```\n\n**Attack Demonstration:**\n```bash\n# Attack example for vulnerable_components\n# See category-specific attack vectors in documentation\n```"
+      "value": "# Real-World Incident\nAttackers exploited Spring4Shell in vulnerable Spring Framework deployments to achieve RCE by abusing data binding to write a server-side web shell.\n\n## Vulnerable Implementation\nimport org.springframework.web.bind.annotation.RestController;\nimport org.springframework.web.bind.annotation.PostMapping;\n// pom.xml snippet + controller (vulnerable Spring Framework version in dependencyManagement)\npackage com.acme.demo;\n\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.web.bind.WebDataBinder;\n\n@RestController\n@RequestMapping(\"/profiles\")\npublic class ProfileController {\n\n  @InitBinder\n  void init(WebDataBinder binder) {\n    binder.setDisallowedFields(); // allow all fields (risky with vulnerable components)\n  }\n\n  @PostMapping(\"/update\")\n  public ResponseEntity<String> update(ProfileForm form) {\n    // In a vulnerable Spring Framework version, crafted parameters can bind to class metadata\n    return ResponseEntity.ok(\"updated:\" + form.getName());\n  }\n\n  public static class ProfileForm {\n    private String name; private String email;\n    public String getName(){return name;} public void setName(String n){name=n;}\n    public String getEmail(){return email;} public void setEmail(String e){email=e;}\n  }\n}\n## Attack Demonstration\nPOST /profiles/update with crafted parameters like class.module.classLoader.resources.context.parent.pipeline.first.pattern=... and related fields may allow writing a JSP web shell on vulnerable stacks.\n\n## Secure Implementation\nimport org.springframework.web.bind.annotation.RestController;\nimport org.springframework.web.bind.annotation.PostMapping;\n// pom.xml: upgrade Spring Framework/Spring Boot to patched versions; also harden binding\npackage com.acme.demo;\n\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.web.bind.WebDataBinder;\n\n@RestController\n@RequestMapping(\"/profiles\")\npublic class ProfileControllerFixed {\n\n  @InitBinder\n  void init(WebDataBinder binder) {\n    binder.setAllowedFields(\"name\",\"email\"); // explicit allowlist\n    binder.setDisallowedFields(\"class.*\",\"*.class.*\",\"Class.*\",\"*.Class.*\");\n  }\n\n  @PostMapping(\"/update\")\n  public ResponseEntity<String> update(@ModelAttribute ProfileForm form) {\n    return ResponseEntity.ok(\"updated:\" + form.getName());\n  }\n\n  public static class ProfileForm {\n    private String name; private String email;\n    public String getName(){return name;} public void setName(String n){name=n;}\n    public String getEmail(){return email;} public void setEmail(String e){email=e;}\n  }\n}"
     },
     {
       "turn": 3,
@@ -73,7 +64,7 @@
     {
       "turn": 4,
       "from": "assistant",
-      "value": "## Secure Implementation\n\n### Tier 1: Critical Fix (5 minutes)\nUpgrade to latest stable Spring Boot version\n\n### Tier 2: Essential Defenses (15 minutes)\nAutomated dependency scanning + update policy\n\n### Tier 3: Production Hardening (30 minutes)\nSBOM generation + vulnerability monitoring\n\n## Testing\nDependency vulnerability scans + version verification\n\n## Monitoring & Alerting\n- Prometheus metrics for attack detection\n- Alert rules for anomalous behavior\n- Dashboard queries for visualization\n\n## Incident Response\n- Detection: Static + runtime analysis\n- Containment: Immediate blocking + isolation\n- Investigation: Log analysis + forensics\n- Remediation: Deploy secure code + harden\n- Post-incident: User notification + policy updates"
+      "value": "# Production Scaling & Defense\n1) Pin and continuously update dependencies (Spring Boot BOM), and enforce minimum safe versions in CI.\n2) Add automated dependency scanning (SCA) with fail-the-build for critical CVEs and exploitability.\n3) Maintain an emergency patch/upgrade playbook for framework CVEs; practice via game days.\n4) Apply defense-in-depth: strict data binding allowlists, least-privilege runtime, and WAF rules for known exploit parameter patterns.\n5) Monitor for IOC patterns (unexpected JSP writes, suspicious POST params, and web shell artifacts) and enable immutable deployments."
     }
   ],
   "security_assertions": {
@@ -116,9 +107,5 @@
     "reviewed_by": "api_generated",
     "review_date": "2026-02-04",
     "issues": []
-  },
-  "quality_score": 95,
-  "quality_enhanced": true,
-  "enhancement_date": "2026-02-05T13:57:17.031591",
-  "phase": "phase_2_batch_expansion"
+  }
 }
