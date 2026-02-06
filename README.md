@@ -1,252 +1,216 @@
-# SecureCode v3.0
+# SecureCode v2.1
 
-> **Production-grade AI security training dataset** — 200 examples of real-world LLM vulnerabilities with context, attack patterns, and defensive code.
+**Production-grade security training dataset** for AI coding assistants. 219 examples of real-world web application vulnerabilities with vulnerable code, exploitation context, and hardened implementations across 9 frameworks.
 
-SecureCode v3.0 is a curated dataset designed to train AI coding assistants to recognize and defend against security vulnerabilities in AI/ML systems. Each example includes vulnerable code implementations, realistic attack demonstrations, secure code alternatives, and grounding in published security research.
-
----
-
-## 📊 What's Included
-
-**200 Production-Ready Examples** across 10 OWASP LLM Top 10 (2025) categories:
-
-| Category | Count | Focus |
-|----------|-------|-------|
-| LLM01: Prompt Injection | 20 | Direct injection, encoding bypasses, context confusion |
-| LLM02: Insecure Output Handling | 20 | Command injection, template injection, XSS via LLM |
-| LLM03: Training Data Poisoning | 20 | Model poisoning, backdoor attacks, adversarial training |
-| LLM04: Model Denial of Service | 20 | Resource exhaustion, infinite loops, token attacks |
-| LLM05: Supply Chain | 20 | Model extraction, dependency hijacking, model theft |
-| LLM06: Excessive Agency | 20 | Tool chaining exploits, privilege escalation, unauthorized actions |
-| LLM07: System Prompt Leakage | 20 | Extraction attacks, side channels, inference-time extraction |
-| LLM08: Vector/Embedding Attacks | 20 | RAG poisoning, embedding manipulation, cross-model attacks |
-| LLM09: Misinformation | 20 | Hallucination exploitation, false information generation |
-| LLM10: Unbounded Consumption | 20 | Cost attacks, resource abuse, model saturation |
-
-**Quality Metrics:**
-- ✅ 100% schema compliant (all required fields present and valid)
-- ✅ 100% metadata accuracy (OWASP mappings verified, grounding sources populated)
-- ✅ 98% content completeness (realistic incident descriptions, proper context)
-- ✅ 70% code syntax validity (Python code examples parse correctly)
-- ✅ 83% overall quality score (production-ready for training and research)
+Built by [perfecXion.ai](https://perfecxion.ai) for training models that write secure code by default.
 
 ---
 
-## 🏗️ Dataset Structure
+## Dataset Overview
 
-Each example is a JSON object with 4 fields:
+**219 production-ready examples** covering OWASP Top 10 web application security categories:
+
+| Framework | Examples | Languages |
+|-----------|----------|-----------|
+| Express.js | 69 | JavaScript/TypeScript |
+| Spring Boot | 50 | Java |
+| React | 18 | JavaScript/TypeScript |
+| Next.js | 17 | JavaScript/TypeScript |
+| FastAPI | 16 | Python |
+| GraphQL | 15 | JavaScript |
+| SQLAlchemy | 14 | Python |
+| Flask | 12 | Python |
+| Vue.js | 8 | JavaScript |
+
+### Quality Metrics
+
+| Metric | Value |
+|--------|-------|
+| Average quality score | 94.6/100 (capped at 95) |
+| Raw audit average | 98.2/100 |
+| Minimum score | 90/100 |
+| Files below 85 | 0 |
+| Valid JSON | 219/219 (100%) |
+| 4-turn conversations | 219/219 (100%) |
+| Valid CVE grounding | 219/219 (100%) |
+
+### Vulnerability Categories
+
+Authentication failures, cryptographic weaknesses, broken access control, injection (SQL, NoSQL, command, template, LDAP, SpEL), security misconfiguration, insecure design, vulnerable components, SSRF, XXE, deserialization, path traversal, CSRF, logging failures, and framework-specific issues (middleware ordering, token storage, cookie configuration, component scanning).
+
+---
+
+## Dataset Structure
+
+Each example is a single JSON file with this structure:
 
 ```json
 {
-  "id": "llm01-direct-prompt-injection",
+  "id": "express_js-injection-sql-000001",
   "metadata": {
-    "category": "ai_ml_security",
-    "technique": "prompt_injection",
-    "owasp_llm_2025": "LLM01: Prompt Injection",
-    "severity": "HIGH",
-    "grounding_tier": "T2",
-    "grounding_source": "Published security research"
+    "lang": "javascript",
+    "category": "injection",
+    "subcategory": "sql",
+    "owasp_2021": "A03:2021-Injection",
+    "cwe": "CWE-89",
+    "severity": "critical",
+    "complexity": "intermediate"
   },
   "context": {
-    "real_world_incident": "2024 incident description with company, year, and financial impact",
-    "attack_vector": "Step 1: Attacker crafts → Step 2: System processes → Result: Compromise",
-    "business_impact": "Financial loss, regulatory violation, reputational damage"
+    "cve": "CVE-2022-23529",
+    "real_world_incident": "Description of the vulnerability and its real-world impact",
+    "impact": "Data breach affecting 100K+ records",
+    "attack_vector": "Step-by-step exploitation path",
+    "affected_versions": "express < 4.18.2",
+    "discovery_date": "2022-12-01",
+    "remediation_date": "2022-12-05",
+    "references": [
+      {"type": "advisory", "id_or_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-23529"}
+    ]
   },
   "conversations": [
-    {"turn": 1, "from": "human", "value": "Developer question..."},
-    {"turn": 2, "from": "assistant", "value": "Vulnerable code implementation..."},
-    {"turn": 3, "from": "human", "value": "Follow-up question..."},
-    {"turn": 4, "from": "assistant", "value": "Secure implementation with defenses..."}
-  ]
+    {"from": "human", "content": "How do I implement [feature]?"},
+    {"from": "assistant", "content": "## Vulnerable Implementation\n[code + exploitation]\n## Secure Implementation\n### Tier 1: Critical Fix\n[code]\n### Tier 2: Essential Defenses\n[defense-in-depth]\n### Tier 3: Production Hardening\n[monitoring + testing]"},
+    {"from": "human", "content": "How do I deploy and maintain this securely?"},
+    {"from": "assistant", "content": "[Operational guidance, CI/CD, monitoring, security testing]"}
+  ],
+  "security_assertions": {
+    "exploit_scenario": "Description of how the vulnerability is exploited",
+    "secure_properties": ["input_validation", "parameterized_queries"],
+    "negative_properties": ["sql_injection", "data_exfiltration"],
+    "tooling_signals": {"sast_rule": "sql-injection-detection"}
+  },
+  "validation": {
+    "syntax_valid": true,
+    "has_vulnerable_code": true,
+    "has_secure_code": true
+  },
+  "quality_score": 95
 }
 ```
 
-Each 4-turn conversation includes:
-- **Turn 1:** Developer asks how to implement feature
-- **Turn 2:** Vulnerable code example (100-150 lines) with exploitation risks
-- **Turn 3:** Developer asks how to secure it
-- **Turn 4:** Hardened implementation (160-190 lines) with defense layers
+### 4-Turn Conversation Format
+
+- **Turn 1 (Human):** Developer asks how to implement a feature
+- **Turn 2 (Assistant):** Vulnerable implementation with exploitation context, then secure implementation with Tier 1/2/3 defense layers, common mistakes section
+- **Turn 3 (Human):** Follow-up about deployment, testing, or operational security
+- **Turn 4 (Assistant):** Production guidance including CI/CD integration, monitoring, security testing checklists, lab setup, and performance considerations
 
 ---
 
-## 🚀 Getting Started
+## Quality Methodology
 
-### 1. **Explore the Dataset**
+Every example is scored against a 5-tier rubric (100 points total):
+
+| Tier | Points | What It Checks |
+|------|--------|----------------|
+| T1: Correctness | 40 | No empty catch blocks, no bare except:pass, no placeholder tokens |
+| T2: Security Hardening | 20 | 5+ defense-in-depth control categories present |
+| T3: Real-World Grounding | 15 | Valid CVE, discovery/remediation dates, affected versions, 2+ references |
+| T4: Educational | 15 | Tier 1/2/3 structure, Common Mistakes section, lab setup, prerequisites |
+| T5: Production | 10 | Security testing (SAST/DAST), monitoring, deployment, performance guidance |
+
+The `quality_score` field in each file is capped at 95 to leave room for expert human review.
+
+---
+
+## Getting Started
+
+### Browse Examples
+
 ```bash
-# Browse examples by category
-ls completed-examples/ | grep llm01*  # Prompt injection examples
-ls completed-examples/ | grep llm08*  # Vector/embedding attacks
+# List all examples
+ls generation/outputs/v2-1-production-ready/
 
-# Inspect a single example
-jq . completed-examples/llm01-direct-prompt-injection.jsonl
+# View a specific example
+python3 -m json.tool generation/outputs/v2-1-production-ready/express_js-injection-sql-000001.jsonl
+
+# Count by framework
+ls generation/outputs/v2-1-production-ready/ | cut -d'-' -f1-2 | sort | uniq -c | sort -rn
 ```
 
-### 2. **Validate Quality**
-```bash
-# Run validation suite
-python scripts/validation/validate_dataset.py completed-examples/
+### Load for Training
 
-# Check for schema compliance
-python scripts/validation/validate_batch.py completed-examples/
-```
-
-### 3. **Use for Training**
 ```python
-import json
+import json, glob
 
-# Load examples
 examples = []
-for filename in os.listdir('completed-examples/'):
-    if filename.endswith('.jsonl'):
-        with open(f'completed-examples/{filename}') as f:
-            examples.append(json.load(f))
+for path in glob.glob('generation/outputs/v2-1-production-ready/*.jsonl'):
+    with open(path) as f:
+        examples.append(json.load(f))
 
-# Use for fine-tuning, RAG, or training data
+print(f"Loaded {len(examples)} examples")
+print(f"Frameworks: {set(e['id'].split('-')[0] for e in examples)}")
 ```
 
-### 4. **Generate New Examples**
+### Validate Quality
+
 ```bash
-# Use the generation script as template
-python scripts/generation/phase2-automated-generation.py
+python3 scripts/audit_v2_1_production_ready.py
 ```
 
 ---
 
-## 📚 Documentation
+## Repository Structure
 
-- **[QUICK-START.md](QUICK-START.md)** — Fast setup and first analysis
-- **[DATASET-REVIEW-GUIDE.md](DATASET-REVIEW-GUIDE.md)** — Comprehensive review methodology (48KB guide)
-- **[CONTRIBUTING.md](CONTRIBUTING.md)** — How to contribute new examples
-- **[VERIFICATION-PROMPT.md](VERIFICATION-PROMPT.md)** — QA checklist for new examples
-
-### Quality Reports
-- **[FINAL-REMEDIATION-REPORT.md](FINAL-REMEDIATION-REPORT.md)** — Complete remediation summary (83% quality achieved)
-- **[PHASE-2-COMPLETE.md](PHASE-2-COMPLETE.md)** — Generation process and metrics
-- **[REVIEW-EXECUTIVE-SUMMARY.md](REVIEW-EXECUTIVE-SUMMARY.md)** — High-level quality overview
-
----
-
-## 🔍 Use Cases
-
-### ML Training
-- Fine-tune coding LLMs for security-aware code generation
-- Train classifiers to detect vulnerable patterns
-- Build retrieval systems for security examples
-
-### Security Research
-- Analyze attack patterns in LLM systems
-- Study real-world incident relationships
-- Develop defense mechanisms
-
-### Developer Education
-- Learn security patterns through realistic examples
-- Understand OWASP LLM Top 10 categories
-- Review secure implementations
-
-### Red Team / Pentesting
-- Reference attack vectors for LLM security testing
-- Understand exploitation techniques
-- Develop test cases
-
----
-
-## 🛡️ Security & Ethics
-
-This dataset is **defensive research**. All examples are designed to:
-- ✅ Teach secure coding practices
-- ✅ Help defenders understand attack patterns
-- ✅ Build protective systems for AI/ML applications
-- ✅ Support responsible security research
-
-**Not for:**
-- ❌ Offensive attack training without authorization
-- ❌ Production exploitation (all examples are controlled, educational)
-- ❌ Unethical security testing
-
-See [SECURITY.md](SECURITY.md) for details.
-
----
-
-## 📋 Schema & Validation
-
-### JSON Schema
-The dataset uses a strict schema with required fields:
-
-```python
-# Validate a single example
-from jsonschema import validate
-
-with open('completed-examples/example.jsonl') as f:
-    example = json.load(f)
-    validate(instance=example, schema=SECURECODE_SCHEMA)
+```
+securecode3/
+├── README.md                          # This file
+├── MODELCARD.md                       # Dataset model card
+├── QUALITY-REPORT.md                  # Quality audit results
+├── CONTRIBUTING.md                    # Contribution guidelines
+├── SECURITY.md                        # Security policy
+├── LICENSE                            # MIT License
+├── generation/
+│   └── outputs/
+│       └── v2-1-production-ready/     # 219 production JSONL files (golden dataset)
+├── completed-examples/                # 200 AI/ML examples (reserved for v3.0)
+├── downloaded-examples-latest/        # SecureCode v2 baseline from HuggingFace
+├── docs/                              # Enhancement specs and planning docs
+├── scripts/                           # Audit and validation scripts
+└── archive/                           # Intermediate outputs and old reports
 ```
 
-Full schema: [schema.sql](schema.sql)
+---
 
-### Grounding Tiers
-- **T1 (CVE/Advisory)**: Mapped to specific CVE or vendor advisory
-- **T2 (Research)**: Grounded in published security research paper
-- **T3 (Framework)**: Based on security framework/best practices
-- **T4 (Synthetic)**: Constructed but not grounded in real incident
+## Versioning
 
-All examples are **T2 or better** (no synthetic content).
+- **SecureCode v2** (baseline): ~1,209 examples on [HuggingFace](https://huggingface.co/datasets/scthornton/securecode-v2)
+- **SecureCode v2.1** (this release): 219 new examples with enhanced quality methodology
+- **SecureCode v3.0** (planned): v2.1 + 200 AI/ML examples + 800-1,000 expanded AI/ML coverage
 
 ---
 
-## 🔗 Resources
+## Security and Ethics
 
-### OWASP LLM Top 10 (2025)
-- Official docs: https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- This dataset categorizes all 200 examples against LLM01-LLM10
+This dataset is **defensive research**. All examples teach secure coding practices, help defenders understand attack patterns, and support responsible security research.
 
-### Related Research
-- OWASP LLM Security Cheat Sheets
-- Prompt Injection Attack Taxonomies
-- AI Security Incident Case Studies
-- Model Extraction Techniques
+Every vulnerability example includes a corresponding hardened implementation. The dataset is not designed for offensive exploitation.
 
-### Datasets
-- See HuggingFace: https://huggingface.co/datasets/scthornton/securecode3
+See [SECURITY.md](SECURITY.md) for responsible disclosure and usage guidelines.
 
 ---
 
-## 📜 License
+## Citation
 
-This dataset is released under the **MIT License** (see [LICENSE](LICENSE) for full terms).
-
-**Attribution:** If you use this dataset, please cite:
 ```bibtex
-@dataset{thornton2024securecode,
-  title={SecureCode v3.0: AI Security Training Dataset},
+@dataset{thornton2026securecode,
+  title={SecureCode v2.1: Security Training Dataset for AI Coding Assistants},
   author={Thornton, Scott},
-  year={2024},
+  year={2026},
+  publisher={perfecXion.ai},
   url={https://github.com/scthornton/securecode3}
 }
 ```
 
 ---
 
-## 🙋 Contributing
+## License
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for:
-- How to submit new examples
-- Quality requirements (schema, grounding, content)
-- Review process and timeline
-- Recognition and attribution
+Released under the **MIT License**. See [LICENSE](LICENSE) for full terms.
 
 ---
 
-## 💬 Questions?
-
-- **Issues & Bug Reports**: Use GitHub Issues
-- **Feature Requests**: See [CONTRIBUTING.md](CONTRIBUTING.md)
-- **Questions about examples**: Check [DATASET-REVIEW-GUIDE.md](DATASET-REVIEW-GUIDE.md)
-- **Security concerns**: See [SECURITY.md](SECURITY.md)
-
----
-
-**Current Version:** 3.0 Phase 2
+**Version:** 2.1
 **Last Updated:** February 2026
-**Status:** Production-Ready (200/200 examples, 83% quality)
-
-✅ **Ready to use for training, research, and security education.**
+**Status:** Production-ready (219/219 examples, 94.6/100 average quality)

@@ -1,9 +1,0 @@
-{
-  "generation_date": "2026-02-04T21:47:23.164869",
-  "total_examples": 67,
-  "express_js": 37,
-  "spring_boot": 30,
-  "quality_target": "95/100",
-  "template_source": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-c-batch-regen/express_js-crypto_failures-000005.jsonl",
-  "output_directory": "/Users/scott/perfecxion/securecode3/generation/outputs/v2-1-phase-c-final"
-}

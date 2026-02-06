@@ -49,13 +49,8 @@ owasp-remapping-report.*
 logs/
 audit.log
 
-# Keep important public reports
-!FINAL-REMEDIATION-REPORT.md
-!PHASE-2-COMPLETE.md
-!PHASE-2B-VERIFICATION-COMPLETE.md
-!REVIEW-EXECUTIVE-SUMMARY.md
-
-# Archive directories (moved out of main repo)
+# Archive directories
+archive/
 ARCHIVE_SCRIPTS/
 
 # Intermediate and backup data (use securecode3-archive instead)
