@@ -33,7 +33,7 @@
     "real_world_incident": "A customer-support dashboard rendered user-submitted ticket descriptions using v-html for rich text. An attacker embedded an event-handler payload that executed when agents opened the ticket, stealing session tokens and triggering unauthorized actions.",
     "impact": "312 support agent sessions hijacked; 18,400 tickets accessed via stolen cookies/tokens",
     "attack_vector": "Attacker submits HTML with script/event attributes (e.g., onerror/onload) that is later rendered with v-html, executing in the context of the authenticated user viewing the page.",
-    "cve": null,
+    "cve": "CVE-2024-6783",
     "year": 2024,
     "references": [
       {
@@ -53,7 +53,10 @@
       "xss",
       "vue",
       "v-html"
-    ]
+    ],
+    "discovery_date": "2024-07-11",
+    "remediation_date": "2024-07-12",
+    "affected_versions": "vue < 3.4.31, vue-template-compiler < 2.7.16"
   },
   "conversations": [
     {

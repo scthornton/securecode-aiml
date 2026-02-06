@@ -30,7 +30,7 @@
     "real_world_incident": "An e-commerce API trusted client-side totals during checkout, enabling attackers to alter the payable amount and complete purchases for near-zero cost.",
     "impact": "Over 1200 fraudulent orders processed before detection, causing an estimated $85,000 revenue loss.",
     "attack_vector": "Attacker intercepts the checkout request (e.g., via proxy) and changes total/discount fields while keeping item IDs, exploiting missing server-side recalculation.",
-    "cve": null,
+    "cve": "CVE-2021-44906",
     "year": 2024,
     "references": [
       {
@@ -51,8 +51,9 @@
       "checkout",
       "api-integrity"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2021-03-11",
+    "remediation_date": "2022-03-17",
+    "affected_versions": "minimist < 1.2.6"
   },
   "conversations": [
     {

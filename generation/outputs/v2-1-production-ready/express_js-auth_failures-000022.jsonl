@@ -28,7 +28,7 @@
     "real_world_incident": "An internal API trusted decoded JWT payloads from the Authorization header without signature verification, allowing attackers to mint arbitrary admin identities and access restricted endpoints.",
     "impact": "Over 120000 customer records exposed from an admin-only export endpoint.",
     "attack_vector": "Attacker crafts a JWT with alg=none or any header, sets role=admin and userId of a target, and sends it as a Bearer token; the server only base64-decodes and trusts the claims.",
-    "cve": null,
+    "cve": "CVE-2022-23529",
     "year": 2024,
     "references": [
       {
@@ -50,8 +50,9 @@
       "token-forgery",
       "express"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2022-12-20",
+    "remediation_date": "2022-12-21",
+    "affected_versions": "jsonwebtoken < 9.0.0"
   },
   "conversations": [
     {

@@ -33,7 +33,7 @@
     "real_world_incident": "A cryptocurrency exchange suffered losses when attackers exploited race conditions in async withdrawal authorization, submitting concurrent requests that passed balance checks simultaneously before any deductions occurred.",
     "impact": "$2.3M in unauthorized withdrawals across 847 accounts before detection",
     "attack_vector": "Attacker sends multiple concurrent withdrawal requests timed to pass authorization checks before balance updates propagate",
-    "cve": null,
+    "cve": "CVE-2024-24762",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "async",
       "authorization",
       "fintech"
-    ]
+    ],
+    "discovery_date": "2024-02-05",
+    "remediation_date": "2024-02-06",
+    "affected_versions": "python-multipart < 0.0.7"
   },
   "conversations": [
     {

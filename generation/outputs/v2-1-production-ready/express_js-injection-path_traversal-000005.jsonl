@@ -26,12 +26,10 @@
     ],
     "cvss_score": 9.1,
     "exploitation_likelihood": "HIGH",
-    "affected_versions": [
-      "Express.js 4.0-4.17.x",
-      "serve-static <1.14.1"
-    ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "affected_versions": "Node.js 8.5.0",
+    "discovery_date": "2017-10-11",
+    "remediation_date": "2017-10-12",
+    "cve": "CVE-2017-14849"
   },
   "conversations": [
     {

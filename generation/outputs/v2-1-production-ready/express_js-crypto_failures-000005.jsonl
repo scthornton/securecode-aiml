@@ -80,7 +80,8 @@
         "Ponemon Institute Breach Cost Study",
         "GitHub Security Advisory Estimates"
       ]
-    }
+    },
+    "affected_versions": "crypto-js < 4.2.0"
   },
   "conversations": [
     {

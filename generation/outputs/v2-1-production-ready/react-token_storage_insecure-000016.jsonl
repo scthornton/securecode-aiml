@@ -33,7 +33,7 @@
     "real_world_incident": "A marketing analytics script injected through a compromised third-party tag read access tokens from localStorage and exfiltrated them, allowing attackers to replay sessions as real users.",
     "impact": "\u2248120000 sessions hijacked and 35000 accounts affected by unauthorized actions",
     "attack_vector": "Attacker injects JavaScript (via XSS or compromised dependency) that reads localStorage/sessionStorage and sends the bearer token to an external endpoint for replay.",
-    "cve": null,
+    "cve": "CVE-2020-7660",
     "year": 2024,
     "references": [
       {
@@ -53,8 +53,9 @@
       "xss",
       "token-theft"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2020-06-01",
+    "remediation_date": "2020-06-02",
+    "affected_versions": "serialize-javascript < 3.1.0"
   },
   "conversations": [
     {

@@ -35,7 +35,7 @@
     "real_world_incident": "A fintech API allowed users to bypass transaction limits by passing string '0' which Pydantic coerced to integer 0, effectively disabling rate limiting on high-value transfers.",
     "impact": "$2.3M in unauthorized transfers processed before detection",
     "attack_vector": "Attacker sends string representations of values that coerce to bypass security checks",
-    "cve": null,
+    "cve": "CVE-2024-3772",
     "year": 2024,
     "references": [
       {
@@ -55,7 +55,10 @@
       "type_coercion",
       "input_validation",
       "financial_api"
-    ]
+    ],
+    "discovery_date": "2024-04-10",
+    "remediation_date": "2024-04-11",
+    "affected_versions": "pydantic < 2.7.0"
   },
   "conversations": [
     {

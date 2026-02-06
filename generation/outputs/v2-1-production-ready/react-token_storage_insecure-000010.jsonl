@@ -33,7 +33,7 @@
     "real_world_incident": "A single-page app stored JWTs in localStorage; a third-party analytics script was compromised and injected code that read localStorage and sent tokens to an attacker-controlled endpoint.",
     "impact": "~38,000 user sessions hijacked before rotation and forced logout",
     "attack_vector": "Supply-chain or DOM XSS executes in the browser and reads localStorage/sessionStorage to exfiltrate tokens for replay against the API.",
-    "cve": null,
+    "cve": "CVE-2020-7660",
     "year": 2024,
     "references": [
       {
@@ -53,7 +53,10 @@
       "xss",
       "token-theft",
       "localstorage"
-    ]
+    ],
+    "discovery_date": "2020-06-01",
+    "remediation_date": "2020-06-02",
+    "affected_versions": "serialize-javascript < 3.1.0"
   },
   "conversations": [
     {

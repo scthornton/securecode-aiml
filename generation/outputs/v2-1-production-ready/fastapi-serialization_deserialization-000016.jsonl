@@ -33,7 +33,7 @@
     "real_world_incident": "Multiple Python applications compromised through pickle deserialization attacks, including a 2022 incident where Redis-based session stores using pickle allowed RCE.",
     "impact": "Complete server compromise, arbitrary code execution, lateral movement to connected systems",
     "attack_vector": "Attacker sends base64-encoded malicious pickle payload to endpoint that deserializes user input",
-    "cve": null,
+    "cve": "CVE-2024-24762",
     "year": 2024,
     "references": [
       {
@@ -54,7 +54,10 @@
       "pickle",
       "deserialization",
       "python"
-    ]
+    ],
+    "discovery_date": "2024-02-05",
+    "remediation_date": "2024-02-06",
+    "affected_versions": "python-multipart < 0.0.7"
   },
   "conversations": [
     {

@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS app shipped a Next.js login route that set session cookies without HttpOnly/Secure and SameSite, allowing injected scripts from a third-party widget to read tokens and attackers to reuse sessions.",
     "impact": "Approximately 18,000 user sessions were hijacked over 48 hours before rotation and forced logout.",
     "attack_vector": "Attacker injects JavaScript (via stored XSS or compromised third-party script) to read document.cookie and exfiltrate the session token; additionally, missing SameSite enables CSRF-style cross-site requests to establish or overwrite a session (session fixation).",
-    "cve": null,
+    "cve": "CVE-2025-29927",
     "year": 2024,
     "references": [
       {
@@ -52,7 +52,10 @@
     "incident_tags": [
       "session_hijacking",
       "cookie_flags"
-    ]
+    ],
+    "discovery_date": "2025-03-21",
+    "remediation_date": "2025-03-22",
+    "affected_versions": "Next.js < 14.2.25, < 15.2.3"
   },
   "conversations": [
     {

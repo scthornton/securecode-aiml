@@ -33,7 +33,7 @@
     "real_world_incident": "Multiple enterprise applications were compromised through LDAP injection attacks targeting Active Directory authentication systems, allowing attackers to bypass authentication and enumerate user accounts.",
     "impact": "Unauthorized access to 50,000+ employee records and privilege escalation to admin accounts",
     "attack_vector": "Attacker injects LDAP filter metacharacters to modify query logic, bypass authentication, or extract sensitive directory information",
-    "cve": null,
+    "cve": "CVE-2019-1010083",
     "year": 2024,
     "references": [
       {
@@ -54,8 +54,9 @@
       "authentication-bypass",
       "directory-enumeration"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2019-07-17",
+    "remediation_date": "2019-07-18",
+    "affected_versions": "Flask < 1.0"
   },
   "conversations": [
     {

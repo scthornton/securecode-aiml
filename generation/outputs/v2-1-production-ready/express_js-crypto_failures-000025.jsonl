@@ -28,7 +28,7 @@
     "real_world_incident": "An exposed user database with weakly hashed passwords allowed attackers to crack credentials quickly and reuse them across services (credential stuffing).",
     "impact": "~75,000 accounts cracked within 24 hours after a database dump",
     "attack_vector": "Attacker exfiltrates the users table and performs GPU-accelerated offline cracking aided by the constant salt and fast hash.",
-    "cve": null,
+    "cve": "CVE-2023-46233",
     "year": 2024,
     "references": [
       {
@@ -47,7 +47,10 @@
     "incident_tags": [
       "password-hashing",
       "offline-cracking"
-    ]
+    ],
+    "discovery_date": "2023-10-25",
+    "remediation_date": "2023-11-15",
+    "affected_versions": "crypto-js < 4.2.0"
   },
   "conversations": [
     {

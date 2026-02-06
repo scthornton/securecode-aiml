@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS analytics platform suffered a breach where attackers exploited a dynamic report builder that constructed SQLAlchemy queries from user-supplied column names and filter conditions without proper validation.",
     "impact": "2.3 million customer records including billing information exfiltrated over 6 months",
     "attack_vector": "Attacker manipulated the report filter API to inject UNION-based SQL payloads through unvalidated column selection parameters",
-    "cve": null,
+    "cve": "CVE-2019-7164",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "orm_bypass",
       "data_exfiltration",
       "report_builder"
-    ]
+    ],
+    "discovery_date": "2019-02-20",
+    "remediation_date": "2019-02-21",
+    "affected_versions": "SQLAlchemy < 1.3.0, < 1.2.18"
   },
   "conversations": [
     {

@@ -33,7 +33,7 @@
     "real_world_incident": "A fintech startup experienced unauthorized API access when their logging middleware was registered before authentication middleware, allowing attackers to probe endpoints and extract user enumeration data from logs before auth checks ran.",
     "impact": "47,000 user accounts enumerated, leading to targeted credential stuffing attacks",
     "attack_vector": "Attacker sends malformed requests that get logged with sensitive data before authentication middleware rejects them, or bypasses rate limiting by exploiting middleware execution order",
-    "cve": null,
+    "cve": "CVE-2024-24762",
     "year": 2024,
     "references": [
       {
@@ -54,7 +54,10 @@
       "authentication-bypass",
       "rate-limit-bypass",
       "fastapi"
-    ]
+    ],
+    "discovery_date": "2024-02-05",
+    "remediation_date": "2024-02-06",
+    "affected_versions": "python-multipart < 0.0.7"
   },
   "conversations": [
     {

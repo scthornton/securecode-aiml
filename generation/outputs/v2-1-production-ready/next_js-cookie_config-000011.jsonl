@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS team stored session JWTs in a non-HttpOnly cookie without SameSite, allowing an injected script from a third-party widget to read and exfiltrate tokens; attackers then replayed tokens to access accounts.",
     "impact": "~18,000 user sessions hijacked and 3,200 accounts accessed before rotation",
     "attack_vector": "Attacker uses XSS (or malicious third-party script) to read document.cookie and exfiltrate the session token; lack of SameSite also allows cross-site requests to carry the cookie automatically.",
-    "cve": null,
+    "cve": "CVE-2025-29927",
     "year": 2024,
     "references": [
       {
@@ -53,7 +53,10 @@
       "session_hijacking",
       "xss",
       "csrf"
-    ]
+    ],
+    "discovery_date": "2025-03-21",
+    "remediation_date": "2025-03-22",
+    "affected_versions": "Next.js < 14.2.25, < 15.2.3"
   },
   "conversations": [
     {

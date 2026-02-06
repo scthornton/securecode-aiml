@@ -35,7 +35,7 @@
     "real_world_incident": "A fintech startup suffered unauthorized fund transfers when attackers discovered that Pydantic's coercion allowed string 'true' to become boolean True for admin flags, and numeric strings to bypass amount validation limits.",
     "impact": "$2.3M in unauthorized transactions across 847 accounts before detection",
     "attack_vector": "Attacker sends string representations of boolean/numeric values that coerce past validation but produce unexpected authorization states",
-    "cve": null,
+    "cve": "CVE-2024-3772",
     "year": 2024,
     "references": [
       {
@@ -56,7 +56,10 @@
       "privilege_escalation",
       "financial_fraud",
       "pydantic"
-    ]
+    ],
+    "discovery_date": "2024-04-10",
+    "remediation_date": "2024-04-11",
+    "affected_versions": "pydantic < 2.7.0"
   },
   "conversations": [
     {

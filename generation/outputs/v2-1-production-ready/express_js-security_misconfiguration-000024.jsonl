@@ -28,7 +28,7 @@
     "real_world_incident": "A startup shipped an Express API with open CORS and detailed error stacks in production; an attacker used a malicious web page to call internal admin endpoints from employees' browsers and then leveraged leaked stack traces to map services.",
     "impact": "~120,000 customer records exposed via cross-origin requests and additional 3 internal service URLs leaked through stack traces.",
     "attack_vector": "Attacker hosts a website that performs cross-origin fetches to the API; permissive CORS and credentials allow reading responses from a victim's browser session, while verbose errors reveal stack traces and configuration details.",
-    "cve": null,
+    "cve": "CVE-2024-29041",
     "year": 2024,
     "references": [
       {
@@ -49,7 +49,10 @@
       "debug_mode",
       "stack_trace_leak",
       "missing_headers"
-    ]
+    ],
+    "discovery_date": "2024-03-25",
+    "remediation_date": "2024-03-26",
+    "affected_versions": "express < 4.19.2"
   },
   "conversations": [
     {

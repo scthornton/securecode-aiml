@@ -37,12 +37,10 @@
         "access_date": "2026-02-04"
       }
     ],
-    "affected_versions": [
-      "ldapjs 1.0.0-2.3.1",
-      "Express.js 4.x"
-    ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "affected_versions": "ldapjs < 2.3.3",
+    "discovery_date": "2021-12-09",
+    "remediation_date": "2021-12-10",
+    "cve": "CVE-2021-43803"
   },
   "conversations": [
     {

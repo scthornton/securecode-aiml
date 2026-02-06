@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS app exposed an internal Next.js server action that accepted a userId from the client to manage subscriptions; attackers iterated IDs to cancel other customers' plans.",
     "impact": "~3,200 subscriptions modified and 18,000 user profiles affected before detection.",
     "attack_vector": "Attacker calls the server action directly from the browser console or crafted POST requests, supplying another victim's identifier because the action lacks ownership checks.",
-    "cve": null,
+    "cve": "CVE-2024-34351",
     "year": 2024,
     "references": [
       {
@@ -53,8 +53,9 @@
       "idor",
       "server-actions"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-05-09",
+    "remediation_date": "2024-05-10",
+    "affected_versions": "Next.js < 14.1.1"
   },
   "conversations": [
     {

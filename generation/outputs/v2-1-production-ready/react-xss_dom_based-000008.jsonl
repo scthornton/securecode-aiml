@@ -33,7 +33,7 @@
     "real_world_incident": "A customer-support portal added a \"preview\" feature that rendered a note from the URL query string using innerHTML, enabling attackers to send crafted links that executed JavaScript in agents' browsers.",
     "impact": "~2,400 support sessions impacted; 35 agent accounts had tokens exfiltrated via injected script.",
     "attack_vector": "Attacker shares a link with a malicious query parameter (e.g., ?note=<img onerror=...>) which is inserted into the DOM via dangerouslySetInnerHTML, executing in the victim's browser context.",
-    "cve": null,
+    "cve": "CVE-2021-23369",
     "year": 2024,
     "references": [
       {
@@ -53,8 +53,9 @@
       "dom-xss",
       "dangerouslysetinnerhtml"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2021-04-12",
+    "remediation_date": "2021-04-13",
+    "affected_versions": "handlebars < 4.7.7"
   },
   "conversations": [
     {

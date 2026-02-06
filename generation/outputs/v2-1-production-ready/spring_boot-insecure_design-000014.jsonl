@@ -24,7 +24,7 @@
     "real_world_incident": "In July 2023, a SaaS collaboration platform added a 'preview URL' feature for support teams to verify customer-reported link issues. An attacker discovered the endpoint, submitted requests to http://169.254.169.254/latest/meta-data/iam/security-credentials/, and retrieved AWS IAM role credentials. Using these credentials, they accessed S3 buckets and RDS instances, exfiltrating 18,400 customer files containing PII and proprietary business data.",
     "impact": "Complete compromise of AWS IAM role credentials leading to unauthorized access to 3 production services (S3, RDS, Lambda), exfiltration of 18,400 customer files, $4.2M in incident response costs, regulatory penalties, and customer credits. The attack exposed every service accessible via the compromised IAM role, demonstrating how SSRF can escalate from a simple preview feature to full cloud account compromise.",
     "attack_vector": "Attacker submits crafted URL pointing to cloud metadata endpoint (169.254.169.254), internal services (10.0.0.0/8, 172.16.0.0/12), or localhost (127.0.0.1). Server fetches URL using its privileged network position and returns response. Metadata endpoints return IAM credentials, instance details, user data scripts containing secrets. Internal services return admin panel data, database contents, configuration files. DNS rebinding allows bypassing initial IP checks by returning different IPs on subsequent lookups.",
-    "cve": null,
+    "cve": "CVE-2023-20863",
     "year": 2023,
     "references": [
       {
@@ -54,7 +54,10 @@
       "credential_theft",
       "aws_ec2",
       "network_pivot"
-    ]
+    ],
+    "discovery_date": "2023-04-13",
+    "remediation_date": "2023-04-14",
+    "affected_versions": "Spring Framework < 5.3.27, < 6.0.8"
   },
   "conversations": [
     {

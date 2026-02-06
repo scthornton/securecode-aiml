@@ -35,7 +35,7 @@
     "real_world_incident": "A public-facing SPA used an outdated HTML sanitizer dependency; attackers posted a payload that bypassed sanitization and executed JavaScript in other users' browsers, stealing session tokens.",
     "impact": "~120000 sessions exposed via token theft",
     "attack_vector": "Attacker submits crafted HTML to a comment field; the app sanitizes with a vulnerable dependency and renders via v-html, allowing script execution in victims' browsers.",
-    "cve": null,
+    "cve": "CVE-2024-6783",
     "year": 2024,
     "references": [
       {
@@ -55,8 +55,9 @@
       "xss",
       "outdated_dependency"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-07-11",
+    "remediation_date": "2024-07-12",
+    "affected_versions": "vue < 3.4.31"
   },
   "conversations": [
     {

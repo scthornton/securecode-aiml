@@ -33,7 +33,7 @@
     "real_world_incident": "A team deployed admin-only reports behind a Next.js middleware redirect, but an unprotected API route still returned the same data when called directly. A contractor discovered the endpoint and downloaded internal payroll and PII before access was revoked.",
     "impact": "~18,000 employee records exposed",
     "attack_vector": "Direct HTTP requests to an API route that assumes middleware already enforced authentication/authorization",
-    "cve": null,
+    "cve": "CVE-2025-29927",
     "year": 2024,
     "references": [
       {
@@ -55,8 +55,9 @@
       "api-route",
       "broken-access-control"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2025-03-21",
+    "remediation_date": "2025-03-22",
+    "affected_versions": "Next.js < 14.2.25, < 15.2.3"
   },
   "conversations": [
     {

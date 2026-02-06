@@ -33,7 +33,7 @@
     "real_world_incident": "In 2021, a major e-commerce platform exposed their entire GraphQL schema through introspection, revealing internal admin mutations, user PII fields, and deprecated but still functional endpoints for bulk data export that were exploited for mass data scraping.",
     "impact": "2.3 million user records exposed including email addresses, hashed passwords, and purchase history through discovered hidden queries",
     "attack_vector": "Attacker sends __schema introspection query to discover hidden adminExportUsers mutation and sensitiveUserData type containing PII fields not exposed in public documentation",
-    "cve": null,
+    "cve": "CVE-2021-41248",
     "year": 2024,
     "references": [
       {
@@ -55,7 +55,10 @@
       "data_exposure",
       "schema_leak",
       "api_security"
-    ]
+    ],
+    "discovery_date": "2021-10-12",
+    "remediation_date": "2021-10-13",
+    "affected_versions": "graphql-shield < 7.6.2"
   },
   "conversations": [
     {

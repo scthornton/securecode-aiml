@@ -33,7 +33,7 @@
     "real_world_incident": "A major e-commerce platform suffered a data breach when attackers exploited raw SQL queries in their SQLAlchemy-based search functionality, bypassing ORM protections to extract customer payment data.",
     "impact": "2.3 million customer records including encrypted payment details exposed",
     "attack_vector": "Attacker injected malicious SQL through search parameters that were concatenated into raw SQL queries using SQLAlchemy's text() function",
-    "cve": null,
+    "cve": "CVE-2019-7164",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "orm_bypass",
       "data_breach",
       "ecommerce"
-    ]
+    ],
+    "discovery_date": "2019-02-20",
+    "remediation_date": "2019-02-21",
+    "affected_versions": "SQLAlchemy < 1.3.0, < 1.2.18"
   },
   "conversations": [
     {

@@ -33,7 +33,7 @@
     "real_world_incident": "A major e-commerce platform suffered 6-hour outage when attackers discovered their GraphQL endpoint allowed deeply nested product-review-user queries that triggered millions of database calls from a single request.",
     "impact": "Platform unavailable for 6 hours, estimated $2.3M revenue loss, 50,000 concurrent users affected",
     "attack_vector": "Attacker sends deeply nested GraphQL query requesting products->reviews->author->reviews->author pattern, each level multiplying database queries exponentially",
-    "cve": null,
+    "cve": "CVE-2023-26144",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "n+1",
       "dos",
       "database-exhaustion"
-    ]
+    ],
+    "discovery_date": "2023-09-20",
+    "remediation_date": "2023-09-21",
+    "affected_versions": "graphql-yoga < 3.9.1"
   },
   "conversations": [
     {

@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS app stored a serialized session blob in a cookie for SSR personalization; attackers modified the blob to flip role flags and request admin-only exports.",
     "impact": "Approximately 180000 customer records were exposed via unauthorized export downloads.",
     "attack_vector": "Attacker tampers with a base64-encoded JSON cookie, which the server deserializes and trusts for role and resource selection during an API request.",
-    "cve": null,
+    "cve": "CVE-2024-34351",
     "year": 2024,
     "references": [
       {
@@ -53,8 +53,9 @@
       "cookie_tampering",
       "privilege_escalation"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-05-09",
+    "remediation_date": "2024-05-10",
+    "affected_versions": "Next.js < 14.1.1"
   },
   "conversations": [
     {

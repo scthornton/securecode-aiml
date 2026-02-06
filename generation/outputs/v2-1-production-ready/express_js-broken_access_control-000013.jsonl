@@ -28,7 +28,7 @@
     "real_world_incident": "A SaaS dashboard exposed invoices by using predictable numeric IDs and trusting the requested accountId in the path, allowing customers to download other tenants' invoices.",
     "impact": "~120000 invoices exposed across 3100 tenants",
     "attack_vector": "Attacker logs in with a valid account and increments or swaps the accountId/userId parameter in the URL to retrieve or update another user's data.",
-    "cve": null,
+    "cve": "CVE-2024-29041",
     "year": 2024,
     "references": [
       {
@@ -48,8 +48,9 @@
       "idor",
       "horizontal-privilege-escalation"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-03-25",
+    "remediation_date": "2024-03-26",
+    "affected_versions": "express < 4.19.2"
   },
   "conversations": [
     {

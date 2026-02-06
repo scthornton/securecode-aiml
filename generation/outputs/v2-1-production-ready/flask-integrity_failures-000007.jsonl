@@ -33,7 +33,7 @@
     "real_world_incident": "In 2022, researchers discovered multiple Python applications vulnerable to pickle deserialization attacks where session data or cached objects were unsafely deserialized, leading to remote code execution.",
     "impact": "Complete server compromise allowing arbitrary code execution, data exfiltration, and lateral movement within infrastructure",
     "attack_vector": "Attacker crafts malicious pickle payload and submits it through user-controllable input that gets deserialized by the application",
-    "cve": null,
+    "cve": "CVE-2023-30861",
     "year": 2022,
     "references": [
       {
@@ -54,7 +54,10 @@
       "deserialization",
       "rce",
       "python"
-    ]
+    ],
+    "discovery_date": "2023-05-02",
+    "remediation_date": "2023-05-02",
+    "affected_versions": "Flask < 2.3.2"
   },
   "conversations": [
     {

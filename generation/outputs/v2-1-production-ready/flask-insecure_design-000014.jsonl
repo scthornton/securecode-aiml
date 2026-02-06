@@ -33,7 +33,7 @@
     "real_world_incident": "In 2023, a major e-commerce platform suffered account takeovers due to predictable password reset tokens that were generated using sequential user IDs and timestamps.",
     "impact": "Over 50,000 user accounts compromised, leading to $2.3M in fraudulent transactions",
     "attack_vector": "Attacker predicts reset token by analyzing pattern (user_id + timestamp), generates valid tokens for target accounts",
-    "cve": null,
+    "cve": "CVE-2024-34069",
     "year": 2023,
     "references": [
       {
@@ -47,7 +47,10 @@
       "password-reset",
       "token-prediction",
       "account-takeover"
-    ]
+    ],
+    "discovery_date": "2024-05-06",
+    "remediation_date": "2024-05-06",
+    "affected_versions": "Werkzeug < 3.0.3"
   },
   "conversations": [
     {

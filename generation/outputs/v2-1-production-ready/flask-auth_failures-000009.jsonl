@@ -36,7 +36,7 @@
     "real_world_incident": "Uber's 2016 breach involved attackers using session tokens that remained valid after users logged out, enabling persistent unauthorized access to driver accounts.",
     "impact": "57 million user and driver records exposed due to inadequate session invalidation controls.",
     "attack_vector": "Attacker captures session cookie via XSS or network sniffing, uses it after victim logs out since server never invalidates the session.",
-    "cve": null,
+    "cve": "CVE-2023-30861",
     "year": 2024,
     "references": [
       {
@@ -50,7 +50,10 @@
       "session-management",
       "logout-bypass",
       "token-replay"
-    ]
+    ],
+    "discovery_date": "2023-05-02",
+    "remediation_date": "2023-05-02",
+    "affected_versions": "Flask < 2.3.2"
   },
   "conversations": [
     {

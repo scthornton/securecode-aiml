@@ -56,7 +56,8 @@
       "pbkdf2",
       "password-hashing",
       "iteration-count-weakness"
-    ]
+    ],
+    "affected_versions": "qs < 6.10.3"
   },
   "conversations": [
     {

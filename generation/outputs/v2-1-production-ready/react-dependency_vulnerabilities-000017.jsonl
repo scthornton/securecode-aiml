@@ -33,7 +33,7 @@
     "real_world_incident": "A frontend supply-chain incident where a transitive NPM dependency was hijacked and published with a malicious postinstall script, injecting code into built bundles and exfiltrating authentication tokens from browsers.",
     "impact": "Approx. 120000 sessions had tokens exfiltrated before rollback, affecting thousands of user accounts.",
     "attack_vector": "Attacker publishes or hijacks a dependency (direct or transitive) used by the React app; during install/build or at runtime it injects code that reads localStorage tokens and beacons them to an attacker domain.",
-    "cve": null,
+    "cve": "CVE-2022-37601",
     "year": 2024,
     "references": [
       {
@@ -54,8 +54,9 @@
       "npm",
       "frontend"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2022-10-12",
+    "remediation_date": "2022-10-14",
+    "affected_versions": "loader-utils < 2.0.4, < 1.4.2"
   },
   "conversations": [
     {

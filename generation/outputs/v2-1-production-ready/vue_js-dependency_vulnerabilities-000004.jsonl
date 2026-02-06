@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS knowledge-base widget used an outdated HTML sanitization library and rendered user-generated content via innerHTML, enabling stored XSS that hijacked admin sessions.",
     "impact": "~18,000 customer records accessible after session takeover of 27 admin accounts",
     "attack_vector": "Attacker posts a crafted payload into a rich-text field; the vulnerable sanitizer configuration lets dangerous attributes/protocols through, and Vue renders it with v-html.",
-    "cve": null,
+    "cve": "CVE-2024-6783",
     "year": 2024,
     "references": [
       {
@@ -54,8 +54,9 @@
       "supply-chain",
       "outdated-dependency"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-07-11",
+    "remediation_date": "2024-07-12",
+    "affected_versions": "vue < 3.4.31"
   },
   "conversations": [
     {

@@ -28,7 +28,7 @@
     "real_world_incident": "A SaaS API experienced weeks of credential-stuffing attempts against its login endpoint; due to minimal logging, the team only discovered the activity after customers reported account takeovers.",
     "impact": "312 user accounts compromised; 48,000 failed login attempts went undetected in logs",
     "attack_vector": "Automated credential stuffing using leaked username/password pairs with rotated IPs; lack of structured logging and missing failure events prevented detection and blocking.",
-    "cve": null,
+    "cve": "CVE-2024-34069",
     "year": 2024,
     "references": [
       {
@@ -48,8 +48,9 @@
       "credential_stuffing",
       "missing_audit_logs"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-05-06",
+    "remediation_date": "2024-05-06",
+    "affected_versions": "Werkzeug < 3.0.3"
   },
   "conversations": [
     {

@@ -28,7 +28,7 @@
     "real_world_incident": "A SaaS support portal exposed customer tickets when an attacker iterated numeric ticket IDs on an API endpoint that only checked login status, not ticket ownership.",
     "impact": "~52,000 tickets exposed including emails, addresses, and order details",
     "attack_vector": "Attacker logs in with a low-privilege account and requests /tickets/{id} for other users' IDs (IDOR/BOLA) to read or update records.",
-    "cve": null,
+    "cve": "CVE-2024-29041",
     "year": 2024,
     "references": [
       {
@@ -48,8 +48,9 @@
       "idor",
       "bola"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-03-25",
+    "remediation_date": "2024-03-26",
+    "affected_versions": "express < 4.19.2"
   },
   "conversations": [
     {

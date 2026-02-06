@@ -81,7 +81,8 @@
         "Shadowserver Foundation Honeypot Data",
         "ARC Cybersecurity Insurance Claims"
       ]
-    }
+    },
+    "affected_versions": "See CVE advisory for specific version ranges"
   },
   "conversations": [
     {

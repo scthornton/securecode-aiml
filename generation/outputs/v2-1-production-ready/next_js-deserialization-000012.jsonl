@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS app stored a base64-encoded JSON session blob in a cookie and rehydrated it on the server to decide admin access. Attackers modified the blob to set role=admin and accessed billing exports.",
     "impact": "1.2M customer invoices exported",
     "attack_vector": "Modify client-side serialized session cookie, then call privileged Next.js route that deserializes and trusts the role/permissions fields.",
-    "cve": null,
+    "cve": "CVE-2024-34351",
     "year": 2024,
     "references": [
       {
@@ -53,8 +53,9 @@
       "cookie_tampering",
       "privilege_escalation"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-05-09",
+    "remediation_date": "2024-05-10",
+    "affected_versions": "Next.js < 14.1.1"
   },
   "conversations": [
     {

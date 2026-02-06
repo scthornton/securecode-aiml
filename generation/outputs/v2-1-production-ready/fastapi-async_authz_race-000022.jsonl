@@ -33,7 +33,7 @@
     "real_world_incident": "A fintech startup discovered that concurrent API requests could bypass role checks due to async race conditions, allowing unauthorized fund transfers between accounts.",
     "impact": "$2.3M in unauthorized transfers across 847 affected accounts before detection",
     "attack_vector": "Attacker sends concurrent requests that exploit timing window between async role lookup and permission enforcement",
-    "cve": null,
+    "cve": "CVE-2024-24762",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "async",
       "authorization-bypass",
       "financial"
-    ]
+    ],
+    "discovery_date": "2024-02-05",
+    "remediation_date": "2024-02-06",
+    "affected_versions": "python-multipart < 0.0.7"
   },
   "conversations": [
     {

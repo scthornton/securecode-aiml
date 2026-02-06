@@ -33,7 +33,7 @@
     "real_world_incident": "A customer-support portal added a \"live preview\" for canned responses using v-html and a query-string value; an attacker sent agents a crafted link that executed JavaScript in their session and pivoted to internal tooling.",
     "impact": "312 customer tickets and 48 agent sessions were exposed via injected session exfiltration.",
     "attack_vector": "Attacker injects HTML/JS into a route query or form field that is later rendered with v-html in a Composition API component.",
-    "cve": null,
+    "cve": "CVE-2024-6783",
     "year": 2024,
     "references": [
       {
@@ -55,8 +55,9 @@
       "v-html",
       "composition-api"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-07-11",
+    "remediation_date": "2024-07-12",
+    "affected_versions": "vue < 3.4.31, vue-template-compiler < 2.7.16"
   },
   "conversations": [
     {

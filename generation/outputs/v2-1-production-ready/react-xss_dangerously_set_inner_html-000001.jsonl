@@ -33,7 +33,7 @@
     "real_world_incident": "A customer-support portal rendered user-submitted 'rich text' comments via dangerouslySetInnerHTML; an attacker posted a comment containing an event-handler payload that executed in agents' browsers, stealing session tokens and performing actions as the agent.",
     "impact": "312 agent sessions hijacked and 18,450 customer records viewed via impersonated requests.",
     "attack_vector": "Attacker submits crafted HTML/JS in a comment field; when an authenticated user views the page, the payload executes in the victim's browser and can exfiltrate data or trigger authenticated actions.",
-    "cve": null,
+    "cve": "CVE-2021-23369",
     "year": 2024,
     "references": [
       {
@@ -54,8 +54,9 @@
       "react",
       "dom-xss"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2021-04-12",
+    "remediation_date": "2021-04-13",
+    "affected_versions": "handlebars < 4.7.7"
   },
   "conversations": [
     {

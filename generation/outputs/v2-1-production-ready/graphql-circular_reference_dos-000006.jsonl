@@ -33,7 +33,7 @@
     "real_world_incident": "In 2023, a fintech startup experienced a 4-hour outage when attackers discovered circular references between User->Account->Owner->Account types, amplifying requests to internal microservices.",
     "impact": "Complete service unavailability affecting 50,000 users, $200K estimated revenue loss",
     "attack_vector": "Attacker crafts deeply nested GraphQL query exploiting circular type references to trigger exponential resolver calls to internal services",
-    "cve": null,
+    "cve": "CVE-2023-26144",
     "year": 2023,
     "references": [
       {
@@ -48,7 +48,10 @@
       "dos",
       "circular-reference",
       "resource-exhaustion"
-    ]
+    ],
+    "discovery_date": "2023-09-20",
+    "remediation_date": "2023-09-21",
+    "affected_versions": "graphql-yoga < 3.9.1"
   },
   "conversations": [
     {

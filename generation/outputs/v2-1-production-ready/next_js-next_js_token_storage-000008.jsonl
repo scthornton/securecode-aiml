@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS dashboard suffered an XSS in a rich-text widget; attackers read JWTs from localStorage and replayed them to access customer billing portals.",
     "impact": "~12,000 customer sessions hijacked over 48 hours",
     "attack_vector": "Attacker injects JavaScript via XSS or malicious dependency; script reads token from localStorage and sends it to an external server, then reuses the bearer token against Next.js API routes.",
-    "cve": null,
+    "cve": "CVE-2024-46982",
     "year": 2024,
     "references": [
       {
@@ -52,7 +52,10 @@
     "incident_tags": [
       "xss",
       "token-theft"
-    ]
+    ],
+    "discovery_date": "2024-09-17",
+    "remediation_date": "2024-09-18",
+    "affected_versions": "Next.js < 14.2.10"
   },
   "conversations": [
     {

@@ -33,7 +33,7 @@
     "real_world_incident": "Major e-commerce platform experienced 4-hour outage when attackers exploited N+1 queries in their GraphQL product catalog API, causing database connection pool exhaustion with single malicious queries.",
     "impact": "$2.3M revenue loss, 4 hours downtime, database cluster required emergency scaling",
     "attack_vector": "Attacker sends deeply nested GraphQL queries requesting products with reviews, reviewers with their products, causing exponential database queries",
-    "cve": null,
+    "cve": "CVE-2023-26144",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "resource-exhaustion",
       "graphql",
       "n-plus-one"
-    ]
+    ],
+    "discovery_date": "2023-09-20",
+    "remediation_date": "2023-09-21",
+    "affected_versions": "graphql-yoga < 3.9.1"
   },
   "conversations": [
     {

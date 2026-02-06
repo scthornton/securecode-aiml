@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS support portal exposed an account settings endpoint where the server trusted a customerId parameter; attackers changed other tenants' billing contacts by iterating identifiers.",
     "impact": "~18,000 customer accounts had billing email addresses modified, causing invoice interception and account takeover attempts.",
     "attack_vector": "An authenticated user calls a Next.js server action directly and supplies another user's ID, exploiting missing authorization checks (IDOR) to update the victim's billing email.",
-    "cve": null,
+    "cve": "CVE-2024-34351",
     "year": 2024,
     "references": [
       {
@@ -52,7 +52,10 @@
     "incident_tags": [
       "idor",
       "server-actions"
-    ]
+    ],
+    "discovery_date": "2024-05-09",
+    "remediation_date": "2024-05-10",
+    "affected_versions": "Next.js < 14.1.1"
   },
   "conversations": [
     {

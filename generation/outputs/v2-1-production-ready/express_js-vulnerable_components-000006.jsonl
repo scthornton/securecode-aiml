@@ -28,7 +28,7 @@
     "real_world_incident": "A production Node/Express service kept an outdated request-parsing dependency and was compromised when attackers sent crafted parameters that altered server-side object behavior, leading to authorization bypasses.",
     "impact": "~2,400,000 user profile records exposed via unauthorized API access after privilege checks were bypassed",
     "attack_vector": "Remote attacker sends crafted query/body parameters (e.g., __proto__[isAdmin]=true) that exploit a vulnerable/unsafe component behavior to pollute prototypes and influence authorization logic",
-    "cve": null,
+    "cve": "CVE-2022-37601",
     "year": 2024,
     "references": [
       {
@@ -48,8 +48,9 @@
       "dependency_risk",
       "prototype_pollution"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2022-10-12",
+    "remediation_date": "2022-10-14",
+    "affected_versions": "loader-utils < 2.0.4, < 1.4.2"
   },
   "conversations": [
     {

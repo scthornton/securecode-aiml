@@ -28,7 +28,7 @@
     "real_world_incident": "Multiple prototype-pollution issues in popular JavaScript libraries (including lodash) have enabled attackers to inject properties into Object.prototype, leading to authorization bypasses, DoS, or unexpected code paths in Node.js services that merge untrusted JSON.",
     "impact": "In one affected service, attackers could flip an isAdmin-style flag globally, impacting all sessions and potentially exposing all customer records in the tenant (e.g., 250000 records).",
     "attack_vector": "Send crafted JSON containing __proto__/constructor keys to an endpoint that deep-merges request bodies with defaults using a vulnerable lodash version, polluting the prototype and altering downstream authorization checks.",
-    "cve": null,
+    "cve": "CVE-2022-37601",
     "year": 2024,
     "references": [
       {
@@ -47,7 +47,10 @@
     "incident_tags": [
       "prototype-pollution",
       "dependency-risk"
-    ]
+    ],
+    "discovery_date": "2022-10-12",
+    "remediation_date": "2022-10-14",
+    "affected_versions": "loader-utils < 2.0.4, < 1.4.2"
   },
   "conversations": [
     {

@@ -26,13 +26,10 @@
     ],
     "cvss_score": 9.8,
     "exploitation_likelihood": "HIGH",
-    "affected_versions": [
-      "Handlebars <4.7.7",
-      "Pug <3.0.1",
-      "Express.js 4.x"
-    ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "affected_versions": "ejs < 3.1.7",
+    "discovery_date": "2022-04-25",
+    "remediation_date": "2022-04-26",
+    "cve": "CVE-2022-29078"
   },
   "conversations": [
     {

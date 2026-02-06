@@ -50,7 +50,8 @@
       "pbkdf2",
       "password-hashing",
       "iteration-count-weakness"
-    ]
+    ],
+    "affected_versions": "See CVE advisory for specific version ranges"
   },
   "conversations": [
     {

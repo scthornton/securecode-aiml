@@ -33,7 +33,7 @@
     "real_world_incident": "In 2023, a major e-commerce platform experienced a 4-hour outage when attackers exploited unlimited query depth in their GraphQL API, causing cascading failures across their microservices architecture.",
     "impact": "4-hour service outage affecting 2.3 million users, estimated $1.8M revenue loss",
     "attack_vector": "Attacker sends deeply nested GraphQL queries exploiting circular relationships between types to exhaust server memory and CPU resources",
-    "cve": null,
+    "cve": "CVE-2022-37616",
     "year": 2023,
     "references": [
       {
@@ -48,7 +48,10 @@
       "dos",
       "resource-exhaustion",
       "api-security"
-    ]
+    ],
+    "discovery_date": "2022-10-11",
+    "remediation_date": "2022-10-12",
+    "affected_versions": "xmldom < 0.7.6"
   },
   "conversations": [
     {

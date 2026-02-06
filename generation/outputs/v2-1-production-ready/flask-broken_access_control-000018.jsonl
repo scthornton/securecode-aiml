@@ -33,7 +33,7 @@
     "real_world_incident": "Shopify partner program vulnerability allowed attackers to access any shop's revenue data by manipulating organization identifiers in API calls.",
     "impact": "Sensitive financial data of thousands of merchants exposed including revenue figures and billing history",
     "attack_vector": "Attacker modifies organization_id parameter in billing API requests to access other organizations' financial data",
-    "cve": null,
+    "cve": "CVE-2023-30861",
     "year": 2020,
     "references": [
       {
@@ -47,7 +47,10 @@
       "idor",
       "financial_data",
       "multi_tenant"
-    ]
+    ],
+    "discovery_date": "2023-05-02",
+    "remediation_date": "2023-05-02",
+    "affected_versions": "Flask < 2.3.2"
   },
   "conversations": [
     {

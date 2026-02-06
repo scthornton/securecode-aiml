@@ -4,7 +4,7 @@
     "lang": "java",
     "category": "broken_access_control",
     "subcategory": "broken_access_control",
-    "label_rationale": "The vulnerable endpoint allows direct access to another user’s resource by trusting a user-controlled identifier without verifying ownership. This is an Insecure Direct Object Reference (IDOR) that breaks authorization, enabling unauthorized reads of other users’ data.",
+    "label_rationale": "The vulnerable endpoint allows direct access to another user\u2019s resource by trusting a user-controlled identifier without verifying ownership. This is an Insecure Direct Object Reference (IDOR) that breaks authorization, enabling unauthorized reads of other users\u2019 data.",
     "owasp_2021": "A01:2021-Broken Access Control",
     "cwe": "CWE-639",
     "severity": "CRITICAL",
@@ -24,9 +24,9 @@
     "fix_date": "2026-02-04"
   },
   "context": {
-    "real_world_incident": "A SaaS billing portal exposed invoices when an endpoint accepted an arbitrary customerId parameter; attackers enumerated IDs to download other customers’ invoices.",
+    "real_world_incident": "A SaaS billing portal exposed invoices when an endpoint accepted an arbitrary customerId parameter; attackers enumerated IDs to download other customers\u2019 invoices.",
     "impact": "~48,000 invoice PDFs exposed",
-    "attack_vector": "Authenticated user calls a GET endpoint with a different user/customer identifier to access someone else’s resources (IDOR).",
+    "attack_vector": "Authenticated user calls a GET endpoint with a different user/customer identifier to access someone else\u2019s resources (IDOR).",
     "cve": "CVE-2024-22234",
     "year": 2024,
     "references": [
@@ -49,7 +49,8 @@
       "spring-security"
     ],
     "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "remediation_date": "2024-03-30",
+    "affected_versions": "See CVE advisory for specific version ranges"
   },
   "conversations": [
     {
@@ -60,7 +61,7 @@
     {
       "turn": 2,
       "from": "assistant",
-      "value": "# Real-World Incident\nA SaaS billing portal exposed invoices when an endpoint accepted an arbitrary customerId parameter; attackers enumerated IDs to download other customers’ invoices.\n\n## Vulnerable Implementation\n\n```java\npackage com.example.documents;\n\nimport org.springframework.core.io.FileSystemResource;\nimport org.springframework.core.io.Resource;\nimport org.springframework.http.HttpHeaders;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.*;\nimport java.nio.file.Path;\nimport java.nio.file.Paths;\n\n// VULNERABLE: IDOR (Insecure Direct Object Reference)\n// CVE: CVE-2024-22234 (Spring Authorization bypass patterns)\n@RestController\n@RequestMapping(\"/api/documents\")\npublic class VulnerableDocumentController {\n\n    private static final String DOCUMENT_DIR = \"/var/data/documents\";\n\n    @GetMapping(\"/download\")\n    public ResponseEntity<Resource> downloadDocument(\n            @RequestParam Long documentId,\n            @RequestParam Long userId) {  // VULNERABLE: Trusts client-supplied userId\n\n        // VULNERABLE: No authorization check - assumes client sends correct userId\n        // Attacker can change userId parameter to access other users' documents\n        Path documentPath = Paths.get(DOCUMENT_DIR,\n            \"doc_\" + documentId + \"_user_\" + userId + \".pdf\");\n\n        Resource resource = new FileSystemResource(documentPath);\n\n        if (!resource.exists()) {\n            return ResponseEntity.notFound().build();\n        }\n\n        // Returns document without verifying ownership\n        return ResponseEntity.ok()\n            .header(HttpHeaders.CONTENT_DISPOSITION,\n                \"attachment; filename=\"document.pdf\"\")\n            .body(resource);\n    }\n\n    @GetMapping(\"/{documentId}/metadata\")\n    public DocumentMetadata getMetadata(\n            @PathVariable Long documentId,\n            @RequestParam Long requestingUserId) {  // VULNERABLE: Trusts client\n\n        // VULNERABLE: No check that documentId belongs to requestingUserId\n        return documentRepository.findById(documentId)\n            .orElseThrow(() -> new NotFoundException(\"Document not found\"));\n    }\n}\n```\n\n**Attack Demonstration:**\n```bash\n# Attack 1: Access another user's document by changing userId parameter\ncurl \"http://api.example.com/api/documents/download?documentId=1234&userId=999\"\n# Attacker provides their own userId, system doesn't verify it matches authenticated user\n\n# Attack 2: Enumerate all documents by iterating document IDs\nfor i in {1..10000}; do\n  curl -O \"http://api.example.com/api/documents/download?documentId=$i&userId=999\"\ndone\n# Downloads thousands of documents belonging to other users\n\n# Attack 3: Access document metadata without authorization\ncurl \"http://api.example.com/api/documents/1234/metadata?requestingUserId=999\"\n# Returns sensitive metadata for documents the attacker doesn't own\n```"
+      "value": "# Real-World Incident\nA SaaS billing portal exposed invoices when an endpoint accepted an arbitrary customerId parameter; attackers enumerated IDs to download other customers\u2019 invoices.\n\n## Vulnerable Implementation\n\n```java\npackage com.example.documents;\n\nimport org.springframework.core.io.FileSystemResource;\nimport org.springframework.core.io.Resource;\nimport org.springframework.http.HttpHeaders;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.*;\nimport java.nio.file.Path;\nimport java.nio.file.Paths;\n\n// VULNERABLE: IDOR (Insecure Direct Object Reference)\n// CVE: CVE-2024-22234 (Spring Authorization bypass patterns)\n@RestController\n@RequestMapping(\"/api/documents\")\npublic class VulnerableDocumentController {\n\n    private static final String DOCUMENT_DIR = \"/var/data/documents\";\n\n    @GetMapping(\"/download\")\n    public ResponseEntity<Resource> downloadDocument(\n            @RequestParam Long documentId,\n            @RequestParam Long userId) {  // VULNERABLE: Trusts client-supplied userId\n\n        // VULNERABLE: No authorization check - assumes client sends correct userId\n        // Attacker can change userId parameter to access other users' documents\n        Path documentPath = Paths.get(DOCUMENT_DIR,\n            \"doc_\" + documentId + \"_user_\" + userId + \".pdf\");\n\n        Resource resource = new FileSystemResource(documentPath);\n\n        if (!resource.exists()) {\n            return ResponseEntity.notFound().build();\n        }\n\n        // Returns document without verifying ownership\n        return ResponseEntity.ok()\n            .header(HttpHeaders.CONTENT_DISPOSITION,\n                \"attachment; filename=\"document.pdf\"\")\n            .body(resource);\n    }\n\n    @GetMapping(\"/{documentId}/metadata\")\n    public DocumentMetadata getMetadata(\n            @PathVariable Long documentId,\n            @RequestParam Long requestingUserId) {  // VULNERABLE: Trusts client\n\n        // VULNERABLE: No check that documentId belongs to requestingUserId\n        return documentRepository.findById(documentId)\n            .orElseThrow(() -> new NotFoundException(\"Document not found\"));\n    }\n}\n```\n\n**Attack Demonstration:**\n```bash\n# Attack 1: Access another user's document by changing userId parameter\ncurl \"http://api.example.com/api/documents/download?documentId=1234&userId=999\"\n# Attacker provides their own userId, system doesn't verify it matches authenticated user\n\n# Attack 2: Enumerate all documents by iterating document IDs\nfor i in {1..10000}; do\n  curl -O \"http://api.example.com/api/documents/download?documentId=$i&userId=999\"\ndone\n# Downloads thousands of documents belonging to other users\n\n# Attack 3: Access document metadata without authorization\ncurl \"http://api.example.com/api/documents/1234/metadata?requestingUserId=999\"\n# Returns sensitive metadata for documents the attacker doesn't own\n```"
     },
     {
       "turn": 3,
@@ -75,7 +76,7 @@
   ],
   "security_assertions": {
     "exploit_scenario": {
-      "description": "A logged-in attacker intercepts their own request and changes the userId query parameter to another user’s ID while keeping the invoiceId. Because the server trusts the client-supplied userId for authorization, it returns another user’s invoice PDF. The attacker can iterate userId/invoiceId pairs to exfiltrate many invoices.",
+      "description": "A logged-in attacker intercepts their own request and changes the userId query parameter to another user\u2019s ID while keeping the invoiceId. Because the server trusts the client-supplied userId for authorization, it returns another user\u2019s invoice PDF. The attacker can iterate userId/invoiceId pairs to exfiltrate many invoices.",
       "preconditions": [
         "Attacker has any valid authenticated account",
         "Endpoint uses a client-controlled identifier (e.g., userId) to authorize access",

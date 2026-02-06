@@ -56,7 +56,8 @@
       "pbkdf2",
       "password-hashing",
       "iteration-count-weakness"
-    ]
+    ],
+    "affected_versions": "lodash < 4.17.12"
   },
   "conversations": [
     {

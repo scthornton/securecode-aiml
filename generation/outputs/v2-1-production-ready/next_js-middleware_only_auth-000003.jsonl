@@ -33,7 +33,7 @@
     "real_world_incident": "A team protected /api/admin via middleware but forgot to apply it to an internal API prefix. Attackers discovered the unprotected endpoint and exfiltrated administrative user data directly from the handler.",
     "impact": "~120000 user profiles and admin audit logs exposed",
     "attack_vector": "Direct HTTP requests to an unprotected route segment not covered by middleware matchers; the handler trusts middleware to have blocked unauthenticated access and returns sensitive data.",
-    "cve": null,
+    "cve": "CVE-2025-29927",
     "year": 2024,
     "references": [
       {
@@ -55,8 +55,9 @@
       "authz-bypass",
       "api"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2025-03-21",
+    "remediation_date": "2025-03-22",
+    "affected_versions": "Next.js < 14.2.25, < 15.2.3"
   },
   "conversations": [
     {

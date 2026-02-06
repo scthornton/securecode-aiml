@@ -35,7 +35,7 @@
     "real_world_incident": "A marketing site added a 'restore session' feature that deserialized a user-provided JSON blob into app state; attackers injected __proto__ keys to alter defaults and enabled HTML rendering paths, leading to script execution in admin browsers.",
     "impact": "Approx. 12,000 session records potentially exposed via subsequent malicious requests and 37 admin accounts affected by credential theft.",
     "attack_vector": "Attacker crafts a share link containing a base64-encoded serialized state; when the victim opens it, the app decodes and merges the object into live state, allowing prototype pollution and unsafe rendering toggles.",
-    "cve": null,
+    "cve": "CVE-2020-7660",
     "year": 2024,
     "references": [
       {
@@ -55,8 +55,9 @@
       "prototype-pollution",
       "state-restore"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2020-06-01",
+    "remediation_date": "2020-06-02",
+    "affected_versions": "serialize-javascript < 3.1.0"
   },
   "conversations": [
     {

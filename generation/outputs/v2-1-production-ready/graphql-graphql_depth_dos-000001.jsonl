@@ -33,7 +33,7 @@
     "real_world_incident": "In 2023, a fintech API suffered a denial-of-service attack where attackers crafted deeply nested GraphQL queries that triggered cascading internal microservice calls, overwhelming backend systems and exposing internal service topology.",
     "impact": "6-hour service outage affecting 2.3 million users, $850K in lost transactions",
     "attack_vector": "Attacker sends deeply nested GraphQL query causing recursive resolver calls to internal services",
-    "cve": null,
+    "cve": "CVE-2022-37616",
     "year": 2023,
     "references": [
       {
@@ -48,7 +48,10 @@
       "dos",
       "ssrf",
       "api-abuse"
-    ]
+    ],
+    "discovery_date": "2022-10-11",
+    "remediation_date": "2022-10-12",
+    "affected_versions": "xmldom < 0.7.6"
   },
   "conversations": [
     {

@@ -33,7 +33,7 @@
     "real_world_incident": "Patreon suffered a data breach in 2015 partly attributed to a debugging endpoint left enabled in production, exposing internal system information and contributing to unauthorized data access.",
     "impact": "Over 2.3 million user records including names, emails, and encrypted passwords were exposed",
     "attack_vector": "Attacker accesses debug console endpoint and executes arbitrary Python code using the PIN bypass or leaked secret key",
-    "cve": null,
+    "cve": "CVE-2024-34069",
     "year": 2024,
     "references": [
       {
@@ -53,7 +53,10 @@
       "debug_mode",
       "information_disclosure",
       "rce"
-    ]
+    ],
+    "discovery_date": "2024-05-06",
+    "remediation_date": "2024-05-06",
+    "affected_versions": "Werkzeug < 3.0.3"
   },
   "conversations": [
     {

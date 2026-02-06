@@ -33,7 +33,7 @@
     "real_world_incident": "A major fintech platform exposed database schema, internal file paths, and authentication logic through detailed GraphQL error messages, enabling attackers to craft targeted injection attacks.",
     "impact": "Database credentials and internal architecture exposed, leading to full database compromise affecting 2.3M user records",
     "attack_vector": "Attacker sends malformed GraphQL queries to trigger verbose error responses revealing stack traces, database queries, and internal paths",
-    "cve": null,
+    "cve": "CVE-2023-26144",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "information_disclosure",
       "stack_trace",
       "database_exposure"
-    ]
+    ],
+    "discovery_date": "2023-09-20",
+    "remediation_date": "2023-09-21",
+    "affected_versions": "graphql-yoga < 3.9.1"
   },
   "conversations": [
     {

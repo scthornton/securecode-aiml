@@ -28,7 +28,7 @@
     "real_world_incident": "Multiple cloud breaches have occurred where SSRF was used to access instance metadata endpoints and steal temporary credentials, enabling lateral movement and data exfiltration.",
     "impact": "Attackers obtained temporary cloud credentials and accessed 3 storage buckets containing ~120000 customer records.",
     "attack_vector": "Attacker supplies a crafted URL (e.g., link-local metadata IP or internal service hostname) to a server-side fetch endpoint, which returns the response body back to the attacker.",
-    "cve": null,
+    "cve": "CVE-2022-0155",
     "year": 2024,
     "references": [
       {
@@ -49,8 +49,9 @@
       "internal-network",
       "credential-theft"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2022-01-10",
+    "remediation_date": "2022-01-12",
+    "affected_versions": "follow-redirects < 1.14.7"
   },
   "conversations": [
     {

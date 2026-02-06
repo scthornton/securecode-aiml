@@ -28,7 +28,7 @@
     "real_world_incident": "A service deployed an old file-upload middleware version with a known path traversal issue, allowing attackers to write files outside the intended upload directory and plant a server-side script.",
     "impact": "~180000 user profiles exposed after attackers uploaded a webshell and extracted database backups.",
     "attack_vector": "Attacker uploads a crafted multipart request with a filename containing traversal sequences to escape the upload folder and overwrite a server file.",
-    "cve": null,
+    "cve": "CVE-2022-37601",
     "year": 2024,
     "references": [
       {
@@ -48,8 +48,9 @@
       "file-upload",
       "path-traversal"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2022-10-12",
+    "remediation_date": "2022-10-14",
+    "affected_versions": "loader-utils < 2.0.4, < 1.4.2"
   },
   "conversations": [
     {

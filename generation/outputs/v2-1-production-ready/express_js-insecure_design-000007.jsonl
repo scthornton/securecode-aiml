@@ -30,7 +30,7 @@
     "real_world_incident": "An online store accepted a hidden form field for item price and charged customers based on that value; attackers modified the field to purchase high-value goods for pennies until chargebacks revealed the abuse.",
     "impact": "~3,200 fraudulent orders processed with >$180,000 revenue loss",
     "attack_vector": "Attacker intercepts/edits the checkout request (e.g., browser devtools/proxy) and sets unitPrice/total to a lower value; server trusts it and creates the payment intent for the tampered amount.",
-    "cve": null,
+    "cve": "CVE-2023-26159",
     "year": 2024,
     "references": [
       {
@@ -50,8 +50,9 @@
       "price-tampering",
       "business-logic"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2023-01-12",
+    "remediation_date": "2023-01-13",
+    "affected_versions": "follow-redirects < 1.15.4"
   },
   "conversations": [
     {

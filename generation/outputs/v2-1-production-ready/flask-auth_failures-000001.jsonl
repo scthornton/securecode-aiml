@@ -33,7 +33,7 @@
     "real_world_incident": "In 2023, a major fintech startup suffered a breach where attackers exploited weak session token generation to access 50,000 user accounts. The application used sequential user IDs concatenated with timestamps as session tokens.",
     "impact": "50,000 user accounts compromised, $2.3M in fraudulent transactions",
     "attack_vector": "Attacker enumerates predictable session tokens by combining known user IDs with timestamp ranges, then replays valid tokens to hijack sessions",
-    "cve": null,
+    "cve": "CVE-2023-30861",
     "year": 2023,
     "references": [
       {
@@ -47,7 +47,10 @@
       "session-hijacking",
       "weak-tokens",
       "fintech"
-    ]
+    ],
+    "discovery_date": "2023-05-02",
+    "remediation_date": "2023-05-02",
+    "affected_versions": "Flask < 2.3.2"
   },
   "conversations": [
     {

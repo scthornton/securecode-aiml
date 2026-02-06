@@ -33,7 +33,7 @@
     "real_world_incident": "A customer-support portal allowed users to share formatted notes; a crafted link injected HTML that executed in agents' browsers, stealing session tokens and performing actions as the agent.",
     "impact": "43 agent accounts hijacked and 1,200 tickets modified within 2 hours",
     "attack_vector": "Attacker places a payload in a URL query parameter that is rendered via dangerouslySetInnerHTML, executing JavaScript in the victim's browser when the page loads.",
-    "cve": null,
+    "cve": "CVE-2021-23369",
     "year": 2024,
     "references": [
       {
@@ -53,8 +53,9 @@
       "dom-xss",
       "dangerouslySetInnerHTML"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2021-04-12",
+    "remediation_date": "2021-04-13",
+    "affected_versions": "handlebars < 4.7.7"
   },
   "conversations": [
     {

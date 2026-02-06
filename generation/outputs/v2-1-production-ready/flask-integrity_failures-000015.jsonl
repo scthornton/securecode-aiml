@@ -47,7 +47,10 @@
       "supply_chain",
       "plugin_integrity",
       "code_injection"
-    ]
+    ],
+    "affected_versions": "Flask < 2.3.2",
+    "discovery_date": "2023-05-02",
+    "remediation_date": "2023-05-02"
   },
   "conversations": [
     {

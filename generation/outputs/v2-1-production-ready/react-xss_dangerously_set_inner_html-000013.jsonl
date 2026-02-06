@@ -33,7 +33,7 @@
     "real_world_incident": "A customer support portal rendered user-submitted ticket descriptions as HTML for formatting, enabling an attacker to inject a payload that executed in agents' browsers and stole session cookies via an external beacon.",
     "impact": "~2,400 support agent sessions exposed; 38 accounts taken over",
     "attack_vector": "Attacker submits a crafted message containing HTML with an event handler (e.g., onerror) that executes when the ticket is viewed, exfiltrating tokens/cookies or performing actions as the agent.",
-    "cve": null,
+    "cve": "CVE-2021-23369",
     "year": 2024,
     "references": [
       {
@@ -55,8 +55,9 @@
       "react",
       "dangerouslysetinnerhtml"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2021-04-12",
+    "remediation_date": "2021-04-13",
+    "affected_versions": "handlebars < 4.7.7"
   },
   "conversations": [
     {

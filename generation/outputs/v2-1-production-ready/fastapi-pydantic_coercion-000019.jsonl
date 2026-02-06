@@ -33,7 +33,7 @@
     "real_world_incident": "A cryptocurrency exchange API allowed users to bypass withdrawal limits by sending float strings that Pydantic coerced to integers, truncating decimal precision and allowing unauthorized fund transfers.",
     "impact": "$2.3M in unauthorized withdrawals due to type coercion bypassing amount validation",
     "attack_vector": "Attacker sends string values like '999.9999' which get coerced to integers, bypassing decimal validation and limit checks",
-    "cve": null,
+    "cve": "CVE-2024-3772",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "financial_api",
       "pydantic",
       "fastapi"
-    ]
+    ],
+    "discovery_date": "2024-04-10",
+    "remediation_date": "2024-04-11",
+    "affected_versions": "pydantic < 2.7.0"
   },
   "conversations": [
     {

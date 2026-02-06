@@ -36,7 +36,7 @@
     "real_world_incident": "In 2019, First American Financial Corporation exposed 885 million records containing sensitive mortgage documents due to an IDOR vulnerability where incrementing document IDs revealed other customers' records.",
     "impact": "885 million sensitive financial documents exposed including bank statements, Social Security numbers, and wire transfer details",
     "attack_vector": "Attacker authenticates as legitimate user, then modifies document_id parameter in URL to access documents belonging to other users",
-    "cve": null,
+    "cve": "CVE-2023-30861",
     "year": 2019,
     "references": [
       {
@@ -51,7 +51,10 @@
       "financial_data",
       "mass_exposure",
       "pii"
-    ]
+    ],
+    "discovery_date": "2023-05-02",
+    "remediation_date": "2023-05-02",
+    "affected_versions": "Flask < 2.3.2"
   },
   "conversations": [
     {

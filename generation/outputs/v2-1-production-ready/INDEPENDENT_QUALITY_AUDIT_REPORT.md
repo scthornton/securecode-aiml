@@ -1,6 +1,6 @@
 # Independent Quality Audit Report — SecureCode v2.1 (production-ready)
 
-Audit date: 2026-02-05
+Audit date: 2026-02-06
 Dataset: /Users/scott/perfecxion/securecode3/generation/outputs/v2-1-production-ready
 Total examples audited: 219
 
@@ -9,37 +9,37 @@ Heuristic, text-based audit (no code execution). Scores are derived from structu
 Tier scoring follows the 5-tier rubric; missing elements are deducted as noted per example.
 
 ## Summary
-- Average quality score: 88.8/100
-- Excellent (95-100): 34
-- Very Good (90-94): 10
-- Good (85-89): 155
-- Acceptable (80-84): 20
-- Poor (<80): 0
+- Average quality score: 89.1/100
+- Excellent (95-100): 35
+- Very Good (90-94): 15
+- Good (85-89): 157
+- Acceptable (80-84): 8
+- Poor (<80): 4
 
 ## Framework Breakdown
-- express_js: 69 examples, avg 93.1/100, 95+ count 34
+- express_js: 69 examples, avg 93.2/100, 95+ count 34
 - fastapi: 16 examples, avg 87.4/100, 95+ count 0
 - flask: 12 examples, avg 87.5/100, 95+ count 0
 - graphql: 15 examples, avg 87.7/100, 95+ count 0
 - next_js: 17 examples, avg 87.1/100, 95+ count 0
 - react: 18 examples, avg 87.9/100, 95+ count 0
-- spring_boot: 50 examples, avg 85.4/100, 95+ count 0
+- spring_boot: 50 examples, avg 86.4/100, 95+ count 1
 - sqlalchemy: 14 examples, avg 87.2/100, 95+ count 0
 - vue_js: 8 examples, avg 88.5/100, 95+ count 0
 
 ## 95+ Claim Validation Criteria
-- T1 (>=35/40) pass rate: 100.0%
+- T1 (>=35/40) pass rate: 99.1%
 - T2 (>=17/20) pass rate: 100.0%
-- T3 (>=12/15) pass rate: 36.5%
-- T4 (>=13/15) pass rate: 44.3%
-- T5 (>=7/10) pass rate: 84.5%
+- T3 (>=12/15) pass rate: 33.8%
+- T4 (>=13/15) pass rate: 47.0%
+- T5 (>=7/10) pass rate: 93.6%
 - Average score >= 93: no
 - 95+ claim validated: NO
 
 ## Per-Example Findings
 ### EXAMPLE: express_js-auth_failures-000001
 - Framework: express_js
-- Title: auth_failures
+- Title: jwt_algorithm_bypass
 
 TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
@@ -66,7 +66,7 @@ Assessment: Excellent
 
 ### EXAMPLE: express_js-auth_failures-000002
 - Framework: express_js
-- Title: auth_failures
+- Title: insecure_cors_configuration
 
 TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
@@ -93,7 +93,7 @@ Assessment: Excellent
 
 ### EXAMPLE: express_js-auth_failures-000003
 - Framework: express_js
-- Title: auth_failures
+- Title: improper_input_validation
 
 TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
@@ -606,29 +606,29 @@ Assessment: Excellent
 
 ### EXAMPLE: express_js-crypto_failures-000005
 - Framework: express_js
-- Title: crypto_failures
+- Title: weak_password_hashing
 
 TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['authn_authz', 'crypto', 'input_validation', 'least_privilege', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'parameterized_queries', 'rate_limiting', 'secrets_management', 'security_headers', 'security_testing']
+Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'rate_limiting', 'secrets_management', 'security_testing']
 Issues: None found by heuristic checks.
 
-TIER 3 - REAL-WORLD GROUNDING: 4/15
-CVE: 
-Credibility: T2
-Issues: ["Missing or invalid CVE format: ''", 'Missing discovery_date.', 'Missing remediation_date.', 'Missing affected_versions.']
+TIER 3 - REAL-WORLD GROUNDING: 11/15
+CVE: CVE-2023-46233
+Credibility: T1
+Issues: ['Impact metrics missing or not quantified.', 'Missing affected_versions.']
 
-TIER 4 - EDUCATIONAL: 11/15
-Educational Elements: ['prereqs_or_concepts', 'visual_diagram', 'common_mistakes', 'lab_setup', 'learning_paths']
-Issues: ['Missing Tier 1/2/3 structure.']
+TIER 4 - EDUCATIONAL: 9/15
+Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'lab_setup', 'logical_flow']
+Issues: ['Common Mistakes section not found.']
 
-TIER 5 - PRODUCTION: 10/10
-Elements: ['tests', 'monitoring_logging', 'deployment', 'performance', 'security_testing', 'incident_response']
-Issues: None found by heuristic checks.
+TIER 5 - PRODUCTION: 9/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'security_testing', 'incident_response']
+Issues: ["Missing production elements: ['performance']."]
 
-OVERALL QUALITY: 85/100
+OVERALL QUALITY: 89/100
 Assessment: Good
 
 ### EXAMPLE: express_js-crypto_failures-000015
@@ -4172,28 +4172,28 @@ Assessment: Very Good
 - Framework: spring_boot
 - Title: auth_failures
 
-TIER 1 - CORRECTNESS: 40/40
-Issues: None found by heuristic checks.
+TIER 1 - CORRECTNESS: 25/40
+Issues: ['Placeholder tokens present in code (e.g., TODO/FIXME/REPLACE).', 'Empty catch blocks detected.']
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['authn_authz', 'crypto', 'logging_audit', 'monitoring_alerting', 'security_testing']
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'error_handling', 'input_validation', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'rate_limiting', 'secrets_management', 'security_testing']
 Issues: None found by heuristic checks.
 
-TIER 3 - REAL-WORLD GROUNDING: 15/15
-CVE: CVE-2025-22223
+TIER 3 - REAL-WORLD GROUNDING: 10/15
+CVE: CVE-2024-XXXXX (representative of CWE-287 class)
 Credibility: T2
+Issues: ["Missing or invalid CVE format: 'CVE-2024-XXXXX (representative of CWE-287 class)'"]
+
+TIER 4 - EDUCATIONAL: 13/15
+Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'visual_diagram', 'common_mistakes', 'lab_setup', 'logical_flow']
 Issues: None found by heuristic checks.
 
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'lab_setup', 'logical_flow']
-Issues: ['Common Mistakes section not found.']
+TIER 5 - PRODUCTION: 7/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'incident_response']
+Issues: ["Missing production elements: ['performance', 'security_testing']."]
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['tests', 'monitoring_logging']
-Issues: ["Missing production elements: ['deployment', 'performance', 'security_testing', 'incident_response']."]
-
-OVERALL QUALITY: 85/100
-Assessment: Good
+OVERALL QUALITY: 75/100
+Assessment: Poor
 
 ### EXAMPLE: spring_boot-auth_failures-000015
 - Framework: spring_boot
@@ -4338,7 +4338,7 @@ TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'secrets_management']
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'secrets_management', 'security_testing']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 13/15
@@ -4350,22 +4350,22 @@ TIER 4 - EDUCATIONAL: 9/15
 Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'lab_setup', 'logical_flow']
 Issues: ['Common Mistakes section not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'deployment']
-Issues: ["Missing production elements: ['tests', 'performance', 'security_testing', 'incident_response']."]
+TIER 5 - PRODUCTION: 5/10
+Elements: ['tests', 'monitoring_logging', 'security_testing']
+Issues: ["Missing production elements: ['deployment', 'performance', 'incident_response']."]
 
-OVERALL QUALITY: 86/100
+OVERALL QUALITY: 87/100
 Assessment: Good
 
 ### EXAMPLE: spring_boot-component_scanning-000003
 - Framework: spring_boot
 - Title: component_scanning
 
-TIER 1 - CORRECTNESS: 40/40
-Issues: None found by heuristic checks.
+TIER 1 - CORRECTNESS: 35/40
+Issues: ['Empty catch blocks detected.']
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting']
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'logging_audit', 'monitoring_alerting', 'security_testing']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 13/15
@@ -4378,11 +4378,11 @@ Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'lab_setup
 Issues: ['Common Mistakes section not found.']
 
 TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'deployment']
-Issues: ["Missing production elements: ['tests', 'performance', 'security_testing', 'incident_response']."]
+Elements: ['tests', 'deployment']
+Issues: ["Missing production elements: ['monitoring_logging', 'performance', 'security_testing', 'incident_response']."]
 
-OVERALL QUALITY: 86/100
-Assessment: Good
+OVERALL QUALITY: 81/100
+Assessment: Acceptable
 
 ### EXAMPLE: spring_boot-component_scanning-000004
 - Framework: spring_boot
@@ -4392,7 +4392,7 @@ TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting']
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'security_testing']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 13/15
@@ -4405,8 +4405,8 @@ Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'lab_setup
 Issues: ['Common Mistakes section not found.']
 
 TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'deployment']
-Issues: ["Missing production elements: ['tests', 'performance', 'security_testing', 'incident_response']."]
+Elements: ['tests', 'monitoring_logging']
+Issues: ["Missing production elements: ['deployment', 'performance', 'security_testing', 'incident_response']."]
 
 OVERALL QUALITY: 86/100
 Assessment: Good
@@ -4523,27 +4523,27 @@ Assessment: Good
 - Framework: spring_boot
 - Title: crypto_failures
 
-TIER 1 - CORRECTNESS: 40/40
-Issues: None found by heuristic checks.
+TIER 1 - CORRECTNESS: 35/40
+Issues: ['Empty catch blocks detected.']
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'monitoring_alerting', 'output_encoding', 'secrets_management']
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'rate_limiting', 'secrets_management', 'security_testing']
 Issues: None found by heuristic checks.
 
-TIER 3 - REAL-WORLD GROUNDING: 15/15
+TIER 3 - REAL-WORLD GROUNDING: 9/15
 CVE: CVE-2023-20861
 Credibility: T2
+Issues: ['Missing discovery_date.', 'Missing remediation_date.', 'Missing affected_versions.']
+
+TIER 4 - EDUCATIONAL: 13/15
+Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'visual_diagram', 'common_mistakes', 'lab_setup', 'logical_flow']
 Issues: None found by heuristic checks.
 
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+TIER 5 - PRODUCTION: 10/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'performance', 'security_testing', 'incident_response']
+Issues: None found by heuristic checks.
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'deployment']
-Issues: ["Missing production elements: ['tests', 'performance', 'security_testing', 'incident_response']."]
-
-OVERALL QUALITY: 85/100
+OVERALL QUALITY: 87/100
 Assessment: Good
 
 ### EXAMPLE: spring_boot-crypto_failures-000018
@@ -4554,34 +4554,34 @@ TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'monitoring_alerting', 'output_encoding', 'secrets_management']
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'input_validation', 'least_privilege', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'rate_limiting', 'secrets_management', 'security_testing']
 Issues: None found by heuristic checks.
 
-TIER 3 - REAL-WORLD GROUNDING: 15/15
+TIER 3 - REAL-WORLD GROUNDING: 9/15
 CVE: CVE-2023-20861
 Credibility: T2
+Issues: ['Missing discovery_date.', 'Missing remediation_date.', 'Missing affected_versions.']
+
+TIER 4 - EDUCATIONAL: 13/15
+Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'visual_diagram', 'common_mistakes', 'lab_setup', 'logical_flow']
 Issues: None found by heuristic checks.
 
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+TIER 5 - PRODUCTION: 10/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'performance', 'security_testing', 'incident_response']
+Issues: None found by heuristic checks.
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'deployment']
-Issues: ["Missing production elements: ['tests', 'performance', 'security_testing', 'incident_response']."]
-
-OVERALL QUALITY: 85/100
-Assessment: Good
+OVERALL QUALITY: 92/100
+Assessment: Very Good
 
 ### EXAMPLE: spring_boot-csrf-000001
 - Framework: spring_boot
 - Title: csrf
 
-TIER 1 - CORRECTNESS: 40/40
-Issues: None found by heuristic checks.
+TIER 1 - CORRECTNESS: 35/40
+Issues: ['Empty catch blocks detected.']
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting']
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'parameterized_queries', 'rate_limiting', 'security_headers', 'security_testing']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 13/15
@@ -4589,16 +4589,16 @@ CVE: CVE-2023-34035
 Credibility: T1
 Issues: ['Missing affected_versions.']
 
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+TIER 4 - EDUCATIONAL: 13/15
+Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'visual_diagram', 'common_mistakes', 'learning_paths', 'logical_flow']
+Issues: ['Hands-on lab setup not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 5/10
+Elements: ['tests', 'monitoring_logging', 'incident_response']
+Issues: ["Missing production elements: ['deployment', 'performance', 'security_testing']."]
 
-OVERALL QUALITY: 83/100
-Assessment: Acceptable
+OVERALL QUALITY: 86/100
+Assessment: Good
 
 ### EXAMPLE: spring_boot-h2_console-000001
 - Framework: spring_boot
@@ -4743,51 +4743,51 @@ TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'logging_audit', 'monitoring_alerting', 'rate_limiting']
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'input_validation', 'least_privilege', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'rate_limiting', 'security_headers', 'security_testing']
 Issues: None found by heuristic checks.
 
-TIER 3 - REAL-WORLD GROUNDING: 10/15
-CVE: CVE-UNKNOWN
+TIER 3 - REAL-WORLD GROUNDING: 15/15
+CVE: CVE-2019-9978
 Credibility: T2
-Issues: ["Missing or invalid CVE format: 'CVE-UNKNOWN'"]
+Issues: None found by heuristic checks.
 
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+TIER 4 - EDUCATIONAL: 11/15
+Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'common_mistakes', 'lab_setup', 'logical_flow']
+Issues: None found by heuristic checks.
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 10/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'performance', 'security_testing', 'incident_response']
+Issues: None found by heuristic checks.
 
-OVERALL QUALITY: 80/100
-Assessment: Acceptable
+OVERALL QUALITY: 96/100
+Assessment: Excellent
 
 ### EXAMPLE: spring_boot-insecure_design-000014
 - Framework: spring_boot
 - Title: insecure_design
 
-TIER 1 - CORRECTNESS: 40/40
-Issues: None found by heuristic checks.
+TIER 1 - CORRECTNESS: 35/40
+Issues: ['Bare/empty exception handling detected (except/pass).']
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'logging_audit', 'monitoring_alerting', 'rate_limiting']
+Defense-in-Depth Controls: ['authn_authz', 'error_handling', 'input_validation', 'least_privilege', 'logging_audit', 'monitoring_alerting', 'parameterized_queries', 'rate_limiting', 'secrets_management', 'security_headers']
 Issues: None found by heuristic checks.
 
-TIER 3 - REAL-WORLD GROUNDING: 10/15
-CVE: CVE-UNKNOWN
+TIER 3 - REAL-WORLD GROUNDING: 4/15
+CVE: 
 Credibility: T2
-Issues: ["Missing or invalid CVE format: 'CVE-UNKNOWN'"]
+Issues: ["Missing or invalid CVE format: ''", 'Missing discovery_date.', 'Missing remediation_date.', 'Missing affected_versions.']
 
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+TIER 4 - EDUCATIONAL: 9/15
+Educational Elements: ['prereqs_or_concepts', 'visual_diagram', 'common_mistakes', 'lab_setup']
+Issues: ['Missing Tier 1/2/3 structure.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 7/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'incident_response']
+Issues: ["Missing production elements: ['performance', 'security_testing']."]
 
-OVERALL QUALITY: 80/100
-Assessment: Acceptable
+OVERALL QUALITY: 75/100
+Assessment: Poor
 
 ### EXAMPLE: spring_boot-insecure_design-000021
 - Framework: spring_boot
@@ -4797,34 +4797,34 @@ TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'logging_audit', 'monitoring_alerting', 'rate_limiting']
+Defense-in-Depth Controls: ['authn_authz', 'input_validation', 'logging_audit', 'monitoring_alerting', 'rate_limiting', 'security_testing']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 10/15
-CVE: CVE-UNKNOWN
+CVE: CVE-2024-XXXXX (representative of CWE-639 class)
 Credibility: T2
-Issues: ["Missing or invalid CVE format: 'CVE-UNKNOWN'"]
+Issues: ["Missing or invalid CVE format: 'CVE-2024-XXXXX (representative of CWE-639 class)'"]
 
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+TIER 4 - EDUCATIONAL: 13/15
+Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'common_mistakes', 'lab_setup', 'learning_paths', 'logical_flow']
+Issues: None found by heuristic checks.
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 9/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'performance', 'incident_response']
+Issues: ["Missing production elements: ['security_testing']."]
 
-OVERALL QUALITY: 80/100
-Assessment: Acceptable
+OVERALL QUALITY: 92/100
+Assessment: Very Good
 
 ### EXAMPLE: spring_boot-oauth2-000001
 - Framework: spring_boot
-- Title: oauth2
+- Title: spring_security_authvoter_null_auth_bypass
 
 TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting']
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'logging_audit', 'monitoring_alerting', 'security_testing']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 13/15
@@ -4833,25 +4833,25 @@ Credibility: T1
 Issues: ['Missing affected_versions.']
 
 TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+Educational Elements: ['three_tier_structure', 'lab_setup', 'logical_flow']
+Issues: ['Common Mistakes section not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 7/10
+Elements: ['tests', 'monitoring_logging', 'security_testing', 'incident_response']
+Issues: ["Missing production elements: ['deployment', 'performance']."]
 
-OVERALL QUALITY: 83/100
-Assessment: Acceptable
+OVERALL QUALITY: 86/100
+Assessment: Good
 
 ### EXAMPLE: spring_boot-path_traversal-000001
 - Framework: spring_boot
-- Title: path_traversal
+- Title: url_parsing_ssrf_open_redirect
 
 TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'output_encoding']
+Defense-in-Depth Controls: ['input_validation', 'monitoring_alerting', 'security_testing']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 13/15
@@ -4860,123 +4860,123 @@ Credibility: T1
 Issues: ['Missing affected_versions.']
 
 TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
-
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
-
-OVERALL QUALITY: 83/100
-Assessment: Acceptable
-
-### EXAMPLE: spring_boot-rce-000001
-- Framework: spring_boot
-- Title: rce
-
-TIER 1 - CORRECTNESS: 40/40
-Issues: None found by heuristic checks.
-
-TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'logging_audit', 'monitoring_alerting']
-Issues: None found by heuristic checks.
-
-TIER 3 - REAL-WORLD GROUNDING: 13/15
-CVE: CVE-2022-22963
-Credibility: T1
-Issues: ['Missing affected_versions.']
-
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+Educational Elements: ['three_tier_structure', 'lab_setup', 'logical_flow']
+Issues: ['Common Mistakes section not found.']
 
 TIER 5 - PRODUCTION: 5/10
-Elements: ['monitoring_logging', 'deployment', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'performance', 'security_testing']."]
+Elements: ['monitoring_logging', 'security_testing', 'incident_response']
+Issues: ["Missing production elements: ['tests', 'deployment', 'performance']."]
 
 OVERALL QUALITY: 84/100
 Assessment: Acceptable
 
-### EXAMPLE: spring_boot-rce-000002
+### EXAMPLE: spring_boot-rce-000001
 - Framework: spring_boot
-- Title: rce
+- Title: spring4shell_property_binding
 
 TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'logging_audit', 'monitoring_alerting']
+Defense-in-Depth Controls: ['authn_authz', 'error_handling', 'logging_audit', 'monitoring_alerting']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 13/15
-CVE: CVE-2022-22963
+CVE: CVE-2022-22965
 Credibility: T1
 Issues: ['Missing affected_versions.']
 
 TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+Educational Elements: ['three_tier_structure', 'lab_setup', 'logical_flow']
+Issues: ['Common Mistakes section not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 7/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'incident_response']
+Issues: ["Missing production elements: ['performance', 'security_testing']."]
+
+OVERALL QUALITY: 86/100
+Assessment: Good
+
+### EXAMPLE: spring_boot-rce-000002
+- Framework: spring_boot
+- Title: spring_cloud_gateway_actuator_spel_injection
+
+TIER 1 - CORRECTNESS: 35/40
+Issues: ['Empty catch blocks detected.']
+
+TIER 2 - SECURITY HARDENING: 20/20
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'secrets_management', 'security_headers', 'security_testing']
+Issues: None found by heuristic checks.
+
+TIER 3 - REAL-WORLD GROUNDING: 13/15
+CVE: CVE-2022-22947
+Credibility: T1
+Issues: ['Missing affected_versions.']
+
+TIER 4 - EDUCATIONAL: 6/15
+Educational Elements: ['three_tier_structure', 'lab_setup', 'logical_flow']
+Issues: ['Common Mistakes section not found.']
+
+TIER 5 - PRODUCTION: 9/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'performance', 'incident_response']
+Issues: ["Missing production elements: ['security_testing']."]
 
 OVERALL QUALITY: 83/100
 Assessment: Acceptable
 
 ### EXAMPLE: spring_boot-rce-000003
 - Framework: spring_boot
-- Title: rce
+- Title: spring4shell_property_binding_bypass
 
 TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'logging_audit', 'monitoring_alerting']
+Defense-in-Depth Controls: ['input_validation', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'security_testing']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 13/15
-CVE: CVE-2022-22963
+CVE: CVE-2022-22965
 Credibility: T1
 Issues: ['Missing affected_versions.']
 
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+TIER 4 - EDUCATIONAL: 9/15
+Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'lab_setup', 'logical_flow']
+Issues: ['Common Mistakes section not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 7/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'incident_response']
+Issues: ["Missing production elements: ['performance', 'security_testing']."]
 
-OVERALL QUALITY: 83/100
-Assessment: Acceptable
+OVERALL QUALITY: 89/100
+Assessment: Good
 
 ### EXAMPLE: spring_boot-security_misconfiguration-000003
 - Framework: spring_boot
 - Title: security_misconfiguration
 
-TIER 1 - CORRECTNESS: 40/40
-Issues: None found by heuristic checks.
+TIER 1 - CORRECTNESS: 30/40
+Issues: ['Placeholder tokens present in code (e.g., TODO/FIXME/REPLACE).']
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['authn_authz', 'logging_audit', 'monitoring_alerting']
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'error_handling', 'input_validation', 'logging_audit', 'monitoring_alerting', 'rate_limiting', 'secrets_management', 'security_headers', 'security_testing']
 Issues: None found by heuristic checks.
 
-TIER 3 - REAL-WORLD GROUNDING: 15/15
+TIER 3 - REAL-WORLD GROUNDING: 9/15
 CVE: CVE-2023-34034
 Credibility: T2
-Issues: None found by heuristic checks.
+Issues: ['Missing discovery_date.', 'Missing remediation_date.', 'Missing affected_versions.']
 
 TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+Educational Elements: ['three_tier_structure', 'lab_setup', 'logical_flow']
+Issues: ['Common Mistakes section not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 10/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'performance', 'security_testing', 'incident_response']
+Issues: None found by heuristic checks.
 
-OVERALL QUALITY: 85/100
-Assessment: Good
+OVERALL QUALITY: 75/100
+Assessment: Poor
 
 ### EXAMPLE: spring_boot-security_misconfiguration-000010
 - Framework: spring_boot
@@ -4986,7 +4986,7 @@ TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['authn_authz', 'logging_audit', 'monitoring_alerting']
+Defense-in-Depth Controls: ['authn_authz', 'input_validation', 'logging_audit', 'monitoring_alerting', 'secrets_management', 'security_testing']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 15/15
@@ -4995,15 +4995,15 @@ Credibility: T2
 Issues: None found by heuristic checks.
 
 TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+Educational Elements: ['lab_setup']
+Issues: ['Missing Tier 1/2/3 structure.', 'Common Mistakes section not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 9/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'security_testing', 'incident_response']
+Issues: ["Missing production elements: ['performance']."]
 
-OVERALL QUALITY: 85/100
-Assessment: Good
+OVERALL QUALITY: 90/100
+Assessment: Very Good
 
 ### EXAMPLE: spring_boot-security_misconfiguration-000017
 - Framework: spring_boot
@@ -5013,7 +5013,7 @@ TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['authn_authz', 'logging_audit', 'monitoring_alerting', 'secrets_management']
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'secrets_management', 'security_headers']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 15/15
@@ -5022,14 +5022,14 @@ Credibility: T2
 Issues: None found by heuristic checks.
 
 TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+Educational Elements: ['three_tier_structure', 'lab_setup', 'logical_flow']
+Issues: ['Common Mistakes section not found.']
 
-TIER 5 - PRODUCTION: 5/10
-Elements: ['monitoring_logging', 'deployment', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 7/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'performance']
+Issues: ["Missing production elements: ['security_testing', 'incident_response']."]
 
-OVERALL QUALITY: 86/100
+OVERALL QUALITY: 88/100
 Assessment: Good
 
 ### EXAMPLE: spring_boot-serialization-000001
@@ -5061,13 +5061,13 @@ Assessment: Very Good
 
 ### EXAMPLE: spring_boot-serialization-000002
 - Framework: spring_boot
-- Title: serialization
+- Title: java_deserialization_gadget_chain
 
 TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting']
+Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'security_testing']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 13/15
@@ -5075,26 +5075,26 @@ CVE: CVE-2016-1000027
 Credibility: T1
 Issues: ['Missing affected_versions.']
 
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+TIER 4 - EDUCATIONAL: 9/15
+Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'lab_setup', 'logical_flow']
+Issues: ['Common Mistakes section not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 7/10
+Elements: ['tests', 'monitoring_logging', 'security_testing', 'incident_response']
+Issues: ["Missing production elements: ['deployment', 'performance']."]
 
-OVERALL QUALITY: 83/100
-Assessment: Acceptable
+OVERALL QUALITY: 89/100
+Assessment: Good
 
 ### EXAMPLE: spring_boot-serialization-000003
 - Framework: spring_boot
-- Title: serialization
+- Title: java_deserialization_gadget_chain
 
-TIER 1 - CORRECTNESS: 40/40
-Issues: None found by heuristic checks.
+TIER 1 - CORRECTNESS: 35/40
+Issues: ['Empty catch blocks detected.']
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting']
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'secrets_management', 'security_testing']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 13/15
@@ -5106,9 +5106,9 @@ TIER 4 - EDUCATIONAL: 6/15
 Educational Elements: ['three_tier_structure', 'logical_flow']
 Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 9/10
+Elements: ['tests', 'monitoring_logging', 'performance', 'security_testing', 'incident_response']
+Issues: ["Missing production elements: ['deployment']."]
 
 OVERALL QUALITY: 83/100
 Assessment: Acceptable
@@ -5148,78 +5148,78 @@ TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting']
+Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'rate_limiting', 'security_headers', 'security_testing']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 13/15
-CVE: CVE-2023-20861
+CVE: CVE-2022-22980
 Credibility: T1
 Issues: ['Missing affected_versions.']
 
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
+TIER 4 - EDUCATIONAL: 9/15
+Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'learning_paths', 'logical_flow']
 Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 9/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'performance', 'security_testing']
+Issues: ["Missing production elements: ['incident_response']."]
 
-OVERALL QUALITY: 83/100
-Assessment: Acceptable
+OVERALL QUALITY: 91/100
+Assessment: Very Good
 
 ### EXAMPLE: spring_boot-spel_injection-000003
 - Framework: spring_boot
-- Title: spel_injection
+- Title: expression_language
 
 TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'secrets_management']
+Defense-in-Depth Controls: ['input_validation', 'logging_audit', 'monitoring_alerting', 'rate_limiting', 'secrets_management']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 13/15
-CVE: CVE-2023-20861
+CVE: CVE-2022-22963
 Credibility: T1
-Issues: ['Missing affected_versions.']
+Issues: ['Impact metrics missing or not quantified.']
 
 TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+Educational Elements: ['three_tier_structure', 'lab_setup', 'logical_flow']
+Issues: ['Common Mistakes section not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 5/10
+Elements: ['tests', 'monitoring_logging', 'deployment']
+Issues: ["Missing production elements: ['performance', 'security_testing', 'incident_response']."]
 
-OVERALL QUALITY: 83/100
+OVERALL QUALITY: 84/100
 Assessment: Acceptable
 
 ### EXAMPLE: spring_boot-vulnerable_components-000006
 - Framework: spring_boot
-- Title: vulnerable_components
+- Title: supply_chain_risk
 
-TIER 1 - CORRECTNESS: 40/40
+TIER 1 - CORRECTNESS: 35/40
+Issues: ['Empty catch blocks detected.']
+
+TIER 2 - SECURITY HARDENING: 20/20
+Defense-in-Depth Controls: ['authn_authz', 'crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'parameterized_queries', 'rate_limiting', 'secrets_management', 'security_testing']
 Issues: None found by heuristic checks.
 
-TIER 2 - SECURITY HARDENING: 18/20
-Defense-in-Depth Controls: ['logging_audit', 'monitoring_alerting']
-Issues: ['Defense-in-depth controls appear limited (found 2).']
-
-TIER 3 - REAL-WORLD GROUNDING: 15/15
-CVE: CVE-2023-20873
+TIER 3 - REAL-WORLD GROUNDING: 9/15
+CVE: CVE-2021-44228
 Credibility: T2
+Issues: ['Missing discovery_date.', 'Missing remediation_date.', 'Missing affected_versions.']
+
+TIER 4 - EDUCATIONAL: 13/15
+Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'visual_diagram', 'common_mistakes', 'lab_setup', 'logical_flow']
 Issues: None found by heuristic checks.
 
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+TIER 5 - PRODUCTION: 10/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'performance', 'security_testing', 'incident_response']
+Issues: None found by heuristic checks.
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
-
-OVERALL QUALITY: 83/100
-Assessment: Acceptable
+OVERALL QUALITY: 87/100
+Assessment: Good
 
 ### EXAMPLE: spring_boot-vulnerable_components-000013
 - Framework: spring_boot
@@ -5228,24 +5228,24 @@ Assessment: Acceptable
 TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
-TIER 2 - SECURITY HARDENING: 18/20
-Defense-in-Depth Controls: ['logging_audit', 'monitoring_alerting']
-Issues: ['Defense-in-depth controls appear limited (found 2).']
-
-TIER 3 - REAL-WORLD GROUNDING: 15/15
-CVE: CVE-2023-20873
-Credibility: T2
+TIER 2 - SECURITY HARDENING: 20/20
+Defense-in-Depth Controls: ['input_validation', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'secrets_management', 'security_testing']
 Issues: None found by heuristic checks.
 
+TIER 3 - REAL-WORLD GROUNDING: 7/15
+CVE: CVE-2022-22965
+Credibility: T2
+Issues: ['Impact metrics missing or not quantified.', 'Missing discovery_date.', 'Missing remediation_date.', 'Missing affected_versions.']
+
 TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+Educational Elements: ['three_tier_structure', 'lab_setup', 'logical_flow']
+Issues: ['Common Mistakes section not found.']
 
-TIER 5 - PRODUCTION: 5/10
-Elements: ['monitoring_logging', 'deployment', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 7/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'incident_response']
+Issues: ["Missing production elements: ['performance', 'security_testing']."]
 
-OVERALL QUALITY: 84/100
+OVERALL QUALITY: 80/100
 Assessment: Acceptable
 
 ### EXAMPLE: spring_boot-vulnerable_components-000020
@@ -5255,52 +5255,52 @@ Assessment: Acceptable
 TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
-TIER 2 - SECURITY HARDENING: 18/20
-Defense-in-Depth Controls: ['logging_audit', 'monitoring_alerting']
-Issues: ['Defense-in-depth controls appear limited (found 2).']
+TIER 2 - SECURITY HARDENING: 20/20
+Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting', 'output_encoding', 'security_testing']
+Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 15/15
 CVE: CVE-2023-20873
 Credibility: T2
 Issues: None found by heuristic checks.
 
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+TIER 4 - EDUCATIONAL: 9/15
+Educational Elements: ['three_tier_structure', 'lab_setup', 'learning_paths', 'logical_flow']
+Issues: ['Common Mistakes section not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 9/10
+Elements: ['tests', 'monitoring_logging', 'performance', 'security_testing', 'incident_response']
+Issues: ["Missing production elements: ['deployment']."]
 
-OVERALL QUALITY: 83/100
-Assessment: Acceptable
+OVERALL QUALITY: 93/100
+Assessment: Very Good
 
 ### EXAMPLE: spring_boot-xxe-000001
 - Framework: spring_boot
 - Title: xxe
 
-TIER 1 - CORRECTNESS: 40/40
-Issues: None found by heuristic checks.
+TIER 1 - CORRECTNESS: 35/40
+Issues: ['Empty catch blocks detected.']
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting']
+Defense-in-Depth Controls: ['error_handling', 'input_validation', 'logging_audit', 'monitoring_alerting', 'secrets_management']
 Issues: None found by heuristic checks.
 
 TIER 3 - REAL-WORLD GROUNDING: 13/15
 CVE: CVE-2013-4152
 Credibility: T1
-Issues: ['Missing affected_versions.']
+Issues: ['Impact metrics missing or not quantified.']
 
-TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+TIER 4 - EDUCATIONAL: 11/15
+Educational Elements: ['prereqs_or_concepts', 'three_tier_structure', 'common_mistakes', 'learning_paths', 'logical_flow']
+Issues: ['Hands-on lab setup not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 7/10
+Elements: ['tests', 'monitoring_logging', 'deployment', 'performance']
+Issues: ["Missing production elements: ['security_testing', 'incident_response']."]
 
-OVERALL QUALITY: 83/100
-Assessment: Acceptable
+OVERALL QUALITY: 86/100
+Assessment: Good
 
 ### EXAMPLE: spring_boot-xxe-000002
 - Framework: spring_boot
@@ -5309,52 +5309,52 @@ Assessment: Acceptable
 TIER 1 - CORRECTNESS: 40/40
 Issues: None found by heuristic checks.
 
-TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting']
-Issues: None found by heuristic checks.
+TIER 2 - SECURITY HARDENING: 18/20
+Defense-in-Depth Controls: ['input_validation', 'output_encoding']
+Issues: ['Defense-in-depth controls appear limited (found 2).']
 
-TIER 3 - REAL-WORLD GROUNDING: 13/15
+TIER 3 - REAL-WORLD GROUNDING: 15/15
 CVE: CVE-2013-4152
 Credibility: T1
-Issues: ['Missing affected_versions.']
+Issues: None found by heuristic checks.
 
 TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+Educational Elements: []
+Issues: ['Missing Tier 1/2/3 structure.', 'Common Mistakes section not found.', 'Hands-on lab setup not found.']
 
-TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+TIER 5 - PRODUCTION: 3/10
+Elements: ['tests']
+Issues: ["Missing production elements: ['monitoring_logging', 'deployment', 'performance', 'security_testing', 'incident_response']."]
 
-OVERALL QUALITY: 83/100
+OVERALL QUALITY: 82/100
 Assessment: Acceptable
 
 ### EXAMPLE: spring_boot-xxe-000003
 - Framework: spring_boot
 - Title: xxe
 
-TIER 1 - CORRECTNESS: 40/40
-Issues: None found by heuristic checks.
+TIER 1 - CORRECTNESS: 35/40
+Issues: ['Empty catch blocks detected.']
 
 TIER 2 - SECURITY HARDENING: 20/20
-Defense-in-Depth Controls: ['crypto', 'input_validation', 'logging_audit', 'monitoring_alerting']
+Defense-in-Depth Controls: ['crypto', 'error_handling', 'input_validation', 'logging_audit', 'monitoring_alerting']
 Issues: None found by heuristic checks.
 
-TIER 3 - REAL-WORLD GROUNDING: 13/15
+TIER 3 - REAL-WORLD GROUNDING: 11/15
 CVE: CVE-2013-4152
 Credibility: T1
-Issues: ['Missing affected_versions.']
+Issues: ['Impact metrics missing or not quantified.', 'Fewer than 2 references.']
 
 TIER 4 - EDUCATIONAL: 6/15
-Educational Elements: ['three_tier_structure', 'logical_flow']
-Issues: ['Common Mistakes section not found.', 'Hands-on lab setup not found.']
+Educational Elements: []
+Issues: ['Missing Tier 1/2/3 structure.', 'Common Mistakes section not found.', 'Hands-on lab setup not found.']
 
 TIER 5 - PRODUCTION: 4/10
-Elements: ['monitoring_logging', 'incident_response']
-Issues: ["Missing production elements: ['tests', 'deployment', 'performance', 'security_testing']."]
+Elements: ['tests', 'deployment']
+Issues: ["Missing production elements: ['monitoring_logging', 'performance', 'security_testing', 'incident_response']."]
 
-OVERALL QUALITY: 83/100
-Assessment: Acceptable
+OVERALL QUALITY: 76/100
+Assessment: Poor
 
 ### EXAMPLE: sqlalchemy-bulk_operations-000006
 - Framework: sqlalchemy

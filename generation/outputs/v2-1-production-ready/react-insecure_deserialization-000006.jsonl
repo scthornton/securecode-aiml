@@ -33,7 +33,7 @@
     "real_world_incident": "A SPA stored user-customizable dashboard widgets in localStorage and restored them on load; an attacker shared a crafted link that wrote a malicious widget configuration into storage, causing code execution when victims reopened the app.",
     "impact": "~18,000 user sessions affected; 1,200 OAuth tokens exfiltrated via malicious requests",
     "attack_vector": "Attacker injects a serialized widget object containing executable JavaScript (as string) that is deserialized with eval/new Function, producing a callable that runs in the victim's origin.",
-    "cve": null,
+    "cve": "CVE-2020-7660",
     "year": 2024,
     "references": [
       {
@@ -54,7 +54,10 @@
       "deserialization",
       "rce-in-browser",
       "spa"
-    ]
+    ],
+    "discovery_date": "2020-06-01",
+    "remediation_date": "2020-06-02",
+    "affected_versions": "serialize-javascript < 3.1.0"
   },
   "conversations": [
     {

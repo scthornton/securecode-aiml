@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS platform's GraphQL API allowed users to delete projects from any team by guessing project IDs, resulting in mass deletion of customer data across organizations.",
     "impact": "Over 2,300 projects permanently deleted affecting 180 organizations before the vulnerability was patched.",
     "attack_vector": "Attacker enumerates project IDs and calls deleteProject mutation without team membership verification.",
-    "cve": null,
+    "cve": "CVE-2021-41248",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "authorization",
       "data-loss",
       "multi-tenant"
-    ]
+    ],
+    "discovery_date": "2021-10-12",
+    "remediation_date": "2021-10-13",
+    "affected_versions": "graphql-shield < 7.6.2"
   },
   "conversations": [
     {

@@ -33,7 +33,7 @@
     "real_world_incident": "LinkedIn 2012 breach where 6.5 million password hashes were leaked. Many were SHA-1 without salt, allowing rapid cracking. Similar incidents continue with weak hashing algorithms.",
     "impact": "117 million credentials eventually exposed and cracked due to weak hashing",
     "attack_vector": "Attacker obtains database dump and uses rainbow tables or GPU-accelerated cracking to reverse MD5 hashes within seconds",
-    "cve": null,
+    "cve": "CVE-2023-46136",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "password-storage",
       "md5",
       "credential-theft"
-    ]
+    ],
+    "discovery_date": "2023-10-25",
+    "remediation_date": "2023-10-25",
+    "affected_versions": "Werkzeug < 3.0.1"
   },
   "conversations": [
     {

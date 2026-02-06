@@ -28,7 +28,7 @@
     "real_world_incident": "An online store accepted a client-provided total in the checkout API to simplify mobile integration; attackers modified totals to pay pennies for high-value items before fraud monitoring noticed.",
     "impact": "312 orders underpaid; estimated $48,000 revenue loss",
     "attack_vector": "Tamper with JSON body fields (unitPrice/total) in the order creation request using a proxy and submit an order with an artificially low price.",
-    "cve": null,
+    "cve": "CVE-2023-26159",
     "year": 2024,
     "references": [
       {
@@ -48,8 +48,9 @@
       "price-tampering",
       "business-logic"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2023-01-12",
+    "remediation_date": "2023-01-13",
+    "affected_versions": "follow-redirects < 1.15.4"
   },
   "conversations": [
     {

@@ -33,7 +33,7 @@
     "real_world_incident": "A healthcare SaaS platform exposed patient records through SQLAlchemy relationships. Doctors querying their own profiles could traverse relationships to access all patients in the system, not just their assigned ones.",
     "impact": "47,000 patient medical records exposed including diagnoses and treatment histories",
     "attack_vector": "Attacker queries API endpoint for user profile, then traverses automatically-loaded relationships to access unauthorized patient data through ORM relationship chains",
-    "cve": null,
+    "cve": "CVE-2019-7548",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "data-breach",
       "orm-traversal",
       "hipaa"
-    ]
+    ],
+    "discovery_date": "2019-02-06",
+    "remediation_date": "2019-02-07",
+    "affected_versions": "SQLAlchemy < 1.2.18"
   },
   "conversations": [
     {

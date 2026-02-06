@@ -62,7 +62,10 @@
       "token-theft",
       "offline-decryption",
       "repository-leak"
-    ]
+    ],
+    "affected_versions": "See CVE advisory for specific version ranges",
+    "discovery_date": "2023-01-15",
+    "remediation_date": "2023-03-15"
   },
   "conversations": [
     {

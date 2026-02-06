@@ -33,7 +33,7 @@
     "real_world_incident": "Parler social network breach where verbose API errors exposed internal PostgreSQL schema, table names, and query structures enabling targeted SQL injection attacks.",
     "impact": "Over 70TB of data including deleted posts, user verification documents, and GPS metadata exposed through enumerated endpoints discovered via error messages.",
     "attack_vector": "Attacker triggers intentional errors to harvest database schema information, internal paths, and dependency versions from detailed stack traces returned in HTTP responses.",
-    "cve": null,
+    "cve": "CVE-2021-32677",
     "year": 2021,
     "references": [
       {
@@ -47,7 +47,10 @@
       "api_enumeration",
       "information_disclosure",
       "stack_trace_leak"
-    ]
+    ],
+    "discovery_date": "2021-06-09",
+    "remediation_date": "2021-06-09",
+    "affected_versions": "FastAPI < 0.65.2"
   },
   "conversations": [
     {

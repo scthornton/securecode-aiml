@@ -33,7 +33,7 @@
     "real_world_incident": "A fintech startup's GraphQL API lacked CSRF protection on fund transfer mutations, allowing attackers to craft malicious pages that triggered unauthorized transfers when visited by authenticated users.",
     "impact": "$2.3M in unauthorized fund transfers across 847 user accounts before detection",
     "attack_vector": "Attacker hosts malicious webpage with hidden form or JavaScript that submits GraphQL mutations to the vulnerable API, exploiting the victim's authenticated session cookies",
-    "cve": null,
+    "cve": "CVE-2022-36033",
     "year": 2024,
     "references": [
       {
@@ -54,7 +54,10 @@
       "csrf",
       "financial-fraud",
       "session-hijacking"
-    ]
+    ],
+    "discovery_date": "2022-08-29",
+    "remediation_date": "2022-08-30",
+    "affected_versions": "jsoup < 1.15.3"
   },
   "conversations": [
     {

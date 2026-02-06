@@ -33,7 +33,7 @@
     "real_world_incident": "A team added server-side rendering to a dashboard and returned a third-party API key in page props for client initialization. The key was visible in the HTML/Next.js data payload and was harvested to abuse the vendor API until rate limits and charges spiked.",
     "impact": "1 production API key exposed; ~120k unauthorized requests executed over 48 hours",
     "attack_vector": "Attacker requests the SSR page, views page source or /_next/data JSON payload, extracts secrets returned in props, then uses them to call upstream APIs directly.",
-    "cve": null,
+    "cve": "CVE-2024-34351",
     "year": 2024,
     "references": [
       {
@@ -52,7 +52,10 @@
     "incident_tags": [
       "ssr",
       "secret_exposure"
-    ]
+    ],
+    "discovery_date": "2024-05-09",
+    "remediation_date": "2024-05-10",
+    "affected_versions": "Next.js < 14.1.1"
   },
   "conversations": [
     {

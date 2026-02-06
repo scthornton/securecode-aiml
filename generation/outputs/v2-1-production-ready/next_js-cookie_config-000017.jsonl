@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS team set auth cookies without HttpOnly/SameSite and with a wide domain scope to share sessions across subdomains; an XSS in a marketing subdomain allowed attackers to read the cookie and reuse it to access customer accounts.",
     "impact": "~48,000 customer sessions exposed via stolen cookies",
     "attack_vector": "Attacker injects JavaScript (XSS) on any subdomain covered by the cookie Domain and reads document.cookie to exfiltrate the session token; lack of SameSite also enables CSRF-driven session swapping.",
-    "cve": null,
+    "cve": "CVE-2025-29927",
     "year": 2024,
     "references": [
       {
@@ -54,7 +54,10 @@
       "xss",
       "csrf",
       "session_hijack"
-    ]
+    ],
+    "discovery_date": "2025-03-21",
+    "remediation_date": "2025-03-22",
+    "affected_versions": "Next.js < 14.2.25, < 15.2.3"
   },
   "conversations": [
     {

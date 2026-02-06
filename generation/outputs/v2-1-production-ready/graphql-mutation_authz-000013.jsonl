@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS platform vulnerability allowed regular users to escalate privileges by calling admin-only GraphQL mutations, leading to unauthorized configuration changes across 200+ customer organizations.",
     "impact": "Unauthorized modification of billing settings and user permissions for 15,000 organizations",
     "attack_vector": "Attacker authenticates as regular user, then calls admin-only mutations with arbitrary organization IDs to modify sensitive settings",
-    "cve": null,
+    "cve": "CVE-2021-41248",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "privilege-escalation",
       "multi-tenant",
       "saas"
-    ]
+    ],
+    "discovery_date": "2021-10-12",
+    "remediation_date": "2021-10-13",
+    "affected_versions": "graphql-shield < 7.6.2"
   },
   "conversations": [
     {

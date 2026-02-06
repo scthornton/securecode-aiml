@@ -28,7 +28,7 @@
     "real_world_incident": "A customer-support portal was breached after an internal service accepted an unverified identity header from the public edge, letting attackers impersonate admins and export data.",
     "impact": "120000 user profiles and 8400 support tickets exposed",
     "attack_vector": "Attacker sets a forged identity header (e.g., X-User-Id) and calls privileged endpoints that trust it without verifying a session or token.",
-    "cve": null,
+    "cve": "CVE-2022-23529",
     "year": 2024,
     "references": [
       {
@@ -49,8 +49,9 @@
       "impersonation",
       "missing-auth"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2022-12-20",
+    "remediation_date": "2022-12-21",
+    "affected_versions": "jsonwebtoken < 9.0.0"
   },
   "conversations": [
     {

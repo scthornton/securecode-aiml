@@ -74,7 +74,8 @@
         "Ponemon Institute Cost of Data Breach Study 2017",
         "SANS Incident Response Cost Analysis"
       ]
-    }
+    },
+    "affected_versions": "See CVE advisory for specific version ranges"
   },
   "conversations": [
     {

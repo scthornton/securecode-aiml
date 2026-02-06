@@ -28,7 +28,7 @@
     "real_world_incident": "A retail API endpoint allowed user-controlled search parameters to be concatenated into SQL, enabling attackers to enumerate customer records by injecting boolean conditions.",
     "impact": "Approx. 180000 customer records exposed, including emails and order totals.",
     "attack_vector": "Send crafted querystring values (e.g., q or status) containing SQL metacharacters to modify the WHERE clause and bypass filters.",
-    "cve": null,
+    "cve": "CVE-2021-21315",
     "year": 2024,
     "references": [
       {
@@ -48,8 +48,9 @@
       "sql-injection",
       "express-api"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2021-02-16",
+    "remediation_date": "2021-02-17",
+    "affected_versions": "systeminformation < 5.3.1"
   },
   "conversations": [
     {

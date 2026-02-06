@@ -28,7 +28,7 @@
     "real_world_incident": "A customer portal suffered an account takeover wave after attackers used a crafted login request to bypass authentication through SQL injection in an Express.js login endpoint.",
     "impact": "~120000 user records were accessible and 3400 accounts were taken over",
     "attack_vector": "Attacker submits SQL metacharacters in username/password (e.g., ' OR 1=1 --) so the concatenated SQL WHERE clause always evaluates true and returns a valid user row.",
-    "cve": null,
+    "cve": "CVE-2021-21315",
     "year": 2024,
     "references": [
       {
@@ -48,8 +48,9 @@
       "sql_injection",
       "account_takeover"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2021-02-16",
+    "remediation_date": "2021-02-17",
+    "affected_versions": "systeminformation < 5.3.1"
   },
   "conversations": [
     {

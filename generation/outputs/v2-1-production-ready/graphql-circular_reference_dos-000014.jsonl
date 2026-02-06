@@ -33,7 +33,7 @@
     "real_world_incident": "In 2023, a major e-commerce platform suffered a 4-hour outage when attackers exploited circular references between User->Orders->User->Orders patterns to exhaust server memory and trigger cascading SSRF requests to internal microservices.",
     "impact": "4-hour service outage affecting 2M users, $500K estimated revenue loss, internal service mesh overwhelmed",
     "attack_vector": "Attacker sends deeply nested GraphQL query exploiting circular type references, causing exponential resolver calls and chained internal service requests",
-    "cve": null,
+    "cve": "CVE-2023-26144",
     "year": 2023,
     "references": [
       {
@@ -48,7 +48,10 @@
       "dos",
       "circular-reference",
       "ssrf-amplification"
-    ]
+    ],
+    "discovery_date": "2023-09-20",
+    "remediation_date": "2023-09-21",
+    "affected_versions": "graphql-yoga < 3.9.1"
   },
   "conversations": [
     {

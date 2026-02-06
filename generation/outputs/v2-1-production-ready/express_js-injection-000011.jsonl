@@ -28,7 +28,7 @@
     "real_world_incident": "An online service exposed customer profiles when an API endpoint built SQL using a query-string parameter; attackers used UNION-based payloads to enumerate emails and password hashes.",
     "impact": "120000 user records exposed",
     "attack_vector": "Attacker sends crafted GET requests with SQL metacharacters in a parameter used directly in a SELECT statement, modifying WHERE clauses or adding UNION SELECT to dump data.",
-    "cve": null,
+    "cve": "CVE-2021-21315",
     "year": 2024,
     "references": [
       {
@@ -48,8 +48,9 @@
       "sql-injection",
       "data-exfiltration"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2021-02-16",
+    "remediation_date": "2021-02-17",
+    "affected_versions": "systeminformation < 5.3.1"
   },
   "conversations": [
     {

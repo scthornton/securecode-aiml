@@ -26,7 +26,7 @@
   "context": {
     "real_world_incident": "A fintech web app exposed customer profile data when attackers incremented numeric account IDs in a URL, retrieving other users' records due to missing object-level authorization checks.",
     "impact": "~38,000 customer profiles exposed (names, emails, partial addresses).",
-    "attack_vector": "Authenticated attacker changes accountId parameter to another user’s ID and the API returns the target’s data without verifying ownership.",
+    "attack_vector": "Authenticated attacker changes accountId parameter to another user\u2019s ID and the API returns the target\u2019s data without verifying ownership.",
     "cve": "CVE-2024-22234",
     "year": 2024,
     "references": [
@@ -48,7 +48,8 @@
       "object-level-authorization"
     ],
     "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "remediation_date": "2024-03-30",
+    "affected_versions": "See CVE advisory for specific version ranges"
   },
   "conversations": [
     {
@@ -74,7 +75,7 @@
   ],
   "security_assertions": {
     "exploit_scenario": {
-      "description": "An authenticated attacker intercepts a request and changes the accountId parameter to another value. Because the controller loads the Account by ID and returns it without verifying ownership, the attacker can access other users’ data. Repeating this with sequential IDs enables bulk harvesting.",
+      "description": "An authenticated attacker intercepts a request and changes the accountId parameter to another value. Because the controller loads the Account by ID and returns it without verifying ownership, the attacker can access other users\u2019 data. Repeating this with sequential IDs enables bulk harvesting.",
       "preconditions": [
         "Attacker has any valid authenticated session",
         "Account IDs are accessible via request parameter or path variable",
@@ -86,7 +87,7 @@
       "Endpoints that return user-specific resources do not rely on client-supplied IDs without an ownership check"
     ],
     "negative_properties": [
-      "A user must not be able to access another user’s account data by changing accountId in the request"
+      "A user must not be able to access another user\u2019s account data by changing accountId in the request"
     ],
     "tooling_signals": [
       {

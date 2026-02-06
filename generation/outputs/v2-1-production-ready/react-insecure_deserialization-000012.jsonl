@@ -35,7 +35,7 @@
     "real_world_incident": "A single-page app introduced a \u201cshareable dashboard\u201d link that embedded compressed state in the URL. Attackers crafted links that caused clients to execute unintended actions during state rehydration, resulting in unauthorized API calls from victims\u2019 browsers.",
     "impact": "~38,000 sessions affected; 6,200 unauthorized export requests triggered from victim browsers",
     "attack_vector": "Attacker sends a link with a maliciously crafted serialized payload in a query parameter. When a victim opens it, the app deserializes and rehydrates the payload into objects, invoking attacker-controlled behavior.",
-    "cve": null,
+    "cve": "CVE-2020-7660",
     "year": 2024,
     "references": [
       {
@@ -55,8 +55,9 @@
       "spa",
       "state-rehydration"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2020-06-01",
+    "remediation_date": "2020-06-02",
+    "affected_versions": "serialize-javascript < 3.1.0"
   },
   "conversations": [
     {

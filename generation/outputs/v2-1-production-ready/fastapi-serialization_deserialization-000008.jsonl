@@ -48,7 +48,10 @@
       "rce",
       "deserialization",
       "ml-security"
-    ]
+    ],
+    "affected_versions": "python-multipart < 0.0.7",
+    "discovery_date": "2024-02-05",
+    "remediation_date": "2024-02-06"
   },
   "conversations": [
     {

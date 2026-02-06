@@ -33,7 +33,7 @@
     "real_world_incident": "In 2021, a major e-commerce platform left GraphQL introspection enabled in production, allowing researchers to discover hidden admin mutations and internal user fields that exposed PII endpoints.",
     "impact": "Full API schema exposure revealing 47 hidden administrative endpoints and internal data structures",
     "attack_vector": "Attacker sends __schema introspection query to map all types, queries, mutations, and subscriptions available in the API",
-    "cve": null,
+    "cve": "CVE-2021-41248",
     "year": 2024,
     "references": [
       {
@@ -54,7 +54,10 @@
       "introspection",
       "schema-exposure",
       "api-enumeration"
-    ]
+    ],
+    "discovery_date": "2021-10-12",
+    "remediation_date": "2021-10-13",
+    "affected_versions": "graphql-shield < 7.6.2"
   },
   "conversations": [
     {

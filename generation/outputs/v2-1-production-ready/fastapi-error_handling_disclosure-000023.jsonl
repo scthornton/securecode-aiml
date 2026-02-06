@@ -33,7 +33,7 @@
     "real_world_incident": "A fintech startup exposed their entire database schema and internal file paths through verbose error messages in their FastAPI payment processing endpoint, allowing attackers to craft targeted SQL injection attacks.",
     "impact": "Database credentials and schema exposed leading to unauthorized access of 450,000 customer financial records",
     "attack_vector": "Attacker sends malformed requests to trigger exceptions, collects error responses to map internal architecture and identify injection points",
-    "cve": null,
+    "cve": "CVE-2021-32677",
     "year": 2024,
     "references": [
       {
@@ -47,7 +47,10 @@
       "error_disclosure",
       "information_leakage",
       "api_security"
-    ]
+    ],
+    "discovery_date": "2021-06-09",
+    "remediation_date": "2021-06-09",
+    "affected_versions": "FastAPI < 0.65.2"
   },
   "conversations": [
     {

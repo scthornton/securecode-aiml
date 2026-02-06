@@ -33,7 +33,7 @@
     "real_world_incident": "A healthcare platform exposed patient medical records through GraphQL API where authenticated doctors could query any patient's sensitive fields without verifying their care relationship.",
     "impact": "Over 50,000 patient records with sensitive medical history accessible to unauthorized healthcare workers",
     "attack_vector": "Authenticated user crafts GraphQL query requesting restricted fields on resources they can access but specific fields they cannot",
-    "cve": null,
+    "cve": "CVE-2021-41248",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "hipaa",
       "field-level-authz",
       "graphql"
-    ]
+    ],
+    "discovery_date": "2021-10-12",
+    "remediation_date": "2021-10-13",
+    "affected_versions": "graphql-shield < 7.6.2"
   },
   "conversations": [
     {

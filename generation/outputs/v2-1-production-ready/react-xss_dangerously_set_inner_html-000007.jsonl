@@ -33,7 +33,7 @@
     "real_world_incident": "A customer-support portal rendered user-submitted ticket descriptions with dangerouslySetInnerHTML; attackers embedded event-handler payloads that executed in agents\u2019 sessions and exfiltrated CSRF tokens and session data.",
     "impact": "~12,400 support tickets were viewed with malicious payloads; 63 agent sessions were hijacked via token exfiltration.",
     "attack_vector": "Attacker submits a crafted HTML payload in a field later rendered with dangerouslySetInnerHTML; when another user views it, injected scripts/events run and can read DOM data or perform actions as the victim.",
-    "cve": null,
+    "cve": "CVE-2021-23369",
     "year": 2024,
     "references": [
       {
@@ -52,7 +52,10 @@
     "incident_tags": [
       "dom-xss",
       "dangerouslysetinnerhtml"
-    ]
+    ],
+    "discovery_date": "2021-04-12",
+    "remediation_date": "2021-04-13",
+    "affected_versions": "handlebars < 4.7.7"
   },
   "conversations": [
     {

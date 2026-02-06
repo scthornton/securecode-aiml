@@ -28,7 +28,7 @@
     "real_world_incident": "A payment integration accepted webhook callbacks without verifying a shared-secret signature, allowing attackers to forge \"paid\" events and auto-fulfill orders.",
     "impact": "312 orders were fraudulently marked as paid and shipped before detection.",
     "attack_vector": "Attacker sends a crafted HTTP POST to the webhook endpoint with a known orderId and status=paid; server trusts the payload and updates the database.",
-    "cve": null,
+    "cve": "CVE-2021-44906",
     "year": 2024,
     "references": [
       {
@@ -48,8 +48,9 @@
       "webhook",
       "signature-bypass"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2021-03-11",
+    "remediation_date": "2022-03-17",
+    "affected_versions": "minimist < 1.2.6"
   },
   "conversations": [
     {

@@ -33,7 +33,7 @@
     "real_world_incident": "A customer-support dashboard rendered user-submitted ticket content with v-html to preserve formatting. An attacker posted a payload that executed in agents' browsers and stole session tokens from multiple support accounts.",
     "impact": "37 support agent sessions hijacked; 1,284 tickets accessed without authorization",
     "attack_vector": "Attacker submits HTML containing event handlers or SVG payloads; the application renders it via v-html, executing attacker-controlled JavaScript in the victim's origin.",
-    "cve": null,
+    "cve": "CVE-2024-6783",
     "year": 2024,
     "references": [
       {
@@ -54,8 +54,9 @@
       "v-html",
       "session-hijack"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-07-11",
+    "remediation_date": "2024-07-12",
+    "affected_versions": "vue < 3.4.31, vue-template-compiler < 2.7.16"
   },
   "conversations": [
     {

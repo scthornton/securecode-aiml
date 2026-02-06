@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS dashboard exposed an internal server action endpoint that deleted accounts using a userId parameter without verifying the caller's role. Attackers enumerated IDs and removed customer accounts before detection.",
     "impact": "412 user accounts deleted and 3,100 associated records became inaccessible",
     "attack_vector": "Attacker invokes the Next.js server action (or its underlying POST request) and supplies a victim userId; the server trusts the parameter and performs the delete without verifying admin privileges or ownership.",
-    "cve": null,
+    "cve": "CVE-2024-34351",
     "year": 2024,
     "references": [
       {
@@ -53,8 +53,9 @@
       "idor",
       "server-actions"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-05-09",
+    "remediation_date": "2024-05-10",
+    "affected_versions": "Next.js < 14.1.1"
   },
   "conversations": [
     {

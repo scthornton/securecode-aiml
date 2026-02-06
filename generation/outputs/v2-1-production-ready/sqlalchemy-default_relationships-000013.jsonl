@@ -33,7 +33,7 @@
     "real_world_incident": "A SaaS platform leaked customer billing data when API endpoints automatically serialized eagerly-loaded payment relationships without checking user permissions on related entities.",
     "impact": "45,000 customer payment records including partial credit card numbers exposed via API responses",
     "attack_vector": "Attacker queries user profile endpoint which automatically includes eagerly-loaded sensitive relationships like payment methods and addresses without permission checks",
-    "cve": null,
+    "cve": "CVE-2019-7548",
     "year": 2024,
     "references": [
       {
@@ -48,7 +48,10 @@
       "orm-misconfiguration",
       "api-security",
       "relationship-leak"
-    ]
+    ],
+    "discovery_date": "2019-02-06",
+    "remediation_date": "2019-02-07",
+    "affected_versions": "SQLAlchemy < 1.2.18"
   },
   "conversations": [
     {

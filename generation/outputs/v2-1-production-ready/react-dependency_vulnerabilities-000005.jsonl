@@ -33,7 +33,7 @@
     "real_world_incident": "A marketing site embedded user-generated reviews using an outdated HTML sanitization library; a bypass allowed script injection and session token theft from visitors.",
     "impact": "Approx. 120000 visitor sessions exposed to account takeover risk over 48 hours",
     "attack_vector": "Attacker posts a crafted review payload that bypasses the vulnerable sanitizer; the rendered HTML executes in victims' browsers and exfiltrates tokens.",
-    "cve": null,
+    "cve": "CVE-2022-37601",
     "year": 2024,
     "references": [
       {
@@ -52,7 +52,10 @@
     "incident_tags": [
       "dependency",
       "dom-xss"
-    ]
+    ],
+    "discovery_date": "2022-10-12",
+    "remediation_date": "2022-10-14",
+    "affected_versions": "loader-utils < 2.0.4, < 1.4.2"
   },
   "conversations": [
     {

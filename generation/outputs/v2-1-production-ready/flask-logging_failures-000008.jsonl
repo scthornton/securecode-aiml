@@ -33,7 +33,7 @@
     "real_world_incident": "SolarWinds breach went undetected for months due to insufficient logging of privileged operations and authentication events, allowing attackers to maintain persistent access.",
     "impact": "18000+ organizations compromised, estimated $100B+ in damages across affected organizations",
     "attack_vector": "Attackers exploit lack of logging to perform reconnaissance, privilege escalation, and data exfiltration without triggering alerts",
-    "cve": null,
+    "cve": "CVE-2024-34069",
     "year": 2024,
     "references": [
       {
@@ -47,7 +47,10 @@
       "logging_failures",
       "apt",
       "supply_chain"
-    ]
+    ],
+    "discovery_date": "2024-05-06",
+    "remediation_date": "2024-05-06",
+    "affected_versions": "Werkzeug < 3.0.3"
   },
   "conversations": [
     {

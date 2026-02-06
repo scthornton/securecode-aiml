@@ -33,7 +33,7 @@
     "real_world_incident": "A company embedded internal API keys and session tokens into server-rendered page props to simplify client initialization; users could view-source or inspect __NEXT_DATA__ to extract secrets and call backend services directly.",
     "impact": "~120000 customer records exposed via unauthorized API calls using leaked keys",
     "attack_vector": "Attacker loads SSR page, inspects __NEXT_DATA__/page props to retrieve secrets (API key/JWT), then replays them against internal APIs.",
-    "cve": null,
+    "cve": "CVE-2024-34351",
     "year": 2024,
     "references": [
       {
@@ -54,8 +54,9 @@
       "data-exposure",
       "next-data"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-05-09",
+    "remediation_date": "2024-05-10",
+    "affected_versions": "Next.js < 14.1.1"
   },
   "conversations": [
     {

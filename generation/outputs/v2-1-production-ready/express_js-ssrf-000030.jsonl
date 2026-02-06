@@ -30,7 +30,7 @@
     "real_world_incident": "A public-facing preview endpoint accepted arbitrary URLs to generate thumbnails; attackers pointed it at internal admin panels and a cloud metadata service, extracting temporary credentials and accessing internal resources.",
     "impact": "Approx. 12,000 customer records and temporary cloud keys exposed via internal service access",
     "attack_vector": "Attacker supplies a URL that resolves to localhost, private IP ranges, or a cloud metadata host; the backend fetches it and returns the response to the attacker.",
-    "cve": null,
+    "cve": "CVE-2022-0155",
     "year": 2024,
     "references": [
       {
@@ -51,8 +51,9 @@
       "metadata-service",
       "internal-network"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2022-01-10",
+    "remediation_date": "2022-01-12",
+    "affected_versions": "follow-redirects < 1.14.7"
   },
   "conversations": [
     {

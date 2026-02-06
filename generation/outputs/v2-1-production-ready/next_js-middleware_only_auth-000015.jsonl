@@ -33,7 +33,7 @@
     "real_world_incident": "A team protected admin pages with middleware-based cookie checks, but an internal API route serving exports lacked authorization. An attacker enumerated the API endpoints and downloaded customer exports without ever visiting the admin UI.",
     "impact": "245000 customer records exposed",
     "attack_vector": "Direct HTTP requests to unprotected /api endpoints that were assumed to be protected by middleware guarding only page routes",
-    "cve": null,
+    "cve": "CVE-2025-29927",
     "year": 2024,
     "references": [
       {
@@ -55,8 +55,9 @@
       "idor",
       "api-bypass"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2025-03-21",
+    "remediation_date": "2025-03-22",
+    "affected_versions": "Next.js < 14.2.25, < 15.2.3"
   },
   "conversations": [
     {

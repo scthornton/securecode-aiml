@@ -33,7 +33,7 @@
     "real_world_incident": "A customer-support portal rendered user-submitted markdown in ticket updates; an attacker posted a crafted payload that executed in agents' browsers, silently exfiltrating session tokens and performing actions as staff.",
     "impact": "Approx. 2,400 support tickets were accessed via hijacked agent sessions and 37 privileged accounts were impacted.",
     "attack_vector": "Attacker submits markdown containing HTML/links that bypass weak sanitization, which is then rendered with dangerouslySetInnerHTML, executing JavaScript in the victim's browser when viewed.",
-    "cve": null,
+    "cve": "CVE-2022-25858",
     "year": 2024,
     "references": [
       {
@@ -54,8 +54,9 @@
       "markdown",
       "session-hijack"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2022-07-25",
+    "remediation_date": "2022-07-26",
+    "affected_versions": "DOMPurify < 2.3.10"
   },
   "conversations": [
     {

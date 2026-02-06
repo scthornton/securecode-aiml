@@ -33,7 +33,7 @@
     "real_world_incident": "A customer support portal rendered user-submitted markdown in tickets; a crafted payload used a markdown/HTML sanitization bypass to execute JavaScript and steal session tokens from agents viewing the ticket.",
     "impact": "~1,200 support sessions hijacked and 3,400 ticket attachments accessed via impersonation.",
     "attack_vector": "Attacker submits markdown containing HTML with an allowed tag/attribute combination (e.g., SVG/MathML namespace or data/JS URL) that slips past weak sanitization; rendered with dangerouslySetInnerHTML, it executes in the agent's browser.",
-    "cve": null,
+    "cve": "CVE-2022-25858",
     "year": 2024,
     "references": [
       {
@@ -54,8 +54,9 @@
       "markdown",
       "sanitize-bypass"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2022-07-25",
+    "remediation_date": "2022-07-26",
+    "affected_versions": "DOMPurify < 2.3.10"
   },
   "conversations": [
     {

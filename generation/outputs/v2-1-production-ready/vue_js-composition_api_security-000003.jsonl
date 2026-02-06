@@ -33,7 +33,7 @@
     "real_world_incident": "An analytics dashboard allowed users to filter customer data; a malicious filter parameter was concatenated into a backend SQL query, exposing data across tenants.",
     "impact": "Approximately 120000 customer records were exposed across multiple tenants.",
     "attack_vector": "Attacker supplies crafted filter and sort parameters that get concatenated into SQL and a client-side computed expression, leading to SQL injection and arbitrary code execution in the browser context.",
-    "cve": null,
+    "cve": "CVE-2024-6783",
     "year": 2024,
     "references": [
       {
@@ -53,8 +53,9 @@
       "sql_injection",
       "vue_composition_api"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-07-11",
+    "remediation_date": "2024-07-12",
+    "affected_versions": "vue < 3.4.31, vue-template-compiler < 2.7.16"
   },
   "conversations": [
     {

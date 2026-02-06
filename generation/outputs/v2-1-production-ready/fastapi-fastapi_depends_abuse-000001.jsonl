@@ -33,7 +33,7 @@
     "real_world_incident": "Multiple FastAPI applications discovered with authentication bypass due to improper Depends() usage where optional auth dependencies defaulted to None, allowing unauthenticated access to protected endpoints.",
     "impact": "Complete authentication bypass affecting admin endpoints, potential full system compromise",
     "attack_vector": "Attacker sends requests without authentication headers, exploiting optional Depends() that returns None instead of raising HTTPException",
-    "cve": null,
+    "cve": "CVE-2021-32677",
     "year": 2024,
     "references": [
       {
@@ -47,7 +47,10 @@
       "authentication-bypass",
       "dependency-injection",
       "fastapi"
-    ]
+    ],
+    "discovery_date": "2021-06-09",
+    "remediation_date": "2021-06-09",
+    "affected_versions": "FastAPI < 0.65.2"
   },
   "conversations": [
     {

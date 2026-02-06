@@ -35,7 +35,7 @@
     "real_world_incident": "A SaaS platform discovered that users could retain admin access momentarily after role revocation by timing concurrent API requests, allowing unauthorized data exports during the race window.",
     "impact": "47 organizations affected with unauthorized admin actions performed during 200ms race windows",
     "attack_vector": "Attacker monitors for role revocation events and floods concurrent requests to exploit the async gap between authorization check and enforcement",
-    "cve": null,
+    "cve": "CVE-2024-24762",
     "year": 2024,
     "references": [
       {
@@ -50,7 +50,10 @@
       "async",
       "authorization",
       "toctou"
-    ]
+    ],
+    "discovery_date": "2024-02-05",
+    "remediation_date": "2024-02-06",
+    "affected_versions": "python-multipart < 0.0.7"
   },
   "conversations": [
     {

@@ -28,7 +28,7 @@
     "real_world_incident": "A consumer web API mistakenly enabled credentialed CORS for all origins and trusted X-Forwarded-* headers from any source. Attackers hosted a malicious site that read authenticated API responses and abused spoofed forwarding headers to bypass HTTPS-only assumptions.",
     "impact": "~180000 user profiles and session-scoped data exposed via cross-origin reads",
     "attack_vector": "Victim visits attacker-controlled website; browser sends credentialed cross-origin requests due to permissive CORS, allowing attacker JavaScript to read responses. Separately, attacker spoofs X-Forwarded-Proto/For to influence security logic when the app trusts all proxies.",
-    "cve": null,
+    "cve": "CVE-2024-29041",
     "year": 2024,
     "references": [
       {
@@ -49,8 +49,9 @@
       "proxy-trust",
       "misconfiguration"
     ],
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-03-30"
+    "discovery_date": "2024-03-25",
+    "remediation_date": "2024-03-26",
+    "affected_versions": "express < 4.19.2"
   },
   "conversations": [
     {

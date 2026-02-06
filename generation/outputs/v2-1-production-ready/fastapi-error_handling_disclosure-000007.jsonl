@@ -33,7 +33,7 @@
     "real_world_incident": "A fintech API exposed detailed PostgreSQL error messages including table schemas and query structures when malformed requests were sent, allowing attackers to craft targeted SQL injection payloads.",
     "impact": "Database schema leaked enabling subsequent data breach affecting 2.3 million customer records",
     "attack_vector": "Attacker sends malformed JSON payloads and analyzes verbose error responses to map database structure and identify injection points",
-    "cve": null,
+    "cve": "CVE-2021-32677",
     "year": 2024,
     "references": [
       {
@@ -47,7 +47,10 @@
       "information_disclosure",
       "error_handling",
       "api_security"
-    ]
+    ],
+    "discovery_date": "2021-06-09",
+    "remediation_date": "2021-06-09",
+    "affected_versions": "FastAPI < 0.65.2"
   },
   "conversations": [
     {
