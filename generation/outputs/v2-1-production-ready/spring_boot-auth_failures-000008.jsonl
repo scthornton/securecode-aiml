@@ -156,7 +156,7 @@
       "phase_6_cve_grounding": true
     }
   },
-  "quality_score": 90,
+  "quality_score": 95,
   "quality_enhanced": true,
   "enhancement_date": "2026-02-05",
   "phase": "regenerated_production_v2"

@@ -136,7 +136,7 @@
       "accessed": "2026-02-06"
     }
   ],
-  "quality_score": 95,
+  "quality_score": 93,
   "validation": {
     "syntax_check": "passed",
     "security_review": "passed",
