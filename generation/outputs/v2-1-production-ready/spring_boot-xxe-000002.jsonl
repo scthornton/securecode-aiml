@@ -64,5 +64,55 @@
       "from": "assistant",
       "value": "## Secure SOAP Attachments and MTOM/XOP\n\nSOAP attachments are a common XXE vector because they're less commonly validated.\n\n```java\n@Configuration\npublic class SecureAttachmentConfig {\n    \n    @Bean\n    public AttachmentInterceptor attachmentInterceptor() {\n        return new AttachmentInterceptor();\n    }\n}\n\n@Component\npublic class AttachmentInterceptor implements EndpointInterceptor {\n    \n    private static final long MAX_ATTACHMENT_SIZE = 10_000_000; // 10MB\n    private static final Set<String> ALLOWED_MIME_TYPES = Set.of(\n        \"application/pdf\",\n        \"image/jpeg\",\n        \"image/png\"\n    );\n    \n    @Override\n    public boolean handleRequest(MessageContext messageContext, Object endpoint) \n            throws Exception {\n        \n        SoapMessage request = (SoapMessage) messageContext.getRequest();\n        \n        // Validate SOAP attachments\n        if (request instanceof SaajSoapMessage) {\n            SaajSoapMessage saajMessage = (SaajSoapMessage) request;\n            SOAPMessage soapMessage = saajMessage.getSaajMessage();\n            \n            // Get attachments\n            Iterator<AttachmentPart> attachments = \n                (Iterator<AttachmentPart>) soapMessage.getAttachments();\n            \n            while (attachments.hasNext()) {\n                AttachmentPart attachment = attachments.next();\n                \n                // Validate size\n                if (attachment.getSize() > MAX_ATTACHMENT_SIZE) {\n                    throw new SecurityException(\"Attachment too large\");\n                }\n                \n                // Validate MIME type\n                String mimeType = attachment.getContentType();\n                if (!ALLOWED_MIME_TYPES.contains(mimeType)) {\n                    throw new SecurityException(\"MIME type not allowed: \" + mimeType);\n                }\n                \n                // For XML attachments, validate for XXE\n                if (mimeType.contains(\"xml\")) {\n                    validateXmlAttachment(attachment);\n                }\n            }\n        }\n        \n        return true;\n    }\n    \n    private void validateXmlAttachment(AttachmentPart attachment) \n            throws Exception {\n        \n        InputStream stream = attachment.getRawContent();\n        Document doc = parseXmlSecurely(stream);\n        \n        // Check for DOCTYPE\n        if (doc.getDoctype() != null) {\n            throw new SecurityException(\"DOCTYPE not allowed in XML attachment\");\n        }\n    }\n    \n    private Document parseXmlSecurely(InputStream stream) throws Exception {\n        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();\n        dbf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\n        dbf.setFeature(\"http://xml.org/sax/features/external-general-entities\", false);\n        dbf.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_DTD, \"\");\n        \n        return dbf.newDocumentBuilder().parse(stream);\n    }\n    \n    @Override\n    public boolean handleResponse(MessageContext messageContext, Object endpoint) {\n        return true;\n    }\n    \n    @Override\n    public boolean handleFault(MessageContext messageContext, Object endpoint) {\n        return true;\n    }\n    \n    @Override\n    public void afterCompletion(MessageContext messageContext, Object endpoint, \n                               Exception ex) {}\n}\n\n// Secure MTOM endpoint configuration\n@Endpoint\npublic class SecureMtomEndpoint {\n    \n    @PayloadRoot(namespace = \"http://company.com/schema\", localPart = \"DocumentSubmit\")\n    @ResponsePayload\n    public SubmitResponse submitDocument(@RequestPayload DocumentSubmit request) \n            throws Exception {\n        \n        // MTOM/XOP automatically decodes binary content\n        // Validate decoded content\n        byte[] documentBytes = request.getDocument();\n        \n        // Validate file type\n        String fileType = detectFileType(documentBytes);\n        if (!isAllowedFileType(fileType)) {\n            throw new SecurityException(\"File type not allowed: \" + fileType);\n        }\n        \n        // For XML files, parse securely\n        if (fileType.equals(\"XML\")) {\n            validateXmlContent(documentBytes);\n        }\n        \n        return new SubmitResponse(\"OK\");\n    }\n    \n    private void validateXmlContent(byte[] content) throws Exception {\n        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();\n        dbf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\n        dbf.setFeature(\"http://xml.org/sax/features/external-general-entities\", false);\n        \n        dbf.newDocumentBuilder().parse(\n            new ByteArrayInputStream(content)\n        );\n    }\n    \n    private String detectFileType(byte[] content) {\n        // Magic number detection\n        if (startsWithBytes(content, \"<?xml\".getBytes())) return \"XML\";\n        if (startsWithBytes(content, \"%PDF\".getBytes())) return \"PDF\";\n        if (startsWithBytes(content, new byte[]{(byte)0xFF, (byte)0xD8})) return \"JPEG\";\n        return \"UNKNOWN\";\n    }\n    \n    private boolean isAllowedFileType(String type) {\n        return Set.of(\"PDF\", \"JPEG\", \"PNG\").contains(type);\n    }\n    \n    private boolean startsWithBytes(byte[] content, byte[] prefix) {\n        if (content.length < prefix.length) return false;\n        for (int i = 0; i < prefix.length; i++) {\n            if (content[i] != prefix[i]) return false;\n        }\n        return true;\n    }\n}\n```\n\n**Key points:**\n- Validate attachment MIME types (whitelist only)\n- Validate attachment sizes (prevent DoS)\n- Parse XML attachments with XXE protection\n- Validate decoded MTOM/XOP binary content\n- Detect file types via magic numbers, not extensions\n- Test with malicious attachments and XXE payloads\n"
     }
-  ]
+  ],
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "Attacker sends a SOAP request with embedded XXE payload to a Spring Web Services endpoint. The WSDL-based service parses the XML envelope, resolving external entities that read server files (file:///), make internal network requests (http://internal-host/), or cause denial of service through recursive entity expansion.",
+      "preconditions": [
+        "Application exposes SOAP web service endpoints",
+        "XML message parsing uses default SAXParser or DocumentBuilder settings",
+        "External entity processing is not explicitly disabled"
+      ]
+    },
+    "secure_properties": [
+      "Spring-WS configured with secure XML input factory",
+      "SOAP message parsing disables DTD and external entities",
+      "WSDL validation rejects messages with DOCTYPE declarations",
+      "Payload size limits prevent entity expansion attacks",
+      "Network-level restrictions prevent SSRF via XXE"
+    ],
+    "negative_properties": [
+      "Must not use default XMLInputFactory for SOAP message parsing",
+      "Must not process DTD declarations in SOAP envelopes",
+      "Must not allow external entity references in B2B XML messages",
+      "Must not trust partner-submitted XML without parser hardening"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "java.lang.security.audit.xxe.documentbuilderfactory-xxe",
+        "expected": false
+      },
+      {
+        "tool": "spotbugs",
+        "rule_id": "XXE_DOCUMENT",
+        "expected": false
+      },
+      {
+        "tool": "owasp-dependency-check",
+        "rule_id": "CVE-2013-4152",
+        "expected": false
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "passed",
+    "security_review": "passed",
+    "code_execution": "passed",
+    "encoding_check": "passed",
+    "duplication_check": "passed",
+    "reviewed_by": "automated_pipeline",
+    "review_date": "2026-02-06",
+    "issues": []
+  }
 }

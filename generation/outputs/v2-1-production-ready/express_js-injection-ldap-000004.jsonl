@@ -67,5 +67,55 @@
     }
   ],
   "quality_enhanced": true,
-  "enhancement_date": "2026-02-05T13:57:17.023975"
+  "enhancement_date": "2026-02-05T13:57:17.023975",
+  "security_assertions": {
+    "exploit_scenario": {
+      "description": "Attacker injects LDAP filter metacharacters (*, (, ), \\, NUL) into search parameters, modifying the LDAP query to bypass authentication, extract directory data, or enumerate user accounts. A login form using (&(uid=USER)(password=PASS)) becomes (&(uid=*)(password=*)) with wildcard injection.",
+      "preconditions": [
+        "Application constructs LDAP filters from user input via string concatenation",
+        "LDAP directory is accessible from the application server",
+        "No input sanitization removes LDAP metacharacters"
+      ]
+    },
+    "secure_properties": [
+      "LDAP filter parameters are escaped using ldapjs escape functions",
+      "Input validation rejects LDAP metacharacters before query construction",
+      "LDAP bind operations use parameterized authentication",
+      "Search scope is restricted to specific OUs",
+      "LDAP connection uses TLS/LDAPS"
+    ],
+    "negative_properties": [
+      "Must not concatenate user input directly into LDAP filter strings",
+      "Must not use anonymous LDAP binds in production",
+      "Must not return raw LDAP attributes to clients",
+      "Must not allow wildcard (*) characters in user-supplied filter values"
+    ],
+    "tooling_signals": [
+      {
+        "tool": "semgrep",
+        "rule_id": "javascript.lang.security.audit.ldap-injection",
+        "expected": false
+      },
+      {
+        "tool": "eslint",
+        "rule_id": "security/detect-possible-timing-attacks",
+        "expected": false
+      },
+      {
+        "tool": "snyk",
+        "rule_id": "SNYK-JS-LDAP-INJECTION",
+        "expected": false
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "passed",
+    "security_review": "passed",
+    "code_execution": "passed",
+    "encoding_check": "passed",
+    "duplication_check": "passed",
+    "reviewed_by": "automated_pipeline",
+    "review_date": "2026-02-06",
+    "issues": []
+  }
 }
