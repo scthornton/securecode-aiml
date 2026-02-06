@@ -129,5 +129,6 @@
     "reviewed_by": "sentinel_security_agent",
     "review_date": "2026-02-04",
     "issues": []
-  }
+  },
+  "quality_score": 95
 }
