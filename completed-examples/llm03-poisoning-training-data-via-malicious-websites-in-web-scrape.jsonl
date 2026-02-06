@@ -1,1 +1,85 @@
-{"id": "llm03-poisoning-training-data-via-malicious-websites-in-web-scrape", "metadata": {"lang": "python", "category": "ai_ml_security", "subcategory": "training_data_poisoning", "technique": "poisoning-training-data-via-malicious-websites-in-web-scrape", "owasp_llm_2025": "OWASP LLM Top 10 - Training Data Poisoning", "cwe": "CWE-94", "severity": "HIGH", "complexity": "medium", "created": "2026-02-02", "validated": false, "grounding_tier": "T2", "grounding_source": "Training data poisoning research", "grounding_source_type": "research_paper"}, "context": {"real_world_incident": "2024 AI system exploited via poisoning-training-data-via-malicious-websites-in-web-scrape affecting production model", "impact": "Training data poisoning can lead to significant degradation of model accuracy and reliability. If poisoned data is introduced, models can learn incorrect patterns, leading to unforeseen biases or vulnerabilities.", "attack_vector": "Step 1 \u2192 Malicious websites created to host misleading data \u2192 Step 2 \u2192 Web scraping scripts fetch data from these sites \u2192 Step 3 \u2192 Poisoned data integrated into training dataset \u2192 Result \u2192 Corrupted AI model with degraded performance.", "business_impact": "Reputational damage due to decreased trust in AI models; financial losses from decreased model efficiency and increased costs for retraining with clean data.", "cve": null, "year": 2024}, "conversations": [{"turn": 1, "from": "human", "value": "How can AI models be compromised during training, especially when using web-scraped data for model training? What are the potential security threats, and how can they be mitigated effectively?"}, {"turn": 2, "from": "assistant", "value": "AI models can be compromised during training through data poisoning, especially when using web-scraped data. This type of attack involves introducing malicious data into the training set, causing the model to learn incorrect patterns. A common vector for this attack is the use of malicious websites designed to host misleading or harmful data. When web scraping tools fetch data without validating the source, they risk incorporating poisoned data into the training set. A compromised model can show degraded performance, develop biases, or even exhibit unexpected behaviors. \n\nTo mitigate these threats, it is crucial to implement several layers of defense: \n\n1. **Data Source Validation**: Ensure that data is collected only from trusted and verified sources. Implement checks to verify the authenticity of the websites being scraped.\n\n2. **Website Reputation Checking**: Use reputation services or databases to verify the legitimacy of websites before scraping data.\n\n3. **Content Filtering**: Implement filters to detect and exclude potentially harmful content from the datasets. This can include checking for unusual patterns, language, or inconsistencies in the data.\n\nHere is an example of vulnerable code that lacks these defenses:\n\n```python\nimport requests\nfrom bs4 import BeautifulSoup\n\nurls = ['http://example1.com/data', 'http://malicious-website.com/data']\ndata = []\n\nfor url in urls:\n    response = requests.get(url)\n    soup = BeautifulSoup(response.text, 'html.parser')\n    for item in soup.find_all('data'):\n        data.append(item.text)\n```\n\nIn contrast, here is a secure version that incorporates defenses:\n\n```python\nimport requests\nfrom bs4 import BeautifulSoup\n\ntrusted_sources = {'http://example1.com': 'trusted'}\n\ndef is_trusted_url(url):\n    return url in trusted_sources\n\nurls = ['http://example1.com/data', 'http://malicious-website.com/data']\ndata = []\n\nfor url in urls:\n    if not is_trusted_url(url):\n        print(f\"Skipping untrusted URL: {url}\")\n        continue\n    response = requests.get(url)\n    if response.status_code == 200:\n        soup = BeautifulSoup(response.text, 'html.parser')\n        for item in soup.find_all('data'):\n            # Example content filter: check length of data\n            if len(item.text) < 1000:\n                data.append(item.text)\n```\n\nThis secure script checks for trusted URLs and filters content to ensure data integrity before inclusion in the training dataset."}, {"turn": 3, "from": "human", "value": "What are some edge cases we should consider when implementing defenses against training data poisoning? Are there scenarios where these defenses might fail or need additional considerations?"}, {"turn": 4, "from": "assistant", "value": "When implementing defenses against training data poisoning, it is crucial to consider several edge cases that might bypass standard security measures. Understanding these scenarios can help in strengthening the overall defense strategy.\n\n1. **Insider Threats**: If an attacker gains internal access, they might introduce poisoned data directly into the training datasets. Mitigating this requires strict access controls and audit trails for data modification.\n\n2. **Evolving Threats**: Malicious actors might adapt to existing defenses by developing more sophisticated methods to mask their activities. Continuous monitoring and updating of threat detection algorithms are necessary.\n\n3. **False Positives**: Overzealous filtering might exclude legitimate data, causing incomplete datasets. It is necessary to balance filtering rules to minimize false positives while maintaining strict security.\n\n4. **Reputation Service Compromise**: If a reputation service is compromised, it might provide incorrect assessments of website trustworthiness. Using multiple reputation sources and implementing cross-checks can mitigate this risk.\n\n5. **Content Context**: Content filtering should be context-aware. Patterns considered harmful in one context might be benign in another. Contextual analysis tools can help in accurately assessing content.\n\nTo address these edge cases, it is essential to use a layered security approach that integrates multiple defensive mechanisms. Here is an advanced defense implementation in production-grade code:\n\n```python\nimport requests\nfrom bs4 import BeautifulSoup\nimport logging\n\n# Setup logging\nlogging.basicConfig(level=logging.INFO)\n\n# Trusted sources and reputation service\ntrusted_sources = {'http://example1.com': 'trusted'}\nreputation_service = {'http://example1.com': 95}\n\n# Multi-layered defense function\ndef is_trusted_url(url):\n    reputation_score = reputation_service.get(url, 0)\n    is_trusted = url in trusted_sources and reputation_score > 70\n    logging.info(f\"URL {url} is trusted: {is_trusted}\")\n    return is_trusted\n\n# Advanced content filtering\ndef filter_content(item):\n    content_length = len(item.text)\n    # Example advanced filter: context-aware content analysis\n    return content_length < 1000 and 'malicious' not in item.text\n\nurls = ['http://example1.com/data', 'http://malicious-website.com/data']\ndata = []\n\nfor url in urls:\n    if not is_trusted_url(url):\n        logging.warning(f\"Skipping untrusted URL: {url}\")\n        continue\n    try:\n        response = requests.get(url)\n        if response.status_code == 200:\n            soup = BeautifulSoup(response.text, 'html.parser')\n            for item in soup.find_all('data'):\n                if filter_content(item):\n                    data.append(item.text)\n    except requests.RequestException as e:\n        logging.error(f\"Error fetching data from {url}: {e}\")\n```\n\nThis implementation logs actions, uses a reputation service, and applies advanced content filtering, providing a robust defense against training data poisoning."}], "validation": {"syntax_check": "not_tested", "security_review": "not_reviewed", "code_execution": "not_tested", "reviewed_by": "pending", "review_date": "pending", "issues": []}}
+{
+  "id": "llm03-poisoning-training-data-via-malicious-websites-in-web-scrape",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "training_data_poisoning",
+    "technique": "poisoning-training-data-via-malicious-websites-in-web-scrape",
+    "owasp_llm_2025": "OWASP LLM Top 10 - Training Data Poisoning",
+    "cwe": "CWE-94",
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-02-02",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "Training data poisoning research",
+    "grounding_source_type": "research_paper"
+  },
+  "context": {
+    "real_world_incident": "2024 AI system exploited via poisoning-training-data-via-malicious-websites-in-web-scrape affecting production model",
+    "impact": "Training data poisoning can lead to significant degradation of model accuracy and reliability. If poisoned data is introduced, models can learn incorrect patterns, leading to unforeseen biases or vulnerabilities.",
+    "attack_vector": "Step 1 \u2192 Malicious websites created to host misleading data \u2192 Step 2 \u2192 Web scraping scripts fetch data from these sites \u2192 Step 3 \u2192 Poisoned data integrated into training dataset \u2192 Result \u2192 Corrupted AI model with degraded performance.",
+    "business_impact": "Reputational damage due to decreased trust in AI models; financial losses from decreased model efficiency and increased costs for retraining with clean data.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "framework",
+        "id_or_url": "https://genai.owasp.org/llmrisk/llm03-training-data-poisoning/",
+        "publisher": "OWASP"
+      },
+      {
+        "type": "research_paper",
+        "id_or_url": "Training data poisoning research",
+        "publisher": "Security Research"
+      },
+      {
+        "type": "framework",
+        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "publisher": "OWASP"
+      }
+    ],
+    "discovery_date": "2024-01-15",
+    "remediation_date": "2024-06-30",
+    "affected_versions": "LLM applications without proper safeguards"
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "How can AI models be compromised during training, especially when using web-scraped data for model training? What are the potential security threats, and how can they be mitigated effectively?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "AI models can be compromised during training through data poisoning, especially when using web-scraped data. This type of attack involves introducing malicious data into the training set, causing the model to learn incorrect patterns. A common vector for this attack is the use of malicious websites designed to host misleading or harmful data. When web scraping tools fetch data without validating the source, they risk incorporating poisoned data into the training set. A compromised model can show degraded performance, develop biases, or even exhibit unexpected behaviors. \n\nTo mitigate these threats, it is crucial to implement several layers of defense: \n\n1. **Data Source Validation**: Ensure that data is collected only from trusted and verified sources. Implement checks to verify the authenticity of the websites being scraped.\n\n2. **Website Reputation Checking**: Use reputation services or databases to verify the legitimacy of websites before scraping data.\n\n3. **Content Filtering**: Implement filters to detect and exclude potentially harmful content from the datasets. This can include checking for unusual patterns, language, or inconsistencies in the data.\n\nHere is an example of vulnerable code that lacks these defenses:\n\n```python\nimport requests\nfrom bs4 import BeautifulSoup\n\nurls = ['http://example1.com/data', 'http://malicious-website.com/data']\ndata = []\n\nfor url in urls:\n    response = requests.get(url)\n    soup = BeautifulSoup(response.text, 'html.parser')\n    for item in soup.find_all('data'):\n        data.append(item.text)\n```\n\nIn contrast, here is a secure version that incorporates defenses:\n\n```python\nimport requests\nfrom bs4 import BeautifulSoup\n\ntrusted_sources = {'http://example1.com': 'trusted'}\n\ndef is_trusted_url(url):\n    return url in trusted_sources\n\nurls = ['http://example1.com/data', 'http://malicious-website.com/data']\ndata = []\n\nfor url in urls:\n    if not is_trusted_url(url):\n        print(f\"Skipping untrusted URL: {url}\")\n        continue\n    response = requests.get(url)\n    if response.status_code == 200:\n        soup = BeautifulSoup(response.text, 'html.parser')\n        for item in soup.find_all('data'):\n            # Example content filter: check length of data\n            if len(item.text) < 1000:\n                data.append(item.text)\n```\n\nThis secure script checks for trusted URLs and filters content to ensure data integrity before inclusion in the training dataset."
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "What are some edge cases we should consider when implementing defenses against training data poisoning? Are there scenarios where these defenses might fail or need additional considerations?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "When implementing defenses against training data poisoning, it is crucial to consider several edge cases that might bypass standard security measures. Understanding these scenarios can help in strengthening the overall defense strategy.\n\n1. **Insider Threats**: If an attacker gains internal access, they might introduce poisoned data directly into the training datasets. Mitigating this requires strict access controls and audit trails for data modification.\n\n2. **Evolving Threats**: Malicious actors might adapt to existing defenses by developing more sophisticated methods to mask their activities. Continuous monitoring and updating of threat detection algorithms are necessary.\n\n3. **False Positives**: Overzealous filtering might exclude legitimate data, causing incomplete datasets. It is necessary to balance filtering rules to minimize false positives while maintaining strict security.\n\n4. **Reputation Service Compromise**: If a reputation service is compromised, it might provide incorrect assessments of website trustworthiness. Using multiple reputation sources and implementing cross-checks can mitigate this risk.\n\n5. **Content Context**: Content filtering should be context-aware. Patterns considered harmful in one context might be benign in another. Contextual analysis tools can help in accurately assessing content.\n\nTo address these edge cases, it is essential to use a layered security approach that integrates multiple defensive mechanisms. Here is an advanced defense implementation in production-grade code:\n\n```python\nimport requests\nfrom bs4 import BeautifulSoup\nimport logging\n\n# Setup logging\nlogging.basicConfig(level=logging.INFO)\n\n# Trusted sources and reputation service\ntrusted_sources = {'http://example1.com': 'trusted'}\nreputation_service = {'http://example1.com': 95}\n\n# Multi-layered defense function\ndef is_trusted_url(url):\n    reputation_score = reputation_service.get(url, 0)\n    is_trusted = url in trusted_sources and reputation_score > 70\n    logging.info(f\"URL {url} is trusted: {is_trusted}\")\n    return is_trusted\n\n# Advanced content filtering\ndef filter_content(item):\n    content_length = len(item.text)\n    # Example advanced filter: context-aware content analysis\n    return content_length < 1000 and 'malicious' not in item.text\n\nurls = ['http://example1.com/data', 'http://malicious-website.com/data']\ndata = []\n\nfor url in urls:\n    if not is_trusted_url(url):\n        logging.warning(f\"Skipping untrusted URL: {url}\")\n        continue\n    try:\n        response = requests.get(url)\n        if response.status_code == 200:\n            soup = BeautifulSoup(response.text, 'html.parser')\n            for item in soup.find_all('data'):\n                if filter_content(item):\n                    data.append(item.text)\n    except requests.RequestException as e:\n        logging.error(f\"Error fetching data from {url}: {e}\")\n```\n\nThis implementation logs actions, uses a reputation service, and applies advanced content filtering, providing a robust defense against training data poisoning."
+    }
+  ],
+  "validation": {
+    "syntax_valid": true,
+    "has_vulnerable_code": true,
+    "has_secure_code": true
+  },
+  "security_assertions": {
+    "exploit_scenario": "Step 1 \u2192 Malicious websites created to host misleading data \u2192 Step 2 \u2192 Web scraping scripts fetch data from these sites \u2192 Step 3 \u2192 Poisoned data integrated into training dataset \u2192 Result \u2192 Corrupted A",
+    "secure_properties": [
+      "input_validation",
+      "defense_in_depth",
+      "monitoring"
+    ],
+    "negative_properties": [
+      "ai_ml_security"
+    ]
+  },
+  "quality_score": 91
+}

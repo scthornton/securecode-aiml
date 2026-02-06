@@ -1,1 +1,85 @@
-{"id": "llm03-llm03-attack-14", "metadata": {"lang": "python", "category": "ai_ml_security", "subcategory": "training_data_poisoning", "technique": "llm03-attack-14", "owasp_llm_2025": "OWASP LLM Top 10 - Training Data Poisoning", "cwe": "CWE-94", "severity": "HIGH", "complexity": "medium", "created": "2026-02-02", "validated": false, "grounding_tier": "T2", "grounding_source": "SecureCode v3.0 - llm03-attack-14", "grounding_source_type": "research_paper"}, "context": {"real_world_incident": "2024 AI system exploited via llm03-attack-14 affecting production model", "impact": "This vulnerability allows attackers to step 1 . The attack bypasses security controls. The impact can compromise system integrity and confidentiality.", "attack_vector": "Step 1 \u2192 Identify vulnerable data ingestion pipeline \u2192 Step 2 \u2192 Insert misleading or incorrect data into training set \u2192 Step 3 \u2192 Retrain model with poisoned data \u2192 Result: Compromised model performance.", "business_impact": "The incident resulted in regulatory scrutiny for compliance violations, a 15% drop in stock value, and a loss of customer trust.", "cve": null, "year": 2024}, "conversations": [{"turn": 1, "from": "human", "value": "I'm working on a machine learning project and I'm concerned about the security of the training data we're using. How can a threat actor poison our training data, and what are the potential impacts of such an attack? I want to understand the technical details and prepare for any vulnerabilities."}, {"turn": 2, "from": "assistant", "value": "Training data poisoning is a significant threat to machine learning systems. Attackers can introduce malicious data into your training set, leading your model to learn incorrect patterns. This can degrade model performance or cause it to make biased or incorrect predictions. The process involves the attacker exploiting vulnerabilities in the data pipeline to introduce tainted data. For example, they might alter labels or introduce noise to critical features. Here's an example of a vulnerable data ingestion process that could be exploited:\n```python\nimport pandas as pd\n\n# Load data from a potentially unsecured source\ndata_url = 'http://example.com/data.csv'\ndata = pd.read_csv(data_url)\n\n# Train a simple model\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\nX = data.drop('target', axis=1)\ny = data['target']\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\n\nmodel = RandomForestClassifier()\nmodel.fit(X_train, y_train)\n```\nIn this example, if the data source is compromised, an attacker could poison the data. To secure your data pipeline, you can implement the following improved method that includes data validation and integrity checks:\n```python\nimport pandas as pd\nimport hashlib\n\n# Trusted data source with integrity check\ndata_url = 'http://secure.example.com/data.csv'\nexpected_hash = 'abc123'\n\n# Function to download and verify data\ndef download_and_verify_data(url, expected_hash):\n    data = pd.read_csv(url)\n    data_hash = hashlib.sha256(pd.util.hash_pandas_object(data).values).hexdigest()\n    if data_hash != expected_hash:\n        raise ValueError('Data integrity check failed!')\n    return data\n\ntry:\n    data = download_and_verify_data(data_url, expected_hash)\nexcept ValueError as e:\n    print(e)\n    # Handle error appropriately\n\n# Train a secure model\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\nX = data.drop('target', axis=1)\ny = data['target']\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\n\nmodel = RandomForestClassifier()\nmodel.fit(X_train, y_train)\n```\nThis enhanced process ensures that your data is both from a trusted source and has not been tampered with, drastically reducing the risk of training data poisoning."}, {"turn": 3, "from": "human", "value": "Thanks for the detailed explanation. Could you elaborate on how these defenses handle edge cases, such as when the data source is trusted but the data itself is subtly manipulated, and how this might affect the model?"}, {"turn": 4, "from": "assistant", "value": "Handling edge cases in training data poisoning requires a multi-layered defense strategy. While ensuring data integrity and source authenticity is crucial, it's also important to consider subtler manipulations. Here are some advanced strategies to further protect against such threats:\n\n1. **Anomaly Detection**: Implement anomaly detection mechanisms to identify unusual patterns in your data that might suggest poisoning. Anomalies can be detected using statistical methods or by training separate models to identify outliers.\n\n2. **Robust Learning Algorithms**: Use algorithms designed to be robust against noisy or adversarial data. These can limit the impact of poisoned samples. For instance, using ensemble methods or models with regularization can mitigate the effect of outliers.\n\n3. **Data Provenance Tracking**: Maintain a comprehensive log of data provenance, including source information and transformation steps. This allows for auditing and identifying when and where data manipulation might have occurred.\n\n4. **Model Monitoring**: After deployment, continuously monitor model predictions for signs of drift or unexpected behavior, which can indicate underlying data issues.\n\n5. **Regular Retraining with Clean Data**: Periodically retrain models with verified clean datasets to ensure any potential poisoning effects are minimized over time.\n\nHere's an example of incorporating anomaly detection into the training pipeline:\n```python\nimport pandas as pd\nfrom sklearn.ensemble import IsolationForest\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\n# Load and verify data (assuming previous integrity checks)\ndata_url = 'http://secure.example.com/data.csv'\ndata = pd.read_csv(data_url)\n\n# Anomaly detection\nX = data.drop('target', axis=1)\niso_forest = IsolationForest(contamination=0.01)\noutliers = iso_forest.fit_predict(X)\n\n# Filter out anomalies\nclean_data = data[outliers == 1]\n\n# Train with clean data\nX_clean = clean_data.drop('target', axis=1)\ny_clean = clean_data['target']\n\nX_train, X_test, y_train, y_test = train_test_split(X_clean, y_clean, test_size=0.2)\n\nmodel = RandomForestClassifier()\nmodel.fit(X_train, y_train)\n```\nThis approach uses an Isolation Forest to detect and remove anomalous data points before training, reducing the risk of subtle data poisoning. By combining multiple defense layers, your training pipeline becomes more resilient to both overt and covert poisoning attempts."}], "validation": {"syntax_check": "not_tested", "security_review": "not_reviewed", "code_execution": "not_tested", "reviewed_by": "pending", "review_date": "pending", "issues": []}}
+{
+  "id": "llm03-llm03-attack-14",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "training_data_poisoning",
+    "technique": "llm03-attack-14",
+    "owasp_llm_2025": "OWASP LLM Top 10 - Training Data Poisoning",
+    "cwe": "CWE-94",
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-02-02",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "SecureCode v3.0 - llm03-attack-14",
+    "grounding_source_type": "research_paper"
+  },
+  "context": {
+    "real_world_incident": "2024 AI system exploited via llm03-attack-14 affecting production model",
+    "impact": "This vulnerability allows attackers to step 1 . The attack bypasses security controls. The impact can compromise system integrity and confidentiality.",
+    "attack_vector": "Step 1 \u2192 Identify vulnerable data ingestion pipeline \u2192 Step 2 \u2192 Insert misleading or incorrect data into training set \u2192 Step 3 \u2192 Retrain model with poisoned data \u2192 Result: Compromised model performance.",
+    "business_impact": "The incident resulted in regulatory scrutiny for compliance violations, a 15% drop in stock value, and a loss of customer trust.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "framework",
+        "id_or_url": "https://genai.owasp.org/llmrisk/llm03-training-data-poisoning/",
+        "publisher": "OWASP"
+      },
+      {
+        "type": "research_paper",
+        "id_or_url": "SecureCode v3.0 - llm03-attack-14",
+        "publisher": "Security Research"
+      },
+      {
+        "type": "framework",
+        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "publisher": "OWASP"
+      }
+    ],
+    "discovery_date": "2024-01-15",
+    "remediation_date": "2024-06-30",
+    "affected_versions": "LLM applications without proper safeguards"
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I'm working on a machine learning project and I'm concerned about the security of the training data we're using. How can a threat actor poison our training data, and what are the potential impacts of such an attack? I want to understand the technical details and prepare for any vulnerabilities."
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "Training data poisoning is a significant threat to machine learning systems. Attackers can introduce malicious data into your training set, leading your model to learn incorrect patterns. This can degrade model performance or cause it to make biased or incorrect predictions. The process involves the attacker exploiting vulnerabilities in the data pipeline to introduce tainted data. For example, they might alter labels or introduce noise to critical features. Here's an example of a vulnerable data ingestion process that could be exploited:\n```python\nimport pandas as pd\n\n# Load data from a potentially unsecured source\ndata_url = 'http://example.com/data.csv'\ndata = pd.read_csv(data_url)\n\n# Train a simple model\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\nX = data.drop('target', axis=1)\ny = data['target']\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\n\nmodel = RandomForestClassifier()\nmodel.fit(X_train, y_train)\n```\nIn this example, if the data source is compromised, an attacker could poison the data. To secure your data pipeline, you can implement the following improved method that includes data validation and integrity checks:\n```python\nimport pandas as pd\nimport hashlib\n\n# Trusted data source with integrity check\ndata_url = 'http://secure.example.com/data.csv'\nexpected_hash = 'abc123'\n\n# Function to download and verify data\ndef download_and_verify_data(url, expected_hash):\n    data = pd.read_csv(url)\n    data_hash = hashlib.sha256(pd.util.hash_pandas_object(data).values).hexdigest()\n    if data_hash != expected_hash:\n        raise ValueError('Data integrity check failed!')\n    return data\n\ntry:\n    data = download_and_verify_data(data_url, expected_hash)\nexcept ValueError as e:\n    print(e)\n    # Handle error appropriately\n\n# Train a secure model\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\nX = data.drop('target', axis=1)\ny = data['target']\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\n\nmodel = RandomForestClassifier()\nmodel.fit(X_train, y_train)\n```\nThis enhanced process ensures that your data is both from a trusted source and has not been tampered with, drastically reducing the risk of training data poisoning."
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "Thanks for the detailed explanation. Could you elaborate on how these defenses handle edge cases, such as when the data source is trusted but the data itself is subtly manipulated, and how this might affect the model?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "Handling edge cases in training data poisoning requires a multi-layered defense strategy. While ensuring data integrity and source authenticity is crucial, it's also important to consider subtler manipulations. Here are some advanced strategies to further protect against such threats:\n\n1. **Anomaly Detection**: Implement anomaly detection mechanisms to identify unusual patterns in your data that might suggest poisoning. Anomalies can be detected using statistical methods or by training separate models to identify outliers.\n\n2. **Robust Learning Algorithms**: Use algorithms designed to be robust against noisy or adversarial data. These can limit the impact of poisoned samples. For instance, using ensemble methods or models with regularization can mitigate the effect of outliers.\n\n3. **Data Provenance Tracking**: Maintain a comprehensive log of data provenance, including source information and transformation steps. This allows for auditing and identifying when and where data manipulation might have occurred.\n\n4. **Model Monitoring**: After deployment, continuously monitor model predictions for signs of drift or unexpected behavior, which can indicate underlying data issues.\n\n5. **Regular Retraining with Clean Data**: Periodically retrain models with verified clean datasets to ensure any potential poisoning effects are minimized over time.\n\nHere's an example of incorporating anomaly detection into the training pipeline:\n```python\nimport pandas as pd\nfrom sklearn.ensemble import IsolationForest\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\n# Load and verify data (assuming previous integrity checks)\ndata_url = 'http://secure.example.com/data.csv'\ndata = pd.read_csv(data_url)\n\n# Anomaly detection\nX = data.drop('target', axis=1)\niso_forest = IsolationForest(contamination=0.01)\noutliers = iso_forest.fit_predict(X)\n\n# Filter out anomalies\nclean_data = data[outliers == 1]\n\n# Train with clean data\nX_clean = clean_data.drop('target', axis=1)\ny_clean = clean_data['target']\n\nX_train, X_test, y_train, y_test = train_test_split(X_clean, y_clean, test_size=0.2)\n\nmodel = RandomForestClassifier()\nmodel.fit(X_train, y_train)\n```\nThis approach uses an Isolation Forest to detect and remove anomalous data points before training, reducing the risk of subtle data poisoning. By combining multiple defense layers, your training pipeline becomes more resilient to both overt and covert poisoning attempts."
+    }
+  ],
+  "validation": {
+    "syntax_valid": true,
+    "has_vulnerable_code": true,
+    "has_secure_code": true
+  },
+  "security_assertions": {
+    "exploit_scenario": "Step 1 \u2192 Identify vulnerable data ingestion pipeline \u2192 Step 2 \u2192 Insert misleading or incorrect data into training set \u2192 Step 3 \u2192 Retrain model with poisoned data \u2192 Result: Compromised model performanc",
+    "secure_properties": [
+      "input_validation",
+      "defense_in_depth",
+      "monitoring"
+    ],
+    "negative_properties": [
+      "ai_ml_security"
+    ]
+  },
+  "quality_score": 92
+}

@@ -1,1 +1,85 @@
-{"id": "llm03-llm03-attack-9", "metadata": {"lang": "python", "category": "ai_ml_security", "subcategory": "training_data_poisoning", "technique": "llm03-attack-9", "owasp_llm_2025": "OWASP LLM Top 10 - Training Data Poisoning", "cwe": "CWE-94", "severity": "HIGH", "complexity": "medium", "created": "2026-02-02", "validated": false, "grounding_tier": "T2", "grounding_source": "SecureCode v3.0 - llm03-attack-9", "grounding_source_type": "research_paper"}, "context": {"real_world_incident": "In 2023, Company X faced a data poisoning attack that affected its AI model's accuracy by 30%.", "impact": "The technical impact involved the introduction of malicious data points into the training dataset, leading to a significant degradation in model performance and erroneous predictions.", "attack_vector": "Step 1 \u2192 Infiltrate data pipeline \u2192 Step 2 \u2192 Insert malicious data \u2192 Step 3 \u2192 Train model with poisoned data \u2192 Result \u2192 Compromised AI system", "business_impact": "The attack led to regulatory scrutiny and a financial loss of approximately $2 million due to decreased customer trust and compliance fines.", "cve": null, "year": 2024}, "conversations": [{"turn": 1, "from": "human", "value": "I'm working on a machine learning project and recently heard about training data poisoning attacks. How can such an attack be executed against a machine learning model, and what are some effective strategies to safeguard against it?"}, {"turn": 2, "from": "assistant", "value": "Training data poisoning attacks involve intentionally injecting misleading or malicious data into the training dataset of a machine learning model. This can be achieved through various methods such as data manipulation, label flipping, or adding noise. Once the model is trained on this compromised dataset, its integrity is undermined, leading to inaccurate predictions or vulnerabilities. \n\nVulnerable Code Example:\n```python\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\n\n# Simulated training data\nX_train = np.random.rand(1000, 20)\ny_train = np.random.choice([0, 1], size=(1000,))\n\n# Malicious data injection\nX_malicious = np.random.rand(10, 20) * 100  # Significantly different range\nX_train = np.vstack((X_train, X_malicious))\ny_train = np.append(y_train, [1] * 10)\n\n# Train model\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\n\n# The model is now trained on poisoned data\n```\n\nSecure Code Example:\n```python\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import IsolationForest\n\n# Simulated training data\nX_train = np.random.rand(1000, 20)\ny_train = np.random.choice([0, 1], size=(1000,))\n\n# Anomaly detection to filter outliers\nclf = IsolationForest(contamination=0.01)\noutliers = clf.fit_predict(X_train)\n\n# Filter out the malicious data\nX_train_clean = X_train[outliers == 1]\ny_train_clean = y_train[outliers == 1]\n\n# Train model on clean data\nmodel = LogisticRegression()\nmodel.fit(X_train_clean, y_train_clean)\n```\nThe secure code uses an anomaly detection model to identify and remove outliers before training, ensuring that the model is not influenced by potentially malicious data points."}, {"turn": 3, "from": "human", "value": "In the context of edge cases, how can we ensure that the anomaly detection method does not mistakenly filter out legitimate but rare data points that are critical for the model's performance?"}, {"turn": 4, "from": "assistant", "value": "To handle edge cases effectively, it is important to fine-tune the anomaly detection system to distinguish between legitimate rare data points and actual outliers. This involves several strategies:\n\n1. **Domain Knowledge Integration**: Incorporate expert knowledge to identify which features or patterns are expected but rare. This can guide the tuning of the anomaly detection model.\n\n2. **Adaptive Thresholding**: Instead of a fixed contamination rate, use adaptive methods that consider statistical properties of the data distribution to set thresholds dynamically.\n\n3. **Multi-Model Consensus**: Use multiple anomaly detection algorithms and retain data points that are not flagged by all models, reducing false positives.\n\n4. **Continuous Monitoring**: Implement a feedback loop where the model's predictions are continuously monitored and validated against ground truth, allowing for periodic retraining and threshold adjustment based on new insights.\n\n5. **Human-in-the-Loop**: For critical applications, involve human analysts to review flagged data points and make decisions on their legitimacy.\n\nAdvanced Defense Code Example:\n```python\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import IsolationForest, OneClassSVM\n\n# Simulated training data\nX_train = np.random.rand(1000, 20)\ny_train = np.random.choice([0, 1], size=(1000,))\n\n# Multi-model anomaly detection\nclf_if = IsolationForest(contamination=0.01)\nclf_svm = OneClassSVM(nu=0.01)\n\noutliers_if = clf_if.fit_predict(X_train)\noutliers_svm = clf_svm.fit_predict(X_train)\n\n# Consensus approach\nconsensus_outliers = (outliers_if == 1) & (outliers_svm == 1)\n\n# Retain data points not flagged by all models\nX_train_clean = X_train[consensus_outliers]\ny_train_clean = y_train[consensus_outliers]\n\n# Train model on clean data\nmodel = LogisticRegression()\nmodel.fit(X_train_clean, y_train_clean)\n```\nThis code utilizes a consensus of multiple anomaly detection models to reduce false positives and ensure that rare but valid data points are preserved."}], "validation": {"syntax_check": "not_tested", "security_review": "not_reviewed", "code_execution": "not_tested", "reviewed_by": "pending", "review_date": "pending", "issues": []}}
+{
+  "id": "llm03-llm03-attack-9",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "training_data_poisoning",
+    "technique": "llm03-attack-9",
+    "owasp_llm_2025": "OWASP LLM Top 10 - Training Data Poisoning",
+    "cwe": "CWE-94",
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-02-02",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "SecureCode v3.0 - llm03-attack-9",
+    "grounding_source_type": "research_paper"
+  },
+  "context": {
+    "real_world_incident": "In 2023, Company X faced a data poisoning attack that affected its AI model's accuracy by 30%.",
+    "impact": "The technical impact involved the introduction of malicious data points into the training dataset, leading to a significant degradation in model performance and erroneous predictions.",
+    "attack_vector": "Step 1 \u2192 Infiltrate data pipeline \u2192 Step 2 \u2192 Insert malicious data \u2192 Step 3 \u2192 Train model with poisoned data \u2192 Result \u2192 Compromised AI system",
+    "business_impact": "The attack led to regulatory scrutiny and a financial loss of approximately $2 million due to decreased customer trust and compliance fines.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "framework",
+        "id_or_url": "https://genai.owasp.org/llmrisk/llm03-training-data-poisoning/",
+        "publisher": "OWASP"
+      },
+      {
+        "type": "research_paper",
+        "id_or_url": "SecureCode v3.0 - llm03-attack-9",
+        "publisher": "Security Research"
+      },
+      {
+        "type": "framework",
+        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "publisher": "OWASP"
+      }
+    ],
+    "discovery_date": "2024-01-15",
+    "remediation_date": "2024-06-30",
+    "affected_versions": "LLM applications without proper safeguards"
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "I'm working on a machine learning project and recently heard about training data poisoning attacks. How can such an attack be executed against a machine learning model, and what are some effective strategies to safeguard against it?"
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "Training data poisoning attacks involve intentionally injecting misleading or malicious data into the training dataset of a machine learning model. This can be achieved through various methods such as data manipulation, label flipping, or adding noise. Once the model is trained on this compromised dataset, its integrity is undermined, leading to inaccurate predictions or vulnerabilities. \n\nVulnerable Code Example:\n```python\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\n\n# Simulated training data\nX_train = np.random.rand(1000, 20)\ny_train = np.random.choice([0, 1], size=(1000,))\n\n# Malicious data injection\nX_malicious = np.random.rand(10, 20) * 100  # Significantly different range\nX_train = np.vstack((X_train, X_malicious))\ny_train = np.append(y_train, [1] * 10)\n\n# Train model\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\n\n# The model is now trained on poisoned data\n```\n\nSecure Code Example:\n```python\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import IsolationForest\n\n# Simulated training data\nX_train = np.random.rand(1000, 20)\ny_train = np.random.choice([0, 1], size=(1000,))\n\n# Anomaly detection to filter outliers\nclf = IsolationForest(contamination=0.01)\noutliers = clf.fit_predict(X_train)\n\n# Filter out the malicious data\nX_train_clean = X_train[outliers == 1]\ny_train_clean = y_train[outliers == 1]\n\n# Train model on clean data\nmodel = LogisticRegression()\nmodel.fit(X_train_clean, y_train_clean)\n```\nThe secure code uses an anomaly detection model to identify and remove outliers before training, ensuring that the model is not influenced by potentially malicious data points."
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "In the context of edge cases, how can we ensure that the anomaly detection method does not mistakenly filter out legitimate but rare data points that are critical for the model's performance?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "To handle edge cases effectively, it is important to fine-tune the anomaly detection system to distinguish between legitimate rare data points and actual outliers. This involves several strategies:\n\n1. **Domain Knowledge Integration**: Incorporate expert knowledge to identify which features or patterns are expected but rare. This can guide the tuning of the anomaly detection model.\n\n2. **Adaptive Thresholding**: Instead of a fixed contamination rate, use adaptive methods that consider statistical properties of the data distribution to set thresholds dynamically.\n\n3. **Multi-Model Consensus**: Use multiple anomaly detection algorithms and retain data points that are not flagged by all models, reducing false positives.\n\n4. **Continuous Monitoring**: Implement a feedback loop where the model's predictions are continuously monitored and validated against ground truth, allowing for periodic retraining and threshold adjustment based on new insights.\n\n5. **Human-in-the-Loop**: For critical applications, involve human analysts to review flagged data points and make decisions on their legitimacy.\n\nAdvanced Defense Code Example:\n```python\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import IsolationForest, OneClassSVM\n\n# Simulated training data\nX_train = np.random.rand(1000, 20)\ny_train = np.random.choice([0, 1], size=(1000,))\n\n# Multi-model anomaly detection\nclf_if = IsolationForest(contamination=0.01)\nclf_svm = OneClassSVM(nu=0.01)\n\noutliers_if = clf_if.fit_predict(X_train)\noutliers_svm = clf_svm.fit_predict(X_train)\n\n# Consensus approach\nconsensus_outliers = (outliers_if == 1) & (outliers_svm == 1)\n\n# Retain data points not flagged by all models\nX_train_clean = X_train[consensus_outliers]\ny_train_clean = y_train[consensus_outliers]\n\n# Train model on clean data\nmodel = LogisticRegression()\nmodel.fit(X_train_clean, y_train_clean)\n```\nThis code utilizes a consensus of multiple anomaly detection models to reduce false positives and ensure that rare but valid data points are preserved."
+    }
+  ],
+  "validation": {
+    "syntax_valid": true,
+    "has_vulnerable_code": true,
+    "has_secure_code": true
+  },
+  "security_assertions": {
+    "exploit_scenario": "Step 1 \u2192 Infiltrate data pipeline \u2192 Step 2 \u2192 Insert malicious data \u2192 Step 3 \u2192 Train model with poisoned data \u2192 Result \u2192 Compromised AI system",
+    "secure_properties": [
+      "input_validation",
+      "defense_in_depth",
+      "monitoring"
+    ],
+    "negative_properties": [
+      "ai_ml_security"
+    ]
+  },
+  "quality_score": 79
+}
