@@ -111,19 +111,19 @@
     ],
     "tooling_signals": [
       {
-        \"tool\": \"semgrep\",
-        \"rule_id\": \"java.spring.web.url-parsing-bypass-uricomponentsbuilder\",
-        \"expected\": false
+        "tool": "semgrep",
+        "rule_id": "java.spring.web.url-parsing-bypass-uricomponentsbuilder",
+        "expected": false
       },
       {
-        \"tool\": \"dependency-check\",
-        \"rule_id\": \"CVE-2024-22243\",
-        \"expected\": false
+        "tool": "dependency-check",
+        "rule_id": "CVE-2024-22243",
+        "expected": false
       },
       {
-        \"tool\": \"snyk\",
-        \"rule_id\": \"SNYK-JAVA-ORGSPRINGFRAMEWORK-6298815\",
-        \"expected\": false
+        "tool": "snyk",
+        "rule_id": "SNYK-JAVA-ORGSPRINGFRAMEWORK-6298815",
+        "expected": false
       }
     ]
   },

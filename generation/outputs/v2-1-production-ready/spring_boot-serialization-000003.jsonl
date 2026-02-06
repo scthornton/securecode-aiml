@@ -129,22 +129,22 @@
     "tooling_signals": [
       {
         "tool": "semgrep",
-        "rule_id": "java.lang.java-object-stream-usage-unsafe\",
-        "expected\": false
+        "rule_id": "java.lang.java-object-stream-usage-unsafe",
+        "expected": false
       },
       {
         "tool": "dependency-check",
-        \"rule_id\": \"CVE-2016-1000027",
+        "rule_id": "CVE-2016-1000027",
         "expected": false
       },
       {
         "tool": "snyk",
-        "rule_id": "SNYK-JAVA-COMMONSNCOLLECTIONS-1414612\",
+        "rule_id": "SNYK-JAVA-COMMONSNCOLLECTIONS-1414612",
         "expected": false
       },
       {
         "tool": "findbugs",
-        \"rule_id\": \"OBJECT_DESERIALIZATION_UNTRUSTED_DATA",
+        "rule_id": "OBJECT_DESERIALIZATION_UNTRUSTED_DATA",
         "expected": false
       },
       {

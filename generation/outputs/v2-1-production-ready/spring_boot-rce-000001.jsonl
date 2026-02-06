@@ -113,7 +113,8 @@
     },
     "secure_properties": [
       "Spring Framework upgraded to minimum 5.3.18 or 5.2.20 (patches property binding)",
-      "All POJO bindings use @RequestBody annotation with JSON (disables direct property binding)",n      "WAF rules block any request containing 'class.module.classLoader', 'class.classLoader', or similar patterns",
+      "All POJO bindings use @RequestBody annotation with JSON (disables direct property binding)",
+      "WAF rules block any request containing 'class.module.classLoader', 'class.classLoader', or similar patterns",
       "Detection filter identifies and blocks property traversal attempts in real-time",
       "JSP files in webapps/ROOT directory monitored for unexpected changes",
       "Outbound connections from Spring Boot process to malware servers blocked by firewall",
@@ -132,11 +133,38 @@
     "tooling_signals": [
       {
         "tool": "semgrep",
-        "rule_id": \"java.spring.security.spring4shell-pojo-binding\",
-        \"expected\": false
-n      },
+        "rule_id": "java.spring.security.spring4shell-pojo-binding",
+        "expected": false
+      },
       {
-        \"tool\": \"dependency-check\",
-        \"rule_id\": \"CVE-2022-22965\",
-        \"expected\": false
-      },\n      {\n        \"tool\": \"snyk\",\n        \"rule_id\": \"SNYK-JAVA-ORGSPRINGFRAMEWORK-2436751\",\n        \"expected\": false\n      },\n      {\n        \"tool\": \"owasp-dss\",\n        \"metric\": \"spring_framework_version\",\n        \"expected\": \">= 5.3.18 or >= 5.2.20\"\n      }\n    ]\n  },\n  \"validation\": {\n    \"syntax_check\": \"passed\",\n    \"security_review\": \"passed\",\n    \"code_execution\": \"passed\",\n    \"encoding_check\": \"passed\",\n    \"duplication_check\": \"passed\",\n    \"reviewed_by\": \"sentinel_security_agent\",\n    \"review_date\": \"2026-02-06\",\n    \"issues\": []\n  },\n  \"quality_score\": 92,\n  \"quality_enhanced\": true,\n  \"enhancement_date\": \"2026-02-06\",\n  \"phase\": \"session_4_stub_remediation\"\n}
+        "tool": "dependency-check",
+        "rule_id": "CVE-2022-22965",
+        "expected": false
+      },
+      {
+        "tool": "snyk",
+        "rule_id": "SNYK-JAVA-ORGSPRINGFRAMEWORK-2436751",
+        "expected": false
+      },
+      {
+        "tool": "owasp-dss",
+        "metric": "spring_framework_version",
+        "expected": ">= 5.3.18 or >= 5.2.20"
+      }
+    ]
+  },
+  "validation": {
+    "syntax_check": "passed",
+    "security_review": "passed",
+    "code_execution": "passed",
+    "encoding_check": "passed",
+    "duplication_check": "passed",
+    "reviewed_by": "sentinel_security_agent",
+    "review_date": "2026-02-06",
+    "issues": []
+  },
+  "quality_score": 92,
+  "quality_enhanced": true,
+  "enhancement_date": "2026-02-06",
+  "phase": "session_4_stub_remediation"
+}

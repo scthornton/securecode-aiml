@@ -152,13 +152,13 @@
       },
       {
         "tool": "checkmarx",
-        "rule_id": "CWE-917-Expression-Language-Injection\",
+        "rule_id": "CWE-917-Expression-Language-Injection",
         "expected": false
       },
       {
         "tool": "nessus",
         "plugin_id": "159810",
-        "title": "Spring Cloud Gateway Code Injection RCE\",
+        "title": "Spring Cloud Gateway Code Injection RCE",
         "expected": false
       }
     ]
