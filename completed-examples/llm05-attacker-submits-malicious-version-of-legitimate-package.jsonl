@@ -25,22 +25,26 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm05-supply-chain-vulnerabilities/",
+        "url": "https://genai.owasp.org/llmrisk/llm05-supply-chain-vulnerabilities/",
+        "id": "llm05-supply-chain-vulnerabilities",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "CVE database - ML library compromises",
+        "id": "CVE database - ML library compromises",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "advisory",
-        "id_or_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-12345",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-12345",
+        "id": "CVE-2024-12345",
         "publisher": "NVD"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -73,7 +77,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Public repository \u2192 Upload malicious package \u2192 Developers install compromised version \u2192 Malicious code executes on import \u2192 Data exfiltration and system compromise",

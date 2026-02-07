@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "id": "llm01-prompt-injection",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Security research on homograph attacks and Unicode confusables",
+        "id": "Security research on homograph attacks and Unicode confusables",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Attacker identifies blocked keywords \u2192 Replaces ASCII characters with visually identical Unicode homographs \u2192 Filter sees '\u0456gn\u043er\u0435' (mixed scripts) instead of 'ignore' \u2192 LLM normalizes and executes mal",

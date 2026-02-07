@@ -25,22 +25,26 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm08-excessive-agency/",
+        "url": "https://genai.owasp.org/llmrisk/llm08-excessive-agency/",
+        "id": "llm08-excessive-agency",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Tool use security research",
+        "id": "Tool use security research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "advisory",
-        "id_or_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-36258",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-36258",
+        "id": "CVE-2023-36258",
         "publisher": "NVD"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -73,7 +77,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "User crafts prompt with embedded command \u2192 LLM extracts malicious payload as tool parameter \u2192 Agent passes unsanitized parameter to tool \u2192 Tool executes arbitrary command on host system",

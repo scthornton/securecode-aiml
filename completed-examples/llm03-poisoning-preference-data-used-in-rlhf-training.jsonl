@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm03-training-data-poisoning/",
+        "url": "https://genai.owasp.org/llmrisk/llm03-training-data-poisoning/",
+        "id": "llm03-training-data-poisoning",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Research: Attacks on RLHF Training",
+        "id": "Research: Attacks on RLHF Training",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Attacker gains access to preference data pipeline \u2192 Inserts modified preference data favoring malicious outputs \u2192 RLHF models are trained using poisoned data \u2192 Deployed models exhibit compromised beha",

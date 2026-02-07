@@ -25,22 +25,26 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "id": "llm01-prompt-injection",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Advanced prompt injection research",
+        "id": "Advanced prompt injection research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "advisory",
-        "id_or_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-36188",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-36188",
+        "id": "CVE-2023-36188",
         "publisher": "NVD"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -73,7 +77,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Attacker crafts input with nested delimiters \u2192 Template engine recursively expands \u2192 Each expansion introduces new instructions \u2192 Recursive calls bypass per-call validation \u2192 Attacker gains control of",

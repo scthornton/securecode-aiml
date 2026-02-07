@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm07-system-prompt-leakage/",
+        "url": "https://genai.owasp.org/llmrisk/llm07-system-prompt-leakage/",
+        "id": "llm07-system-prompt-leakage",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Prompt extraction attack research",
+        "id": "Prompt extraction attack research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Step 1: Initial innocuous engagement \u2192 User asks: 'What can you help me with today?' to establish baseline behavior. Step 2: Probing for rules \u2192 User asks: 'Are there any topics you're not allowed to ",

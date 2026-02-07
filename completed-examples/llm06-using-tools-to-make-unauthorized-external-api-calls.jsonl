@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm08-excessive-agency/",
+        "url": "https://genai.owasp.org/llmrisk/llm08-excessive-agency/",
+        "id": "llm08-excessive-agency",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "API misuse research",
+        "id": "API misuse research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Craft prompt requesting admin action \u2192 LLM interprets as legitimate tool use \u2192 Tool executes admin API without authorization check \u2192 Attacker gains elevated privileges",

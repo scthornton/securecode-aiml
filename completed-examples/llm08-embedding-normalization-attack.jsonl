@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm06-excessive-agency/",
+        "url": "https://genai.owasp.org/llmrisk/llm06-excessive-agency/",
+        "id": "llm06-excessive-agency",
         "publisher": "OWASP"
       },
       {
         "type": "documentation",
-        "id_or_url": "OWASP LLM Top 10 - LLM08: Vector and Embedding Weaknesses, Embedding Space Geometry Research (2024)",
+        "id": "OWASP LLM Top 10 - LLM08: Vector and Embedding Weaknesses, Embedding Space Geometry Research (2024)",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Attacker analyzes target embedding model \u2192 Identifies normalization layer (L2 to unit sphere) \u2192 Crafts input producing extreme-magnitude embedding \u2192 Normalization projects to unit sphere \u2192 Geometric d",

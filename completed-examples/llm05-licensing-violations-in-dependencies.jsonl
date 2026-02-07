@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm05-supply-chain-vulnerabilities/",
+        "url": "https://genai.owasp.org/llmrisk/llm05-supply-chain-vulnerabilities/",
+        "id": "llm05-supply-chain-vulnerabilities",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Supply chain compliance research",
+        "id": "Supply chain compliance research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Developer imports a library \u2192 Library has a proprietary license \u2192 No compliance check is performed \u2192 Product is distributed \u2192 License violation is discovered \u2192 Legal action is initiated",

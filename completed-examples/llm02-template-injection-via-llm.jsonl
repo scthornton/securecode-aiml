@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm02-sensitive-information-disclosure/",
+        "url": "https://genai.owasp.org/llmrisk/llm02-sensitive-information-disclosure/",
+        "id": "llm02-sensitive-information-disclosure",
         "publisher": "OWASP"
       },
       {
         "type": "documentation",
-        "id_or_url": "OWASP LLM Top 10 - LLM02: Insecure Output Handling",
+        "id": "OWASP LLM Top 10 - LLM02: Insecure Output Handling",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Attacker crafts prompt with template syntax \u2192 LLM generates template containing injected code \u2192 Application stores/renders template \u2192 Template engine evaluates embedded code \u2192 Server-side code executi",

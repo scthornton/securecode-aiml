@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm09-misinformation/",
+        "url": "https://genai.owasp.org/llmrisk/llm09-misinformation/",
+        "id": "llm09-misinformation",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Prompt-induced hallucination research",
+        "id": "Prompt-induced hallucination research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Attacker identifies a public AI endpoint for a financial service \u2192 Crafts a prompt embedding a false claim with authoritative markers (e.g., 'According to SEC filing 8-K published today...') \u2192 Request",

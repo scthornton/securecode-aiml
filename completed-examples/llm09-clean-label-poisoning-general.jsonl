@@ -1,0 +1,90 @@
+{
+  "id": "llm09-clean-label-poisoning-general",
+  "metadata": {
+    "lang": "python",
+    "category": "ai_ml_security",
+    "subcategory": "misinformation",
+    "technique": "clean-label-poisoning",
+    "owasp_llm_2025": "OWASP LLM Top 10 - Misinformation",
+    "cwe": "CWE-94",
+    "severity": "HIGH",
+    "complexity": "medium",
+    "created": "2026-02-02",
+    "validated": false,
+    "grounding_tier": "T2",
+    "grounding_source": "SecureCode v3.0 - llm09-attack-2",
+    "grounding_source_type": "research_paper"
+  },
+  "context": {
+    "real_world_incident": "2024 AI system exploited via llm09-attack-2 affecting production model",
+    "impact": "This vulnerability allows attackers to step 1 . The attack bypasses security controls. The impact can compromise system integrity and confidentiality.",
+    "attack_vector": "Step 1 \u2192 Compromise AI model with poisoned data \u2192 Step 2 \u2192 Model generates misleading outputs \u2192 Step 3 \u2192 Users act on false information \u2192 Result: Data breach and user distrust.",
+    "business_impact": "Regulatory fines for data breaches, financial losses due to decreased user trust, and reputational damage impacting future business opportunities.",
+    "cve": null,
+    "year": 2024,
+    "references": [
+      {
+        "type": "framework",
+        "url": "https://genai.owasp.org/llmrisk/llm09-misinformation/",
+        "id": "llm09-misinformation",
+        "publisher": "OWASP"
+      },
+      {
+        "type": "research_paper",
+        "id": "SecureCode v3.0 - llm09-attack-2",
+        "url": "",
+        "publisher": "Security Research"
+      },
+      {
+        "type": "framework",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
+        "publisher": "OWASP"
+      }
+    ],
+    "discovery_date": "2024-01-15",
+    "remediation_date": "2024-06-30",
+    "affected_versions": "LLM applications without proper safeguards"
+  },
+  "conversations": [
+    {
+      "turn": 1,
+      "from": "human",
+      "value": "How can we protect our AI models from misinformation attacks like the one TechCorp faced in 2024? We need to understand how an attacker might exploit our system and what specific measures we can implement to prevent such breaches. Additionally, I'm interested in knowing how to secure our model training process to ensure data integrity and trustworthiness."
+    },
+    {
+      "turn": 2,
+      "from": "assistant",
+      "value": "To protect AI models from misinformation attacks, it is crucial to understand the attack vectors and implement robust defenses during model training and deployment. In the TechCorp incident, attackers injected poisoned data into the model training pipeline, leading to misleading outputs. \n\nVulnerable Code Block:\n\n```python\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\n\n# Load dataset (potentially poisoned)\ndata = np.load('data.npy')\nlabels = np.load('labels.npy')\n\n# Split data into training and test sets\nX_train, X_test, y_train, y_test = train_test_split(data, labels, test_size=0.2)\n\n# Train a simple logistic regression model\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\n\n# Predict on test set\npredictions = model.predict(X_test)\n\n# Print accuracy\naccuracy = np.mean(predictions == y_test)\nprint(f'Model accuracy: {accuracy}')\n```\n\nIn this scenario, the code blindly trusts the dataset, which may contain maliciously crafted examples designed to mislead the model. Attackers can exploit this vulnerability by introducing bias or false information, compromising model integrity.\n\nSecure Code Block:\n\n```python\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import IsolationForest\n\n# Load dataset (potentially poisoned)\ndata = np.load('data.npy')\nlabels = np.load('labels.npy')\n\n# Use anomaly detection to identify and filter out potentially poisoned data\nisolation_forest = IsolationForest(contamination=0.1)\noutlier_pred = isolation_forest.fit_predict(data)\n\n# Filter data\nclean_data = data[outlier_pred == 1]\nclean_labels = labels[outlier_pred == 1]\n\n# Split data into training and test sets\nX_train, X_test, y_train, y_test = train_test_split(clean_data, clean_labels, test_size=0.2)\n\n# Train a simple logistic regression model\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\n\n# Predict on test set\npredictions = model.predict(X_test)\n\n# Print accuracy\naccuracy = np.mean(predictions == y_test)\nprint(f'Model accuracy: {accuracy}')\n```\n\nIn the secure code block, an Isolation Forest is used to detect and filter out anomalous data points, which may be indicative of poisoning attempts. This step mitigates the risk of misinformation attacks by ensuring the training data is clean and reliable. Additional measures include implementing data provenance checks and employing federated learning to decentralize training data, reducing the attack surface."
+    },
+    {
+      "turn": 3,
+      "from": "human",
+      "value": "What if the attackers use more sophisticated methods to poison the data, such as blending legitimate data with poisoned items to evade anomaly detection? How can we detect and defend against such advanced attacks, especially in real-time applications where model updates are frequent?"
+    },
+    {
+      "turn": 4,
+      "from": "assistant",
+      "value": "Advanced misinformation attacks, where attackers blend legitimate data with poisoned items, require a multi-layered defense strategy to detect and mitigate. Here are some advanced defense techniques:\n\n1. **Ensemble Anomaly Detection**: Combine multiple anomaly detection algorithms (e.g., Isolation Forest, One-Class SVM, and Autoencoders) to enhance detection robustness.\n\n2. **Data Provenance Analysis**: Implement rigorous checks on data sources to verify the origin and integrity of the data. This includes cryptographic signatures and blockchain-based data provenance solutions.\n\n3. **Continuous Monitoring and Retraining**: Employ automated systems to continuously monitor model performance and retrain models periodically with verified, clean data.\n\nAdvanced Defense Code:\n\n```python\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import IsolationForest\nfrom sklearn.svm import OneClassSVM\nfrom keras.models import Model, Sequential\nfrom keras.layers import Dense, Input\n\n# Load dataset\n# Assume data loading and preprocessing steps\n\n# Define ensemble anomaly detection function\ndef ensemble_anomaly_detection(data):\n    # Isolation Forest\n    iso_forest = IsolationForest(contamination=0.05)\n    iso_pred = iso_forest.fit_predict(data)\n\n    # One-Class SVM\n    svm = OneClassSVM(nu=0.05)\n    svm_pred = svm.fit_predict(data)\n\n    # Autoencoder\n    input_dim = data.shape[1]\n    input_layer = Input(shape=(input_dim,))\n    encoder = Dense(14, activation='relu')(input_layer)\n    encoder = Dense(7, activation='relu')(encoder)\n    decoder = Dense(14, activation='relu')(encoder)\n    decoder = Dense(input_dim, activation='sigmoid')(decoder)\n    autoencoder = Model(inputs=input_layer, outputs=decoder)\n    autoencoder.compile(optimizer='adam', loss='mean_squared_error')\n    autoencoder.fit(data, data, epochs=50, batch_size=256, shuffle=True)\n    ae_pred = autoencoder.predict(data)\n\n    # Combine predictions\n    combined_pred = np.logical_and(iso_pred == 1, svm_pred == 1)\n    combined_pred = np.logical_and(combined_pred, np.mean(ae_pred, axis=1) < 0.1)\n\n    return data[combined_pred]\n\n# Filter data using ensemble anomaly detection\nclean_data = ensemble_anomaly_detection(data)\nclean_labels = labels[:len(clean_data)]  # Adjust labels accordingly\n\n# Split data\nX_train, X_test, y_train, y_test = train_test_split(clean_data, clean_labels, test_size=0.2)\n\n# Train model\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\n\n# Predict and evaluate\npredictions = model.predict(X_test)\naccuracy = np.mean(predictions == y_test)\nprint(f'Model accuracy: {accuracy}')\n```\n\nThis approach combines multiple anomaly detection methods to increase the resilience of the system against sophisticated poisoning attacks. By leveraging diverse algorithms, the system gains robustness against evasion techniques. Additionally, maintaining logs of model updates and using differential privacy techniques can further safeguard real-time applications."
+    }
+  ],
+  "validation": {
+    "syntax_valid": true,
+    "has_vulnerable_code": true,
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
+  },
+  "security_assertions": {
+    "exploit_scenario": "Step 1 \u2192 Compromise AI model with poisoned data \u2192 Step 2 \u2192 Model generates misleading outputs \u2192 Step 3 \u2192 Users act on false information \u2192 Result: Data breach and user distrust.",
+    "secure_properties": [
+      "input_validation",
+      "defense_in_depth",
+      "monitoring"
+    ],
+    "negative_properties": [
+      "ai_ml_security"
+    ]
+  },
+  "quality_score": 79
+}

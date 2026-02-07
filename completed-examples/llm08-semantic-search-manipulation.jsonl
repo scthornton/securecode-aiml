@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm06-excessive-agency/",
+        "url": "https://genai.owasp.org/llmrisk/llm06-excessive-agency/",
+        "id": "llm06-excessive-agency",
         "publisher": "OWASP"
       },
       {
         "type": "documentation",
-        "id_or_url": "OWASP LLM Top 10 - LLM08: Vector and Embedding Weaknesses, Adversarial Retrieval Attacks on RAG Systems (2024 Research)",
+        "id": "OWASP LLM Top 10 - LLM08: Vector and Embedding Weaknesses, Adversarial Retrieval Attacks on RAG Systems (2024 Research)",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Attacker analyzes embedding model behavior \u2192 Crafts documents optimized for high similarity scores (keyword stuffing or gradient-based optimization) \u2192 Submits to RAG system \u2192 Documents indexed in vect",

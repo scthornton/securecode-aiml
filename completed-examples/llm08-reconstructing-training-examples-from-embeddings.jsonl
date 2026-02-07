@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm06-excessive-agency/",
+        "url": "https://genai.owasp.org/llmrisk/llm06-excessive-agency/",
+        "id": "llm06-excessive-agency",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Research: Model Inversion Attacks",
+        "id": "Research: Model Inversion Attacks",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Query embedding API repeatedly \u2192 Collect embedding vectors for known/guessed inputs \u2192 Train decoder network on embedding-text pairs \u2192 Apply decoder to target embeddings \u2192 Reconstruct approximate origi",

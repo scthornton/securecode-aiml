@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm10-unbounded-consumption/",
+        "url": "https://genai.owasp.org/llmrisk/llm10-unbounded-consumption/",
+        "id": "llm10-unbounded-consumption",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Tokenizer research",
+        "id": "Tokenizer research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Attacker crafts a short Base64 string encoding a long repetitive sequence \u2192 System accepts input via API endpoint \u2192 Decoding function expands 500 chars to 50,000 chars \u2192 LLM preprocessing passes full ",

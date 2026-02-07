@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm03-training-data-poisoning/",
+        "url": "https://genai.owasp.org/llmrisk/llm03-training-data-poisoning/",
+        "id": "llm03-training-data-poisoning",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Training data poisoning research",
+        "id": "Training data poisoning research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Step 1 \u2192 Malicious websites created to host misleading data \u2192 Step 2 \u2192 Web scraping scripts fetch data from these sites \u2192 Step 3 \u2192 Poisoned data integrated into training dataset \u2192 Result \u2192 Corrupted A",

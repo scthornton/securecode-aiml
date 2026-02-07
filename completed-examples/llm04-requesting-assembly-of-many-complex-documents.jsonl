@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm04-model-denial-of-service/",
+        "url": "https://genai.owasp.org/llmrisk/llm04-model-denial-of-service/",
+        "id": "llm04-model-denial-of-service",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Document assembly DoS research",
+        "id": "Document assembly DoS research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Step 1: Identify endpoint for complex document generation \u2192 Step 2: Craft prompt requesting assembly of 100+ page document with recursive references \u2192 Step 3: Script launches 500 concurrent requests w",

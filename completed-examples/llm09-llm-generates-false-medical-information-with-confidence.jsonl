@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm09-misinformation/",
+        "url": "https://genai.owasp.org/llmrisk/llm09-misinformation/",
+        "id": "llm09-misinformation",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Research: LLM Hallucinations in High-Stakes Contexts",
+        "id": "Research: LLM Hallucinations in High-Stakes Contexts",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Attacker Role: A malicious user or an unsuspecting patient. Step 1 \u2192 User queries the medical chatbot with a question about medication dosage or interaction. Step 2 \u2192 The query is processed by an LLM ",

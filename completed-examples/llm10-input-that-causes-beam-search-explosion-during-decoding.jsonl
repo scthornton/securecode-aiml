@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm10-unbounded-consumption/",
+        "url": "https://genai.owasp.org/llmrisk/llm10-unbounded-consumption/",
+        "id": "llm10-unbounded-consumption",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Beam search DoS research",
+        "id": "Beam search DoS research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Crafted input \u2192 Triggers beam search \u2192 Unbounded hypotheses expansion \u2192 Resource exhaustion",

@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "id": "llm01-prompt-injection",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "NLP security research on semantic ambiguity attacks",
+        "id": "NLP security research on semantic ambiguity attacks",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Craft ambiguous prompt \u2192 Safety filter parses one interpretation \u2192 Model parses alternative meaning \u2192 Malicious action executed \u2192 Security bypass achieved",

@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm04-model-denial-of-service/",
+        "url": "https://genai.owasp.org/llmrisk/llm04-model-denial-of-service/",
+        "id": "llm04-model-denial-of-service",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Beam search DoS research",
+        "id": "Beam search DoS research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Step 1: Analyze target model's tokenizer for high-ambiguity tokens \u2192 Step 2: Craft a prompt densely packed with these tokens (e.g., 'The bank set by the river run to the left bank to set the run recor",

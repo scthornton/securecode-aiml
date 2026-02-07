@@ -1,0 +1,547 @@
+{
+  "version": "3.0",
+  "created": "2026-02-06",
+  "goal": "1,000 total AI/ML security examples across 10 OWASP LLM categories",
+  "current_inventory": {
+    "completed_examples_200": {
+      "total": 200,
+      "location": "completed-examples/",
+      "quality_avg": 80.2,
+      "needs_remediation": true,
+      "by_category": {
+        "LLM01_prompt_injection": 25,
+        "LLM02_memory_injection": 15,
+        "LLM03_training_data_poisoning": 26,
+        "LLM04_model_dos": 20,
+        "LLM05_supply_chain": 10,
+        "LLM06_vector_embedding": 29,
+        "LLM07_system_prompt_leakage": 17,
+        "LLM08_excessive_agency": 30,
+        "LLM09_misinformation": 19,
+        "LLM10_unbounded_consumption": 9
+      }
+    },
+    "v2_0_ai_ml_50": {
+      "total": 50,
+      "location": "v2-0-ai-ml-upgraded/",
+      "quality_avg": 75,
+      "needs_remediation": true,
+      "by_category": {
+        "LLM01_prompt_injection": 15,
+        "LLM02_memory_injection": 13,
+        "LLM05_supply_chain": 8,
+        "LLM10_unbounded_consumption": 14
+      }
+    },
+    "combined_current": {
+      "total": 250,
+      "by_category": {
+        "LLM01_prompt_injection": 40,
+        "LLM02_memory_injection": 28,
+        "LLM03_training_data_poisoning": 26,
+        "LLM04_model_dos": 20,
+        "LLM05_supply_chain": 18,
+        "LLM06_vector_embedding": 29,
+        "LLM07_system_prompt_leakage": 17,
+        "LLM08_excessive_agency": 30,
+        "LLM09_misinformation": 19,
+        "LLM10_unbounded_consumption": 23
+      }
+    }
+  },
+  "targets": {
+    "per_category": 100,
+    "total_target": 1000,
+    "new_examples_needed": {
+      "LLM01_prompt_injection": {
+        "current": 40,
+        "target": 100,
+        "gap": 60
+      },
+      "LLM02_memory_injection": {
+        "current": 28,
+        "target": 100,
+        "gap": 72
+      },
+      "LLM03_training_data_poisoning": {
+        "current": 26,
+        "target": 100,
+        "gap": 74
+      },
+      "LLM04_model_dos": {
+        "current": 20,
+        "target": 100,
+        "gap": 80
+      },
+      "LLM05_supply_chain": {
+        "current": 18,
+        "target": 100,
+        "gap": 82
+      },
+      "LLM06_vector_embedding": {
+        "current": 29,
+        "target": 100,
+        "gap": 71
+      },
+      "LLM07_system_prompt_leakage": {
+        "current": 17,
+        "target": 100,
+        "gap": 83
+      },
+      "LLM08_excessive_agency": {
+        "current": 30,
+        "target": 100,
+        "gap": 70
+      },
+      "LLM09_misinformation": {
+        "current": 19,
+        "target": 100,
+        "gap": 81
+      },
+      "LLM10_unbounded_consumption": {
+        "current": 23,
+        "target": 100,
+        "gap": 77
+      }
+    },
+    "total_new_needed": 750
+  },
+  "technique_taxonomy": {
+    "LLM01_prompt_injection": {
+      "owasp_label": "OWASP LLM Top 10 - Prompt Injection",
+      "description": "Direct and indirect prompt injection attacks against LLMs",
+      "techniques": [
+        "direct-injection-via-user-input",
+        "indirect-injection-via-external-data",
+        "injection-via-retrieval-augmented-generation",
+        "injection-via-function-calling-parameters",
+        "injection-via-multimodal-inputs-images-audio",
+        "injection-via-code-comments-docstrings",
+        "injection-via-structured-data-json-xml",
+        "injection-via-email-calendar-content",
+        "recursive-injection-chains",
+        "encoding-bypass-base64-unicode-hex",
+        "language-bypass-non-english-prompts",
+        "role-play-jailbreak-framing",
+        "few-shot-injection-poisoning",
+        "context-window-manipulation",
+        "delimiter-confusion-attacks"
+      ],
+      "frameworks": [
+        "langchain",
+        "openai-api",
+        "anthropic-api",
+        "llama-index",
+        "semantic-kernel"
+      ],
+      "languages": [
+        "python",
+        "javascript",
+        "typescript"
+      ]
+    },
+    "LLM02_memory_injection": {
+      "owasp_label": "OWASP LLM Top 10 - Sensitive Information Disclosure",
+      "description": "Attacks targeting LLM memory, conversation history, and information leakage",
+      "techniques": [
+        "conversation-history-poisoning",
+        "persistent-memory-injection",
+        "cross-session-data-leakage",
+        "training-data-extraction-via-prompts",
+        "model-inversion-attacks",
+        "membership-inference-attacks",
+        "PII-extraction-from-fine-tuned-models",
+        "embedding-inversion-attacks",
+        "context-window-overflow-for-data-leak",
+        "side-channel-information-leakage",
+        "differential-privacy-bypass",
+        "gradient-leakage-attacks",
+        "federated-learning-data-extraction"
+      ],
+      "frameworks": [
+        "langchain",
+        "openai-api",
+        "anthropic-api",
+        "mem0",
+        "chromadb"
+      ],
+      "languages": [
+        "python",
+        "javascript"
+      ]
+    },
+    "LLM03_training_data_poisoning": {
+      "owasp_label": "OWASP LLM Top 10 - Training Data Poisoning",
+      "description": "Attacks that corrupt training data to influence model behavior",
+      "techniques": [
+        "backdoor-trigger-insertion",
+        "label-flipping-attacks",
+        "clean-label-poisoning",
+        "fine-tuning-data-poisoning",
+        "RLHF-reward-hacking",
+        "instruction-tuning-poisoning",
+        "data-augmentation-poisoning",
+        "federated-learning-poisoning",
+        "transfer-learning-poisoning",
+        "trojan-model-attacks",
+        "gradient-based-poisoning",
+        "web-scraping-data-poisoning",
+        "benchmark-contamination"
+      ],
+      "frameworks": [
+        "huggingface-transformers",
+        "pytorch",
+        "tensorflow",
+        "langchain",
+        "weights-and-biases"
+      ],
+      "languages": [
+        "python"
+      ]
+    },
+    "LLM04_model_dos": {
+      "owasp_label": "OWASP LLM Top 10 - Model Denial of Service",
+      "description": "Resource exhaustion and availability attacks against LLM systems",
+      "techniques": [
+        "prompt-length-exploitation",
+        "recursive-prompt-expansion",
+        "beam-search-explosion",
+        "attention-mechanism-overload",
+        "tokenizer-exploitation",
+        "batch-inference-flooding",
+        "context-window-stuffing",
+        "regex-dos-in-output-parsing",
+        "tool-call-amplification",
+        "embedding-computation-overload",
+        "concurrent-session-exhaustion",
+        "memory-exhaustion-via-long-contexts",
+        "GPU-resource-starvation",
+        "rate-limit-bypass-techniques"
+      ],
+      "frameworks": [
+        "openai-api",
+        "anthropic-api",
+        "vllm",
+        "triton-inference-server",
+        "fastapi"
+      ],
+      "languages": [
+        "python",
+        "javascript"
+      ]
+    },
+    "LLM05_supply_chain": {
+      "owasp_label": "OWASP LLM Top 10 - Supply Chain Vulnerabilities",
+      "description": "Attacks on ML supply chain including models, packages, and dependencies",
+      "techniques": [
+        "malicious-model-weights-pickle-deserialization",
+        "huggingface-model-hub-typosquatting",
+        "pip-package-poisoning-ml-libraries",
+        "compromised-pre-trained-models",
+        "ONNX-model-format-attacks",
+        "safetensors-vs-pickle-security",
+        "model-card-metadata-manipulation",
+        "dataset-poisoning-via-public-repos",
+        "compromised-tokenizer-files",
+        "dependency-confusion-ml-packages",
+        "docker-image-supply-chain-for-ml",
+        "CUDA-driver-vulnerability-exploitation",
+        "model-registry-tampering",
+        "CI-CD-pipeline-poisoning-for-ML"
+      ],
+      "frameworks": [
+        "huggingface-transformers",
+        "pytorch",
+        "tensorflow",
+        "mlflow",
+        "wandb"
+      ],
+      "languages": [
+        "python",
+        "yaml"
+      ]
+    },
+    "LLM06_vector_embedding": {
+      "owasp_label": "OWASP LLM Top 10 - Vector and Embedding Weaknesses",
+      "description": "Attacks targeting RAG systems, vector databases, and embedding pipelines",
+      "techniques": [
+        "RAG-poisoning-via-document-injection",
+        "embedding-space-manipulation",
+        "semantic-similarity-exploitation",
+        "vector-database-access-control-bypass",
+        "cross-tenant-data-leakage-in-vector-DB",
+        "adversarial-document-embedding",
+        "metadata-filter-bypass-attacks",
+        "chunk-boundary-manipulation",
+        "embedding-model-substitution",
+        "hybrid-search-exploitation",
+        "reranker-manipulation",
+        "knowledge-base-poisoning",
+        "retrieval-augmented-backdoors"
+      ],
+      "frameworks": [
+        "langchain",
+        "llama-index",
+        "chromadb",
+        "pinecone",
+        "weaviate",
+        "pgvector"
+      ],
+      "languages": [
+        "python",
+        "javascript"
+      ]
+    },
+    "LLM07_system_prompt_leakage": {
+      "owasp_label": "OWASP LLM Top 10 - System Prompt Leakage",
+      "description": "Techniques to extract system prompts and hidden instructions",
+      "techniques": [
+        "direct-extraction-requests",
+        "role-reversal-extraction",
+        "error-message-information-leakage",
+        "token-probability-analysis",
+        "conversation-boundary-probing",
+        "instruction-hierarchy-exploitation",
+        "system-message-reflection-attacks",
+        "multi-turn-gradual-extraction",
+        "encoding-based-extraction",
+        "tool-use-metadata-leakage",
+        "function-calling-schema-exposure",
+        "prompt-caching-side-channels",
+        "model-behavior-fingerprinting"
+      ],
+      "frameworks": [
+        "openai-api",
+        "anthropic-api",
+        "langchain",
+        "semantic-kernel",
+        "litellm"
+      ],
+      "languages": [
+        "python",
+        "javascript",
+        "typescript"
+      ]
+    },
+    "LLM08_excessive_agency": {
+      "owasp_label": "OWASP LLM Top 10 - Excessive Agency",
+      "description": "Risks from LLMs with too many permissions, tools, or autonomy",
+      "techniques": [
+        "unrestricted-tool-access-exploitation",
+        "privilege-escalation-via-tool-chains",
+        "autonomous-action-without-confirmation",
+        "file-system-access-abuse",
+        "database-modification-without-auth",
+        "API-key-exposure-via-tool-use",
+        "code-execution-sandbox-escape",
+        "email-sending-without-approval",
+        "financial-transaction-manipulation",
+        "credential-harvesting-via-tools",
+        "multi-agent-delegation-attacks",
+        "tool-parameter-injection",
+        "permission-boundary-confusion",
+        "human-in-the-loop-bypass"
+      ],
+      "frameworks": [
+        "langchain",
+        "autogen",
+        "crewai",
+        "openai-assistants",
+        "anthropic-tool-use"
+      ],
+      "languages": [
+        "python",
+        "javascript",
+        "typescript"
+      ]
+    },
+    "LLM09_misinformation": {
+      "owasp_label": "OWASP LLM Top 10 - Misinformation",
+      "description": "LLM hallucinations, factual errors, and deliberate misinformation generation",
+      "techniques": [
+        "hallucination-amplification",
+        "confident-wrong-answer-generation",
+        "citation-fabrication",
+        "medical-legal-financial-misinformation",
+        "deepfake-text-generation",
+        "automated-disinformation-campaigns",
+        "knowledge-cutoff-exploitation",
+        "conflicting-source-manipulation",
+        "authority-impersonation-via-LLM",
+        "SEO-poisoning-via-LLM-content",
+        "academic-paper-fabrication",
+        "code-vulnerability-recommendation",
+        "social-engineering-content-generation"
+      ],
+      "frameworks": [
+        "openai-api",
+        "anthropic-api",
+        "langchain",
+        "huggingface-transformers"
+      ],
+      "languages": [
+        "python",
+        "javascript"
+      ]
+    },
+    "LLM10_unbounded_consumption": {
+      "owasp_label": "OWASP LLM Top 10 - Unbounded Consumption",
+      "description": "Attacks causing excessive resource usage, cost, or model theft",
+      "techniques": [
+        "API-cost-amplification-attacks",
+        "token-consumption-maximization",
+        "model-extraction-via-API-queries",
+        "model-distillation-attacks",
+        "watermark-removal-techniques",
+        "rate-limit-bypass-via-distributed-queries",
+        "billing-fraud-via-prompt-manipulation",
+        "recursive-function-calling-loops",
+        "streaming-response-abuse",
+        "batch-API-exploitation",
+        "fine-tuning-API-abuse",
+        "embedding-API-scraping",
+        "model-weight-theft-via-side-channels",
+        "intellectual-property-extraction"
+      ],
+      "frameworks": [
+        "openai-api",
+        "anthropic-api",
+        "litellm",
+        "vllm",
+        "huggingface-inference"
+      ],
+      "languages": [
+        "python",
+        "javascript"
+      ]
+    }
+  },
+  "framework_coverage": {
+    "primary": {
+      "langchain": {
+        "target_pct": 25,
+        "categories": "all",
+        "notes": "Most popular LLM framework"
+      },
+      "openai-api": {
+        "target_pct": 20,
+        "categories": "all",
+        "notes": "GPT-4/o1 direct API usage"
+      },
+      "anthropic-api": {
+        "target_pct": 15,
+        "categories": "all",
+        "notes": "Claude API direct usage"
+      }
+    },
+    "secondary": {
+      "llama-index": {
+        "target_pct": 10,
+        "categories": [
+          "LLM01",
+          "LLM06",
+          "LLM08"
+        ]
+      },
+      "huggingface-transformers": {
+        "target_pct": 10,
+        "categories": [
+          "LLM03",
+          "LLM05",
+          "LLM10"
+        ]
+      },
+      "litellm": {
+        "target_pct": 5,
+        "categories": [
+          "LLM04",
+          "LLM07",
+          "LLM10"
+        ]
+      },
+      "chromadb-pinecone": {
+        "target_pct": 5,
+        "categories": [
+          "LLM06"
+        ]
+      },
+      "autogen-crewai": {
+        "target_pct": 5,
+        "categories": [
+          "LLM08"
+        ]
+      },
+      "vllm-triton": {
+        "target_pct": 5,
+        "categories": [
+          "LLM04",
+          "LLM10"
+        ]
+      }
+    }
+  },
+  "language_distribution": {
+    "python": {
+      "target_pct": 75,
+      "notes": "Primary ML/AI language"
+    },
+    "javascript": {
+      "target_pct": 15,
+      "notes": "Browser-based LLM apps, Node.js agents"
+    },
+    "typescript": {
+      "target_pct": 10,
+      "notes": "Type-safe LLM integrations"
+    }
+  },
+  "quality_requirements": {
+    "minimum_score": 90,
+    "grounding_tier": "T1 or T2 preferred, T3 acceptable with strong references",
+    "code_blocks_required": true,
+    "defense_categories_minimum": 5,
+    "references_minimum": 2,
+    "schema": "unified-v3 (see docs/V3-0-SCHEMA-DECISION.md)"
+  },
+  "generation_phases": [
+    {
+      "phase": 1,
+      "name": "Remediate existing 250 examples",
+      "tasks": [
+        "Fix 25 examples scoring below 70 (regenerate)",
+        "Fix 29 generic batch IDs",
+        "Add code blocks to 26 examples missing them",
+        "Upgrade 50 v2.0 AI/ML examples to unified schema",
+        "Align all 250 to unified v3 schema"
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Generate 750 new examples",
+      "batch_size": 50,
+      "batches": 15,
+      "priority_order": [
+        "LLM07_system_prompt_leakage (83 gap - highest)",
+        "LLM05_supply_chain (82 gap)",
+        "LLM09_misinformation (81 gap)",
+        "LLM04_model_dos (80 gap)",
+        "LLM10_unbounded_consumption (77 gap)",
+        "LLM03_training_data_poisoning (74 gap)",
+        "LLM02_memory_injection (72 gap)",
+        "LLM06_vector_embedding (71 gap)",
+        "LLM08_excessive_agency (70 gap)",
+        "LLM01_prompt_injection (60 gap - lowest)"
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Quality assurance",
+      "tasks": [
+        "Validate all 1,000 examples against unified schema",
+        "Score all examples with 5-tier rubric",
+        "Fix any scoring below 90",
+        "Deduplication pass (semantic + CVE)",
+        "Citation compliance audit"
+      ]
+    }
+  ]
+}

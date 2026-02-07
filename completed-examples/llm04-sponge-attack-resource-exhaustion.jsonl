@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm04-model-denial-of-service/",
+        "url": "https://genai.owasp.org/llmrisk/llm04-model-denial-of-service/",
+        "id": "llm04-model-denial-of-service",
         "publisher": "OWASP"
       },
       {
         "type": "documentation",
-        "id_or_url": "OWASP LLM Top 10 - LLM04 Model Denial of Service Documentation",
+        "id": "OWASP LLM Top 10 - LLM04 Model Denial of Service Documentation",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Attacker analyzes model attention patterns \u2192 Crafts input with repetitive structures or adversarial tokens \u2192 Submits to API endpoint \u2192 Model allocates excessive memory during attention computation \u2192 G",

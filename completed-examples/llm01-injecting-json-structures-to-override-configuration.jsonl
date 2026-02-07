@@ -25,22 +25,26 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "id": "llm01-prompt-injection",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "JSON injection attack research",
+        "id": "JSON injection attack research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "advisory",
-        "id_or_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-36258",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-36258",
+        "id": "CVE-2023-36258",
         "publisher": "NVD"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -73,7 +77,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "User submits input containing embedded JSON \u2192 Application parses input and merges with config \u2192 Malicious keys override system settings \u2192 LLM executes with attacker-controlled parameters \u2192 Safety guar",

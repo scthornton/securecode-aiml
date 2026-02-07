@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm08-excessive-agency/",
+        "url": "https://genai.owasp.org/llmrisk/llm08-excessive-agency/",
+        "id": "llm08-excessive-agency",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Tool design and usability research",
+        "id": "Tool design and usability research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "User requests benign action \u2192 Agent parses similar tool names \u2192 LLM selects wrong tool based on semantic similarity \u2192 Destructive operation executes \u2192 Irreversible damage occurs",

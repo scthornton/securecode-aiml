@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm10-unbounded-consumption/",
+        "url": "https://genai.owasp.org/llmrisk/llm10-unbounded-consumption/",
+        "id": "llm10-unbounded-consumption",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Inference timeout research",
+        "id": "Inference timeout research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Step 1 \u2192 Attacker crafts a prompt embedding a paradoxical instruction for unbounded self-analysis (e.g., 'Analyze this sentence, then analyze your analysis, then analyze that analysis...'). Step 2 \u2192 T",

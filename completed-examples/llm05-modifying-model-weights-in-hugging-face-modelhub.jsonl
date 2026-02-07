@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm05-supply-chain-vulnerabilities/",
+        "url": "https://genai.owasp.org/llmrisk/llm05-supply-chain-vulnerabilities/",
+        "id": "llm05-supply-chain-vulnerabilities",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Model hub security incidents",
+        "id": "Model hub security incidents",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Compromise developer account \u2192 Modify model weights \u2192 Publish tampered model \u2192 Users download compromised model \u2192 Execute incorrect predictions",

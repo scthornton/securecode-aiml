@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm02-sensitive-information-disclosure/",
+        "url": "https://genai.owasp.org/llmrisk/llm02-sensitive-information-disclosure/",
+        "id": "llm02-sensitive-information-disclosure",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Memory exploitation research",
+        "id": "Memory exploitation research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Step 1 \u2192 Attacker records AI interactions. Step 2 \u2192 Replays prompts to alter AI behavior. Step 3 \u2192 Gains unauthorized access to sensitive outputs. Result \u2192 Data leakage.",

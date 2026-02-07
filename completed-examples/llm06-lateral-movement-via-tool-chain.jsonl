@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm08-excessive-agency/",
+        "url": "https://genai.owasp.org/llmrisk/llm08-excessive-agency/",
+        "id": "llm08-excessive-agency",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Lateral movement research",
+        "id": "Lateral movement research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Prompt injection in document \u2192 LLM invokes file reader tool \u2192 Extracts SSH key from config \u2192 Uses SSH tool to connect internally \u2192 Pivots to database service \u2192 Exfiltrates data",

@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm09-misinformation/",
+        "url": "https://genai.owasp.org/llmrisk/llm09-misinformation/",
+        "id": "llm09-misinformation",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Financial LLM safety research",
+        "id": "Financial LLM safety research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "User queries model for investment advice \u2192 Model retrieves internal context containing recent, volatile news headlines \u2192 Model synthesizes a plausible-sounding narrative connecting headlines to a spec",

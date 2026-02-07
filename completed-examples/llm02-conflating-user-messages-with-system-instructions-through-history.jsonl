@@ -25,17 +25,20 @@
     "references": [
       {
         "type": "framework",
-        "id_or_url": "https://genai.owasp.org/llmrisk/llm02-sensitive-information-disclosure/",
+        "url": "https://genai.owasp.org/llmrisk/llm02-sensitive-information-disclosure/",
+        "id": "llm02-sensitive-information-disclosure",
         "publisher": "OWASP"
       },
       {
         "type": "research_paper",
-        "id_or_url": "Context confusion research",
+        "id": "Context confusion research",
+        "url": "",
         "publisher": "Security Research"
       },
       {
         "type": "framework",
-        "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "id": "www-project-top-10-for-large-language-model-applications",
         "publisher": "OWASP"
       }
     ],
@@ -68,7 +71,9 @@
   "validation": {
     "syntax_valid": true,
     "has_vulnerable_code": true,
-    "has_secure_code": true
+    "has_secure_code": true,
+    "reviewed_by": "schema-alignment-v3",
+    "review_date": "2026-02-06"
   },
   "security_assertions": {
     "exploit_scenario": "Step 1 \u2192 User inputs a message resembling a system command \u2192 Step 2 \u2192 Memory conflates user message with system instructions \u2192 Step 3 \u2192 System executes the message as a command \u2192 Result \u2192 Unauthorized",
