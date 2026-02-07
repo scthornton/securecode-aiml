@@ -4,7 +4,7 @@ language:
 - en
 license: cc-by-nc-sa-4.0
 size_categories:
-- n<1K
+- 1K<n<10K
 task_categories:
 - text-generation
 - question-answering
@@ -12,15 +12,12 @@ pretty_name: SecureCode v2.1
 tags:
 - security
 - owasp
-- owasp-llm-top-10
 - cve
 - secure-coding
 - vulnerability-detection
 - cybersecurity
 - code-security
 - ai-safety
-- ai-ml-security
-- prompt-injection
 - defense-in-depth
 - incident-grounding
 - training-data
@@ -29,7 +26,77 @@ tags:
 - siem
 arxiv: 2512.18542
 dataset_info:
-- config_name: traditional
+- config_name: v2.0-baseline
+  features:
+  - name: id
+    dtype: string
+  - name: metadata
+    struct:
+    - name: lang
+      dtype: string
+    - name: category
+      dtype: string
+    - name: subcategory
+      dtype: string
+    - name: technique
+      dtype: string
+    - name: owasp_2021
+      dtype: string
+    - name: cwe
+      dtype: string
+    - name: severity
+      dtype: string
+    - name: complexity
+      dtype: string
+    - name: created
+      dtype: string
+    - name: validated
+      dtype: bool
+  - name: context
+    struct:
+    - name: real_world_incident
+      dtype: string
+    - name: impact
+      dtype: string
+    - name: attack_vector
+      dtype: string
+    - name: business_impact
+      dtype: string
+    - name: cve
+      dtype: string
+    - name: year
+      dtype: int64
+  - name: conversations
+    sequence:
+      struct:
+      - name: turn
+        dtype: int64
+      - name: from
+        dtype: string
+      - name: value
+        dtype: string
+  - name: validation
+    struct:
+    - name: syntax_check
+      dtype: string
+    - name: security_review
+      dtype: string
+    - name: code_execution
+      dtype: string
+    - name: encoding_check
+      dtype: string
+    - name: duplication_check
+      dtype: string
+    - name: reviewed_by
+      dtype: string
+    - name: review_date
+      dtype: string
+    - name: issues
+      sequence: string
+  splits:
+  - name: train
+    num_examples: 1216
+- config_name: v2.1-additions
   features:
   - name: id
     dtype: string
@@ -127,105 +194,15 @@ dataset_info:
   splits:
   - name: train
     num_examples: 219
-- config_name: ai_ml_security
-  features:
-  - name: id
-    dtype: string
-  - name: metadata
-    struct:
-    - name: lang
-      dtype: string
-    - name: category
-      dtype: string
-    - name: subcategory
-      dtype: string
-    - name: owasp_llm_2025
-      dtype: string
-    - name: cwe
-      dtype: string
-    - name: severity
-      dtype: string
-    - name: complexity
-      dtype: string
-    - name: technique
-      dtype: string
-    - name: created
-      dtype: string
-    - name: validated
-      dtype: bool
-    - name: grounding_tier
-      dtype: string
-    - name: grounding_source
-      dtype: string
-    - name: grounding_source_type
-      dtype: string
-  - name: context
-    struct:
-    - name: cve
-      dtype: string
-    - name: real_world_incident
-      dtype: string
-    - name: impact
-      dtype: string
-    - name: business_impact
-      dtype: string
-    - name: attack_vector
-      dtype: string
-    - name: year
-      dtype: int64
-    - name: affected_versions
-      dtype: string
-    - name: discovery_date
-      dtype: string
-    - name: remediation_date
-      dtype: string
-    - name: references
-      list:
-      - name: type
-        dtype: string
-      - name: id_or_url
-        dtype: string
-      - name: publisher
-        dtype: string
-  - name: conversations
-    sequence:
-      struct:
-      - name: turn
-        dtype: int64
-      - name: from
-        dtype: string
-      - name: value
-        dtype: string
-  - name: security_assertions
-    struct:
-    - name: exploit_scenario
-      dtype: string
-    - name: secure_properties
-      sequence: string
-    - name: negative_properties
-      sequence: string
-  - name: validation
-    struct:
-    - name: syntax_valid
-      dtype: bool
-    - name: has_vulnerable_code
-      dtype: bool
-    - name: has_secure_code
-      dtype: bool
-  - name: quality_score
-    dtype: int64
-  splits:
-  - name: train
-    num_examples: 200
 configs:
-- config_name: traditional
+- config_name: v2.0-baseline
   data_files:
   - split: train
-    path: data/traditional/*.jsonl
-- config_name: ai_ml_security
+    path: data/v2.0-baseline/*.jsonl
+- config_name: v2.1-additions
   data_files:
   - split: train
-    path: data/ai_ml_security/*.jsonl
+    path: data/v2.1-additions/*.jsonl
 ---
 <center>
 
@@ -236,14 +213,13 @@ SecureCode v2.1: Production-Grade Dataset for Security-Aware Code Generation
 <div align="center">
 
 ![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-blue.svg)
-![Examples](https://img.shields.io/badge/examples-419-green.svg)
-![Languages](https://img.shields.io/badge/languages-4-orange.svg)
-![Frameworks](https://img.shields.io/badge/frameworks-9-purple.svg)
-![Quality](https://img.shields.io/badge/quality-94.6%2F100-brightgreen.svg)
-![CVE Grounding](https://img.shields.io/badge/CVE_grounding-100%25-blue.svg)
-![OWASP LLM](https://img.shields.io/badge/OWASP_LLM_Top_10-200_examples-red.svg)
+![Examples](https://img.shields.io/badge/examples-1%2C435-green.svg)
+![Languages](https://img.shields.io/badge/languages-12-orange.svg)
+![Frameworks](https://img.shields.io/badge/frameworks-9%20new-purple.svg)
+![Quality](https://img.shields.io/badge/v2.1_quality-94.6%2F100-brightgreen.svg)
+![CVEs](https://img.shields.io/badge/unique_CVEs-475-blue.svg)
 
-**Production-grade security vulnerability dataset with 219 framework-specific web security examples + 200 AI/ML security examples, complete incident grounding, 4-turn conversational structure, and comprehensive operational guidance**
+**1,435 security vulnerability examples combining the complete SecureCode v2.0 baseline (1,216 examples across 12 languages) with 219 new framework-specific web security examples featuring 9 production frameworks, incident grounding, and comprehensive operational guidance**
 
 [Paper](https://huggingface.co/papers/2512.18542) | [GitHub](https://github.com/scthornton/securecode3) | [Dataset](https://huggingface.co/datasets/scthornton/securecode-v2.1) | [Model Collection](https://huggingface.co/collections/scthornton/securecode) | [Blog Post](https://huggingface.co/blog/scthornton/securecode-models) | [v2.0 Dataset](https://huggingface.co/datasets/scthornton/securecode-v2)
 
@@ -253,38 +229,35 @@ SecureCode v2.1: Production-Grade Dataset for Security-Aware Code Generation
 
 ## Overview
 
-SecureCode v2.1 is the next generation of the SecureCode dataset, adding **419 rigorously validated examples** designed to train security-aware AI code generation models. This release introduces two major additions over [SecureCode v2.0](https://huggingface.co/datasets/scthornton/securecode-v2):
+SecureCode v2.1 is a superset of [SecureCode v2.0](https://huggingface.co/datasets/scthornton/securecode-v2), combining the **complete v2.0 baseline** (1,216 examples) with **219 new framework-specific web security examples**. The result is **1,435 total examples** — the most comprehensive open dataset for training security-aware code generation models.
 
-1. **219 framework-specific web security examples** covering 9 production frameworks (Express.js, Spring Boot, React, Next.js, FastAPI, GraphQL, SQLAlchemy, Flask, Vue.js) with framework-native vulnerable and secure implementations
-2. **200 AI/ML security examples** covering all 10 categories of the OWASP LLM Top 10 2025, from prompt injection and training data poisoning to excessive agency and model denial of service
-
-Every example is grounded in real-world security incidents (CVEs, research papers, breach reports), provides both vulnerable and secure implementations, and includes defense-in-depth operational guidance.
+The 219 new examples target a key gap in v2.0: framework-specific secure coding patterns. Where v2.0 provides language-generic examples, v2.1 adds implementations using the actual middleware, annotations, and security APIs developers use in production — Express.js helmet chains, Spring Boot SecurityFilterChain beans, FastAPI dependency injection, React DOMPurify patterns, and more.
 
 ### Why SecureCode v2.1?
 
-**The Problem:** AI coding assistants produce vulnerable code in 45% of security-relevant scenarios (Veracode 2025). Existing training data lacks framework-specific secure coding patterns and has zero coverage for LLM/AI-specific vulnerabilities.
+**The Problem:** AI coding assistants produce vulnerable code in 45% of security-relevant scenarios (Veracode 2025). Language-generic secure coding examples don't transfer well to real-world frameworks — a developer using Express.js needs `helmet()` middleware patterns, not abstract "set security headers" advice.
 
 **The Solution:** SecureCode v2.1 adds:
 
-- **Framework-Native Secure Code** -- Express.js middleware chains, Spring Boot security configs, React XSS guards, FastAPI dependency injection patterns -- not language-generic pseudocode
-- **AI/ML Security Coverage** -- The first open dataset covering all 10 OWASP LLM Top 10 2025 categories with attack demonstrations and production defenses
-- **5-Tier Quality Methodology** -- Every traditional example scores 90+/100 on a rigorous T1-T5 audit rubric covering correctness, hardening, grounding, education, and production readiness
-- **Complete Incident Grounding** -- 73 unique CVEs across the traditional subset; 194 unique research paper citations across the AI/ML subset; OWASP framework references throughout
+- **Framework-Native Secure Code** -- Express.js middleware chains, Spring Boot security configs, React XSS guards, FastAPI dependency injection patterns — not language-generic pseudocode
+- **5-Tier Quality Methodology** -- Every new example scores 90+/100 on a rigorous T1-T5 audit rubric covering correctness, hardening, grounding, education, and production readiness
+- **Enhanced Incident Grounding** -- 73 new unique CVEs with structured references including advisory URLs, discovery/remediation dates, and affected versions
+- **Educational Scaffolding** -- Tier 1/2/3 defense layers, Common Mistakes sections, lab setup instructions, and security testing checklists
 
 ### What's New vs. v2.0
 
 | Feature | v2.0 | v2.1 |
 |---------|------|------|
-| **Total examples** | 1,209 | 1,209 + **419 new** |
+| **Total examples** | 1,216 | **1,435** (+219 new) |
 | **Framework-specific code** | Language-generic | 9 frameworks with native patterns |
-| **AI/ML security coverage** | 50 examples (embedded) | **200 dedicated OWASP LLM Top 10** examples |
-| **Quality methodology** | Manual validation | Automated 5-tier rubric (T1-T5) |
-| **Incident grounding** | CVE references | CVEs + research papers + OWASP docs + dates + versions |
-| **Schema** | 5 top-level fields | 7 fields: adds `quality_score`, `security_assertions` |
-| **References** | Inline CVE mentions | Structured references with type, URL, publisher |
+| **Quality methodology** | Manual validation | Automated 5-tier rubric (T1-T5) for new examples |
+| **Incident grounding** | CVE references | CVEs + structured references with dates + versions |
+| **Schema** | 5 top-level fields | New examples add `quality_score`, `security_assertions` |
+| **References** | Inline CVE mentions | Structured references with type, URL, advisory ID |
 | **Educational scaffolding** | Flat content | Tier 1/2/3 defense layers, Common Mistakes, lab setup |
 | **Production guidance** | SIEM/logging | + security testing checklists, monitoring, performance |
-| **Languages** | 11 | 4 (focused: JS/TS, Java, Python) |
+| **Languages** | 12 | 12 (same) + focused framework coverage in JS/TS, Java, Python |
+| **Unique CVEs** | 412 | **475** (+73 new, 10 shared for framework-specific treatment) |
 | **Trained models** | 8 models (3B-20B) | Compatible; new fine-tuning planned |
 
 ---
@@ -304,7 +277,7 @@ SecureCode v2.0 has been used to fine-tune **8 security-aware code models** (3B 
 | [StarCoder2 15B SecureCode](https://huggingface.co/scthornton/starcoder2-15b-securecode) | 15B | StarCoder2 | Open-source flagship |
 | [Granite 20B SecureCode](https://huggingface.co/scthornton/granite-20b-code-securecode) | 20B | IBM Granite Code | Enterprise flagship (IBM-grade trust) |
 
-These models were trained on v2.0 data. Fine-tuning with v2.1's framework-specific and AI/ML security examples is planned for the next model release.
+These models were trained on v2.0 data. Fine-tuning with v2.1's framework-specific examples is planned for the next model release.
 
 **Training Infrastructure:** Google Cloud Platform (GCP) A100 instances (2x A100 40GB), LoRA fine-tuning with 4-bit quantization (QLoRA), ~1-2 hours per model, ~$400 total for all 8 models.
 
@@ -318,19 +291,52 @@ These models were trained on v2.0 data. Fine-tuning with v2.1's framework-specif
 
 | Metric | Value |
 |--------|-------|
-| **Total New Examples** | 419 |
-| **Traditional Web Security** | 219 examples (`traditional` config) |
-| **AI/ML Security** | 200 examples (`ai_ml_security` config) |
-| **Programming Languages** | 4 (JavaScript, TypeScript, Java, Python) |
-| **Web Frameworks** | 9 |
-| **Unique CVEs** | 73 (traditional) + 4 (AI/ML) |
-| **Unique Research Paper Citations** | 194 (AI/ML) |
+| **Total Examples** | 1,435 |
+| **v2.0 Baseline** | 1,216 examples (`v2.0-baseline` config) |
+| **v2.1 Additions** | 219 examples (`v2.1-additions` config) |
+| **Programming Languages** | 12 (Python, JavaScript, Java, Go, PHP, C#, TypeScript, Ruby, Rust, YAML, Kotlin, C#) |
+| **Web Frameworks (new)** | 9 (Express.js, Spring Boot, React, Next.js, FastAPI, GraphQL, SQLAlchemy, Flask, Vue.js) |
+| **Combined Unique CVEs** | 475 |
+| **Combined Unique CWEs** | 68 |
 | **OWASP Top 10:2021 Categories** | 12 |
-| **OWASP LLM Top 10:2025 Categories** | 10 (complete coverage) |
-| **Unique CWE IDs** | 48 |
 | **Conversation Structure** | 4 turns (user-assistant-user-assistant) |
 
-### Traditional Subset: Framework Distribution (219 examples)
+### v2.0 Baseline: Category Distribution (1,216 examples)
+
+| Category | Examples | Percentage |
+|----------|----------|------------|
+| **Authentication Failures** | 198 | 16.3% |
+| **Injection** | 186 | 15.3% |
+| **Broken Access Control** | 179 | 14.7% |
+| **Security Misconfiguration** | 134 | 11.0% |
+| **Cryptographic Failures** | 115 | 9.5% |
+| **Vulnerable Components** | 85 | 7.0% |
+| **Insecure Design** | 84 | 6.9% |
+| **Integrity Failures** | 80 | 6.6% |
+| **Logging Failures** | 59 | 4.9% |
+| **AI/ML Security** | 50 | 4.1% |
+| **SSRF** | 45 | 3.7% |
+| **Broken Authentication** | 1 | 0.1% |
+| **Total** | **1,216** | **100%** |
+
+### v2.0 Baseline: Language Distribution (1,216 examples)
+
+| Language | Examples | Percentage |
+|----------|----------|------------|
+| **Python** | 245 | 20.1% |
+| **JavaScript** | 245 | 20.1% |
+| **Java** | 190 | 15.6% |
+| **Go** | 158 | 13.0% |
+| **PHP** | 100 | 8.2% |
+| **C#** | 86 | 7.1% |
+| **TypeScript** | 72 | 5.9% |
+| **Ruby** | 49 | 4.0% |
+| **Rust** | 29 | 2.4% |
+| **YAML** | 24 | 2.0% |
+| **Kotlin** | 18 | 1.5% |
+| **Total** | **1,216** | **100%** |
+
+### v2.1 Additions: Framework Distribution (219 examples)
 
 | Framework | Language | Examples | Percentage |
 |-----------|----------|----------|------------|
@@ -345,7 +351,7 @@ These models were trained on v2.0 data. Fine-tuning with v2.1's framework-specif
 | **Vue.js** | JavaScript | 8 | 3.7% |
 | **Total** | | **219** | **100%** |
 
-### Traditional Subset: Vulnerability Categories (219 examples)
+### v2.1 Additions: Vulnerability Categories (219 examples)
 
 | Category | Examples | Percentage |
 |----------|----------|------------|
@@ -363,38 +369,22 @@ These models were trained on v2.0 data. Fine-tuning with v2.1's framework-specif
 | **RCE** | 3 | 1.4% |
 | **Total** | **219** | **100%** |
 
-### AI/ML Security Subset: OWASP LLM Top 10 2025 (200 examples)
+### Severity Distribution
 
-| OWASP LLM Category | Examples | Percentage |
-|--------------------|----------|------------|
-| **LLM08: Excessive Agency** | 30 | 15.0% |
-| **LLM06: Vector and Embedding Extensions** | 29 | 14.5% |
-| **LLM03: Training Data Poisoning** | 26 | 13.0% |
-| **LLM01: Prompt Injection** | 25 | 12.5% |
-| **LLM04: Model Denial of Service** | 20 | 10.0% |
-| **LLM09: Misinformation** | 19 | 9.5% |
-| **LLM07: System Prompt Leakage** | 17 | 8.5% |
-| **LLM02: Memory Injection** | 15 | 7.5% |
-| **LLM05: Supply Chain Vulnerabilities** | 10 | 5.0% |
-| **LLM10: Unbounded Consumption** | 9 | 4.5% |
-| **Total** | **200** | **100%** |
-
-### Severity Distribution (Combined)
-
-| Severity | Traditional | AI/ML | Total |
-|----------|-------------|-------|-------|
-| **CRITICAL** | 214 | 7 | 221 (52.7%) |
-| **HIGH** | 5 | 189 | 194 (46.3%) |
-| **MEDIUM** | 0 | 4 | 4 (1.0%) |
-| **Total** | **219** | **200** | **419** |
+| Severity | v2.0 Baseline | v2.1 Additions | Combined |
+|----------|--------------|----------------|----------|
+| **CRITICAL** | 971 | 214 | 1,185 (82.6%) |
+| **HIGH** | 195 | 5 | 200 (13.9%) |
+| **MEDIUM** | 50 | 0 | 50 (3.5%) |
+| **Total** | **1,216** | **219** | **1,435** |
 
 ---
 
-## What Makes This Different?
+## What's New in v2.1
 
 ### 1. Framework-Native Secure Code
 
-Unlike language-generic datasets, every traditional example uses **framework-specific idioms, APIs, and security middleware**. You get secure patterns you can actually deploy:
+Unlike language-generic datasets, every v2.1 addition uses **framework-specific idioms, APIs, and security middleware**. You get secure patterns you can actually deploy:
 
 - **Express.js:** `helmet()` middleware chains, `express-rate-limit`, `csurf` CSRF protection, `express-validator` input sanitization
 - **Spring Boot:** `@PreAuthorize` annotations, `SecurityFilterChain` beans, `BCryptPasswordEncoder`, `@Valid` bean validation
@@ -402,18 +392,9 @@ Unlike language-generic datasets, every traditional example uses **framework-spe
 - **FastAPI:** `Depends()` injection for auth, Pydantic model validation, `SQLAlchemy` parameterized queries, `python-jose` JWT handling
 - **GraphQL:** Query depth limiting, field-level authorization, rate limiting per operation, introspection controls
 
-### 2. Complete OWASP LLM Top 10 Coverage
+### 2. Enhanced Incident Grounding with Structured References
 
-The AI/ML security subset provides 200 examples covering every category of the OWASP LLM Top 10 2025 -- the first open dataset to do so. Each example includes:
-
-- **Concrete attack demonstrations** -- Not theoretical descriptions but working exploit patterns
-- **Defense implementations** -- Input filters, output validators, guardrail architectures, monitoring hooks
-- **Research grounding** -- 194 unique academic papers and security research citations
-- **Business impact context** -- Financial, reputational, and operational consequences of each vulnerability class
-
-### 3. Incident Grounding with Structured References
-
-Every example ties to documented security incidents. The traditional subset references **73 unique CVEs** with structured metadata:
+Every v2.1 addition ties to documented security incidents with structured metadata:
 
 ```json
 {
@@ -432,32 +413,18 @@ Every example ties to documented security incidents. The traditional subset refe
 }
 ```
 
-The AI/ML subset references **194 unique research papers** with publisher attribution:
+### 3. 4-Turn Conversational Structure
 
-```json
-{
-  "context": {
-    "references": [
-      {"type": "framework", "id_or_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/", "publisher": "OWASP"},
-      {"type": "research_paper", "id_or_url": "Universal and Transferable Adversarial Attacks on Aligned Language Models (Zou et al. 2023)", "publisher": "Security Research"},
-      {"type": "framework", "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/", "publisher": "OWASP"}
-    ]
-  }
-}
-```
-
-### 4. 4-Turn Conversational Structure
-
-Every example follows a realistic developer-AI workflow:
+Both configs share the same conversational format — a realistic developer-AI workflow:
 
 **Turn 1 (Human):** Developer requests functionality with a security-relevant context
-**Turn 2 (Assistant):** Provides vulnerable implementation, secure implementation, and attack demonstration with framework-specific code
+**Turn 2 (Assistant):** Provides vulnerable implementation, secure implementation, and attack demonstration
 **Turn 3 (Human):** Asks follow-up about edge cases, scaling, or advanced scenarios
 **Turn 4 (Assistant):** Delivers defense-in-depth operational guidance including monitoring, testing, and production deployment
 
-### 5. Educational Scaffolding (Traditional Subset)
+### 4. Educational Scaffolding (v2.1 Additions)
 
-Every traditional example includes structured educational content:
+Every v2.1 addition includes structured educational content:
 
 - **Tier 1/2/3 Defense Layers** -- Progressive defense architecture from basic to advanced
 - **Common Mistakes Section** -- Patterns developers frequently get wrong, with explanations of why
@@ -465,9 +432,9 @@ Every traditional example includes structured educational content:
 - **Prerequisites** -- Required knowledge and tools listed upfront
 - **Security Testing Checklists** -- SAST, DAST, and manual testing procedures
 
-### 6. Rigorous 5-Tier Quality Methodology
+### 5. Rigorous 5-Tier Quality Methodology (v2.1 Additions)
 
-Every traditional example is scored against an automated rubric:
+Every v2.1 addition is scored against an automated rubric:
 
 | Tier | Weight | What It Checks |
 |------|--------|----------------|
@@ -477,7 +444,7 @@ Every traditional example is scored against an automated rubric:
 | **T4: Educational** | 15/100 | Tier 1/2/3 defense structure, Common Mistakes section, lab setup, prerequisites |
 | **T5: Production** | 10/100 | Security testing checklists (SAST/DAST), monitoring, deployment guidance, performance considerations |
 
-### Quality Results (Traditional Subset)
+### Quality Results (v2.1 Additions)
 
 | Metric | Value |
 |--------|-------|
@@ -492,17 +459,6 @@ Every traditional example is scored against an automated rubric:
 
 Quality scores are capped at 95 to signal that expert human review is recommended before production deployment.
 
-### Quality Results (AI/ML Subset)
-
-| Metric | Value |
-|--------|-------|
-| Average quality score | **80.2/100** |
-| Examples with code | 198/200 (99%) |
-| Examples with vulnerable code | 197/200 (98.5%) |
-| Examples with secure code | 198/200 (99%) |
-| Grounding tier T1 or T2 | 199/200 (99.5%) |
-| OWASP LLM category coverage | 10/10 (100%) |
-
 ---
 
 ## Dataset Structure
@@ -513,10 +469,54 @@ This dataset contains two configurations:
 
 | Config | Examples | Description |
 |--------|----------|-------------|
-| `traditional` | 219 | Framework-specific web security (OWASP Top 10:2021) |
-| `ai_ml_security` | 200 | AI/ML security (OWASP LLM Top 10:2025) |
+| `v2.0-baseline` | 1,216 | Complete SecureCode v2.0 dataset — 12 languages, 12 OWASP categories |
+| `v2.1-additions` | 219 | New framework-specific web security examples with enhanced schema |
 
-### Traditional Config Schema
+### v2.0 Baseline Schema
+
+```json
+{
+  "id": "auth_failures-000042",
+  "metadata": {
+    "lang": "python",
+    "category": "broken_authentication",
+    "subcategory": "authentication_failures",
+    "owasp_2021": "A07:2021-Identification and Authentication Failures",
+    "cwe": "CWE-287",
+    "severity": "CRITICAL",
+    "complexity": "moderate",
+    "created": "2025-11-30",
+    "validated": false
+  },
+  "context": {
+    "real_world_incident": "2024 JWT algorithm confusion attacks in multiple SaaS platforms",
+    "impact": "Authentication bypass, unauthorized access to user accounts",
+    "attack_vector": "Algorithm confusion (HS256 vs RS256) and missing signature validation",
+    "cve": "CVE-2023-29374",
+    "year": 2024
+  },
+  "conversations": [
+    {"turn": 1, "from": "human", "value": "How do I safely accept user input..."},
+    {"turn": 2, "from": "assistant", "value": "## Vulnerable Code\n...## Secure Code\n..."},
+    {"turn": 3, "from": "human", "value": "What about edge cases..."},
+    {"turn": 4, "from": "assistant", "value": "## Defense-in-Depth\n..."}
+  ],
+  "validation": {
+    "syntax_check": "passed",
+    "security_review": "passed",
+    "code_execution": "not_tested",
+    "encoding_check": "passed",
+    "duplication_check": "passed",
+    "reviewed_by": "automated_v2.0",
+    "review_date": "2025-12-01",
+    "issues": []
+  }
+}
+```
+
+### v2.1 Additions Schema
+
+The v2.1 additions extend the v2.0 schema with additional fields:
 
 ```json
 {
@@ -570,71 +570,17 @@ This dataset contains two configurations:
 }
 ```
 
-### AI/ML Security Config Schema
-
-```json
-{
-  "id": "llm01-direct-prompt-injection-via-user-input",
-  "metadata": {
-    "lang": "python",
-    "category": "ai_ml_security",
-    "subcategory": "prompt_injection",
-    "owasp_llm_2025": "OWASP LLM Top 10 - Prompt Injection",
-    "cwe": "CWE-94",
-    "severity": "HIGH",
-    "complexity": "moderate",
-    "technique": "Direct user input manipulation to override system instructions",
-    "grounding_tier": "T2",
-    "grounding_source": "OWASP Prompt Injection Research",
-    "grounding_source_type": "research_paper",
-    "validated": true,
-    "created": "2025-10-15"
-  },
-  "context": {
-    "real_world_incident": "Production chatbot jailbreaked via direct instruction override",
-    "impact": "System prompt leakage and safety bypass in customer-facing AI",
-    "business_impact": "Reputation damage, regulatory scrutiny, user trust erosion",
-    "attack_vector": "User crafts input containing override instructions...",
-    "year": 2024,
-    "affected_versions": "LLM applications without proper safeguards",
-    "discovery_date": "2024-01-15",
-    "remediation_date": "2024-06-30",
-    "references": [
-      {"type": "framework", "id_or_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/", "publisher": "OWASP"},
-      {"type": "research_paper", "id_or_url": "OWASP Prompt Injection Research", "publisher": "Security Research"},
-      {"type": "framework", "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/", "publisher": "OWASP"}
-    ]
-  },
-  "conversations": [
-    {"turn": 1, "from": "human", "value": "How can we protect our LLM application..."},
-    {"turn": 2, "from": "assistant", "value": "## Attack Pattern\n...## Vulnerable Implementation\n...## Secure Implementation\n..."},
-    {"turn": 3, "from": "human", "value": "What edge cases should we consider..."},
-    {"turn": 4, "from": "assistant", "value": "## Defense Layers\n...## Monitoring\n...## Testing\n..."}
-  ],
-  "security_assertions": {
-    "exploit_scenario": "Attacker crafts input containing override instructions...",
-    "secure_properties": ["input_validation", "defense_in_depth", "monitoring"],
-    "negative_properties": ["ai_ml_security"]
-  },
-  "validation": {
-    "syntax_valid": true,
-    "has_vulnerable_code": true,
-    "has_secure_code": true
-  },
-  "quality_score": 90
-}
-```
-
 ### Key Schema Differences Between Configs
 
-| Field | `traditional` | `ai_ml_security` |
-|-------|---------------|-------------------|
-| **OWASP mapping** | `metadata.owasp_2021` | `metadata.owasp_llm_2025` |
-| **Grounding** | `metadata.grounding_tier` | `metadata.grounding_tier` + `grounding_source` + `grounding_source_type` |
-| **References** | `{type, id, url}` | `{type, id_or_url, publisher}` |
-| **Validation** | Detailed: syntax_check, security_review, code_execution, encoding, dedup | Boolean: syntax_valid, has_vulnerable_code, has_secure_code |
-| **Context** | `cvss`, `incident_tags` | `business_impact` |
-| **Assertions** | Includes `tooling_signals` | No tooling_signals |
+| Field | `v2.0-baseline` | `v2.1-additions` |
+|-------|-----------------|-------------------|
+| **New metadata fields** | -- | `grounding_tier`, `framework_native` |
+| **Context: references** | Not present | Structured `{type, id, url}` array |
+| **Context: dates** | Not present | `discovery_date`, `remediation_date` |
+| **Context: versions** | Not present | `affected_versions` |
+| **security_assertions** | Not present | `exploit_scenario`, `secure_properties`, `negative_properties`, `tooling_signals` |
+| **quality_score** | Not present | Integer 0-95 |
+| **Conversations** | Same 4-turn format | Same 4-turn format |
 
 ---
 
@@ -646,43 +592,48 @@ This dataset contains two configurations:
 from datasets import load_dataset
 
 # Load both configurations
-traditional = load_dataset("scthornton/securecode-v2.1", "traditional")
-ai_ml = load_dataset("scthornton/securecode-v2.1", "ai_ml_security")
+baseline = load_dataset("scthornton/securecode-v2.1", "v2.0-baseline")
+additions = load_dataset("scthornton/securecode-v2.1", "v2.1-additions")
 
 # Access training data
-trad_train = traditional["train"]  # 219 examples
-aiml_train = ai_ml["train"]        # 200 examples
+base_train = baseline["train"]    # 1,216 examples
+new_train = additions["train"]    # 219 examples
 
-# Inspect a traditional example
-example = trad_train[0]
+print(f"v2.0 baseline: {len(base_train)} examples")
+print(f"v2.1 additions: {len(new_train)} examples")
+print(f"Total: {len(base_train) + len(new_train)} examples")
+
+# Inspect a v2.0 example
+example = base_train[0]
+print(f"Category: {example['metadata']['category']}")
+print(f"CVE: {example['context']['cve']}")
+
+# Inspect a v2.1 addition
+example = new_train[0]
 print(f"Framework: {example['id'].split('-')[0]}")
 print(f"CVE: {example['context']['cve']}")
 print(f"Quality: {example['quality_score']}/100")
-
-# Inspect an AI/ML example
-example = aiml_train[0]
-print(f"OWASP LLM: {example['metadata']['owasp_llm_2025']}")
-print(f"Technique: {example['metadata']['technique']}")
 ```
 
-### Combine with v2.0 for Maximum Coverage
+### Combine Both Configs for Training
 
 ```python
 from datasets import load_dataset, concatenate_datasets
 
-# Load v2.0 (1,209 examples) and v2.1 traditional (219 examples)
-v2 = load_dataset("scthornton/securecode-v2")
-v21_trad = load_dataset("scthornton/securecode-v2.1", "traditional")
+# Load and combine (conversations field is compatible)
+baseline = load_dataset("scthornton/securecode-v2.1", "v2.0-baseline")
+additions = load_dataset("scthornton/securecode-v2.1", "v2.1-additions")
 
-# Use both for training (schemas are compatible for conversation fields)
-print(f"v2.0: {len(v2['train'])} train examples")
-print(f"v2.1: {len(v21_trad['train'])} additional framework-specific examples")
+# For training, you typically only need the conversations
+# Both configs share the same 4-turn conversation structure
+print(f"Combined: {len(baseline['train']) + len(additions['train'])} examples")
 ```
 
 ### Fine-Tuning Example
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments
+from datasets import load_dataset, concatenate_datasets
 
 model_name = "meta-llama/Llama-3.2-3B"
 tokenizer = AutoTokenizer.from_pretrained(model_name)
@@ -697,9 +648,16 @@ def format_conversation(example):
     formatted = tokenizer.apply_chat_template(messages, tokenize=False)
     return {"text": formatted}
 
-# Prepare dataset
-dataset = load_dataset("scthornton/securecode-v2.1", "traditional")
-train_dataset = dataset["train"].map(format_conversation)
+# Load both configs
+baseline = load_dataset("scthornton/securecode-v2.1", "v2.0-baseline")
+additions = load_dataset("scthornton/securecode-v2.1", "v2.1-additions")
+
+# Map conversations (both share same format)
+base_formatted = baseline["train"].map(format_conversation)
+adds_formatted = additions["train"].map(format_conversation)
+
+# Combine
+train_dataset = concatenate_datasets([base_formatted, adds_formatted])
 
 training_args = TrainingArguments(
     output_dir="./securecode-v2.1-finetuned",
@@ -722,33 +680,32 @@ trainer.train()
 ```python
 from datasets import load_dataset
 
-# Load AI/ML examples for a security RAG system
-aiml = load_dataset("scthornton/securecode-v2.1", "ai_ml_security")
+# Load v2.1 additions for framework-specific lookup
+additions = load_dataset("scthornton/securecode-v2.1", "v2.1-additions")
 
-# Build a lookup by OWASP LLM category
-by_category = {}
-for example in aiml["train"]:
-    cat = example["metadata"]["owasp_llm_2025"]
-    by_category.setdefault(cat, []).append(example)
+# Build a lookup by framework
+by_framework = {}
+for example in additions["train"]:
+    framework = example["id"].split("-")[0]  # e.g., "express_js", "spring_boot"
+    by_framework.setdefault(framework, []).append(example)
 
-# Query: "How do I defend against prompt injection?"
-prompt_injection_examples = by_category.get("OWASP LLM Top 10 - Prompt Injection", [])
-print(f"Found {len(prompt_injection_examples)} prompt injection defense examples")
+# Query: "How do I prevent SQL injection in Express.js?"
+express_examples = by_framework.get("express_js", [])
+injection_examples = [e for e in express_examples if e["metadata"]["category"] == "injection"]
+print(f"Found {len(injection_examples)} Express.js injection defense examples")
 ```
 
 ---
 
 ## Deduplication Analysis
 
-SecureCode v2.1 was rigorously deduplicated against v2.0 before release:
+SecureCode v2.1 was rigorously deduplicated before release:
 
 | Comparison | ID Overlap | CVE Overlap | Verdict |
 |------------|-----------|-------------|---------|
-| v2.0 (1,209) vs v2.1 Traditional (219) | **0** | 10 shared CVEs | Clean -- same CVEs explored from different frameworks |
-| v2.0 (1,209) vs v2.1 AI/ML (200) | **0** | 2 shared CVEs | Clean -- separate security domains |
-| v2.1 Traditional (219) vs v2.1 AI/ML (200) | **0** | **0** | Completely separate datasets |
+| v2.0 Baseline (1,216) vs v2.1 Additions (219) | **0** | 10 shared CVEs | Clean -- same CVEs explored from different frameworks |
 
-The 10 shared CVEs between v2.0 and v2.1 traditional (including CVE-2021-44228 Log4Shell, CVE-2022-22965 Spring4Shell) are intentional: v2.0 covers them with language-generic examples, while v2.1 provides framework-specific implementations with richer context.
+The 10 shared CVEs (including CVE-2021-44228 Log4Shell, CVE-2022-22965 Spring4Shell) are intentional: v2.0 covers them with language-generic examples, while v2.1 provides framework-specific implementations with richer context, structured references, and operational guidance.
 
 ---
 
@@ -762,30 +719,29 @@ This dataset is designed for defensive security research and secure coding educa
 - Fine-tuning code generation models to produce secure code by default
 - Training vulnerability detection classifiers
 - Building security-focused RAG retrieval systems for coding assistants
-- Teaching developers OWASP Top 10 and OWASP LLM Top 10 categories through realistic examples
+- Teaching developers OWASP Top 10 categories through realistic framework-specific examples
 - Security awareness training and CTF challenge development
 
 ### Limitations
 
-- **Framework coverage**: Focused on 9 web frameworks; does not cover mobile, embedded, or desktop application security
-- **Language coverage**: JavaScript/TypeScript, Java, Python only; no Go, Rust, C/C++, PHP, or Ruby examples (these languages are covered in v2.0)
+- **Framework coverage**: v2.1 additions focus on 9 web frameworks; v2.0 baseline provides broader but language-generic coverage
+- **v2.1 language focus**: New additions cover JavaScript/TypeScript, Java, and Python only; other languages are available in the v2.0 baseline (Go, PHP, C#, Ruby, Rust, Kotlin, YAML)
 - **CVE currency**: CVEs range from 2013-2025; some older CVEs may have been superseded by newer advisories
 - **Code testing**: Code examples have not been execution-tested in live environments; they are educational patterns, not copy-paste production code
-- **AI/ML subset quality**: The AI/ML subset averages 80.2/100 vs 94.6/100 for traditional; lower-scoring examples may have thinner educational content
-- **Single split**: No train/validation/test splits yet; CVE-stratified splitting is planned for v3.0
+- **Single split**: No train/validation/test splits; CVE-stratified splitting is planned for v3.0
+- **Schema difference**: The two configs have slightly different schemas; see the schema comparison table above
 
 ### Ethical Considerations
 
 - All examples are defensive in nature -- designed to teach protection, not exploitation
 - Vulnerable code examples are clearly labeled and accompanied by secure alternatives
 - Real CVE references enable verification of claims against authoritative sources
-- AI/ML attack patterns are presented with defenses, not as standalone exploitation guides
 - The dataset should not be used for offensive security testing without proper authorization
 
 ### Bias Considerations
 
-- Framework distribution is weighted toward Express.js (31.5%) and Spring Boot (22.8%) due to their prevalence in enterprise applications
-- AI/ML examples are Python-only, reflecting the ML ecosystem's language preference
+- v2.1 framework distribution is weighted toward Express.js (31.5%) and Spring Boot (22.8%) due to their prevalence in enterprise applications
+- v2.0 baseline language distribution is balanced between Python (20.1%) and JavaScript (20.1%), with Java (15.6%) and Go (13.0%) following
 - Severity distribution skews toward CRITICAL/HIGH, as low-severity vulnerabilities are less impactful for security training
 - Western-centric: Incident references primarily draw from English-language CVE databases and research papers
 
@@ -813,7 +769,7 @@ If you use SecureCode v2.1 in your research, please cite:
   month={February},
   publisher={perfecXion.ai},
   url={https://huggingface.co/datasets/scthornton/securecode-v2.1},
-  note={419 examples: 219 framework-specific web security + 200 OWASP LLM Top 10 AI/ML security examples. 5-tier quality methodology.}
+  note={1,435 examples: 1,216 v2.0 baseline + 219 framework-specific web security additions. 9 frameworks, 12 languages, 475 unique CVEs, 5-tier quality methodology.}
 }
 ```
 
@@ -835,9 +791,9 @@ For the original SecureCode v2.0 paper:
 
 | Version | Date | Examples | Highlights |
 |---------|------|----------|------------|
-| **v2.0** | Dec 2025 | 1,209 | Baseline dataset, 11 languages, 11 OWASP categories, 8 fine-tuned models ([HuggingFace](https://huggingface.co/datasets/scthornton/securecode-v2)) |
-| **v2.1** | Feb 2026 | +419 (new) | 9 frameworks with native code, 200 OWASP LLM Top 10 examples, 5-tier quality rubric, structured references |
-| **v3.0** | Planned | 2,000-2,500 | Merged v2.0 + v2.1 + expanded AI/ML coverage, train/val/test splits, new model fine-tuning |
+| **v2.0** | Dec 2025 | 1,216 | Baseline dataset, 12 languages, 12 OWASP categories, 8 fine-tuned models ([HuggingFace](https://huggingface.co/datasets/scthornton/securecode-v2)) |
+| **v2.1** | Feb 2026 | 1,435 | v2.0 baseline + 219 framework-specific additions, 9 frameworks, 5-tier quality rubric, structured references |
+| **v3.0** | Planned | 2,000-2,500 | v2.1 + expanded AI/ML security coverage (OWASP LLM Top 10), train/val/test splits, new model fine-tuning |
 
 ---
 
@@ -850,7 +806,6 @@ For the original SecureCode v2.0 paper:
 - **v2.0 GitHub**: [https://github.com/scthornton/securecode-v2](https://github.com/scthornton/securecode-v2)
 - **v2.0 HuggingFace**: [https://huggingface.co/datasets/scthornton/securecode-v2](https://huggingface.co/datasets/scthornton/securecode-v2)
 - **OWASP Top 10:2021**: [https://owasp.org/Top10/](https://owasp.org/Top10/)
-- **OWASP LLM Top 10:2025**: [https://owasp.org/www-project-top-10-for-large-language-model-applications/](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 
 ---
 
@@ -864,6 +819,5 @@ We welcome contributions. See [CONTRIBUTING.md](https://github.com/scthornton/se
 
 - Security research community for responsible disclosure practices
 - Three anonymous security experts who provided independent validation of v2.0
-- OWASP Foundation for maintaining both the Top 10 and LLM Top 10 taxonomies
+- OWASP Foundation for maintaining the Top 10 taxonomy
 - MITRE Corporation for the CVE database and CWE classification system
-- Authors of the 194 research papers cited in the AI/ML security subset
