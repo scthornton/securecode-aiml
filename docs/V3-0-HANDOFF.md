@@ -57,32 +57,34 @@ Add 800-1,000 AI/ML security examples → total dataset 2,000-2,500 examples →
 - Schema: v2.0 format (NO quality_score, NO security_assertions)
 - Need assessment for reuse potential and schema upgrade
 
-## Task List (Phase 1 — can all run in parallel)
+## Task List
 
 | Task | ID | Status | Description |
 |------|----|--------|-------------|
-| Remediate 200 AI/ML examples | #54 | pending | Fix quality to 90+ floor, fix IDs, add code blocks, align schema |
-| Assess v2.0 AI/ML examples | #55 | pending | Read 50 examples, dedup, upgrade reusable ones |
-| Define expansion specs | #56 | pending | Category targets, framework coverage, technique taxonomy |
-| Incident mining | #57 | pending | Find 560-760 real incidents for grounding new examples |
-| Schema unification | #60 | pending | Decide on one schema for all configs |
-
-**Later phases** (blocked until Phase 1 done):
-- #58: Generate 560-760 new examples (blocked by #56, #57)
-- #59: QA pass on all AI/ML (blocked by #54, #58)
-- #61: Build v3.0 dataset (blocked by #59, #60)
-- #62: Retrain 8 models (blocked by #61)
-- #63: Release v3.0 (blocked by #62)
+| Remediate 200 AI/ML examples | #54 | **DONE** | Schema aligned (200), IDs fixed (28), code blocks (5), structural improvements (35). 49 files need regeneration → folded into #58 |
+| Assess v2.0 AI/ML examples | #55 | **DONE** | 50 examples extracted, upgraded to v3 schema, saved in v2-0-ai-ml-upgraded/ |
+| Define expansion specs | #56 | **DONE** | docs/v3-0-ai-ml-expansion-specs.json — 750 new needed, 136 techniques, 10 categories |
+| Schema unification | #60 | **DONE** | docs/V3-0-SCHEMA-DECISION.md — pragmatic unification, v2.0 untouched |
+| Incident mining | #57 | pending | Find ~750 real incidents for grounding new examples |
+| Generate ~750+49 new examples | #58 | pending (blocked by #57) | Includes 49 replacement examples for low-quality files |
+| QA pass on all AI/ML | #59 | pending (blocked by #58) | Validate all ~1,000 examples against unified schema |
+| Build v3.0 dataset | #61 | pending (blocked by #59) | Merge, split, validate |
+| Retrain 8 models | #62 | pending (blocked by #61) | |
+| Release v3.0 | #63 | pending (blocked by #62) | |
 
 ## Key Technical Details
 
 ### File Locations
 ```
 securecode3/
-├── completed-examples/          # 200 AI/ML examples (v3.0 reserved)
+├── completed-examples/          # 200 AI/ML examples (schema-aligned, 151 at 80+, 49 need regen)
+├── v2-0-ai-ml-upgraded/         # 50 v2.0 AI/ML examples upgraded to v3 schema
 ├── generation/outputs/v2-1-production-ready/  # 219 v2.1 traditional
 ├── drafts/                      # LinkedIn, HF posts (unpublished)
 ├── docs/                        # Specs, analysis docs
+│   ├── V3-0-HANDOFF.md          # This file
+│   ├── V3-0-SCHEMA-DECISION.md  # Unified schema decision
+│   └── v3-0-ai-ml-expansion-specs.json  # Generation targets
 ├── archive/                     # Old reports, intermediate files
 └── MODELCARD.md                 # HuggingFace README (v2.1 version)
 
@@ -95,16 +97,11 @@ securecode2-source/
 └── taxonomy.yaml                # OWASP taxonomy mapping
 ```
 
-### Schema Divergence (Needs Resolution in #60)
-```
-v2.0 baseline:     {id, metadata, context, conversations, validation}
-v2.1 traditional:  {id, metadata, context, conversations, security_assertions, validation, quality_score}
-AI/ML examples:    {id, metadata, context, conversations, security_assertions, validation, quality_score}
-
-Reference formats differ:
-  v2.1 traditional: {"type": "cve", "id": "CVE-...", "url": "https://..."}
-  AI/ML examples:   {"type": "framework", "id_or_url": "https://...", "publisher": "OWASP"}
-```
+### Schema (RESOLVED — see docs/V3-0-SCHEMA-DECISION.md)
+- v2.0 baseline: untouched (original 5-field schema)
+- v2.1 traditional + AI/ML + new: unified v3 schema with `{type, id, url, publisher}` references
+- All 200 AI/ML examples already aligned to unified schema
+- 50 v2.0 AI/ML upgrades already in unified schema (v2-0-ai-ml-upgraded/)
 
 ### Quality Rubric (5-Tier, 100pts, cap at 95)
 - T1 Correctness (40): No empty catch, no TODO/FIXME, valid syntax, no placeholders
