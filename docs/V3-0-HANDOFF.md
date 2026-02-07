@@ -65,7 +65,7 @@ Add 800-1,000 AI/ML security examples → total dataset 2,000-2,500 examples →
 | Assess v2.0 AI/ML examples | #55 | **DONE** | 50 examples extracted, upgraded to v3 schema, saved in v2-0-ai-ml-upgraded/ |
 | Define expansion specs | #56 | **DONE** | docs/v3-0-ai-ml-expansion-specs.json — 750 new needed, 136 techniques, 10 categories |
 | Schema unification | #60 | **DONE** | docs/V3-0-SCHEMA-DECISION.md — pragmatic unification, v2.0 untouched |
-| Incident mining | #57 | pending | Find ~750 real incidents for grounding new examples |
+| Incident mining | #57 | **DONE** | 77 incidents across all 10 OWASP LLM categories, 14 CVEs, 145 unique techniques — docs/v3-0-incident-database.json |
 | Generate ~750+49 new examples | #58 | pending (blocked by #57) | Includes 49 replacement examples for low-quality files |
 | QA pass on all AI/ML | #59 | pending (blocked by #58) | Validate all ~1,000 examples against unified schema |
 | Build v3.0 dataset | #61 | pending (blocked by #59) | Merge, split, validate |
@@ -84,7 +84,8 @@ securecode3/
 ├── docs/                        # Specs, analysis docs
 │   ├── V3-0-HANDOFF.md          # This file
 │   ├── V3-0-SCHEMA-DECISION.md  # Unified schema decision
-│   └── v3-0-ai-ml-expansion-specs.json  # Generation targets
+│   ├── v3-0-ai-ml-expansion-specs.json  # Generation targets
+│   └── v3-0-incident-database.json      # 77 incidents for grounding (all 10 categories)
 ├── archive/                     # Old reports, intermediate files
 └── MODELCARD.md                 # HuggingFace README (v2.1 version)
 
