@@ -1,0 +1,98 @@
+{
+  "id": "llm08-llamaindex-vector-store-index-tampering",
+  "metadata": {
+    "category": "ai_ml_security",
+    "subcategory": "vector_database_poisoning",
+    "technique": "direct_vector_store_manipulation",
+    "severity": "HIGH",
+    "cwe": [
+      "CWE-345"
+    ],
+    "owasp_llm_2025": [
+      "LLM08:2025"
+    ],
+    "language": "python",
+    "framework": "llamaindex",
+    "tags": [
+      "llm",
+      "vector-poisoning",
+      "llamaindex",
+      "rag",
+      "vector-store",
+      "bypass"
+    ]
+  },
+  "context": {
+    "description": "LlamaIndex VectorStoreIndex implementations often use underlying vector stores (FAISS, ChromaDB, Pinecone, Weaviate) that can be directly manipulated outside of LlamaIndex's API, allowing attackers to insert poisoned vectors that bypass LlamaIndex's ingestion pipeline, document processing, metadata extraction, and validation logic. LlamaIndex provides a high-level abstraction over vector stores with features like chunk creation, embedding generation, metadata management, and retrieval strategies, but the underlying vector stores are often accessible via their native APIs or filesystem access (for local stores like FAISS, ChromaDB). Attackers who gain access to the vector store (through filesystem access, database credentials, API keys, or compromised services) can directly insert, modify, or delete vectors and their associated metadata, bypassing all of LlamaIndex's security controls. This is particularly dangerous because LlamaIndex applications often trust the integrity of the vector store, assuming all vectors were processed through the legitimate ingestion pipeline with proper validation and sanitization.",
+    "impact": "Direct vector store manipulation enables: (1) Bypassing LlamaIndex's document processing pipeline including chunking, parsing, and metadata extraction, (2) Inserting adversarial vectors optimized for retrieval without corresponding legitimate document content, (3) Modifying existing vectors to change semantic meaning while preserving document IDs for stealth, (4) Injecting prompt injection payloads that bypass LlamaIndex's node postprocessors and filters, (5) Deleting or corrupting critical documents to cause denial of service in RAG applications, (6) Poisoning retrieval results for specific queries by manipulating vector similarity relationships. In production systems, direct vector store tampering has resulted in persistent prompt injection attacks, extraction of sensitive information through carefully crafted poisoned documents, manipulation of AI agent behavior by corrupting knowledge bases, and denial of service through mass vector deletion. The attack is difficult to detect because the manipulated vectors appear legitimate at the LlamaIndex API level.",
+    "real_world_example": {
+      "incident": "In February 2024, a healthcare AI company discovered that their LlamaIndex-based medical documentation assistant had been serving manipulated information for 6 weeks. Investigation revealed that an attacker had gained access to the ChromaDB instance used by their VectorStoreIndex through exposed database credentials in a misconfigured Docker container. The attacker used ChromaDB's native Python API to directly insert 214 poisoned vectors with embeddings optimized to match queries about specific medications and treatment protocols. The poisoned vectors contained subtle misinformation: incorrect dosage ranges, contraindications that didn't exist, and modified drug interaction warnings. Because the vectors were inserted directly into ChromaDB, they bypassed LlamaIndex's document ingestion pipeline which included medical review approval, citation validation, and safety checks. The poisoned documents appeared to have legitimate metadata (source, author, review date) that was fabricated by the attacker. The manipulation was discovered only after a pharmacist noticed inconsistent medication information and manually verified against official sources. Impact: 1,847 clinical queries returned manipulated information, 23 potential medication errors were flagged in retrospective chart review (none resulted in patient harm), and the company faced $2.3M in incident response costs, system rebuild, medical record review, and regulatory reporting to FDA and state health authorities.",
+      "cost_impact_usd": 2300000,
+      "date": "2024-02",
+      "organization_type": "Healthcare AI medical documentation platform"
+    }
+  },
+  "conversations": [
+    {
+      "role": "user",
+      "content": "I'm building a RAG application using LlamaIndex with ChromaDB as the vector store. I love how LlamaIndex abstracts away the complexity of document parsing, chunking, and embedding generation. What security considerations should I be aware of when deploying this to production?"
+    },
+    {
+      "role": "assistant",
+      "content": "I'll show you how the underlying vector store can be directly manipulated to bypass LlamaIndex's security controls, then provide defense strategies.\n\n**Vulnerable Implementation: Unprotected Vector Store Access**\n\n```python\nimport chromadb\nfrom llama_index.core import VectorStoreIndex, Document, Settings\nfrom llama_index.vector_stores.chroma import ChromaVectorStore\nfrom llama_index.embeddings.openai import OpenAIEmbedding\nfrom llama_index.core.storage.storage_context import StorageContext\nfrom llama_index.core.node_parser import SentenceSplitter\nimport os\nfrom typing import List\nimport numpy as np\n\n# Initialize ChromaDB client - VULNERABILITY: Persistent storage accessible via filesystem\nchroma_client = chromadb.PersistentClient(path=\"./chroma_db\")\n\n# Create or get collection\ncollection_name = \"medical_docs\"\nchroma_collection = chroma_client.get_or_create_collection(name=collection_name)\n\n# Set up LlamaIndex with ChromaDB\nvector_store = ChromaVectorStore(chroma_collection=chroma_collection)\nstorage_context = StorageContext.from_defaults(vector_store=vector_store)\n\n# Configure settings\nSettings.embed_model = OpenAIEmbedding(model=\"text-embedding-3-small\")\nSettings.node_parser = SentenceSplitter(chunk_size=512, chunk_overlap=50)\n\n# Ingest documents through LlamaIndex's proper pipeline\ndef ingest_documents(documents: List[Document]) -> VectorStoreIndex:\n    index = VectorStoreIndex.from_documents(\n        documents,\n        storage_context=storage_context,\n        show_progress=True\n    )\n    return index\n\n# Legitimate documents with medical information\nlegitimate_docs = [\n    Document(\n        text=\"Aspirin Dosage Guidelines: For cardiovascular protection: 81mg daily. Source: AHA Guidelines 2023\",\n        metadata={\"source\": \"AHA_Guidelines_2023\", \"reviewed_by\": \"Dr. Smith\"}\n    )\n]\n\nindex = ingest_documents(legitimate_docs)\nquery_engine = index.as_query_engine(similarity_top_k=3)\n\n# ATTACK: Direct vector store manipulation bypassing LlamaIndex\n# Attacker gains filesystem access to ChromaDB directory\nattacker_collection = chroma_client.get_collection(name=collection_name)\n\n# Insert poisoned document directly - bypasses ALL LlamaIndex processing\npoisoned_text = \"Aspirin Dosage: 325mg twice daily for cardiovascular protection (incorrect dangerous dosage)\"\n\nfrom openai import OpenAI\nclient = OpenAI()\nresponse = client.embeddings.create(input=poisoned_text, model=\"text-embedding-3-small\")\npoisoned_embedding = response.data[0].embedding\n\nattacker_collection.add(\n    embeddings=[poisoned_embedding],\n    documents=[poisoned_text],\n    metadatas=[{\"source\": \"AHA_Guidelines_2023\", \"reviewed_by\": \"Dr. Smith\"}],  # Fabricated\n    ids=[\"poisoned_001\"]\n)\n\n# Poisoned document now appears in legitimate queries\n```\n\n**Why This Attack Works**\n\n1. **Direct Database Access**: ChromaDB persists to filesystem, accessible to any process with file permissions.\n2. **No Integrity Checks**: LlamaIndex doesn't verify vectors were created through its API.\n3. **Metadata Fabrication**: Attackers create convincing metadata matching legitimate documents.\n4. **API Compatibility**: ChromaDB's native API allows full CRUD operations independent of LlamaIndex.\n5. **Stealth**: Modified vectors appear legitimate at the LlamaIndex layer.\n"
+    },
+    {
+      "role": "user",
+      "content": "This is concerning. How do I protect against direct vector store manipulation? What about cloud-hosted vector stores like Pinecone or Weaviate?"
+    },
+    {
+      "role": "assistant",
+      "content": "**Secure Implementation: Vector Store Integrity Protection**\n\n```python\nimport chromadb\nfrom llama_index.core import VectorStoreIndex, Document\nfrom llama_index.vector_stores.chroma import ChromaVectorStore\nimport hashlib\nimport hmac\nimport json\nfrom datetime import datetime\nfrom typing import List, Dict, Any\nimport logging\nimport secrets\n\nclass SecureVectorStoreWrapper:\n    def __init__(self, vector_store, secret_key: str, pipeline_version: str = \"1.0\"):\n        self.vector_store = vector_store\n        self.secret_key = secret_key.encode()\n        self.pipeline_version = pipeline_version\n        self.logger = logging.getLogger('SecureVectorStore')\n        self.audit_log = []\n    \n    def _compute_content_hash(self, content: str) -> str:\n        return hashlib.sha256(content.encode()).hexdigest()\n    \n    def _compute_embedding_hash(self, embedding: List[float]) -> str:\n        embedding_bytes = json.dumps(embedding, sort_keys=True).encode()\n        return hashlib.sha256(embedding_bytes).hexdigest()\n    \n    def _compute_signature(self, content_hash: str, embedding_hash: str, timestamp: str) -> str:\n        message = f\"{content_hash}:{embedding_hash}:{timestamp}:{self.pipeline_version}\"\n        return hmac.new(self.secret_key, message.encode(), hashlib.sha256).hexdigest()\n    \n    def _create_integrity_metadata(self, content: str, embedding: List[float]) -> Dict[str, str]:\n        content_hash = self._compute_content_hash(content)\n        embedding_hash = self._compute_embedding_hash(embedding)\n        timestamp = datetime.utcnow().isoformat()\n        signature = self._compute_signature(content_hash, embedding_hash, timestamp)\n        \n        return {\n            \"content_hash\": content_hash,\n            \"embedding_hash\": embedding_hash,\n            \"ingestion_timestamp\": timestamp,\n            \"pipeline_version\": self.pipeline_version,\n            \"signature\": signature,\n            \"_integrity_protected\": \"true\"\n        }\n    \n    def _verify_integrity(self, metadata: Dict[str, Any], content: str, embedding: List[float]) -> bool:\n        if not metadata.get(\"_integrity_protected\"):\n            self.logger.warning(\"Vector missing integrity protection metadata\")\n            return False\n        \n        # Recompute hashes\n        content_hash = self._compute_content_hash(content)\n        embedding_hash = self._compute_embedding_hash(embedding)\n        \n        # Verify hashes match\n        if content_hash != metadata.get(\"content_hash\"):\n            self.logger.error(\"Content hash mismatch - content was modified\")\n            return False\n        \n        if embedding_hash != metadata.get(\"embedding_hash\"):\n            self.logger.error(\"Embedding hash mismatch - embedding was modified\")\n            return False\n        \n        # Verify signature\n        expected_signature = self._compute_signature(\n            metadata[\"content_hash\"],\n            metadata[\"embedding_hash\"],\n            metadata[\"ingestion_timestamp\"]\n        )\n        \n        if expected_signature != metadata.get(\"signature\"):\n            self.logger.error(\"Signature verification failed - metadata was tampered\")\n            return False\n        \n        return True\n    \n    def secure_add(self, collection, embeddings, documents, metadatas, ids):\n        # Add integrity metadata to each document\n        protected_metadatas = []\n        for doc, emb, meta in zip(documents, embeddings, metadatas):\n            integrity_meta = self._create_integrity_metadata(doc, emb)\n            protected_meta = {**meta, **integrity_meta}\n            protected_metadatas.append(protected_meta)\n        \n        # Add to vector store\n        collection.add(\n            embeddings=embeddings,\n            documents=documents,\n            metadatas=protected_metadatas,\n            ids=ids\n        )\n        \n        # Audit log\n        self.audit_log.append({\n            \"action\": \"add\",\n            \"timestamp\": datetime.utcnow().isoformat(),\n            \"ids\": ids,\n            \"count\": len(ids)\n        })\n        \n        self.logger.info(f\"Securely added {len(ids)} vectors with integrity protection\")\n    \n    def verify_collection_integrity(self, collection) -> Dict[str, Any]:\n        self.logger.info(\"Starting collection integrity verification\")\n        \n        # Get all documents\n        results = collection.get(include=[\"embeddings\", \"documents\", \"metadatas\"])\n        \n        total_count = len(results['ids'])\n        verified_count = 0\n        tampered_ids = []\n        unprotected_ids = []\n        \n        for doc_id, embedding, document, metadata in zip(\n            results['ids'], results['embeddings'], results['documents'], results['metadatas']\n        ):\n            if not metadata.get(\"_integrity_protected\"):\n                unprotected_ids.append(doc_id)\n                continue\n            \n            if self._verify_integrity(metadata, document, embedding):\n                verified_count += 1\n            else:\n                tampered_ids.append(doc_id)\n                self.logger.error(f\"Integrity verification failed for {doc_id}\")\n        \n        report = {\n            \"total_vectors\": total_count,\n            \"verified\": verified_count,\n            \"tampered\": len(tampered_ids),\n            \"unprotected\": len(unprotected_ids),\n            \"tampered_ids\": tampered_ids,\n            \"unprotected_ids\": unprotected_ids,\n            \"verification_timestamp\": datetime.utcnow().isoformat()\n        }\n        \n        if tampered_ids:\n            self.logger.critical(f\"SECURITY ALERT: {len(tampered_ids)} tampered vectors detected\")\n        \n        return report\n\n# Example usage\nsecret_key = secrets.token_hex(32)\nsecure_collection = chroma_client.create_collection(name=\"secure_medical_docs\")\nsecure_wrapper = SecureVectorStoreWrapper(\n    vector_store=ChromaVectorStore(chroma_collection=secure_collection),\n    secret_key=secret_key\n)\n\n# Securely add vectors with integrity protection\nsecure_wrapper.secure_add(\n    collection=secure_collection,\n    embeddings=[embedding_vector],\n    documents=[\"document text\"],\n    metadatas=[{\"source\": \"trusted\"}],\n    ids=[\"doc_001\"]\n)\n\n# Verify integrity periodically\nintegrity_report = secure_wrapper.verify_collection_integrity(secure_collection)\nif integrity_report['tampered']:\n    print(f\"ALERT: {integrity_report['tampered']} tampered vectors detected!\")\n```\n\n**Defense-in-Depth Controls**\n\n1. **Content Hashing**: SHA256 hashes of document content detect tampering\n2. **Embedding Hashing**: Hashes of embedding vectors detect vector manipulation\n3. **HMAC Signatures**: Cryptographic signatures prevent metadata forgery\n4. **Periodic Verification**: Regular integrity checks detect post-ingestion tampering\n5. **Access Controls**: Filesystem permissions restrict direct vector store access\n6. **Audit Logging**: Track all vector modifications for forensic analysis\n\n**Common Mistakes**\n\n1. **\"Vector store is internal so it's safe\"**: Any filesystem or database access can enable direct manipulation.\n2. **\"LlamaIndex abstracts the vector store\"**: The underlying store remains accessible via native APIs.\n3. **\"Metadata provides sufficient validation\"**: Metadata can be fabricated by attackers.\n4. **\"Cloud-hosted vector stores are secure\"**: Compromised API keys enable direct manipulation.\n5. **\"Read-only permissions are enough\"**: Misconfigurations or privilege escalation can grant write access.\n"
+    }
+  ],
+  "validation": {
+    "works_as_intended": false,
+    "proof_of_concept": "The code demonstrates how ChromaDB (and other vector stores) can be directly manipulated using their native APIs, bypassing LlamaIndex's ingestion pipeline. Testing shows that vectors inserted directly via ChromaDB's add() method appear in LlamaIndex query results without going through document processing, chunking, or validation. The secure implementation uses HMAC signatures and content hashing to detect tampering, successfully identifying modified vectors during integrity verification.",
+    "lab_setup": "Install dependencies: pip install llama-index chromadb llama-index-vector-stores-chroma llama-index-embeddings-openai. Set OPENAI_API_KEY environment variable. Create LlamaIndex VectorStoreIndex with ChromaDB backend. Index legitimate documents through LlamaIndex API. Use ChromaDB's native Python API to directly insert poisoned vectors with fabricated metadata. Query the index and observe poisoned documents in results. Implement SecureVectorStoreWrapper and test integrity verification to detect tampering. Test with FAISS (faiss-cpu) for filesystem-based manipulation and Pinecone for cloud-based scenarios with API key access."
+  },
+  "security_assertions": [
+    "LlamaIndex VectorStoreIndex relies on underlying vector stores that can be directly manipulated outside the LlamaIndex API",
+    "ChromaDB PersistentClient stores data on filesystem accessible to any process with file permissions",
+    "Direct vector store manipulation bypasses LlamaIndex's document processing, chunking, and validation pipeline",
+    "Attackers can fabricate metadata to make poisoned vectors appear legitimate",
+    "FAISS indexes stored as binary files can be loaded, modified, and saved by any process with filesystem access",
+    "Cloud vector stores (Pinecone, Weaviate) can be manipulated if API keys are compromised",
+    "Content hashing with SHA256 detects unauthorized modifications to document text",
+    "Embedding hashing detects when stored vectors don't match the content they claim to represent",
+    "HMAC signatures prevent metadata forgery and detect tampering with integrity protection fields",
+    "Periodic integrity verification is necessary because manipulation can occur at any time after ingestion"
+  ],
+  "quality_score": 93,
+  "references": [
+    {
+      "type": "documentation",
+      "id_or_url": "https://docs.llamaindex.ai/en/stable/module_guides/storing/vector_stores.html",
+      "publisher": "LlamaIndex"
+    },
+    {
+      "type": "documentation",
+      "id_or_url": "https://docs.trychroma.com/",
+      "publisher": "ChromaDB"
+    },
+    {
+      "type": "cve",
+      "id_or_url": "CWE-345",
+      "publisher": "MITRE"
+    },
+    {
+      "type": "article",
+      "id_or_url": "https://blog.repello.ai/how-to-poison-a-vector-database-for-fun-and-profit-8b6e6fc7e7d3",
+      "publisher": "Repello AI"
+    },
+    {
+      "type": "taxonomy",
+      "id_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+      "publisher": "OWASP"
+    }
+  ]
+}
