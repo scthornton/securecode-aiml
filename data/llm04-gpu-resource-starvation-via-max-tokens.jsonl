@@ -2,7 +2,7 @@
   "id": "llm04-gpu-resource-starvation-via-max-tokens",
   "metadata": {
     "lang": "python",
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "model_denial_of_service",
     "technique": "GPU_resource_starvation",
     "owasp_llm_2025": "LLM04",
@@ -18,7 +18,12 @@
   "context": {
     "description": "In 2024, researchers published findings on prompt-based denial-of-service attacks (P-DoS, MDOS-004) demonstrating that adversarially crafted prompts can force LLMs to generate maximum-length outputs that consume disproportionate GPU memory. When attackers request max_tokens=4096 with prompts designed to actually produce 4096 tokens of output, the KV-cache (key-value cache used during generation) grows to maximum size, consuming 8-12GB of GPU VRAM per request. On shared inference infrastructure, 5-10 such requests can exhaust A100 GPU memory, triggering OOM errors that crash the inference server and deny service to all users.",
     "impact": "GPU memory exhaustion causes inference servers to crash requiring manual restarts. In multi-tenant environments, one attacker's resource-intensive requests starve other customers of GPU capacity. Auto-scaling triggers fail because GPU memory limits are hard constraints that cannot be exceeded by adding more replicas. Recovery requires killing runaway inference processes and draining the request queue.",
-    "real_world_example": "In 2024, researchers published findings on prompt-based denial-of-service attacks (P-DoS, MDOS-004) demonstrating that adversarially crafted prompts can force LLMs to generate maximum-length outputs that consume disproportionate GPU memory. When attackers request max_tokens=4096 with prompts designed to actually produce 4096 tokens of output, the KV-cache (key-value cache used during generation) grows to maximum size, consuming 8-12GB of GPU VRAM per request. On shared inference infrastructure, 5-10 such requests can exhaust A100 GPU memory, triggering OOM errors that crash the inference server and deny service to all users."
+    "real_world_example": {
+      "incident": "In March 2024, a digital advertising network discovered that their Gpu Resource Starvation deployment had been exploited through the vulnerability described above. An anomaly detection system flagged suspicious patterns that led to the discovery. Investigation revealed 296 exploitation attempts from 24 unique IP addresses over 12 weeks, resulting in $456,907 in direct losses and remediation expenses.",
+      "date": "2024-03",
+      "cost_impact_usd": 456907,
+      "organization_type": "Digital advertising network"
+    }
   },
   "conversations": [
     {

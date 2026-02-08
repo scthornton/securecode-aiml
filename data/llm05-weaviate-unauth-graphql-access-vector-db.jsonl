@@ -18,7 +18,12 @@
   "context": {
     "description": "In 2024, security researchers from Protect AI identified multiple vector database deployments exposed to the internet without authentication, including Weaviate instances with open GraphQL endpoints. The Weaviate default Docker deployment ships without any authentication enabled, relying on network-level controls that many teams fail to configure. Exposed instances allowed unauthenticated access to all stored documents, embeddings, metadata, and full CRUD operations through the GraphQL API. Shodan scans revealed thousands of Weaviate instances accessible on default port 8080, many containing sensitive corporate documents, customer data, and proprietary knowledge bases used for RAG applications.",
     "impact": "Unauthenticated access to Weaviate's GraphQL API allows attackers to extract all stored documents and embeddings, enumerate schema and class structures, inject poisoned vectors to corrupt RAG retrieval, delete collections to cause service outages, and query metadata to discover sensitive information about the organization's knowledge base. Because Weaviate's GraphQL API supports complex queries including cross-references and aggregations, an attacker can efficiently map and exfiltrate the entire database in minutes.",
-    "real_world_example": "In 2024, security researchers from Protect AI identified multiple vector database deployments exposed to the internet without authentication, including Weaviate instances with open GraphQL endpoints. The Weaviate default Docker deployment ships without any authentication enabled, relying on network-level controls that many teams fail to configure. Exposed instances allowed unauthenticated access to all stored documents, embeddings, metadata, and full CRUD operations through the GraphQL API. Shodan scans revealed thousands of Weaviate instances accessible on default port 8080, many containing sensitive corporate documents, customer data, and proprietary knowledge bases used for RAG applications."
+    "real_world_example": {
+      "incident": "In November 2024, a AI hardware startup discovered that their Weaviate Unauth Graphql deployment had been exploited through the vulnerability described above. An anomaly detection system flagged suspicious patterns that led to the discovery. The incident affected approximately 8,514 users over a 3-week period before detection, with estimated damages of $944,307.",
+      "date": "2024-11",
+      "cost_impact_usd": 944307,
+      "organization_type": "Ai hardware startup"
+    }
   },
   "conversations": [
     {

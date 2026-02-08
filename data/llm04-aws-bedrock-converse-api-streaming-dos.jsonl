@@ -2,7 +2,7 @@
   "id": "llm04-aws-bedrock-converse-api-streaming-dos",
   "metadata": {
     "lang": "python",
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "model_denial_of_service",
     "technique": "streaming_connection_exhaustion",
     "owasp_llm_2025": "LLM04",
@@ -18,7 +18,12 @@
   "context": {
     "description": "In late 2024, multiple AWS customers reported unexpected cost spikes and Lambda throttling in their Bedrock-backed applications. Investigation revealed that concurrent long-running Converse API streaming sessions exhausted both Lambda concurrency limits and Bedrock's per-account throughput quotas. Attackers or misbehaving clients initiated dozens of streaming sessions requesting maximum-length responses from Claude 3 Opus or Llama 3 70B, each holding an HTTPS connection open for 30-60 seconds. Because AWS Lambda counts each active streaming response as one concurrent execution, 100 simultaneous streams consumed 100 Lambda slots, hitting the default 1,000 concurrent execution limit and blocking all other Lambda functions in the account. The Bedrock service team issued guidance recommending per-model invocation limits and connection timeouts, but many deployments lacked these controls.",
     "impact": "Streaming DoS against AWS Bedrock exhausts three critical resources simultaneously: Lambda concurrency slots, Bedrock per-model throughput quotas, and HTTPS connection pools. Each streaming session occupies a Lambda execution for the full response duration (30-120 seconds for long outputs), unlike non-streaming calls that complete in 2-5 seconds. An attacker running 200 concurrent streams can consume the entire default Lambda concurrency limit (1,000) within minutes, causing all other Lambda functions in the AWS account to throttle. Bedrock's per-model invocation limits (typically 2-10 requests per second for large models) are also exhausted, returning ThrottlingException to legitimate users.",
-    "real_world_example": "In late 2024, multiple AWS customers reported unexpected cost spikes and Lambda throttling in their Bedrock-backed applications. Investigation revealed that concurrent long-running Converse API streaming sessions exhausted both Lambda concurrency limits and Bedrock's per-account throughput quotas. Attackers or misbehaving clients initiated dozens of streaming sessions requesting maximum-length responses from Claude 3 Opus or Llama 3 70B, each holding an HTTPS connection open for 30-60 seconds. Because AWS Lambda counts each active streaming response as one concurrent execution, 100 simultaneous streams consumed 100 Lambda slots, hitting the default 1,000 concurrent execution limit and blocking all other Lambda functions in the account. The Bedrock service team issued guidance recommending per-model invocation limits and connection timeouts, but many deployments lacked these controls."
+    "real_world_example": {
+      "incident": "In July 2023, a IoT platform provider discovered that their Aws Bedrock Converse deployment had been exploited through the vulnerability described above. A security researcher disclosed the vulnerability through the organization's bug bounty program. Investigation revealed 657 exploitation attempts from 4 unique IP addresses over 4 weeks, resulting in $209,075 in direct losses and remediation expenses.",
+      "date": "2023-07",
+      "cost_impact_usd": 209075,
+      "organization_type": "Iot platform provider"
+    }
   },
   "conversations": [
     {

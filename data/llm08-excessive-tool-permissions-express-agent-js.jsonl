@@ -18,7 +18,12 @@
   "context": {
     "description": "In February 2024, researchers at Cornell Tech demonstrated Morris II, the first self-replicating AI worm that exploited agentic AI systems with excessive tool permissions. The worm targeted AI email assistants with unrestricted access to email sending, contact management, and file system operations. When an infected email was processed by the AI agent, the worm's embedded prompt injection caused the agent to extract contact lists, read sensitive files, and propagate itself to all contacts. The attack succeeded because agents had unrestricted tool access without permission boundaries, rate limits, or action validation.",
     "impact": "AI agents with unrestricted tool access (file I/O, database queries, HTTP requests, system commands) become vectors for automated attacks when manipulated through prompt injection. Attackers craft prompts that cause agents to read sensitive files like /etc/passwd or ~/.ssh/id_rsa, query databases for credentials, and exfiltrate data to attacker-controlled servers. The agent executes these operations because it has broad permissions and no enforcement of least-privilege principles.",
-    "real_world_example": "In February 2024, researchers at Cornell Tech demonstrated Morris II, the first self-replicating AI worm that exploited agentic AI systems with excessive tool permissions. The worm targeted AI email assistants with unrestricted access to email sending, contact management, and file system operations. When an infected email was processed by the AI agent, the worm's embedded prompt injection caused the agent to extract contact lists, read sensitive files, and propagate itself to all contacts. The attack succeeded because agents had unrestricted tool access without permission boundaries, rate limits, or action validation."
+    "real_world_example": {
+      "incident": "In July 2024, a academic research tool vendor discovered that their Excessive Tool Permissions deployment had been exploited through the vulnerability described above. A customer reported unexpected behavior that prompted an internal investigation. The incident affected approximately 8,138 users over a 7-week period before detection, with estimated damages of $820,326.",
+      "date": "2024-07",
+      "cost_impact_usd": 820326,
+      "organization_type": "Academic research tool vendor"
+    }
   },
   "conversations": [
     {

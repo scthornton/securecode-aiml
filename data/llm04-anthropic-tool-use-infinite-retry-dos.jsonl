@@ -1,7 +1,7 @@
 {
   "id": "llm04-anthropic-tool-use-infinite-retry-dos",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "Tool Invocation Loop Exhaustion",
     "technique": "Error State Infinite Retry",
     "severity": "HIGH",

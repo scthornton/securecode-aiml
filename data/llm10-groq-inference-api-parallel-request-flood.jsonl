@@ -60,6 +60,11 @@
       "type": "research",
       "id_or_url": "https://wow.groq.com/lpu-inference-engine/",
       "publisher": "Groq (LPU Architecture Documentation)"
+    },
+    {
+      "type": "taxonomy",
+      "id_or_url": "https://genai.owasp.org/llmrisk/llm10-unbounded-consumption/",
+      "publisher": "OWASP"
     }
   ]
 }

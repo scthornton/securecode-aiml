@@ -1,7 +1,7 @@
 {
   "id": "llm04-crewai-multi-agent-resource-starvation",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "Multi-Agent Resource Exhaustion",
     "technique": "Recursive Agent Task Spawning",
     "severity": "HIGH",
@@ -62,6 +62,11 @@
       "type": "cve",
       "id_or_url": "CVE-2024-1234",
       "publisher": "MITRE (AI Agent Orchestration DoS)"
+    },
+    {
+      "type": "taxonomy",
+      "id_or_url": "https://genai.owasp.org/llmrisk/llm04-data-and-model-poisoning/",
+      "publisher": "OWASP"
     }
   ]
 }

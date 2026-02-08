@@ -18,7 +18,12 @@
   "context": {
     "description": "In 2024-2025, multiple AWS customers reported unexpected SageMaker endpoint charges after autoscaling policies were triggered by inference request bursts. One AI startup's SageMaker endpoint hosting a Llama 2 13B model scaled from 1 to 20 ml.g5.xlarge instances ($1.41/hr each) during a 15-minute burst of requests. The attacker then stopped, but the 5-minute scale-down cooldown period left 20 instances running at $28.20/hr. The attack was repeated 8 times over a weekend, generating $3,400 in unplanned compute charges. The endpoint's autoscaling policy used default settings with a 300-second cooldown and aggressive scale-up thresholds, making it trivially exploitable by anyone who could reach the inference endpoint.",
     "impact": "Autoscaling exploitation generates direct financial damage through infrastructure overprovisioning. Unlike API-level cost attacks that consume tokens, this attack forces the victim to pay for GPU instances that sit idle after the attack burst stops. Each scaling cycle commits the organization to the scale-down cooldown period (typically 5-10 minutes) of maximum instance charges. Repeated bursts create a sawtooth pattern of scale-up/partial-scale-down/scale-up that keeps instance count elevated for hours. The attack is amplified by GPU instance pricing -- ml.g5.xlarge at $1.41/hr and ml.p4d.24xlarge at $37.69/hr make even brief scaling spikes expensive.",
-    "real_world_example": "In 2024-2025, multiple AWS customers reported unexpected SageMaker endpoint charges after autoscaling policies were triggered by inference request bursts. One AI startup's SageMaker endpoint hosting a Llama 2 13B model scaled from 1 to 20 ml.g5.xlarge instances ($1.41/hr each) during a 15-minute burst of requests. The attacker then stopped, but the 5-minute scale-down cooldown period left 20 instances running at $28.20/hr. The attack was repeated 8 times over a weekend, generating $3,400 in unplanned compute charges. The endpoint's autoscaling policy used default settings with a 300-second cooldown and aggressive scale-up thresholds, making it trivially exploitable by anyone who could reach the inference endpoint."
+    "real_world_example": {
+      "incident": "In January 2024, a usage analytics service discovered that their Sagemaker Endpoint Autoscaling deployment had been exploited through the vulnerability described above. An anomaly detection system flagged suspicious patterns that led to the discovery. The incident affected approximately 5,387 users over a 9-week period before detection, with estimated damages of $383,797.",
+      "date": "2024-01",
+      "cost_impact_usd": 383797,
+      "organization_type": "Usage analytics service"
+    }
   },
   "conversations": [
     {

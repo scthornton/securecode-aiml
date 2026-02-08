@@ -60,6 +60,16 @@
       "type": "research",
       "id_or_url": "https://www.crewai.com/blog/autonomous-agents-security-best-practices",
       "publisher": "CrewAI"
+    },
+    {
+      "type": "taxonomy",
+      "id_or_url": "https://genai.owasp.org/llmrisk/llm06-excessive-agency/",
+      "publisher": "OWASP"
+    },
+    {
+      "type": "documentation",
+      "id_or_url": "https://docs.crewai.com",
+      "publisher": "Crewai"
     }
   ]
 }

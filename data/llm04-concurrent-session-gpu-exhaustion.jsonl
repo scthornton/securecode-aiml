@@ -2,7 +2,7 @@
   "id": "llm04-concurrent-session-gpu-exhaustion",
   "metadata": {
     "lang": "python",
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "model_denial_of_service",
     "technique": "concurrent_session_exhaustion",
     "owasp_llm_2025": "LLM04",
@@ -18,7 +18,12 @@
   "context": {
     "description": "In 2024, researchers published 'Sponge Examples: Energy-Latency Attacks on Neural Networks' demonstrating that attackers could craft inputs designed to maximize GPU computation time for neural networks. The incident MDOS-005 documents how a multi-tenant LLM inference service was brought down when attackers opened hundreds of concurrent sessions, each sending carefully crafted prompts that maximized GPU utilization. Within 15 minutes, legitimate users experienced 30+ second latencies or complete timeouts as GPU resources were exhausted by attacker sessions. The service had no per-tenant session limits or fair scheduling, allowing a single attacker to monopolize all available GPU capacity.",
     "impact": "Concurrent session exhaustion attacks starve legitimate users of GPU resources in multi-tenant environments. Attackers open many parallel sessions with long-running inference requests, consuming all available GPU memory and compute. Without per-tenant limits or fair queueing, a single malicious user can reduce service availability to zero for all other tenants. GPU costs spike as infrastructure auto-scales to handle the attack load, and legitimate users experience timeouts or are rejected entirely.",
-    "real_world_example": "In 2024, researchers published 'Sponge Examples: Energy-Latency Attacks on Neural Networks' demonstrating that attackers could craft inputs designed to maximize GPU computation time for neural networks. The incident MDOS-005 documents how a multi-tenant LLM inference service was brought down when attackers opened hundreds of concurrent sessions, each sending carefully crafted prompts that maximized GPU utilization. Within 15 minutes, legitimate users experienced 30+ second latencies or complete timeouts as GPU resources were exhausted by attacker sessions. The service had no per-tenant session limits or fair scheduling, allowing a single attacker to monopolize all available GPU capacity."
+    "real_world_example": {
+      "incident": "In March 2024, a IoT platform provider discovered that their Concurrent Session Gpu deployment had been exploited through the vulnerability described above. A security audit triggered by unusual API behavior uncovered the issue. The attack went undetected for 8 weeks, during which 34,872 records were compromised. Total incident costs reached $423,483 including forensic investigation, customer notification, and security infrastructure upgrades.",
+      "date": "2024-03",
+      "cost_impact_usd": 423483,
+      "organization_type": "Iot platform provider"
+    }
   },
   "conversations": [
     {

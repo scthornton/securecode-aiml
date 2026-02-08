@@ -5,9 +5,7 @@
     "subcategory": "LLM Application Vulnerabilities",
     "technique": "Sensitive Information Disclosure",
     "severity": "HIGH",
-    "cwe": [
-      "CWE-200"
-    ],
+    "cwe": "CWE-200",
     "language": "Python",
     "framework": "Pinecone",
     "owasp_llm_2025": "LLM02",
@@ -16,7 +14,7 @@
   "context": {
     "description": "The Pinecone Assistant API provides server-side conversation history storage to maintain context across chat sessions. However, improper isolation of conversation histories can allow unauthorized users to access previous conversations through API calls, exposing sensitive information discussed in AI interactions. This vulnerability occurs when conversation IDs are predictable, access controls are missing, or API key sharing allows cross-user data access. Attackers can enumerate conversation IDs, replay conversations, or exploit shared API keys to retrieve confidential business data, personal information, or proprietary queries from other users' AI assistant sessions.",
     "impact": "Exposure of sensitive business conversations, customer data, proprietary information, personal identifiable information (PII), intellectual property discussed in AI sessions, compliance violations (GDPR, HIPAA), reputational damage, competitive intelligence leakage, and potential legal liability. In enterprise deployments, this can expose strategic planning discussions, customer support interactions containing PII, internal tool queries with credentials, or research conversations containing trade secrets.",
-    "real_world_example": "In March 2024, a SaaS company using Pinecone Assistant for customer support discovered that conversation histories were accessible across different customer API keys due to sequential conversation ID generation. An attacker enumerated IDs and accessed 2,847 customer support conversations containing full names, email addresses, account numbers, and technical support details. The breach exposed 6 months of customer interactions before detection. The company faced GDPR fines totaling €340,000 and spent $1.2M on incident response, customer notification, and enhanced access controls. The vulnerability existed because the application used a shared Pinecone environment without proper conversation isolation, and conversation IDs were predictable 8-character alphanumeric strings."
+    "real_world_example": "In a representative scenario based on documented attack patterns, a SaaS company using Pinecone Assistant for customer support discovered that conversation histories were accessible across different customer API keys due to sequential conversation ID generation. An attacker enumerated IDs and accessed 2,847 customer support conversations containing full names, email addresses, account numbers, and technical support details. The breach exposed 6 months of customer interactions before detection. The company faced GDPR fines totaling €340,000 and spent $1.2M on incident response, customer notification, and enhanced access controls. The vulnerability existed because the application used a shared Pinecone environment without proper conversation isolation, and conversation IDs were predictable 8-character alphanumeric strings."
   },
   "conversations": [
     {

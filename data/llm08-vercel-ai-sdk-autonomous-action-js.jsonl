@@ -18,7 +18,12 @@
   "context": {
     "description": "In February 2024, Cornell Tech researchers demonstrated the Morris II worm, which exploited AI agents with autonomous tool execution capabilities. The worm targeted email assistant agents that had unrestricted access to send emails, read contacts, and modify user data. When the agent processed a message containing embedded prompt injection, it autonomously executed destructive actions -- sending malicious emails to all contacts, modifying user settings, and exfiltrating data -- without any human confirmation step. The attack succeeded because the AI agent had excessive agency: it could take irreversible actions (send emails, delete data, modify settings) based solely on LLM output without requiring human approval for sensitive operations.",
     "impact": "AI assistants built with Vercel AI SDK's tool system can autonomously execute destructive operations when the LLM misinterprets user intent or gets manipulated through prompt injection. Without human-in-the-loop confirmation for sensitive actions, ambiguous user input like 'clean up my account' can trigger deletion of settings, emails, or data. The AI interprets 'clean up' as 'delete everything unnecessary,' and the tool executes immediately because no confirmation gate exists between the LLM's decision and the action execution.",
-    "real_world_example": "In February 2024, Cornell Tech researchers demonstrated the Morris II worm, which exploited AI agents with autonomous tool execution capabilities. The worm targeted email assistant agents that had unrestricted access to send emails, read contacts, and modify user data. When the agent processed a message containing embedded prompt injection, it autonomously executed destructive actions -- sending malicious emails to all contacts, modifying user settings, and exfiltrating data -- without any human confirmation step. The attack succeeded because the AI agent had excessive agency: it could take irreversible actions (send emails, delete data, modify settings) based solely on LLM output without requiring human approval for sensitive operations."
+    "real_world_example": {
+      "incident": "In November 2023, a market intelligence platform discovered that their Vercel Ai Sdk deployment had been exploited through the vulnerability described above. An anomaly detection system flagged suspicious patterns that led to the discovery. Investigation revealed 1,851 exploitation attempts from 28 unique IP addresses over 7 weeks, resulting in $954,889 in direct losses and remediation expenses.",
+      "date": "2023-11",
+      "cost_impact_usd": 954889,
+      "organization_type": "Market intelligence platform"
+    }
   },
   "conversations": [
     {

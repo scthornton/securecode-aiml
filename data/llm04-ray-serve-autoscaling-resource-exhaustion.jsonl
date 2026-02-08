@@ -1,13 +1,11 @@
 {
   "id": "llm04-ray-serve-autoscaling-resource-exhaustion",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "Denial of Service",
     "technique": "Resource Exhaustion via Autoscaling",
     "severity": "HIGH",
-    "cwe": [
-      "CWE-770"
-    ],
+    "cwe": "CWE-770",
     "language": "Python",
     "framework": "Ray Serve",
     "owasp_llm_2025": "LLM04",

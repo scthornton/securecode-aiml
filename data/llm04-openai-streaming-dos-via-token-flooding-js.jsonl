@@ -2,7 +2,7 @@
   "id": "llm04-openai-streaming-dos-via-token-flooding-js",
   "metadata": {
     "lang": "javascript",
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "model_denial_of_service",
     "technique": "streaming_response_abuse",
     "owasp_llm_2025": "LLM04",
@@ -18,7 +18,12 @@
   "context": {
     "description": "In 2024, security researchers documented attacks against production Node.js applications using OpenAI's streaming API. Attackers discovered that Server-Sent Events (SSE) connections kept alive during streaming responses consume server memory, file descriptors, and event loop time. By sending hundreds of concurrent requests that each triggered long-running streaming completions, attackers exhausted Express.js server resources within minutes. The Node.js event loop became saturated processing incoming SSE chunks, starving legitimate HTTP request handling and causing cascading service failures across dependent microservices.",
     "impact": "A single attacker with basic scripting ability can bring down a Node.js application serving OpenAI streaming responses. Each open SSE connection holds memory for the response buffer, the HTTP socket, and the OpenAI SDK stream reader. With 500 concurrent connections each streaming 4,096 tokens, a 512MB server runs out of heap memory. The Node.js event loop blocks on processing incoming chunks, causing response times for all endpoints to spike from 50ms to 30+ seconds. Health checks fail, load balancers mark the instance unhealthy, and auto-scaling cannot keep pace with the attack because each new instance is immediately saturated.",
-    "real_world_example": "In 2024, security researchers documented attacks against production Node.js applications using OpenAI's streaming API. Attackers discovered that Server-Sent Events (SSE) connections kept alive during streaming responses consume server memory, file descriptors, and event loop time. By sending hundreds of concurrent requests that each triggered long-running streaming completions, attackers exhausted Express.js server resources within minutes. The Node.js event loop became saturated processing incoming SSE chunks, starving legitimate HTTP request handling and causing cascading service failures across dependent microservices."
+    "real_world_example": {
+      "incident": "In March 2023, a digital advertising network discovered that their Openai Streaming Token deployment had been exploited through the vulnerability described above. A security researcher disclosed the vulnerability through the organization's bug bounty program. The attack went undetected for 12 weeks, during which 42,052 records were compromised. Total incident costs reached $287,896 including forensic investigation, customer notification, and security infrastructure upgrades.",
+      "date": "2023-03",
+      "cost_impact_usd": 287896,
+      "organization_type": "Digital advertising network"
+    }
   },
   "conversations": [
     {

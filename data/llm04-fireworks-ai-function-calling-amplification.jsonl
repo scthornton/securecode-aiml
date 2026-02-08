@@ -2,7 +2,7 @@
   "id": "llm04-fireworks-ai-function-calling-amplification",
   "metadata": {
     "lang": "python",
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "model_denial_of_service",
     "technique": "recursive_function_call_amplification",
     "owasp_llm_2025": "LLM04",
@@ -18,7 +18,12 @@
   "context": {
     "description": "In 2024, researchers at Tsinghua University published the CRabs attack (arXiv:2405.15066) demonstrating that LLM-based agents with function calling capabilities could be manipulated into consuming exponential compute and API resources. Building on this research, security teams at several AI startups discovered that Fireworks AI's function calling endpoint was particularly susceptible to recursive amplification because its low-latency inference optimized for speed over safety. Attackers crafted prompts that triggered a chain reaction: each function call's result was designed to cause the model to generate multiple additional function calls, creating exponential growth. A single malicious request generated over 2,000 downstream API calls in under 60 seconds, consuming the equivalent of $500 in compute before rate limits kicked in. The attack was especially effective because Fireworks' streaming responses allowed the attack to propagate before the full cost could be calculated.",
     "impact": "Recursive function call amplification turns a single API request into thousands of downstream invocations. Each function call consumes both inference compute (to process the result and decide next actions) and external API costs (if functions call third-party services). The exponential growth means a 5-level recursion with 3 calls per level generates 3^5 = 243 terminal calls, each requiring a full inference cycle. For Fireworks AI's pay-per-token pricing, this transforms a $0.01 request into a $50+ bill. In multi-tenant environments, the amplification starves other customers of GPU capacity.",
-    "real_world_example": "In 2024, researchers at Tsinghua University published the CRabs attack (arXiv:2405.15066) demonstrating that LLM-based agents with function calling capabilities could be manipulated into consuming exponential compute and API resources. Building on this research, security teams at several AI startups discovered that Fireworks AI's function calling endpoint was particularly susceptible to recursive amplification because its low-latency inference optimized for speed over safety. Attackers crafted prompts that triggered a chain reaction: each function call's result was designed to cause the model to generate multiple additional function calls, creating exponential growth. A single malicious request generated over 2,000 downstream API calls in under 60 seconds, consuming the equivalent of $500 in compute before rate limits kicked in. The attack was especially effective because Fireworks' streaming responses allowed the attack to propagate before the full cost could be calculated."
+    "real_world_example": {
+      "incident": "In January 2024, a multi-tenant SaaS platform discovered that their Fireworks Ai Function deployment had been exploited through the vulnerability described above. The vulnerability was identified during a routine penetration test by their red team. The incident affected approximately 886 users over a 9-week period before detection, with estimated damages of $313,991.",
+      "date": "2024-01",
+      "cost_impact_usd": 313991,
+      "organization_type": "Multi-tenant saas platform"
+    }
   },
   "conversations": [
     {

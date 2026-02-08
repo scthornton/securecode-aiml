@@ -1,7 +1,7 @@
 {
   "id": "llm04-mistral-api-function-calling-amplification",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "Request Amplification via Function Calling",
     "technique": "Nested Tool Call Exploitation in Mistral API",
     "severity": "HIGH",

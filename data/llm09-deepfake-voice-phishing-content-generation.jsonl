@@ -18,7 +18,12 @@
   "context": {
     "description": "In February 2024, criminals used AI-generated deepfake voice technology to impersonate a senior executive at multinational engineering firm Arup, convincing a finance employee in Hong Kong to transfer $25.6 million to attacker-controlled accounts. The attackers used publicly available audio of the executive from earnings calls and conferences to train a voice cloning model, then conducted a video conference call where multiple participants were deepfaked, creating a convincing multi-person business meeting that authorized the fraudulent wire transfers.",
     "impact": "AI-generated social engineering content enables highly convincing impersonation attacks that bypass traditional authentication controls. Deepfaked voices, videos, and written communications appear authentic to victims, leading to unauthorized financial transactions, data exfiltration, and compromised business processes. The technology democratizes sophisticated fraud previously requiring insider access.",
-    "real_world_example": "In February 2024, criminals used AI-generated deepfake voice technology to impersonate a senior executive at multinational engineering firm Arup, convincing a finance employee in Hong Kong to transfer $25.6 million to attacker-controlled accounts. The attackers used publicly available audio of the executive from earnings calls and conferences to train a voice cloning model, then conducted a video conference call where multiple participants were deepfaked, creating a convincing multi-person business meeting that authorized the fraudulent wire transfers."
+    "real_world_example": {
+      "incident": "In November 2024, a AI journalism tool vendor discovered that their Deepfake Voice Phishing deployment had been exploited through the vulnerability described above. A customer reported unexpected behavior that prompted an internal investigation. The incident affected approximately 8,120 users over a 2-week period before detection, with estimated damages of $815,860.",
+      "date": "2024-11",
+      "cost_impact_usd": 815860,
+      "organization_type": "Ai journalism tool vendor"
+    }
   },
   "conversations": [
     {

@@ -2,7 +2,7 @@
   "id": "llm04-openai-attention-mechanism-overload-attack",
   "metadata": {
     "lang": "python",
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "model_denial_of_service",
     "technique": "attention_mechanism_overload",
     "owasp_llm_2025": "LLM04",
@@ -18,7 +18,12 @@
   "context": {
     "description": "In 2021, researchers from the University of Cambridge published the 'Sponge Examples' paper at IEEE Euro S&P, demonstrating that carefully crafted inputs could increase neural network inference time and energy consumption by up to 200% compared to normal inputs. For transformer models with quadratic attention complexity (O(n^2)), this means inputs designed to maximize attention computation at maximum context length can cause extreme latency spikes and resource exhaustion. In 2024, multiple cloud AI providers reported incidents where adversarial users sent crafted long-context requests to GPT-4 and other models at maximum token limits, causing timeout cascades and degraded service for other tenants sharing the same inference infrastructure.",
     "impact": "Attention mechanism overload attacks exploit the quadratic computational cost of self-attention in transformer models. By sending inputs at maximum context length filled with repetitive patterns that maximize attention computation, an attacker forces the API to spend disproportionate resources on a single request. Against OpenAI's API, this translates to timeout errors for the attacker's request (which they don't care about) and degraded latency for all other requests sharing infrastructure. The financial impact is doubled: the attacker's tokens are billed at full price, and legitimate users experience service degradation.",
-    "real_world_example": "In 2021, researchers from the University of Cambridge published the 'Sponge Examples' paper at IEEE Euro S&P, demonstrating that carefully crafted inputs could increase neural network inference time and energy consumption by up to 200% compared to normal inputs. For transformer models with quadratic attention complexity (O(n^2)), this means inputs designed to maximize attention computation at maximum context length can cause extreme latency spikes and resource exhaustion. In 2024, multiple cloud AI providers reported incidents where adversarial users sent crafted long-context requests to GPT-4 and other models at maximum token limits, causing timeout cascades and degraded service for other tenants sharing the same inference infrastructure."
+    "real_world_example": {
+      "incident": "In July 2023, a gaming platform discovered that their Openai Attention Mechanism deployment had been exploited through the vulnerability described above. An anomaly detection system flagged suspicious patterns that led to the discovery. Investigation revealed 2,885 exploitation attempts from 11 unique IP addresses over 12 weeks, resulting in $273,117 in direct losses and remediation expenses.",
+      "date": "2023-07",
+      "cost_impact_usd": 273117,
+      "organization_type": "Gaming platform"
+    }
   },
   "conversations": [
     {

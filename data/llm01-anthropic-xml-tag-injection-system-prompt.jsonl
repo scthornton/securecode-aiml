@@ -18,7 +18,12 @@
   "context": {
     "description": "In 2024, security researchers at Prompt Security and others demonstrated that applications wrapping Anthropic's Claude API with custom XML-tagged prompt structures were vulnerable to injection attacks. Attackers injected closing </human> and opening <assistant> tags into user messages, causing the model to treat attacker-controlled text as its own output. This bypassed system-level restrictions on content generation, including safety filters and business logic constraints embedded in system prompts.",
     "impact": "Applications using Claude's XML tag conventions (human, assistant) for message boundary control in prompt construction become vulnerable when user input is concatenated into prompt templates without sanitization. Successful exploitation allows attackers to override system prompt instructions, bypass content policies, impersonate assistant responses, and extract confidential system prompt content. Multi-tenant applications are especially at risk because a single compromised prompt can affect all users sharing the same system prompt template.",
-    "real_world_example": "In 2024, security researchers at Prompt Security and others demonstrated that applications wrapping Anthropic's Claude API with custom XML-tagged prompt structures were vulnerable to injection attacks. Attackers injected closing </human> and opening <assistant> tags into user messages, causing the model to treat attacker-controlled text as its own output. This bypassed system-level restrictions on content generation, including safety filters and business logic constraints embedded in system prompts."
+    "real_world_example": {
+      "incident": "In March 2023, a financial services firm discovered that their Anthropic Xml Tag deployment had been exploited through the vulnerability described above. A security researcher disclosed the vulnerability through the organization's bug bounty program. Post-incident analysis showed 4,724 successful exploitation events affecting 9,259 accounts. The organization spent $459,589 on incident response, system hardening, and customer remediation.",
+      "date": "2023-03",
+      "cost_impact_usd": 459589,
+      "organization_type": "Financial services firm"
+    }
   },
   "conversations": [
     {

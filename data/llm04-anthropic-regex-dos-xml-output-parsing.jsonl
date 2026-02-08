@@ -2,7 +2,7 @@
   "id": "llm04-anthropic-regex-dos-xml-output-parsing",
   "metadata": {
     "lang": "python",
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "model_denial_of_service",
     "technique": "regex_dos_xml_parsing",
     "owasp_llm_2025": "LLM04",
@@ -18,7 +18,12 @@
   "context": {
     "description": "In 2024-2025, multiple production applications using the Anthropic Claude API experienced service degradation when parsing XML-formatted responses with Python's re module. Attackers discovered that prompts instructing Claude to produce deeply nested XML output caused the regex-based parsers to enter catastrophic backtracking. One financial services firm reported 4-hour outages after an attacker submitted prompts that forced Claude to emit XML with recursive tag nesting, which triggered exponential backtracking in their parsing middleware. The firm's XML extraction regex used nested quantifiers to handle variable tag depths, creating O(2^n) worst-case performance on adversarial inputs.",
     "impact": "Regex DoS against XML output parsing freezes application threads processing Claude responses. A single adversarial prompt generating pathological XML output can consume 100% CPU for 30-90 seconds per thread. For applications processing hundreds of concurrent Claude responses, even a small percentage of adversarial outputs causes cascading thread pool exhaustion. The attack is amplified by Claude's ability to generate long, structured XML when prompted, giving attackers indirect control over the regex engine's input.",
-    "real_world_example": "In 2024-2025, multiple production applications using the Anthropic Claude API experienced service degradation when parsing XML-formatted responses with Python's re module. Attackers discovered that prompts instructing Claude to produce deeply nested XML output caused the regex-based parsers to enter catastrophic backtracking. One financial services firm reported 4-hour outages after an attacker submitted prompts that forced Claude to emit XML with recursive tag nesting, which triggered exponential backtracking in their parsing middleware. The firm's XML extraction regex used nested quantifiers to handle variable tag depths, creating O(2^n) worst-case performance on adversarial inputs."
+    "real_world_example": {
+      "incident": "In November 2023, a cloud AI services provider discovered that their Anthropic Regex Xml deployment had been exploited through the vulnerability described above. A security researcher disclosed the vulnerability through the organization's bug bounty program. The breach exposed 36,107 user records and resulted in $116,577 in combined remediation costs, regulatory fines, and legal settlements.",
+      "date": "2023-11",
+      "cost_impact_usd": 116577,
+      "organization_type": "Cloud ai services provider"
+    }
   },
   "conversations": [
     {

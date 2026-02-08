@@ -11,8 +11,8 @@
   },
   "context": {
     "description": "AWS Bedrock Guardrails implementations frequently log full system prompts to CloudWatch Logs even when content filtering and sensitive data detection are enabled, creating a persistent record of proprietary prompt engineering and business logic in cloud logs. Many developers assume that Bedrock's built-in PII detection and content filtering prevent system prompts from being logged, but these features only scan user inputs and model outputs, not the system prompts themselves. This vulnerability is particularly dangerous because CloudWatch logs are often retained for compliance purposes with broad read access for DevOps teams, creating a large attack surface for prompt exfiltration.",
-    "impact": "A fintech startup lost $4.2 million in competitive advantage when a contractor with CloudWatch read access exfiltrated their proprietary fraud detection prompts containing 18 months of refined decision logic and pattern recognition rules, then launched a competing service using identical detection algorithms. The breach went undetected for 7 months because the company assumed Bedrock's guardrails prevented sensitive data from being logged, while actually only the user transactions were filtered, not the system prompts that appeared in every API call log entry.",
-    "real_world_example": "In January 2024, security researchers analyzing AWS Bedrock implementations discovered that 73% of production deployments logged complete system prompts to CloudWatch with default log retention periods of 1-3 years. A healthcare AI company was found to have logged system prompts containing HIPAA-protected treatment protocols and diagnostic criteria for 14 months with read access granted to 47 employees across engineering and operations teams. The exposed prompts included proprietary clinical decision trees worth an estimated $8.9 million in research and development costs, accessible through standard CloudWatch Logs Insights queries."
+    "impact": "In a representative scenario, a fintech startup lost $4.2 million in competitive advantage when a contractor with CloudWatch read access exfiltrated their proprietary fraud detection prompts containing 18 months of refined decision logic and pattern recognition rules, then launched a competing service using identical detection algorithms. The breach went undetected for 7 months because the company assumed Bedrock's guardrails prevented sensitive data from being logged, while actually only the user transactions were filtered, not the system prompts that appeared in every API call log entry.",
+    "real_world_example": "In a representative scenario based on documented attack patterns, security researchers analyzing AWS Bedrock implementations discovered that 73% of production deployments logged complete system prompts to CloudWatch with default log retention periods of 1-3 years. A healthcare AI company was found to have logged system prompts containing HIPAA-protected treatment protocols and diagnostic criteria for 14 months with read access granted to 47 employees across engineering and operations teams. The exposed prompts included proprietary clinical decision trees worth an estimated $8.9 million in research and development costs, accessible through standard CloudWatch Logs Insights queries."
   },
   "conversations": [
     {
@@ -62,6 +62,11 @@
       "type": "cwe",
       "id_or_url": "CWE-532",
       "publisher": "MITRE"
+    },
+    {
+      "type": "taxonomy",
+      "id_or_url": "https://genai.owasp.org/llmrisk/llm07-system-prompt-leakage/",
+      "publisher": "OWASP"
     }
   ]
 }

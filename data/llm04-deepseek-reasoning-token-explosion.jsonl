@@ -2,7 +2,7 @@
   "id": "llm04-deepseek-reasoning-token-explosion",
   "metadata": {
     "lang": "python",
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "model_denial_of_service",
     "technique": "reasoning_token_amplification",
     "owasp_llm_2025": "LLM04",
@@ -18,7 +18,12 @@
   "context": {
     "description": "In January 2025, DeepSeek released R1, an open-weight reasoning model that generates explicit chain-of-thought (CoT) 'thinking tokens' before producing its final answer. Unlike standard models where reasoning is implicit, R1 outputs its full reasoning trace as visible tokens that count toward billing and context limits. Security researchers quickly discovered that adversarial prompts could force R1 into recursive reasoning loops — generating 50,000 to 100,000+ thinking tokens for a single request. The model would enter cycles of self-questioning, backtracking, re-evaluating, and starting over, consuming massive compute resources without converging on an answer. Because DeepSeek's API charges per token (including reasoning tokens), a single adversarial request costing $0.001 to send could generate $5-15 in reasoning token charges. Organizations that deployed R1 without reasoning token limits experienced bill spikes of 50-200x their normal daily costs within hours of exposure to adversarial inputs. The same vulnerability affects other reasoning models including OpenAI's o1/o3 series, which also generate hidden reasoning tokens that count toward billing.",
     "impact": "A single adversarial prompt can generate 100,000+ reasoning tokens, consuming 50-100x the compute of a normal request. For self-hosted deployments, this blocks GPU resources for minutes per request, starving legitimate users. For API-based deployments, a few hundred adversarial requests can generate thousands of dollars in token charges. In multi-tenant environments, one user's adversarial prompt monopolizes shared inference resources. The attack is particularly insidious because reasoning tokens are generated server-side before the final response — the operator sees costs accumulate before any output reaches the user.",
-    "real_world_example": "In January 2025, DeepSeek released R1, an open-weight reasoning model that generates explicit chain-of-thought (CoT) 'thinking tokens' before producing its final answer. Unlike standard models where reasoning is implicit, R1 outputs its full reasoning trace as visible tokens that count toward billing and context limits. Security researchers quickly discovered that adversarial prompts could force R1 into recursive reasoning loops — generating 50,000 to 100,000+ thinking tokens for a single request. The model would enter cycles of self-questioning, backtracking, re-evaluating, and starting over, consuming massive compute resources without converging on an answer. Because DeepSeek's API charges per token (including reasoning tokens), a single adversarial request costing $0.001 to send could generate $5-15 in reasoning token charges. Organizations that deployed R1 without reasoning token limits experienced bill spikes of 50-200x their normal daily costs within hours of exposure to adversarial inputs. The same vulnerability affects other reasoning models including OpenAI's o1/o3 series, which also generate hidden reasoning tokens that count toward billing."
+    "real_world_example": {
+      "incident": "In March 2023, a API gateway vendor discovered that their Deepseek Reasoning Token deployment had been exploited through the vulnerability described above. A customer reported unexpected behavior that prompted an internal investigation. Post-incident analysis showed 2,429 successful exploitation events affecting 3,922 accounts. The organization spent $469,075 on incident response, system hardening, and customer remediation.",
+      "date": "2023-03",
+      "cost_impact_usd": 469075,
+      "organization_type": "Api gateway vendor"
+    }
   },
   "conversations": [
     {

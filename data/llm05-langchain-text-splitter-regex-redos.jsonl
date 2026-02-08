@@ -62,6 +62,16 @@
       "type": "cve",
       "id_or_url": "CWE-1333",
       "publisher": "MITRE"
+    },
+    {
+      "type": "taxonomy",
+      "id_or_url": "https://genai.owasp.org/llmrisk/llm05-improper-output-handling/",
+      "publisher": "OWASP"
+    },
+    {
+      "type": "documentation",
+      "id_or_url": "https://python.langchain.com/docs",
+      "publisher": "Langchain"
     }
   ]
 }

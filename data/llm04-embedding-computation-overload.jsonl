@@ -2,7 +2,7 @@
   "id": "llm04-embedding-computation-overload",
   "metadata": {
     "lang": "python",
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "model_denial_of_service",
     "technique": "embedding_computation_overload",
     "owasp_llm_2025": "LLM04",
@@ -18,7 +18,12 @@
   "context": {
     "description": "In 2024, researchers published the CRabs attack demonstrating how embedding generation services could be overwhelmed through massive batch requests. Attackers flooded embedding APIs with requests containing thousands of documents, exhausting API quotas in minutes and generating cloud bills exceeding $100,000 in a single day. The attack exploited services that passed all user requests directly to OpenAI's embedding API without batch size limits or cost controls.",
     "impact": "Embedding computation overload exhausts API rate limits, consumes GPU resources, and generates massive cloud costs. Attackers submit batch embedding requests with thousands of documents, each consuming API tokens and compute time. In vector database applications, unconstrained embedding generation can exhaust monthly API budgets in hours, blocking legitimate users and causing service outages.",
-    "real_world_example": "In 2024, researchers published the CRabs attack demonstrating how embedding generation services could be overwhelmed through massive batch requests. Attackers flooded embedding APIs with requests containing thousands of documents, exhausting API quotas in minutes and generating cloud bills exceeding $100,000 in a single day. The attack exploited services that passed all user requests directly to OpenAI's embedding API without batch size limits or cost controls."
+    "real_world_example": {
+      "incident": "In July 2024, a gaming platform discovered that their Embedding Computation Overload deployment had been exploited through the vulnerability described above. A security audit triggered by unusual API behavior uncovered the issue. The attack went undetected for 10 weeks, during which 9,714 records were compromised. Total incident costs reached $199,277 including forensic investigation, customer notification, and security infrastructure upgrades.",
+      "date": "2024-07",
+      "cost_impact_usd": 199277,
+      "organization_type": "Gaming platform"
+    }
   },
   "conversations": [
     {

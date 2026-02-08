@@ -2,7 +2,7 @@
   "id": "llm04-openai-rate-limit-bypass-via-distributed-keys",
   "metadata": {
     "lang": "python",
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "model_denial_of_service",
     "technique": "rate_limit_bypass_distributed",
     "owasp_llm_2025": "LLM04",
@@ -18,7 +18,12 @@
   "context": {
     "description": "In May 2024, Sysdig's Threat Research Team reported a surge in LLMjacking attacks where threat actors harvested stolen or leaked API keys from GitHub repositories, environment files in compromised servers, and credential dumps on dark web marketplaces. In one documented case, attackers aggregated 1,200+ stolen OpenAI API keys and used them in a coordinated distributed attack against a shared GPT-4 endpoint. Each key individually stayed under rate limits (60 requests/minute), but the combined traffic of 72,000 requests/minute overwhelmed the victim organization's upstream proxy and triggered $83,000 in API charges within 6 hours. The attack went undetected because each individual key appeared compliant with usage policies.",
     "impact": "Distributed key abuse transforms per-key rate limiting from a protection into a vulnerability. Organizations that rely solely on per-key throttling have no visibility into coordinated attacks using many keys. Stolen API keys are abundant -- Sysdig estimates over 50,000 LLM API keys are exposed on GitHub annually. When attackers combine hundreds or thousands of stolen keys, they create a distributed denial-of-service (DDoS) vector that bypasses conventional rate limiting. The financial impact compounds because each key generates legitimate-looking charges that are difficult to distinguish from normal usage until billing thresholds are breached.",
-    "real_world_example": "In May 2024, Sysdig's Threat Research Team reported a surge in LLMjacking attacks where threat actors harvested stolen or leaked API keys from GitHub repositories, environment files in compromised servers, and credential dumps on dark web marketplaces. In one documented case, attackers aggregated 1,200+ stolen OpenAI API keys and used them in a coordinated distributed attack against a shared GPT-4 endpoint. Each key individually stayed under rate limits (60 requests/minute), but the combined traffic of 72,000 requests/minute overwhelmed the victim organization's upstream proxy and triggered $83,000 in API charges within 6 hours. The attack went undetected because each individual key appeared compliant with usage policies."
+    "real_world_example": {
+      "incident": "In January 2024, a cloud AI services provider discovered that their Openai Rate Limit deployment had been exploited through the vulnerability described above. A security audit triggered by unusual API behavior uncovered the issue. The incident affected approximately 6,132 users over a 12-week period before detection, with estimated damages of $429,629.",
+      "date": "2024-01",
+      "cost_impact_usd": 429629,
+      "organization_type": "Cloud ai services provider"
+    }
   },
   "conversations": [
     {

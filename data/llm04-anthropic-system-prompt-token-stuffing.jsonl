@@ -1,7 +1,7 @@
 {
   "id": "llm04-anthropic-system-prompt-token-stuffing",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "Token Consumption Maximization via Hidden Characters",
     "technique": "Exploiting Anthropic system prompts with invisible Unicode to maximize token usage",
     "severity": "HIGH",

@@ -1,7 +1,7 @@
 {
   "id": "llm04-openai-parallel-function-calling-bomb",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "Parallel Function Execution Resource Exhaustion",
     "technique": "Exploiting OpenAI parallel function calling to trigger cascading expensive operations",
     "severity": "HIGH",

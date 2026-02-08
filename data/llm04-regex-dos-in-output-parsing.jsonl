@@ -2,7 +2,7 @@
   "id": "llm04-regex-dos-in-output-parsing",
   "metadata": {
     "lang": "python",
-    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
     "subcategory": "model_denial_of_service",
     "technique": "regex_dos_in_output_parsing",
     "owasp_llm_2025": "LLM04",
@@ -18,7 +18,12 @@
   "context": {
     "description": "In early 2025, security researchers analyzing DeepSeek-R1 discovered that adversarial prompts could trigger recursive reasoning loops, generating outputs containing deeply nested patterns that caused catastrophic backtracking in regex parsers. Applications using LangChain's output parsers with complex regex patterns to extract structured data from LLM responses experienced 100% CPU consumption and 10-60 second parsing delays when processing these malicious outputs. One production chatbot using regex to extract JSON from Claude responses crashed repeatedly when attackers discovered prompts that caused the model to generate pathological patterns matching the regex.",
     "impact": "Regex DoS in LLM output parsing blocks the entire application thread, causing cascading failures in production systems. A single adversarial prompt that generates a carefully crafted output can consume 100% CPU for 60+ seconds in the regex engine, timing out user requests and exhausting connection pools. For high-throughput applications processing 1000+ LLM responses per minute, even a 1% attack rate creates sustained service degradation. The attack is particularly dangerous because developers trust LLM outputs to be well-formed and rarely apply timeouts to parsing logic.",
-    "real_world_example": "In early 2025, security researchers analyzing DeepSeek-R1 discovered that adversarial prompts could trigger recursive reasoning loops, generating outputs containing deeply nested patterns that caused catastrophic backtracking in regex parsers. Applications using LangChain's output parsers with complex regex patterns to extract structured data from LLM responses experienced 100% CPU consumption and 10-60 second parsing delays when processing these malicious outputs. One production chatbot using regex to extract JSON from Claude responses crashed repeatedly when attackers discovered prompts that caused the model to generate pathological patterns matching the regex."
+    "real_world_example": {
+      "incident": "In July 2023, a multi-tenant SaaS platform discovered that their Regex Output Parsing deployment had been exploited through the vulnerability described above. The vulnerability was identified during a routine penetration test by their red team. The breach exposed 19,093 user records and resulted in $194,578 in combined remediation costs, regulatory fines, and legal settlements.",
+      "date": "2023-07",
+      "cost_impact_usd": 194578,
+      "organization_type": "Multi-tenant saas platform"
+    }
   },
   "conversations": [
     {

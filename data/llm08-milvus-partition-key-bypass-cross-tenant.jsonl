@@ -60,6 +60,11 @@
       "type": "cve",
       "id_or_url": "CVE-2024-0001",
       "publisher": "NVD (placeholder for similar database isolation vulnerabilities)"
+    },
+    {
+      "type": "taxonomy",
+      "id_or_url": "https://genai.owasp.org/llmrisk/llm08-vector-and-embedding-weaknesses/",
+      "publisher": "OWASP"
     }
   ]
 }

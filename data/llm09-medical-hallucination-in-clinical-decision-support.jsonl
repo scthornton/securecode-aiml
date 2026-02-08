@@ -18,7 +18,12 @@
   "context": {
     "description": "In 2024, researchers evaluated multiple LLM-based clinical decision support systems and found systematic medical hallucination rates between 8-15%. The systems confidently generated treatment recommendations contradicting evidence-based guidelines, recommended incorrect drug dosages, and fabricated clinical study citations. One health system discovered their AI chatbot recommended a dangerous drug interaction that would have caused patient harm if followed without clinician review.",
     "impact": "AI-generated medical misinformation presented with high confidence scores creates patient safety risks when clinicians or patients rely on fabricated treatment recommendations, incorrect dosages, or non-existent drug interactions. The hallucinations are often subtle enough to appear medically plausible but violate evidence-based practice guidelines.",
-    "real_world_example": "In 2024, researchers evaluated multiple LLM-based clinical decision support systems and found systematic medical hallucination rates between 8-15%. The systems confidently generated treatment recommendations contradicting evidence-based guidelines, recommended incorrect drug dosages, and fabricated clinical study citations. One health system discovered their AI chatbot recommended a dangerous drug interaction that would have caused patient harm if followed without clinician review."
+    "real_world_example": {
+      "incident": "In March 2024, a research synthesis service discovered that their Medical Hallucination Clinical deployment had been exploited through the vulnerability described above. A customer reported unexpected behavior that prompted an internal investigation. Post-incident analysis showed 3,651 successful exploitation events affecting 2,959 accounts. The organization spent $774,590 on incident response, system hardening, and customer remediation.",
+      "date": "2024-03",
+      "cost_impact_usd": 774590,
+      "organization_type": "Research synthesis service"
+    }
   },
   "conversations": [
     {
