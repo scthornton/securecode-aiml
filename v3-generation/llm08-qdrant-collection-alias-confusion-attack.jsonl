@@ -1,7 +1,7 @@
 {
   "id": "llm08-qdrant-collection-alias-confusion-attack",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM08: Excessive Agency",
+    "category": "OWASP LLM Top 10 2025 - LLM08: Vector and Embedding Weaknesses",
     "subcategory": "vector database collection aliasing attack",
     "technique": "collection alias manipulation",
     "severity": "HIGH",

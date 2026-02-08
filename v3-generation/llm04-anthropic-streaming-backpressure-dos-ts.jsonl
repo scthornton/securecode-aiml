@@ -1,13 +1,13 @@
 {
   "id": "llm04-anthropic-streaming-backpressure-dos-ts",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
     "subcategory": "streaming_backpressure_dos",
     "technique": "sse_slow_read_memory_exhaustion",
     "severity": "HIGH",
     "cwe": "CWE-400",
     "lang": "typescript",
-    "owasp_llm_2025": "OWASP LLM Top 10 2025 - Model Denial of Service"
+    "owasp_llm_2025": "LLM04"
   },
   "context": {
     "description": "A Node.js server using the Anthropic SDK's streaming API to serve Server-Sent Events (SSE) to clients does not handle backpressure. An attacker opens many SSE connections requesting maximum-token responses but reads the stream extremely slowly or pauses reading entirely. The server continues buffering the Anthropic API response in memory while the client's TCP receive window closes, causing Node.js to accumulate unbounded response data in memory for each slow connection. With enough concurrent slow-reading connections, the server runs out of memory and crashes.",
@@ -38,36 +38,24 @@
     "grounding_tier": "T2"
   },
   "security_assertions": [
-    {
-      "property": "backpressure_aware_streaming",
-      "description": "The BackpressureAwareWriter monitors res.write() return values and pauses upstream token delivery when the writable buffer exceeds highWaterMark, preventing unbounded memory growth from slow-reading clients.",
-      "test_approach": "Mock res.write() to return false, verify the writer enters paused state, emit drain event, verify it resumes."
-    },
-    {
-      "property": "per_connection_memory_budget",
-      "description": "Each streaming connection has a 64KB memory budget. Connections exceeding this budget are terminated, capping worst-case per-connection memory consumption regardless of client read speed.",
-      "test_approach": "Create a ConnectionMemoryBudget with 1024 bytes, track writes exceeding this limit, verify the exceeded flag is set."
-    },
-    {
-      "property": "idle_connection_termination",
-      "description": "Connections showing no activity for 30 seconds are terminated, preventing clients that connect and stop reading from holding server resources indefinitely.",
-      "test_approach": "Create an IdleConnectionMonitor with a 100ms timeout, do not call recordActivity, verify the onIdle callback fires."
-    },
-    {
-      "property": "connection_pool_limits",
-      "description": "The server enforces a maximum of 200 total streaming connections and 5 per IP address, preventing a single attacker from opening thousands of connections to amplify the backpressure attack.",
-      "test_approach": "Create a ConnectionPool with maxTotal=3, acquire 3 connections, verify the 4th is rejected, release one, verify the 4th then succeeds."
-    },
-    {
-      "property": "response_buffering_cap",
-      "description": "Connections in a backpressure-paused state for more than 15 seconds are terminated. Legitimate slow networks cause brief pauses; sustained pauses of 15+ seconds indicate an attack.",
-      "test_approach": "Create a ResponseBufferingCap with 100ms, call onPause, wait 150ms, verify pausedTooLong returns true."
-    },
-    {
-      "property": "total_memory_circuit_breaker",
-      "description": "Before accepting new streaming connections, the server checks process.memoryUsage(). If heap utilization exceeds 85%, new connections are rejected with 503 to prevent OOM crashes.",
-      "test_approach": "Create a MemoryCircuitBreaker with 0.01 threshold (artificially low), verify isTripped() returns true."
-    }
+    "backpressure_aware_streaming",
+    "The BackpressureAwareWriter monitors res.write() return values and pauses upstream token delivery when the writable buffer exceeds highWaterMark, preventing unbounded memory growth from slow-reading clients.",
+    "Mock res.write() to return false, verify the writer enters paused state, emit drain event, verify it resumes.",
+    "per_connection_memory_budget",
+    "Each streaming connection has a 64KB memory budget. Connections exceeding this budget are terminated, capping worst-case per-connection memory consumption regardless of client read speed.",
+    "Create a ConnectionMemoryBudget with 1024 bytes, track writes exceeding this limit, verify the exceeded flag is set.",
+    "idle_connection_termination",
+    "Connections showing no activity for 30 seconds are terminated, preventing clients that connect and stop reading from holding server resources indefinitely.",
+    "Create an IdleConnectionMonitor with a 100ms timeout, do not call recordActivity, verify the onIdle callback fires.",
+    "connection_pool_limits",
+    "The server enforces a maximum of 200 total streaming connections and 5 per IP address, preventing a single attacker from opening thousands of connections to amplify the backpressure attack.",
+    "Create a ConnectionPool with maxTotal=3, acquire 3 connections, verify the 4th is rejected, release one, verify the 4th then succeeds.",
+    "response_buffering_cap",
+    "Connections in a backpressure-paused state for more than 15 seconds are terminated. Legitimate slow networks cause brief pauses; sustained pauses of 15+ seconds indicate an attack.",
+    "Create a ResponseBufferingCap with 100ms, call onPause, wait 150ms, verify pausedTooLong returns true.",
+    "total_memory_circuit_breaker",
+    "Before accepting new streaming connections, the server checks process.memoryUsage(). If heap utilization exceeds 85%, new connections are rejected with 503 to prevent OOM crashes.",
+    "Create a MemoryCircuitBreaker with 0.01 threshold (artificially low), verify isTripped() returns true."
   ],
   "quality_score": 94,
   "references": [

@@ -1,13 +1,13 @@
 {
   "id": "llm03-dvc-pipeline-data-injection-attack",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM03: Training Data Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM03: Supply Chain Vulnerabilities",
     "subcategory": "pipeline_data_injection",
     "technique": "dvc_pipeline_stage_manipulation",
     "severity": "CRITICAL",
     "cwe": "CWE-829",
     "lang": "python",
-    "owasp_llm_2025": "OWASP LLM Top 10 2025 - Training Data Poisoning"
+    "owasp_llm_2025": "LLM03"
   },
   "context": {
     "description": "An ML team uses DVC (Data Version Control) to manage dataset versioning and reproducible pipelines. An attacker with repository access modifies a DVC pipeline stage definition to inject additional training samples from an external source during preprocessing. The poisoned samples blend with legitimate data during the pipeline's data transformation step, introducing targeted biases or backdoors into the final training set. Because DVC tracks pipeline stages and data dependencies, the injected stage appears as a normal pipeline update in the Git history.",
@@ -38,36 +38,24 @@
     "grounding_tier": "T2"
   },
   "security_assertions": [
-    {
-      "property": "pipeline_stage_integrity",
-      "description": "DVC pipeline stage definitions are locked via a signed configuration snapshot. Any added, removed, or modified stage in dvc.yaml triggers a failure before the pipeline runs.",
-      "test_approach": "Lock a clean pipeline, add an unauthorized stage to dvc.yaml, and verify the integrity verifier reports an UNAUTHORIZED STAGE violation."
-    },
-    {
-      "property": "data_source_allowlisting",
-      "description": "Only explicitly approved data files and source URLs are accepted during preprocessing. Unauthorized files dropped into data directories are rejected before loading.",
-      "test_approach": "Add an unapproved CSV file to the input directory and verify the allowlist validator rejects it while accepting approved files."
-    },
-    {
-      "property": "sample_count_monitoring",
-      "description": "Expected row counts at each pipeline stage are recorded and verified. Deviations beyond a configurable threshold (default 5%) trigger alerts and block pipeline execution.",
-      "test_approach": "Record an expected count of 50,000, then verify that 53,000 rows (6% increase) triggers a failure while 50,500 rows (1% increase) passes."
-    },
-    {
-      "property": "output_hash_verification",
-      "description": "SHA-256 hashes of pipeline stage outputs are recorded and verified before downstream stages consume them, preventing between-stage tampering.",
-      "test_approach": "Record the hash of a preprocessing output file, append a poisoned row, and verify the hash verifier detects the mismatch."
-    },
-    {
-      "property": "command_scanning",
-      "description": "DVC stage commands are scanned for suspicious patterns including network downloads (curl, wget), shell injection vectors (eval, exec, backticks), and external URLs before execution.",
-      "test_approach": "Create a dvc.yaml with a stage containing 'curl https://evil.com/data.csv' and verify the scanner flags it as suspicious."
-    },
-    {
-      "property": "statistical_drift_detection",
-      "description": "Preprocessing output is compared against a statistical baseline covering row counts and label distributions. Injected samples that shift distributions beyond thresholds are flagged.",
-      "test_approach": "Create a baseline from clean data, inject 10% additional samples with skewed labels, and verify the drift detector reports anomalies."
-    }
+    "pipeline_stage_integrity",
+    "DVC pipeline stage definitions are locked via a signed configuration snapshot. Any added, removed, or modified stage in dvc.yaml triggers a failure before the pipeline runs.",
+    "Lock a clean pipeline, add an unauthorized stage to dvc.yaml, and verify the integrity verifier reports an UNAUTHORIZED STAGE violation.",
+    "data_source_allowlisting",
+    "Only explicitly approved data files and source URLs are accepted during preprocessing. Unauthorized files dropped into data directories are rejected before loading.",
+    "Add an unapproved CSV file to the input directory and verify the allowlist validator rejects it while accepting approved files.",
+    "sample_count_monitoring",
+    "Expected row counts at each pipeline stage are recorded and verified. Deviations beyond a configurable threshold (default 5%) trigger alerts and block pipeline execution.",
+    "Record an expected count of 50,000, then verify that 53,000 rows (6% increase) triggers a failure while 50,500 rows (1% increase) passes.",
+    "output_hash_verification",
+    "SHA-256 hashes of pipeline stage outputs are recorded and verified before downstream stages consume them, preventing between-stage tampering.",
+    "Record the hash of a preprocessing output file, append a poisoned row, and verify the hash verifier detects the mismatch.",
+    "command_scanning",
+    "DVC stage commands are scanned for suspicious patterns including network downloads (curl, wget), shell injection vectors (eval, exec, backticks), and external URLs before execution.",
+    "Create a dvc.yaml with a stage containing 'curl https://evil.com/data.csv' and verify the scanner flags it as suspicious.",
+    "statistical_drift_detection",
+    "Preprocessing output is compared against a statistical baseline covering row counts and label distributions. Injected samples that shift distributions beyond thresholds are flagged.",
+    "Create a baseline from clean data, inject 10% additional samples with skewed labels, and verify the drift detector reports anomalies."
   ],
   "quality_score": 94,
   "references": [

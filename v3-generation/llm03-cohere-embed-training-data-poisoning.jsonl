@@ -1,7 +1,7 @@
 {
   "id": "llm03-cohere-embed-training-data-poisoning",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM03: Training Data Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM03: Supply Chain Vulnerabilities",
     "subcategory": "Embedding Model Fine-Tuning Poisoning",
     "technique": "Adversarial training pair injection to manipulate embedding similarity and retrieval rankings",
     "severity": "HIGH",

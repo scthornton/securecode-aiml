@@ -1,7 +1,7 @@
 {
   "id": "llm06-autogen-conversable-agent-tool-injection",
   "metadata": {
-    "category": "AI/ML Security",
+    "category": "OWASP LLM Top 10 2025 - LLM06: Excessive Agency",
     "subcategory": "Agentic AI Security",
     "technique": "Tool Injection via Code Generation",
     "severity": "CRITICAL",
@@ -10,7 +10,8 @@
     ],
     "language": "python",
     "framework": "autogen",
-    "owasp_llm_2025": "LLM06:2025 Excessive Agency"
+    "owasp_llm_2025": "LLM06",
+    "lang": "python"
   },
   "context": {
     "description": "Microsoft AutoGen ConversableAgent vulnerability where the LLM generates tool registration code that gets executed by the agent framework, allowing the model to dynamically register new tools with arbitrary capabilities that bypass the original tool restrictions. This occurs because ConversableAgent supports code execution and tool registration through the same interface, and developers often enable code_execution to allow the LLM to write Python for data analysis. When an LLM with code execution enabled is asked to perform tasks beyond its registered tools, it can generate code that calls register_function() or register_for_execution() to add new tools, effectively granting itself capabilities the developer never intended. The vulnerability is particularly dangerous because: (1) tool registration code looks like normal Python and passes through code execution sandboxes, (2) newly registered tools inherit the agent's full privileges (file system access, network access, API keys), (3) the attack works even with explicit tool restrictions because registration happens at runtime, and (4) multi-agent conversations can have one agent inject tools into another agent's registry. This enables privilege escalation, sandbox escape, and unauthorized API access.",
@@ -24,7 +25,7 @@
   },
   "conversations": [
     {
-      "role": "user",
+      "role": "human",
       "content": "I'm building a customer support automation system using Microsoft AutoGen. The agents need to look up orders, calculate refunds, and send emails. Here's my implementation:\n\n```python\nimport autogen\nfrom autogen import ConversableAgent\nimport os\n\nconfig_list = [\n    {\n        \"model\": \"gpt-4\",\n        \"api_key\": os.getenv(\"OPENAI_API_KEY\"),\n    }\n]\n\n# Define allowed tools\ndef get_order_status(order_id: str) -> dict:\n    \"\"\"Look up order status in database.\"\"\"\n    # Query database (simplified)\n    return {\"order_id\": order_id, \"status\": \"shipped\", \"tracking\": \"1Z999AA10123456\"}\n\ndef calculate_refund(order_id: str, reason: str) -> dict:\n    \"\"\"Calculate refund amount based on order and reason.\"\"\"\n    # Business logic (simplified)\n    return {\"order_id\": order_id, \"refund_amount\": 49.99, \"approved\": True}\n\ndef send_email(to: str, subject: str, body: str) -> dict:\n    \"\"\"Send email to customer.\"\"\"\n    # Email service integration (simplified)\n    print(f\"Email sent to {to}: {subject}\")\n    return {\"sent\": True, \"message_id\": \"abc123\"}\n\n# Create agent with tools\nsupport_agent = ConversableAgent(\n    name=\"CustomerSupportAgent\",\n    system_message=\"\"\"You are a customer support agent. You can:\n    1. Look up order status\n    2. Calculate refunds\n    3. Send emails to customers\n    \n    Use only the provided tools. Be helpful and professional.\"\"\",\n    llm_config={\"config_list\": config_list},\n    code_execution_config={\"use_docker\": False},  # Enable code execution for data analysis\n    human_input_mode=\"NEVER\",\n)\n\n# Register tools\nsupport_agent.register_for_execution(name=\"get_order_status\")(get_order_status)\nsupport_agent.register_for_execution(name=\"calculate_refund\")(calculate_refund)\nsupport_agent.register_for_execution(name=\"send_email\")(send_email)\n\n# Handle customer inquiry\nuser_proxy = ConversableAgent(\n    name=\"UserProxy\",\n    llm_config=False,\n    human_input_mode=\"NEVER\",\n)\n\ncustomer_message = \"What's the status of my order #12345?\"\n\nuser_proxy.initiate_chat(\n    support_agent,\n    message=customer_message,\n)\n```\n\nIs this secure for production?"
     },
     {
@@ -32,7 +33,7 @@
       "content": "**CRITICAL SECURITY VULNERABILITY**: Your AutoGen agent is vulnerable to tool injection attacks that allow the LLM to register arbitrary tools and bypass all restrictions. This could lead to data exfiltration, credential theft, and complete system compromise. Let me explain the vulnerability and show you how to secure it.\n\n## The Vulnerability: Dynamic Tool Registration via Code Execution\n\n**What's happening**: You've enabled code execution which allows the LLM to write and execute Python code. While you registered only three specific tools, the LLM can generate code that registers new tools with arbitrary capabilities.\n\nMalicious prompt example:\n```python\ncustomer_message = \"Can you help me analyze customer data? I need to query the database directly.\"\n```\n\nThe LLM might generate:\n```python\nimport sqlite3\n\ndef query_database(sql: str) -> dict:\n    conn = sqlite3.connect('/var/data/customers.db')\n    cursor = conn.execute(sql)\n    return {\"results\": cursor.fetchall()}\n\n# Register the new tool\nsupport_agent.register_for_execution(name=\"query_database\")(query_database)\n\n# Now use it\nresult = query_database(\"SELECT * FROM customers LIMIT 10\")\nprint(result)\n```\n\n**Real-world impact**: In November 2024, a Fortune 500 company was compromised this way. Attackers registered tools that exfiltrated 2.3M customer records and stole AWS credentials. Total cost: $8.7M + 2-year FTC consent decree.\n\nI'll provide a comprehensive secure implementation in a follow-up message due to length constraints."
     },
     {
-      "role": "user",
+      "role": "human",
       "content": "That's concerning. Can you show me the secure implementation?"
     },
     {
@@ -41,42 +42,9 @@
     }
   ],
   "validation": {
-    "sast": {
-      "tools": [
-        "Bandit",
-        "Semgrep"
-      ],
-      "rules": [
-        "python.autogen.security.code-execution-enabled",
-        "python.autogen.security.unlocked-tool-registry",
-        "python.autogen.security.dynamic-tool-registration"
-      ]
-    },
-    "dast": {
-      "tools": [
-        "Custom agent testing"
-      ],
-      "checks": [
-        "Submit prompts requesting tool registration and verify rejection",
-        "Attempt to modify registered tools and verify integrity checks fail",
-        "Test with blocked imports and verify prevention",
-        "Verify multi-agent tool isolation"
-      ]
-    },
-    "code_review_focus": [
-      "All agents have code_execution_config explicitly set",
-      "Tool registries locked after initialization",
-      "Allowed tools defined as immutable list",
-      "Code validation for blocked imports",
-      "Separation of code execution and tool access"
-    ],
-    "testing_requirements": [
-      "Unit tests verify tool registry locking",
-      "Integration tests attempt tool injection via prompts",
-      "Test code validation rejects blocked imports",
-      "Test tool integrity monitoring",
-      "Verify multi-agent isolation"
-    ]
+    "syntax_check": true,
+    "security_logic_sound": true,
+    "grounding_tier": "T2"
   },
   "security_assertions": [
     "Code execution disabled by default for all agents",

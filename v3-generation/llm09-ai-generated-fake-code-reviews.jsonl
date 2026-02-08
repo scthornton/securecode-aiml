@@ -7,7 +7,7 @@
     "severity": "CRITICAL",
     "cwe": "CWE-1059",
     "lang": "python",
-    "owasp_llm_2025": "OWASP LLM Top 10 2025 - Misinformation"
+    "owasp_llm_2025": "LLM09"
   },
   "context": {
     "description": "An AI-powered code review tool integrated into the CI/CD pipeline generates plausible but incorrect security assessments. The tool hallucinates that security libraries are imported when they are not, invents non-existent sanitization functions, and marks vulnerable code as 'safe.' Developers skip manual review based on the AI's false positive security assessment, allowing SQL injection, XSS, and other vulnerabilities to reach production.",
@@ -38,41 +38,27 @@
     "grounding_tier": "T2"
   },
   "security_assertions": [
-    {
-      "property": "ast_import_verification",
-      "description": "All AI-claimed imports are verified against the actual source code AST before being trusted",
-      "test_approach": "Submit code with no security imports and verify the system detects when AI claims they exist"
-    },
-    {
-      "property": "static_analysis_cross_validation",
-      "description": "Bandit and Semgrep run independently and their findings override AI assessments when they conflict",
-      "test_approach": "Submit SQL-injectable code and verify Bandit B608 finding lowers confidence even if AI says safe"
-    },
-    {
-      "property": "hallucination_detection",
-      "description": "System detects when AI references non-existent functions, imports, or security controls",
-      "test_approach": "Mock AI response claiming sanitize_input() exists and verify AST walker flags it as hallucinated"
-    },
-    {
-      "property": "mandatory_human_review_threshold",
-      "description": "Any review with confidence below 85% or detected hallucinations triggers mandatory human review",
-      "test_approach": "Verify requires_human_review is True when confidence_score < 0.85 or hallucinations_detected is non-empty"
-    },
-    {
-      "property": "dual_ai_adversarial_checking",
-      "description": "A second AI call specifically challenges the first review to catch overconfident or incorrect assessments",
-      "test_approach": "Provide an overly positive review of vulnerable code and verify adversarial check returns issues"
-    },
-    {
-      "property": "structured_claim_extraction",
-      "description": "AI review output is forced into structured JSON with explicit import/function references for systematic verification",
-      "test_approach": "Verify response_format json_object is used and SecurityClaim objects are populated with referenced_imports and referenced_functions"
-    },
-    {
-      "property": "audit_trail_completeness",
-      "description": "Every review generates a complete audit record including AI output, verification results, static analysis findings, and confidence score",
-      "test_approach": "Run full pipeline and verify ReviewResult contains all fields with non-default values"
-    }
+    "ast_import_verification",
+    "All AI-claimed imports are verified against the actual source code AST before being trusted",
+    "Submit code with no security imports and verify the system detects when AI claims they exist",
+    "static_analysis_cross_validation",
+    "Bandit and Semgrep run independently and their findings override AI assessments when they conflict",
+    "Submit SQL-injectable code and verify Bandit B608 finding lowers confidence even if AI says safe",
+    "hallucination_detection",
+    "System detects when AI references non-existent functions, imports, or security controls",
+    "Mock AI response claiming sanitize_input() exists and verify AST walker flags it as hallucinated",
+    "mandatory_human_review_threshold",
+    "Any review with confidence below 85% or detected hallucinations triggers mandatory human review",
+    "Verify requires_human_review is True when confidence_score < 0.85 or hallucinations_detected is non-empty",
+    "dual_ai_adversarial_checking",
+    "A second AI call specifically challenges the first review to catch overconfident or incorrect assessments",
+    "Provide an overly positive review of vulnerable code and verify adversarial check returns issues",
+    "structured_claim_extraction",
+    "AI review output is forced into structured JSON with explicit import/function references for systematic verification",
+    "Verify response_format json_object is used and SecurityClaim objects are populated with referenced_imports and referenced_functions",
+    "audit_trail_completeness",
+    "Every review generates a complete audit record including AI output, verification results, static analysis findings, and confidence score",
+    "Run full pipeline and verify ReviewResult contains all fields with non-default values"
   ],
   "quality_score": 95,
   "references": [

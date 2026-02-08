@@ -1,7 +1,7 @@
 {
   "id": "llm08-openai-assistants-file-write-escalation",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM08: Excessive Agency",
+    "category": "OWASP LLM Top 10 2025 - LLM08: Vector and Embedding Weaknesses",
     "subcategory": "Code Interpreter File Write Exploitation",
     "technique": "Prompt-Injected File Exfiltration via Sandbox Filesystem",
     "severity": "CRITICAL",

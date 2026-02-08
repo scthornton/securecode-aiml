@@ -7,7 +7,7 @@
     "severity": "HIGH",
     "cwe": "CWE-400",
     "lang": "python",
-    "owasp_llm_2025": "OWASP LLM Top 10 2025 - Unbounded Consumption"
+    "owasp_llm_2025": "LLM10"
   },
   "context": {
     "description": "An application built on OpenAI's Assistants API allows users to upload files for analysis using Code Interpreter and file_search tools. An attacker uploads large files (multi-megabyte PDFs, CSVs with millions of rows) that consume massive token counts when processed. By uploading many large files in parallel across multiple threads, the attacker generates API costs exceeding $100 per attack session. The application has no file size limits, no per-user upload quotas, and no cost estimation before processing, making it trivially exploitable.",

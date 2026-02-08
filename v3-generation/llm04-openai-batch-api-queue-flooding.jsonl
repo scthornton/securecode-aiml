@@ -1,7 +1,7 @@
 {
   "id": "llm04-openai-batch-api-queue-flooding",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Denial of Service",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
     "subcategory": "Batch Processing Queue Exhaustion",
     "technique": "OpenAI Batch API Queue Flooding via Mass Job Submission",
     "severity": "HIGH",

@@ -1,7 +1,7 @@
 {
   "id": "llm03-deepseek-distillation-backdoor-transfer",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM03: Training Data Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM03: Supply Chain Vulnerabilities",
     "subcategory": "Knowledge Distillation Backdoor Persistence",
     "technique": "Backdoor Transfer Through Soft Label Training from DeepSeek Teacher",
     "severity": "CRITICAL",

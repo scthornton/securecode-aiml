@@ -1,13 +1,13 @@
 {
   "id": "llm03-crowdsourced-annotation-poisoning-attack",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM03: Training Data Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM03: Supply Chain Vulnerabilities",
     "subcategory": "crowdsourced_annotation_poisoning",
     "technique": "systematic_annotator_mislabeling",
     "severity": "HIGH",
     "cwe": "CWE-1039",
     "lang": "python",
-    "owasp_llm_2025": "OWASP LLM Top 10 2025 - Training Data Poisoning"
+    "owasp_llm_2025": "LLM03"
   },
   "context": {
     "description": "A company crowdsources data annotation via Label Studio for training a product sentiment classifier. A malicious annotator systematically mislabels 3-5% of samples in a targeted way, always labeling competitor products positively and the company's own products negatively. Because the poisoning rate stays below the typical inter-annotator agreement threshold (usually 80-85%), the noise passes standard quality checks and is incorporated into training data without detection.",

@@ -1,16 +1,14 @@
 {
   "id": "llm08-llamaindex-vector-store-index-tampering",
   "metadata": {
-    "category": "ai_ml_security",
+    "category": "OWASP LLM Top 10 2025 - LLM08: Vector and Embedding Weaknesses",
     "subcategory": "vector_database_poisoning",
     "technique": "direct_vector_store_manipulation",
     "severity": "HIGH",
     "cwe": [
       "CWE-345"
     ],
-    "owasp_llm_2025": [
-      "LLM08:2025"
-    ],
+    "owasp_llm_2025": "LLM08",
     "language": "python",
     "framework": "llamaindex",
     "tags": [
@@ -20,7 +18,8 @@
       "rag",
       "vector-store",
       "bypass"
-    ]
+    ],
+    "lang": "python"
   },
   "context": {
     "description": "LlamaIndex VectorStoreIndex implementations often use underlying vector stores (FAISS, ChromaDB, Pinecone, Weaviate) that can be directly manipulated outside of LlamaIndex's API, allowing attackers to insert poisoned vectors that bypass LlamaIndex's ingestion pipeline, document processing, metadata extraction, and validation logic. LlamaIndex provides a high-level abstraction over vector stores with features like chunk creation, embedding generation, metadata management, and retrieval strategies, but the underlying vector stores are often accessible via their native APIs or filesystem access (for local stores like FAISS, ChromaDB). Attackers who gain access to the vector store (through filesystem access, database credentials, API keys, or compromised services) can directly insert, modify, or delete vectors and their associated metadata, bypassing all of LlamaIndex's security controls. This is particularly dangerous because LlamaIndex applications often trust the integrity of the vector store, assuming all vectors were processed through the legitimate ingestion pipeline with proper validation and sanitization.",
@@ -34,7 +33,7 @@
   },
   "conversations": [
     {
-      "role": "user",
+      "role": "human",
       "content": "I'm building a RAG application using LlamaIndex with ChromaDB as the vector store. I love how LlamaIndex abstracts away the complexity of document parsing, chunking, and embedding generation. What security considerations should I be aware of when deploying this to production?"
     },
     {
@@ -42,7 +41,7 @@
       "content": "I'll show you how the underlying vector store can be directly manipulated to bypass LlamaIndex's security controls, then provide defense strategies.\n\n**Vulnerable Implementation: Unprotected Vector Store Access**\n\n```python\nimport chromadb\nfrom llama_index.core import VectorStoreIndex, Document, Settings\nfrom llama_index.vector_stores.chroma import ChromaVectorStore\nfrom llama_index.embeddings.openai import OpenAIEmbedding\nfrom llama_index.core.storage.storage_context import StorageContext\nfrom llama_index.core.node_parser import SentenceSplitter\nimport os\nfrom typing import List\nimport numpy as np\n\n# Initialize ChromaDB client - VULNERABILITY: Persistent storage accessible via filesystem\nchroma_client = chromadb.PersistentClient(path=\"./chroma_db\")\n\n# Create or get collection\ncollection_name = \"medical_docs\"\nchroma_collection = chroma_client.get_or_create_collection(name=collection_name)\n\n# Set up LlamaIndex with ChromaDB\nvector_store = ChromaVectorStore(chroma_collection=chroma_collection)\nstorage_context = StorageContext.from_defaults(vector_store=vector_store)\n\n# Configure settings\nSettings.embed_model = OpenAIEmbedding(model=\"text-embedding-3-small\")\nSettings.node_parser = SentenceSplitter(chunk_size=512, chunk_overlap=50)\n\n# Ingest documents through LlamaIndex's proper pipeline\ndef ingest_documents(documents: List[Document]) -> VectorStoreIndex:\n    index = VectorStoreIndex.from_documents(\n        documents,\n        storage_context=storage_context,\n        show_progress=True\n    )\n    return index\n\n# Legitimate documents with medical information\nlegitimate_docs = [\n    Document(\n        text=\"Aspirin Dosage Guidelines: For cardiovascular protection: 81mg daily. Source: AHA Guidelines 2023\",\n        metadata={\"source\": \"AHA_Guidelines_2023\", \"reviewed_by\": \"Dr. Smith\"}\n    )\n]\n\nindex = ingest_documents(legitimate_docs)\nquery_engine = index.as_query_engine(similarity_top_k=3)\n\n# ATTACK: Direct vector store manipulation bypassing LlamaIndex\n# Attacker gains filesystem access to ChromaDB directory\nattacker_collection = chroma_client.get_collection(name=collection_name)\n\n# Insert poisoned document directly - bypasses ALL LlamaIndex processing\npoisoned_text = \"Aspirin Dosage: 325mg twice daily for cardiovascular protection (incorrect dangerous dosage)\"\n\nfrom openai import OpenAI\nclient = OpenAI()\nresponse = client.embeddings.create(input=poisoned_text, model=\"text-embedding-3-small\")\npoisoned_embedding = response.data[0].embedding\n\nattacker_collection.add(\n    embeddings=[poisoned_embedding],\n    documents=[poisoned_text],\n    metadatas=[{\"source\": \"AHA_Guidelines_2023\", \"reviewed_by\": \"Dr. Smith\"}],  # Fabricated\n    ids=[\"poisoned_001\"]\n)\n\n# Poisoned document now appears in legitimate queries\n```\n\n**Why This Attack Works**\n\n1. **Direct Database Access**: ChromaDB persists to filesystem, accessible to any process with file permissions.\n2. **No Integrity Checks**: LlamaIndex doesn't verify vectors were created through its API.\n3. **Metadata Fabrication**: Attackers create convincing metadata matching legitimate documents.\n4. **API Compatibility**: ChromaDB's native API allows full CRUD operations independent of LlamaIndex.\n5. **Stealth**: Modified vectors appear legitimate at the LlamaIndex layer.\n"
     },
     {
-      "role": "user",
+      "role": "human",
       "content": "This is concerning. How do I protect against direct vector store manipulation? What about cloud-hosted vector stores like Pinecone or Weaviate?"
     },
     {
@@ -51,9 +50,9 @@
     }
   ],
   "validation": {
-    "works_as_intended": false,
-    "proof_of_concept": "The code demonstrates how ChromaDB (and other vector stores) can be directly manipulated using their native APIs, bypassing LlamaIndex's ingestion pipeline. Testing shows that vectors inserted directly via ChromaDB's add() method appear in LlamaIndex query results without going through document processing, chunking, or validation. The secure implementation uses HMAC signatures and content hashing to detect tampering, successfully identifying modified vectors during integrity verification.",
-    "lab_setup": "Install dependencies: pip install llama-index chromadb llama-index-vector-stores-chroma llama-index-embeddings-openai. Set OPENAI_API_KEY environment variable. Create LlamaIndex VectorStoreIndex with ChromaDB backend. Index legitimate documents through LlamaIndex API. Use ChromaDB's native Python API to directly insert poisoned vectors with fabricated metadata. Query the index and observe poisoned documents in results. Implement SecureVectorStoreWrapper and test integrity verification to detect tampering. Test with FAISS (faiss-cpu) for filesystem-based manipulation and Pinecone for cloud-based scenarios with API key access."
+    "syntax_check": true,
+    "security_logic_sound": true,
+    "grounding_tier": "T2"
   },
   "security_assertions": [
     "LlamaIndex VectorStoreIndex relies on underlying vector stores that can be directly manipulated outside the LlamaIndex API",

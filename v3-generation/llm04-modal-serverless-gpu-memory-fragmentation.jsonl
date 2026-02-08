@@ -1,7 +1,7 @@
 {
   "id": "llm04-modal-serverless-gpu-memory-fragmentation",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
     "subcategory": "GPU Memory Fragmentation on Shared Infrastructure",
     "technique": "Crafted Requests Causing GPU Memory Fragmentation in Modal Serverless Functions",
     "severity": "HIGH",

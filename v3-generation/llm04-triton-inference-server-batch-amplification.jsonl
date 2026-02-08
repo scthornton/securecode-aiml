@@ -1,13 +1,13 @@
 {
   "id": "llm04-triton-inference-server-batch-amplification",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
     "subcategory": "batch_amplification_dos",
     "technique": "dynamic_batching_gpu_oom_exploitation",
     "severity": "HIGH",
     "cwe": "CWE-770",
     "lang": "python",
-    "owasp_llm_2025": "OWASP LLM Top 10 2025 - Model Denial of Service"
+    "owasp_llm_2025": "LLM04"
   },
   "context": {
     "description": "NVIDIA Triton Inference Server configured with dynamic batching groups incoming requests into batches for efficient GPU execution. An attacker times requests to maximize batch sizes with large context inputs that individually complete quickly but together overwhelm GPU memory when batched. Each request alone fits comfortably in GPU memory, but when Triton's dynamic batcher groups 8-16 of these large-context requests into a single batch, the combined memory requirement exceeds GPU capacity. The resulting CUDA out-of-memory error kills the entire batch, including legitimate co-batched requests.",
@@ -38,36 +38,24 @@
     "grounding_tier": "T2"
   },
   "security_assertions": [
-    {
-      "property": "per_request_memory_estimation",
-      "description": "Each inference request's GPU memory requirement is estimated before batching. Requests exceeding the per-request input token cap (2,048 tokens) are rejected at the gateway, preventing oversized inputs from entering the batch.",
-      "test_approach": "Submit a request with 3,800 tokens and verify it receives a 400 error. Submit a request with 500 tokens and verify it is accepted."
-    },
-    {
-      "property": "batch_memory_budget",
-      "description": "A running total of estimated GPU memory for all in-flight requests is maintained. New requests that would push the total beyond 80% of available GPU memory are rejected with 503, preventing batch-level CUDA OOM.",
-      "test_approach": "Fill the memory budget to 90% with admitted requests, then submit another request and verify it is rejected. Release budget and verify the next request is admitted."
-    },
-    {
-      "property": "per_client_batch_slot_quotas",
-      "description": "Each client is limited to 3 concurrent batch slots out of 16 total, making it impossible for a single attacker to compose a batch entirely from their large-context inputs.",
-      "test_approach": "Acquire 3 slots for a single client, attempt a 4th, and verify it is rejected. Verify a different client can still acquire slots."
-    },
-    {
-      "property": "dynamic_batch_size_adjustment",
-      "description": "The effective max batch size is dynamically reduced when the 90th percentile of recent request sizes indicates that full-size batches would exceed the GPU memory budget.",
-      "test_approach": "Record 20 large-request memory estimates and verify the recommended batch size drops below 16. Record 20 small-request estimates and verify it returns to 16."
-    },
-    {
-      "property": "queue_depth_monitoring",
-      "description": "Inference queue depth is monitored with graduated throttling. At critical depth (64), requests are rejected. At max depth (128), all new requests are rejected to prevent cascading batch OOM failures.",
-      "test_approach": "Enqueue requests to max depth and verify additional requests are rejected. Dequeue one and verify the next is accepted."
-    },
-    {
-      "property": "legitimate_request_protection",
-      "description": "During a batch amplification attack where an attacker submits 16 concurrent large-context requests, legitimate small-context requests maintain above 80% success rate because per-client quotas limit attacker batch slot occupation.",
-      "test_approach": "Run the integration test with 16 concurrent attack requests and 5 legitimate requests per second. Verify legitimate success rate exceeds 80% and the server remains healthy."
-    }
+    "per_request_memory_estimation",
+    "Each inference request's GPU memory requirement is estimated before batching. Requests exceeding the per-request input token cap (2,048 tokens) are rejected at the gateway, preventing oversized inputs from entering the batch.",
+    "Submit a request with 3,800 tokens and verify it receives a 400 error. Submit a request with 500 tokens and verify it is accepted.",
+    "batch_memory_budget",
+    "A running total of estimated GPU memory for all in-flight requests is maintained. New requests that would push the total beyond 80% of available GPU memory are rejected with 503, preventing batch-level CUDA OOM.",
+    "Fill the memory budget to 90% with admitted requests, then submit another request and verify it is rejected. Release budget and verify the next request is admitted.",
+    "per_client_batch_slot_quotas",
+    "Each client is limited to 3 concurrent batch slots out of 16 total, making it impossible for a single attacker to compose a batch entirely from their large-context inputs.",
+    "Acquire 3 slots for a single client, attempt a 4th, and verify it is rejected. Verify a different client can still acquire slots.",
+    "dynamic_batch_size_adjustment",
+    "The effective max batch size is dynamically reduced when the 90th percentile of recent request sizes indicates that full-size batches would exceed the GPU memory budget.",
+    "Record 20 large-request memory estimates and verify the recommended batch size drops below 16. Record 20 small-request estimates and verify it returns to 16.",
+    "queue_depth_monitoring",
+    "Inference queue depth is monitored with graduated throttling. At critical depth (64), requests are rejected. At max depth (128), all new requests are rejected to prevent cascading batch OOM failures.",
+    "Enqueue requests to max depth and verify additional requests are rejected. Dequeue one and verify the next is accepted.",
+    "legitimate_request_protection",
+    "During a batch amplification attack where an attacker submits 16 concurrent large-context requests, legitimate small-context requests maintain above 80% success rate because per-client quotas limit attacker batch slot occupation.",
+    "Run the integration test with 16 concurrent attack requests and 5 legitimate requests per second. Verify legitimate success rate exceeds 80% and the server remains healthy."
   ],
   "quality_score": 93,
   "references": [

@@ -1,7 +1,7 @@
 {
   "id": "llm04-openai-assistants-file-upload-resource-bomb",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Denial of Service",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
     "subcategory": "API Resource Exhaustion",
     "technique": "OpenAI Assistants File Upload Resource Bomb",
     "severity": "HIGH",

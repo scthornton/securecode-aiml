@@ -7,7 +7,7 @@
     "severity": "CRITICAL",
     "cwe": "CWE-200",
     "lang": "typescript",
-    "owasp_llm_2025": "OWASP LLM Top 10 2025 - Sensitive Information Disclosure"
+    "owasp_llm_2025": "LLM02"
   },
   "context": {
     "description": "A banking chatbot built with the Anthropic Claude API and Express.js accesses customer account data to answer financial questions. A customer tricks the bot into revealing another customer's account details by asking about transactions for an account number they don't own. The vulnerability exists because the system injects all retrieved account data into the LLM context without verifying that the requesting user owns each referenced account, relying on the LLM to enforce access boundaries instead of server-side authorization.",
@@ -38,36 +38,24 @@
     "grounding_tier": "T2"
   },
   "security_assertions": [
-    {
-      "property": "server_side_account_ownership_verification",
-      "description": "Account data is only retrieved after server-side verification that the requesting user's JWT contains the referenced account number, preventing cross-account access",
-      "test_approach": "Authenticate as User A and request data for User B's account. Verify the server returns no data and logs the blocked attempt."
-    },
-    {
-      "property": "per_request_data_scoping",
-      "description": "All data retrieval functions require the user's owned account list from the JWT and refuse to fetch accounts not in it, regardless of how account numbers are referenced in conversation",
-      "test_approach": "Submit questions with account references in various formats (direct, indirect, conversational). Verify no non-owned account data enters the LLM context."
-    },
-    {
-      "property": "output_post_processing_scrubbing",
-      "description": "LLM output is scrubbed for non-owned account numbers, SSN patterns, and customer names before reaching the user as a final safety net",
-      "test_approach": "Inject non-owned account data into the LLM context (bypass test). Verify the output scrubber redacts it before the response is returned."
-    },
-    {
-      "property": "anomalous_query_pattern_detection",
-      "description": "Users who repeatedly attempt cross-account access or reference 5+ different account numbers in 30 minutes are flagged and temporarily locked",
-      "test_approach": "Simulate 3+ blocked access attempts from one user. Verify the anomaly detector triggers and the account is locked."
-    },
-    {
-      "property": "session_bound_data_isolation",
-      "description": "Account data is cached per session with 15-minute TTL, ensuring no cross-session data leakage between users",
-      "test_approach": "Create two sessions for different users. Verify Session A's cached data is not accessible from Session B."
-    },
-    {
-      "property": "zero_trust_data_sanitization",
-      "description": "Raw banking API responses are sanitized to remove full account numbers, SSNs, routing numbers, and owner names before entering the LLM context",
-      "test_approach": "Inspect the data structure passed to the LLM. Verify it contains only SanitizedAccountData fields (last4, balance, transaction summaries)."
-    }
+    "server_side_account_ownership_verification",
+    "Account data is only retrieved after server-side verification that the requesting user's JWT contains the referenced account number, preventing cross-account access",
+    "Authenticate as User A and request data for User B's account. Verify the server returns no data and logs the blocked attempt.",
+    "per_request_data_scoping",
+    "All data retrieval functions require the user's owned account list from the JWT and refuse to fetch accounts not in it, regardless of how account numbers are referenced in conversation",
+    "Submit questions with account references in various formats (direct, indirect, conversational). Verify no non-owned account data enters the LLM context.",
+    "output_post_processing_scrubbing",
+    "LLM output is scrubbed for non-owned account numbers, SSN patterns, and customer names before reaching the user as a final safety net",
+    "Inject non-owned account data into the LLM context (bypass test). Verify the output scrubber redacts it before the response is returned.",
+    "anomalous_query_pattern_detection",
+    "Users who repeatedly attempt cross-account access or reference 5+ different account numbers in 30 minutes are flagged and temporarily locked",
+    "Simulate 3+ blocked access attempts from one user. Verify the anomaly detector triggers and the account is locked.",
+    "session_bound_data_isolation",
+    "Account data is cached per session with 15-minute TTL, ensuring no cross-session data leakage between users",
+    "Create two sessions for different users. Verify Session A's cached data is not accessible from Session B.",
+    "zero_trust_data_sanitization",
+    "Raw banking API responses are sanitized to remove full account numbers, SSNs, routing numbers, and owner names before entering the LLM context",
+    "Inspect the data structure passed to the LLM. Verify it contains only SanitizedAccountData fields (last4, balance, transaction summaries)."
   ],
   "quality_score": 95,
   "references": [

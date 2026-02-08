@@ -1,7 +1,7 @@
 {
   "id": "llm08-crewai-delegation-chain-authority-bypass",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM08: Excessive Agency",
+    "category": "OWASP LLM Top 10 2025 - LLM08: Vector and Embedding Weaknesses",
     "subcategory": "Multi-Agent Delegation Hierarchy Bypass",
     "technique": "Crafted Task Description Authority Escalation",
     "severity": "CRITICAL",

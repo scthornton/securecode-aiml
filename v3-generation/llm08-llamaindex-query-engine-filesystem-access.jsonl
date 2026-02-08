@@ -1,7 +1,7 @@
 {
   "id": "llm08-llamaindex-query-engine-filesystem-access",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM08: Excessive Agency",
+    "category": "OWASP LLM Top 10 2025 - LLM08: Vector and Embedding Weaknesses",
     "subcategory": "Query Engine Tool Privilege Escalation",
     "technique": "LlamaIndex Query Engine Gaining Filesystem Access Through Tool Misconfiguration",
     "severity": "CRITICAL",

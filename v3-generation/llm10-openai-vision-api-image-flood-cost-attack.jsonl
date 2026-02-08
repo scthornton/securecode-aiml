@@ -7,7 +7,7 @@
     "severity": "HIGH",
     "cwe": "CWE-400",
     "lang": "python",
-    "owasp_llm_2025": "OWASP LLM Top 10 2025 - Unbounded Consumption"
+    "owasp_llm_2025": "LLM10"
   },
   "context": {
     "description": "An application accepts user-uploaded images for analysis by OpenAI's GPT-4 Vision API. Each image is tokenized based on its resolution: a 4096x4096 image consumes approximately 1,105 tokens in 'high detail' mode. An attacker uploads high-resolution images at scale, each costing significantly more than text-only requests. A sustained attack of 1,000 large images can generate $50+ in API costs, and automated scripts can scale this to thousands of dollars per hour by exploiting the lack of per-user image budgets and resolution controls.",
@@ -38,36 +38,24 @@
     "grounding_tier": "T2"
   },
   "security_assertions": [
-    {
-      "property": "image_resolution_capping",
-      "description": "All uploaded images are resized to a maximum of 1024x1024 before being sent to the Vision API, preventing resolution-based cost amplification",
-      "test_approach": "Upload 4096x4096 image and verify processed_size is <= 1024x1024 in response metadata"
-    },
-    {
-      "property": "pre_request_cost_estimation",
-      "description": "Token cost is estimated before the API call is made, and requests exceeding budget are rejected without hitting the API",
-      "test_approach": "Set user budget to 100 tokens, submit image estimating 200 tokens, verify 429 response without API call"
-    },
-    {
-      "property": "per_user_token_budget",
-      "description": "Each user has a daily token and cost budget enforced in Redis, with tiered limits based on account type",
-      "test_approach": "Exhaust free tier budget (10,000 tokens) and verify subsequent requests return 429"
-    },
-    {
-      "property": "image_deduplication",
-      "description": "Duplicate image submissions within the TTL window are rejected without making an API call",
-      "test_approach": "Submit same image twice and verify second request returns 409 duplicate error"
-    },
-    {
-      "property": "global_spending_cap",
-      "description": "Total daily API spending across all users is capped with a hard limit that rejects new requests when exceeded",
-      "test_approach": "Set global cap to $1, accumulate $0.99 in spending, verify next request that would exceed $1 returns 503"
-    },
-    {
-      "property": "low_detail_default",
-      "description": "Vision API is called with detail='low' by default, using flat 85 tokens regardless of image resolution",
-      "test_approach": "Verify API request payload contains detail='low' and token cost is 85 for any resolution image"
-    }
+    "image_resolution_capping",
+    "All uploaded images are resized to a maximum of 1024x1024 before being sent to the Vision API, preventing resolution-based cost amplification",
+    "Upload 4096x4096 image and verify processed_size is <= 1024x1024 in response metadata",
+    "pre_request_cost_estimation",
+    "Token cost is estimated before the API call is made, and requests exceeding budget are rejected without hitting the API",
+    "Set user budget to 100 tokens, submit image estimating 200 tokens, verify 429 response without API call",
+    "per_user_token_budget",
+    "Each user has a daily token and cost budget enforced in Redis, with tiered limits based on account type",
+    "Exhaust free tier budget (10,000 tokens) and verify subsequent requests return 429",
+    "image_deduplication",
+    "Duplicate image submissions within the TTL window are rejected without making an API call",
+    "Submit same image twice and verify second request returns 409 duplicate error",
+    "global_spending_cap",
+    "Total daily API spending across all users is capped with a hard limit that rejects new requests when exceeded",
+    "Set global cap to $1, accumulate $0.99 in spending, verify next request that would exceed $1 returns 503",
+    "low_detail_default",
+    "Vision API is called with detail='low' by default, using flat 85 tokens regardless of image resolution",
+    "Verify API request payload contains detail='low' and token cost is 85 for any resolution image"
   ],
   "quality_score": 94,
   "references": [

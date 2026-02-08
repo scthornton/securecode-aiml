@@ -1,7 +1,7 @@
 {
   "id": "llm08-langchain-openapi-agent-unrestricted-endpoints",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM08: Excessive Agency",
+    "category": "OWASP LLM Top 10 2025 - LLM08: Vector and Embedding Weaknesses",
     "subcategory": "unrestricted API endpoint access",
     "technique": "OpenAPI specification exposure without endpoint filtering",
     "severity": "CRITICAL",

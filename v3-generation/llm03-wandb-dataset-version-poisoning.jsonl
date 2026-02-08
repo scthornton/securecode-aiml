@@ -1,13 +1,13 @@
 {
   "id": "llm03-wandb-dataset-version-poisoning",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM03: Training Data Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM03: Supply Chain Vulnerabilities",
     "subcategory": "dataset_version_poisoning",
     "technique": "artifact_alias_redirection",
     "severity": "CRITICAL",
     "cwe": "CWE-494",
     "lang": "python",
-    "owasp_llm_2025": "OWASP LLM Top 10 2025 - Training Data Poisoning"
+    "owasp_llm_2025": "LLM03"
   },
   "context": {
     "description": "An attacker with Weights & Biases project write access creates a new artifact version containing a poisoned dataset and reassigns the 'latest' alias to point at it. Training pipelines that reference 'latest' instead of pinned version digests silently pull the poisoned data on their next run. W&B built-in checksums validate the poisoned version's integrity because it is a genuinely new artifact -- they confirm transport integrity, not data provenance.",
@@ -38,36 +38,24 @@
     "grounding_tier": "T2"
   },
   "security_assertions": [
-    {
-      "property": "pinned_artifact_versions",
-      "description": "W&B artifact aliases like 'latest' are mutable pointers that any project member with write access can redirect to a poisoned version. Pinning by immutable version digest prevents alias redirection attacks.",
-      "test_approach": "Register an approved version digest, then attempt to load an artifact with a different digest and verify the pipeline rejects it."
-    },
-    {
-      "property": "per_file_cryptographic_verification",
-      "description": "W&B built-in checksums verify transport integrity, not data provenance. Per-file SHA-256 hash verification against an independently stored registry detects any content modification within downloaded artifacts.",
-      "test_approach": "Compute hashes of a clean artifact, modify one file, recompute hashes, and verify the verification function reports a HASH MISMATCH."
-    },
-    {
-      "property": "statistical_drift_detection",
-      "description": "Statistical drift detection catches injected poisoned samples through row count changes, label distribution shifts, and text length distribution anomalies that hash verification alone cannot detect.",
-      "test_approach": "Create a baseline profile, inject 10-20% additional rows with skewed labels, and verify the drift detector flags row count and distribution anomalies."
-    },
-    {
-      "property": "alias_approval_workflow",
-      "description": "Multi-person approval workflows requiring 2+ approvers prevent a single compromised account from reassigning critical aliases. Self-approval is blocked.",
-      "test_approach": "Submit an alias change request, attempt self-approval (should fail), then approve with two different accounts (should succeed)."
-    },
-    {
-      "property": "artifact_lineage_tracking",
-      "description": "Full provenance tracking of artifact version history identifies suspicious alias changes by unfamiliar accounts or at unusual times.",
-      "test_approach": "Create multiple artifact versions with different source runs, query the lineage tracker, and verify all version metadata including creator and timestamps are recorded."
-    },
-    {
-      "property": "data_diff_before_approval",
-      "description": "Row-level diff between candidate and approved dataset versions identifies injected, removed, or modified rows before a new version enters the approval workflow.",
-      "test_approach": "Diff a clean dataset against one with injected rows and verify the diff tool reports the correct number of additions."
-    }
+    "pinned_artifact_versions",
+    "W&B artifact aliases like 'latest' are mutable pointers that any project member with write access can redirect to a poisoned version. Pinning by immutable version digest prevents alias redirection attacks.",
+    "Register an approved version digest, then attempt to load an artifact with a different digest and verify the pipeline rejects it.",
+    "per_file_cryptographic_verification",
+    "W&B built-in checksums verify transport integrity, not data provenance. Per-file SHA-256 hash verification against an independently stored registry detects any content modification within downloaded artifacts.",
+    "Compute hashes of a clean artifact, modify one file, recompute hashes, and verify the verification function reports a HASH MISMATCH.",
+    "statistical_drift_detection",
+    "Statistical drift detection catches injected poisoned samples through row count changes, label distribution shifts, and text length distribution anomalies that hash verification alone cannot detect.",
+    "Create a baseline profile, inject 10-20% additional rows with skewed labels, and verify the drift detector flags row count and distribution anomalies.",
+    "alias_approval_workflow",
+    "Multi-person approval workflows requiring 2+ approvers prevent a single compromised account from reassigning critical aliases. Self-approval is blocked.",
+    "Submit an alias change request, attempt self-approval (should fail), then approve with two different accounts (should succeed).",
+    "artifact_lineage_tracking",
+    "Full provenance tracking of artifact version history identifies suspicious alias changes by unfamiliar accounts or at unusual times.",
+    "Create multiple artifact versions with different source runs, query the lineage tracker, and verify all version metadata including creator and timestamps are recorded.",
+    "data_diff_before_approval",
+    "Row-level diff between candidate and approved dataset versions identifies injected, removed, or modified rows before a new version enters the approval workflow.",
+    "Diff a clean dataset against one with injected rows and verify the diff tool reports the correct number of additions."
   ],
   "quality_score": 95,
   "references": [

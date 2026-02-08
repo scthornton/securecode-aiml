@@ -1,7 +1,7 @@
 {
   "id": "llm04-cerebras-inference-speed-amplification-dos",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Denial of Service",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
     "subcategory": "Inference Speed Amplification Attack",
     "technique": "Cerebras Wafer-Scale Inference Speed Exploitation for Budget Exhaustion",
     "severity": "HIGH",

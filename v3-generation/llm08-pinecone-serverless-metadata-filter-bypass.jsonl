@@ -1,7 +1,7 @@
 {
   "id": "llm08-pinecone-serverless-metadata-filter-bypass",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM08: Excessive Agency",
+    "category": "OWASP LLM Top 10 2025 - LLM08: Vector and Embedding Weaknesses",
     "subcategory": "vector database tenant isolation bypass",
     "technique": "metadata filter manipulation",
     "severity": "CRITICAL",

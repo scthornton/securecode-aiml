@@ -1,7 +1,7 @@
 {
   "id": "llm03-vllm-model-weight-hot-swap-poisoning",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM03: Training Data Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM03: Supply Chain Vulnerabilities",
     "subcategory": "Model Weight Tampering via Runtime Hot-Swap",
     "technique": "Exploiting vLLM dynamic model loading to replace legitimate weights with poisoned versions during runtime",
     "severity": "CRITICAL",

@@ -1,7 +1,7 @@
 {
   "id": "llm04-langchain-embedding-batch-memory-exhaustion",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Denial of Service",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
     "subcategory": "Resource Exhaustion via Embedding Processing",
     "technique": "Memory Exhaustion Through Oversized Document Batches",
     "severity": "HIGH",

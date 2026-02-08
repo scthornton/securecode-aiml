@@ -1,7 +1,7 @@
 {
   "id": "llm03-langchain-text-splitter-chunk-boundary-poisoning",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM03: Training Data Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM03: Supply Chain Vulnerabilities",
     "subcategory": "Document Chunking Manipulation",
     "technique": "Adversarial Formatting to Control Text Splitter Chunk Boundaries",
     "severity": "MEDIUM",

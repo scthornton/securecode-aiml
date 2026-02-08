@@ -1,7 +1,7 @@
 {
   "id": "llm03-aws-bedrock-custom-model-training-data-swap",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM03: Training Data Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM03: Supply Chain Vulnerabilities",
     "subcategory": "Training Data TOCTOU Race Condition",
     "technique": "S3 Training Data Swap Between Job Submission and Execution",
     "severity": "HIGH",

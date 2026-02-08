@@ -1,7 +1,7 @@
 {
   "id": "llm08-anthropic-claude-desktop-mcp-tool-chaining",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM08: Excessive Agency",
+    "category": "OWASP LLM Top 10 2025 - LLM08: Vector and Embedding Weaknesses",
     "subcategory": "cross-server privilege escalation via MCP tool chaining",
     "technique": "Model Context Protocol multi-server tool composition attack",
     "severity": "CRITICAL",

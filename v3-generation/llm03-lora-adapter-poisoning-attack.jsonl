@@ -1,7 +1,7 @@
 {
   "id": "llm03-lora-adapter-poisoning-attack",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM03: Training Data Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM03: Supply Chain Vulnerabilities",
     "subcategory": "Parameter-Efficient Fine-Tuning Poisoning",
     "technique": "LoRA Adapter Weight Manipulation",
     "severity": "CRITICAL",

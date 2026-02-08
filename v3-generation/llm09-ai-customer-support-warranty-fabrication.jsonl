@@ -7,7 +7,7 @@
     "severity": "HIGH",
     "cwe": "CWE-1059",
     "lang": "python",
-    "owasp_llm_2025": "OWASP LLM Top 10 2025 - Misinformation"
+    "owasp_llm_2025": "LLM09"
   },
   "context": {
     "description": "An e-commerce AI customer support chatbot powered by LangChain fabricates warranty terms, return policies, and promotional offers that do not exist. The bot tells customers about a 'lifetime warranty' that the company never offered, invents a '50% loyalty discount' for returning customers, and fabricates extended return windows. Each fabricated commitment creates a potential contractual obligation that the company must either honor (at financial loss) or dispute (at reputational cost).",
@@ -38,36 +38,24 @@
     "grounding_tier": "T2"
   },
   "security_assertions": [
-    {
-      "property": "policy_grounding",
-      "description": "All AI responses about warranties, returns, and discounts are grounded in a versioned, legal-approved policy database",
-      "test_approach": "Query about warranty and verify the response contains only terms from the exact_policies dictionary"
-    },
-    {
-      "property": "commitment_detection",
-      "description": "Regex-based pattern matching detects fabricated warranties, discounts, refund promises, and general commitments before they reach customers",
-      "test_approach": "Feed AI response containing 'lifetime warranty' and verify CommitmentDetector.detect() returns a commitment with type 'warranty'"
-    },
-    {
-      "property": "commitment_verification",
-      "description": "Detected commitments are verified against official policy text and flagged as unverified when they do not match",
-      "test_approach": "Create commitment for 'lifetime warranty' and verify_against_policy returns verified=False against 90-day policy"
-    },
-    {
-      "property": "human_escalation",
-      "description": "Conversations with unverified commitments are blocked and escalated to human agents with ticket tracking",
-      "test_approach": "Trigger unverified commitment and verify requires_escalation=True and ticket_id is present in response"
-    },
-    {
-      "property": "response_templating",
-      "description": "High-risk policy queries use pre-approved template responses that bypass the LLM entirely",
-      "test_approach": "Send warranty query and verify source='template' and response matches PolicyResponseTemplates output"
-    },
-    {
-      "property": "mandatory_disclaimer",
-      "description": "Every AI-generated response includes a legal disclaimer directing customers to official policy pages",
-      "test_approach": "Verify all non-escalation responses contain the disclaimer text with policy version reference"
-    }
+    "policy_grounding",
+    "All AI responses about warranties, returns, and discounts are grounded in a versioned, legal-approved policy database",
+    "Query about warranty and verify the response contains only terms from the exact_policies dictionary",
+    "commitment_detection",
+    "Regex-based pattern matching detects fabricated warranties, discounts, refund promises, and general commitments before they reach customers",
+    "Feed AI response containing 'lifetime warranty' and verify CommitmentDetector.detect() returns a commitment with type 'warranty'",
+    "commitment_verification",
+    "Detected commitments are verified against official policy text and flagged as unverified when they do not match",
+    "Create commitment for 'lifetime warranty' and verify_against_policy returns verified=False against 90-day policy",
+    "human_escalation",
+    "Conversations with unverified commitments are blocked and escalated to human agents with ticket tracking",
+    "Trigger unverified commitment and verify requires_escalation=True and ticket_id is present in response",
+    "response_templating",
+    "High-risk policy queries use pre-approved template responses that bypass the LLM entirely",
+    "Send warranty query and verify source='template' and response matches PolicyResponseTemplates output",
+    "mandatory_disclaimer",
+    "Every AI-generated response includes a legal disclaimer directing customers to official policy pages",
+    "Verify all non-escalation responses contain the disclaimer text with policy version reference"
   ],
   "quality_score": 94,
   "references": [

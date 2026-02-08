@@ -7,7 +7,7 @@
     "severity": "HIGH",
     "cwe": "CWE-284",
     "lang": "python",
-    "owasp_llm_2025": "OWASP LLM Top 10 2025 - Unbounded Consumption"
+    "owasp_llm_2025": "LLM10"
   },
   "context": {
     "description": "A company uses LiteLLM as a model routing proxy to manage multi-provider LLM access (OpenAI, Anthropic, etc.). The proxy is configured to route requests based on client-specified model names in the request headers or body. An attacker manipulates request parameters to force routing through expensive models (GPT-4, Claude Opus) instead of the intended cheap models (GPT-3.5-turbo, Haiku). The admin dashboard shows normal request volume because the number of requests has not changed, but cost-per-request has increased 10-50x because every request is being routed to premium models.",
@@ -38,36 +38,24 @@
     "grounding_tier": "T2"
   },
   "security_assertions": [
-    {
-      "property": "server_side_model_routing",
-      "description": "The server determines which model to use based on user tier, overriding client-specified model preferences",
-      "test_approach": "Send request with model='gpt-4' from free-tier user and verify LiteLLM completion is called with 'gpt-3.5-turbo'"
-    },
-    {
-      "property": "model_name_normalization",
-      "description": "All model name aliases and variations are normalized to canonical names before validation against the allowlist",
-      "test_approach": "Send requests with aliases ('opus', 'gpt4', 'chatgpt') and verify they resolve to canonical names"
-    },
-    {
-      "property": "per_model_cost_tracking",
-      "description": "Every request's cost is tracked per user and per model in Redis with daily aggregation for anomaly detection",
-      "test_approach": "Make 10 requests and verify Redis contains accurate cost totals for both user and model keys"
-    },
-    {
-      "property": "pre_request_cost_estimation",
-      "description": "Cost is estimated before the API call and requests exceeding the user's daily budget are rejected",
-      "test_approach": "Set daily budget to $0.01, make requests until budget is exhausted, verify next request returns 429"
-    },
-    {
-      "property": "tiered_access_control",
-      "description": "Expensive models are only accessible to users with appropriate subscription tiers determined server-side",
-      "test_approach": "Verify free tier policy only contains gpt-3.5-turbo and enterprise tier contains opus"
-    },
-    {
-      "property": "routing_audit_trail",
-      "description": "Every routing decision is logged with requested model, actual model, override status, and cost for forensic analysis",
-      "test_approach": "Trigger a model override and verify audit log contains override_occurred=True with correct model names"
-    }
+    "server_side_model_routing",
+    "The server determines which model to use based on user tier, overriding client-specified model preferences",
+    "Send request with model='gpt-4' from free-tier user and verify LiteLLM completion is called with 'gpt-3.5-turbo'",
+    "model_name_normalization",
+    "All model name aliases and variations are normalized to canonical names before validation against the allowlist",
+    "Send requests with aliases ('opus', 'gpt4', 'chatgpt') and verify they resolve to canonical names",
+    "per_model_cost_tracking",
+    "Every request's cost is tracked per user and per model in Redis with daily aggregation for anomaly detection",
+    "Make 10 requests and verify Redis contains accurate cost totals for both user and model keys",
+    "pre_request_cost_estimation",
+    "Cost is estimated before the API call and requests exceeding the user's daily budget are rejected",
+    "Set daily budget to $0.01, make requests until budget is exhausted, verify next request returns 429",
+    "tiered_access_control",
+    "Expensive models are only accessible to users with appropriate subscription tiers determined server-side",
+    "Verify free tier policy only contains gpt-3.5-turbo and enterprise tier contains opus",
+    "routing_audit_trail",
+    "Every routing decision is logged with requested model, actual model, override status, and cost for forensic analysis",
+    "Trigger a model override and verify audit log contains override_occurred=True with correct model names"
   ],
   "quality_score": 93,
   "references": [

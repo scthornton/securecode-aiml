@@ -1,13 +1,13 @@
 {
   "id": "llm04-fastapi-websocket-llm-connection-exhaustion",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM04: Model Denial of Service",
+    "category": "OWASP LLM Top 10 2025 - LLM04: Data and Model Poisoning",
     "subcategory": "websocket_connection_exhaustion",
     "technique": "concurrent_websocket_api_exhaustion",
     "severity": "HIGH",
     "cwe": "CWE-400",
     "lang": "python",
-    "owasp_llm_2025": "OWASP LLM Top 10 2025 - Model Denial of Service"
+    "owasp_llm_2025": "LLM04"
   },
   "context": {
     "description": "A FastAPI WebSocket endpoint provides real-time AI chat powered by OpenAI's API. An attacker opens thousands of WebSocket connections, each initiating an LLM API call. This simultaneously exhausts the server's connection pool, the OpenAI API rate limits, and server memory. Legitimate users are blocked from connecting or receive timeout errors because all available connections and API quota are consumed by the attacker.",

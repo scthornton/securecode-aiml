@@ -1,7 +1,7 @@
 {
   "id": "llm03-llamaindex-document-store-poisoning-via-metadata",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM03: Training Data Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM03: Supply Chain Vulnerabilities",
     "subcategory": "Document Store Metadata Injection",
     "technique": "LlamaIndex Extra Info Dict Poisoning During Retrieval-Augmented Fine-Tuning",
     "severity": "HIGH",

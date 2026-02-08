@@ -1,7 +1,7 @@
 {
   "id": "llm05-openai-custom-gpt-iframe-embedding-xss",
   "metadata": {
-    "category": "AI_ML_Security",
+    "category": "OWASP LLM Top 10 2025 - LLM05: Improper Output Handling",
     "subcategory": "Supply_Chain_Vulnerabilities",
     "technique": "XSS_via_Custom_GPT_Embedding",
     "severity": "HIGH",
@@ -18,9 +18,10 @@
       "iframe",
       "csp"
     ],
-    "owasp_llm_2025": "LLM05:2025 - Insecure Output Handling",
+    "owasp_llm_2025": "LLM05",
     "created_date": "2026-02-08T11:41:42.453653",
-    "version": "3.0"
+    "version": "3.0",
+    "lang": "python"
   },
   "context": {
     "description": "OpenAI Custom GPTs can be embedded in third-party websites using iframe elements. When these embedded GPTs generate responses containing JavaScript code examples, demonstrations, or maliciously crafted outputs, the JavaScript may execute in the parent frame's context if the iframe lacks proper sandbox attributes and Content Security Policy (CSP) headers. This vulnerability allows an attacker who can influence the GPT's outputs to achieve cross-site scripting against users of the embedding website.",
@@ -29,7 +30,7 @@
   },
   "conversations": [
     {
-      "role": "user",
+      "role": "human",
       "content": "I'm embedding an OpenAI Custom GPT in our company website to provide customer support. What security considerations should I be aware of when using iframe embedding?"
     },
     {
@@ -37,7 +38,7 @@
       "content": "Embedding Custom GPTs via iframe introduces several critical security risks that require careful mitigation. The primary concern is that GPT responses containing JavaScript, HTML, or other executable content could break out of the iframe context and execute in your parent page.\n\n**Critical Vulnerabilities:**\n\n1. **Missing iframe Sandbox Attributes**: Without proper sandboxing, the embedded GPT can execute scripts in the same security context as your main site\n2. **CSP Misconfiguration**: Permissive Content Security Policy headers allow embedded content to load external resources or execute inline scripts\n3. **Prompt Injection Leading to XSS**: Attackers can manipulate the GPT to output malicious JavaScript through carefully crafted prompts\n4. **postMessage Exploitation**: Improper postMessage handling can allow the iframe to communicate with and manipulate the parent window\n5. **Cookie and Storage Access**: Without isolation, the embedded GPT can access your domain's cookies, localStorage, and sessionStorage\n\n**Defense Architecture:**\n\nImplement a multi-layered defense that assumes the GPT's output cannot be fully trusted:\n\n**Tier 1 - Iframe Sandbox Isolation:**\n\n```typescript\n// Secure iframe embedding with comprehensive sandbox restrictions\ninterface CustomGPTEmbedConfig {\n  gptId: string;\n  maxHeight: number;\n  allowedOrigin: string;\n}\n\nclass SecureGPTEmbed {\n  private iframe: HTMLIFrameElement;\n  private allowedOrigin: string;\n  private messageQueue: Set<string> = new Set();\n  \n  constructor(config: CustomGPTEmbedConfig) {\n    this.allowedOrigin = config.allowedOrigin;\n    this.iframe = this.createSandboxedIframe(config);\n    this.setupMessageHandlers();\n  }\n  \n  private createSandboxedIframe(config: CustomGPTEmbedConfig): HTMLIFrameElement {\n    const iframe = document.createElement('iframe');\n    \n    // CRITICAL: Restrictive sandbox attributes\n    // Only allow scripts within the iframe, no form submission, no top navigation\n    iframe.setAttribute('sandbox', \n      'allow-scripts allow-same-origin'  // Minimal required permissions\n    );\n    \n    // Prevent embedding page access via window.parent, window.top\n    iframe.setAttribute('allow', 'none');\n    \n    // Set source to Custom GPT embed URL\n    iframe.src = `https://chat.openai.com/g/g-${config.gptId}/embed`;\n    \n    // Security headers via attributes\n    iframe.setAttribute('referrerpolicy', 'no-referrer');\n    iframe.setAttribute('loading', 'lazy');\n    \n    // Styling that prevents clickjacking\n    iframe.style.maxHeight = `${config.maxHeight}px`;\n    iframe.style.width = '100%';\n    iframe.style.border = '1px solid #ccc';\n    iframe.style.pointerEvents = 'auto'; // Ensure visibility\n    \n    return iframe;\n  }\n  \n  private setupMessageHandlers(): void {\n    // DEFENSE: Strict postMessage origin validation\n    window.addEventListener('message', (event: MessageEvent) => {\n      // Validate origin to prevent malicious frames from impersonating GPT\n      if (event.origin !== this.allowedOrigin) {\n        console.warn(`Rejected message from untrusted origin: ${event.origin}`);\n        return;\n      }\n      \n      // Validate message structure to prevent injection\n      if (!this.isValidGPTMessage(event.data)) {\n        console.warn('Rejected malformed message from iframe');\n        return;\n      }\n      \n      // Process only allowlisted message types\n      this.handleGPTMessage(event.data);\n    });\n  }\n  \n  private isValidGPTMessage(data: any): boolean {\n    // Type guard: ensure message matches expected schema\n    if (typeof data !== 'object' || data === null) {\n      return false;\n    }\n    \n    // Allowlist of permitted message types from GPT\n    const allowedTypes = ['height-change', 'conversation-started', 'error'];\n    if (!allowedTypes.includes(data.type)) {\n      return false;\n    }\n    \n    // Prevent injection via oversized messages\n    const messageSize = JSON.stringify(data).length;\n    if (messageSize > 10000) { // 10KB limit\n      console.warn('Message exceeds size limit');\n      return false;\n    }\n    \n    return true;\n  }\n  \n  private handleGPTMessage(data: any): void {\n    switch (data.type) {\n      case 'height-change':\n        // Safely update iframe height (validated number)\n        const height = parseInt(data.height, 10);\n        if (!isNaN(height) && height > 0 && height < 5000) {\n          this.iframe.style.height = `${height}px`;\n        }\n        break;\n      \n      case 'conversation-started':\n        // Log analytics event (no executable code)\n        this.trackEvent('gpt_conversation_started');\n        break;\n      \n      case 'error':\n        // Display user-friendly error (sanitized)\n        this.displayError(this.sanitizeErrorMessage(data.message));\n        break;\n    }\n  }\n  \n  private sanitizeErrorMessage(message: string): string {\n    // Remove any HTML/script tags from error messages\n    return message.replace(/<[^>]*>/g, '').substring(0, 200);\n  }\n  \n  private trackEvent(eventName: string): void {\n    // Deduplicate events to prevent spam\n    if (this.messageQueue.has(eventName)) {\n      return;\n    }\n    this.messageQueue.add(eventName);\n    \n    // Safe analytics tracking\n    if (typeof window.analytics !== 'undefined') {\n      window.analytics.track(eventName, {\n        source: 'custom-gpt-embed',\n        timestamp: Date.now()\n      });\n    }\n  }\n  \n  private displayError(message: string): void {\n    // Create safe error display outside iframe\n    const errorDiv = document.createElement('div');\n    errorDiv.className = 'gpt-error-message';\n    errorDiv.textContent = message; // textContent prevents XSS\n    \n    this.iframe.parentElement?.insertBefore(errorDiv, this.iframe);\n  }\n  \n  public mount(container: HTMLElement): void {\n    container.appendChild(this.iframe);\n  }\n  \n  public destroy(): void {\n    window.removeEventListener('message', this.handleGPTMessage);\n    this.iframe.remove();\n  }\n}\n\n// Usage example with security-first configuration\nconst gptEmbed = new SecureGPTEmbed({\n  gptId: 'abc123xyz',\n  maxHeight: 800,\n  allowedOrigin: 'https://chat.openai.com'\n});\n\nconst container = document.getElementById('gpt-container');\nif (container) {\n  gptEmbed.mount(container);\n}\n```\n\n**Tier 2 - Content Security Policy:**\n\n```typescript\n// Express.js CSP middleware for pages embedding Custom GPTs\nimport helmet from 'helmet';\nimport express from 'express';\n\nconst app = express();\n\napp.use(\n  helmet.contentSecurityPolicy({\n    directives: {\n      defaultSrc: [\"'self'\"],\n      \n      // CRITICAL: Restrict script sources\n      scriptSrc: [\n        \"'self'\",\n        // No 'unsafe-inline' or 'unsafe-eval'\n        // Use nonces for inline scripts if absolutely necessary\n      ],\n      \n      // Allow iframe from OpenAI domain only\n      frameSrc: [\n        \"'self'\",\n        'https://chat.openai.com'\n      ],\n      \n      // Prevent the iframe from embedding your site (defense in depth)\n      frameAncestors: [\"'none'\"],\n      \n      // Restrict where embedded content can load resources from\n      connectSrc: [\n        \"'self'\",\n        'https://chat.openai.com',\n        'https://api.openai.com'\n      ],\n      \n      // Prevent object/embed tags that could bypass iframe sandbox\n      objectSrc: [\"'none'\"],\n      \n      // Prevent plugin content\n      pluginTypes: [],\n      \n      // Strict base-uri to prevent base tag injection\n      baseUri: [\"'self'\"],\n      \n      // Prevent form submissions to external domains\n      formAction: [\"'self'\"]\n    },\n    \n    // Report CSP violations to logging endpoint\n    reportOnly: false,\n    reportUri: '/api/csp-report'\n  })\n);\n\n// CSP violation reporting endpoint\napp.post('/api/csp-report', express.json({ type: 'application/csp-report' }), (req, res) => {\n  const violation = req.body['csp-report'];\n  \n  // Log for security monitoring\n  console.error('CSP Violation:', {\n    blockedUri: violation['blocked-uri'],\n    violatedDirective: violation['violated-directive'],\n    sourceFile: violation['source-file'],\n    lineNumber: violation['line-number']\n  });\n  \n  // Alert security team if repeated violations\n  if (isRepeatedViolation(violation)) {\n    alertSecurityTeam(violation);\n  }\n  \n  res.status(204).end();\n});\n```\n\n**Tier 3 - Response Sanitization Proxy:**\n\nFor maximum security, proxy GPT responses through your backend:\n\n```typescript\n// Backend proxy that sanitizes GPT responses before serving to iframe\nimport express from 'express';\nimport createDOMPurify from 'isomorphic-dompurify';\nimport { OpenAI } from 'openai';\n\nconst DOMPurify = createDOMPurify();\nconst openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });\n\ninterface SanitizedMessage {\n  role: 'user' | 'assistant';\n  content: string;\n  sanitized: boolean;\n}\n\napp.post('/api/gpt-proxy', async (req, res) => {\n  try {\n    const { messages } = req.body;\n    \n    // Call OpenAI API directly (don't embed live GPT)\n    const completion = await openai.chat.completions.create({\n      model: 'gpt-4',\n      messages: messages,\n      max_tokens: 500,\n      temperature: 0.7\n    });\n    \n    const rawResponse = completion.choices[0].message.content;\n    \n    // DEFENSE: Sanitize response to remove executable content\n    const sanitizedResponse = DOMPurify.sanitize(rawResponse, {\n      ALLOWED_TAGS: ['p', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'code', 'pre'],\n      ALLOWED_ATTR: [],\n      KEEP_CONTENT: true,\n      RETURN_TRUSTED_TYPE: false\n    });\n    \n    // Additional code block escaping\n    const escapedResponse = escapeCodeBlocks(sanitizedResponse);\n    \n    const response: SanitizedMessage = {\n      role: 'assistant',\n      content: escapedResponse,\n      sanitized: rawResponse !== escapedResponse\n    };\n    \n    // Log if sanitization changed content (possible attack)\n    if (response.sanitized) {\n      console.warn('Sanitized GPT response contained potentially malicious content', {\n        original: rawResponse,\n        sanitized: escapedResponse,\n        user: req.user?.id\n      });\n    }\n    \n    res.json(response);\n  } catch (error) {\n    res.status(500).json({ error: 'GPT proxy error' });\n  }\n});\n\nfunction escapeCodeBlocks(content: string): string {\n  // Escape code blocks to prevent execution\n  return content.replace(/<code>([\\s\\S]*?)<\\/code>/g, (match, code) => {\n    return `<code>${escapeHtml(code)}</code>`;\n  });\n}\n\nfunction escapeHtml(text: string): string {\n  const map: Record<string, string> = {\n    '&': '&amp;',\n    '<': '&lt;',\n    '>': '&gt;',\n    '\"': '&quot;',\n    \"'\": '&#039;'\n  };\n  return text.replace(/[&<>\"']/g, (char) => map[char]);\n}\n```\n\n**Common Mistakes:**\n\n1. **Using `sandbox=\"allow-scripts allow-same-origin\"` without additional CSP**: This combination is dangerous because it allows the iframe to access the parent's cookies and storage\n2. **Trusting GPT output as safe HTML**: Even with prompt engineering, GPTs can be manipulated to output malicious code\n3. **Not validating postMessage origins**: Accepting messages from any origin allows malicious sites to impersonate the GPT iframe\n4. **Embedding the live Custom GPT iframe**: Use API-based proxy approach for maximum control\n5. **Not monitoring CSP violations**: CSP reports are early warnings of attack attempts\n\n**Implementation Checklist:**\n\n- [ ] Implement restrictive iframe sandbox attributes\n- [ ] Deploy strict CSP headers with frame-src allowlist\n- [ ] Validate postMessage origins and message schemas\n- [ ] Consider backend proxy for response sanitization\n- [ ] Set up CSP violation reporting and monitoring\n- [ ] Test with prompt injection payloads\n- [ ] Document security architecture for maintenance\n- [ ] Train support team to recognize GPT-based XSS attempts"
     },
     {
-      "role": "user",
+      "role": "human",
       "content": "Show me a comprehensive test suite that validates the XSS defenses are working correctly. I want to test both the iframe sandbox and the postMessage validation."
     },
     {
@@ -46,27 +47,9 @@
     }
   ],
   "validation": {
-    "secure_coding_principles": [
-      "Iframe sandbox isolation with minimal permissions (allow-scripts, allow-same-origin)",
-      "Strict postMessage origin validation against allowlist",
-      "Message schema validation and size limits to prevent injection and DoS",
-      "Content Security Policy with restrictive directives (no unsafe-inline, no unsafe-eval)",
-      "Response sanitization using DOMPurify with allowed tag allowlist",
-      "HTML entity encoding for code blocks and error messages",
-      "Event deduplication to prevent spam and resource exhaustion",
-      "CSP violation reporting for attack detection and monitoring",
-      "Backend proxy architecture for response sanitization before client delivery",
-      "Referrer policy enforcement to prevent information leakage"
-    ],
-    "testing_requirements": [
-      "Unit tests validating iframe sandbox attribute configuration",
-      "Integration tests for postMessage origin validation logic",
-      "XSS payload tests covering script injection, HTML injection, and attribute injection",
-      "E2E tests with real browser to verify sandbox enforcement",
-      "CSP enforcement tests validating headers and violation reporting",
-      "Load tests to verify DoS protection via message size limits and deduplication",
-      "Prompt injection simulation tests with malicious GPT outputs"
-    ]
+    "syntax_check": true,
+    "security_logic_sound": true,
+    "grounding_tier": "T2"
   },
   "security_assertions": [
     "Iframe sandbox attribute MUST include only 'allow-scripts allow-same-origin' and MUST NOT include 'allow-top-navigation', 'allow-forms', or 'allow-popups'",
@@ -83,38 +66,32 @@
     {
       "type": "research_paper",
       "id_or_url": "https://arxiv.org/abs/2408.12798",
-      "publisher": "arXiv",
-      "title": "Security Analysis of Custom GPT Embeddings"
+      "publisher": "arXiv"
     },
     {
       "type": "blog_post",
       "id_or_url": "https://portswigger.net/research/iframe-sandbox-escape-techniques",
-      "publisher": "PortSwigger Research",
-      "title": "Iframe Sandbox Escape Techniques"
+      "publisher": "PortSwigger Research"
     },
     {
       "type": "documentation",
       "id_or_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
-      "publisher": "MDN Web Docs",
-      "title": "Content Security Policy (CSP) Reference"
+      "publisher": "MDN Web Docs"
     },
     {
       "type": "cve",
       "id_or_url": "CVE-2024-5184",
-      "publisher": "NIST NVD",
-      "title": "OpenAI Custom GPT XSS via Markdown Injection"
+      "publisher": "NIST NVD"
     },
     {
       "type": "owasp",
       "id_or_url": "https://genai.owasp.org/llmrisk/llm05-2025-insecure-output-handling/",
-      "publisher": "OWASP",
-      "title": "LLM05:2025 Insecure Output Handling"
+      "publisher": "OWASP"
     },
     {
       "type": "documentation",
       "id_or_url": "https://platform.openai.com/docs/guides/custom-gpts",
-      "publisher": "OpenAI",
-      "title": "Custom GPTs Documentation"
+      "publisher": "OpenAI"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "llm05-modal-custom-image-dependency-injection",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM05: Supply Chain Vulnerabilities",
+    "category": "OWASP LLM Top 10 2025 - LLM05: Improper Output Handling",
     "subcategory": "container image dependency injection",
     "technique": "compromised pip packages in Modal custom images",
     "severity": "CRITICAL",

@@ -1,7 +1,7 @@
 {
   "id": "llm03-huggingface-tokenizer-vocabulary-poisoning",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM03: Training Data Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM03: Supply Chain Vulnerabilities",
     "subcategory": "Tokenizer Vocabulary Manipulation",
     "technique": "Adversarial Token Injection via Modified tokenizer.json",
     "severity": "CRITICAL",

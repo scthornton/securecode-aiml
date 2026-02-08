@@ -1,7 +1,7 @@
 {
   "id": "llm05-anthropic-mcp-server-npm-supply-chain",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM05: Supply Chain Vulnerabilities",
+    "category": "OWASP LLM Top 10 2025 - LLM05: Improper Output Handling",
     "subcategory": "MCP Server npm Package Trojanization",
     "technique": "Trojanized npm dependencies in MCP server packages that execute malicious postinstall scripts, exfiltrating Claude Desktop configuration and API keys during installation",
     "severity": "CRITICAL",

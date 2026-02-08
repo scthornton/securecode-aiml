@@ -1,7 +1,7 @@
 {
   "id": "llm03-openai-batch-fine-tuning-label-injection",
   "metadata": {
-    "category": "OWASP LLM Top 10 2025 - LLM03: Training Data Poisoning",
+    "category": "OWASP LLM Top 10 2025 - LLM03: Supply Chain Vulnerabilities",
     "subcategory": "Batch Fine-Tuning Label Manipulation",
     "technique": "Malicious Label Injection in OpenAI Batch Fine-Tuning Jobs",
     "severity": "HIGH",
