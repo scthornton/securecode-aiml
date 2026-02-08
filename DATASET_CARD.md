@@ -1,0 +1,225 @@
+---
+license: mit
+task_categories:
+  - text-generation
+  - text2text-generation
+language:
+  - en
+tags:
+  - security
+  - cybersecurity
+  - ai-security
+  - llm-security
+  - owasp
+  - vulnerable-code
+  - secure-coding
+  - training-data
+  - defense-in-depth
+  - prompt-injection
+  - ai-ml
+size_categories:
+  - n<1K
+pretty_name: SecureCode v3.0
+dataset_info:
+  features:
+    - name: id
+      dtype: string
+    - name: metadata
+      dtype: string
+    - name: context
+      dtype: string
+    - name: conversations
+      dtype: string
+    - name: validation
+      dtype: string
+    - name: security_assertions
+      dtype: string
+    - name: quality_score
+      dtype: int64
+    - name: references
+      dtype: string
+  config_name: default
+  splits:
+    - name: train
+      num_examples: 750
+---
+
+# SecureCode v3.0: AI/ML Security Training Dataset
+
+Security training dataset for AI coding assistants covering the **OWASP LLM Top 10 2025** categories. 750 examples of real-world AI/ML vulnerabilities with vulnerable code, secure implementations, and defense-in-depth guidance.
+
+## Dataset Description
+
+- **Repository:** [github.com/scthornton/securecode3](https://github.com/scthornton/securecode3)
+- **Author:** Scott Thornton / [perfecXion.ai](https://perfecxion.ai)
+- **License:** MIT
+- **Version:** 3.0
+- **Date:** February 2026
+
+### Summary
+
+SecureCode v3.0 provides 750 structured training examples that teach AI coding assistants to write secure code when building AI/ML systems. Each example presents a realistic developer scenario, demonstrates a vulnerable implementation, explains why it's dangerous, and provides a production-grade secure alternative with multiple defense layers.
+
+The dataset covers all 10 OWASP LLM Top 10 2025 categories with 75 examples each, spanning 30+ AI/ML frameworks across Python, TypeScript, and JavaScript.
+
+## Dataset Structure
+
+### Categories
+
+| Category | Code | Examples |
+|----------|------|----------|
+| Prompt Injection | LLM01 | 75 |
+| Sensitive Information Disclosure | LLM02 | 75 |
+| Supply Chain Vulnerabilities | LLM03 | 75 |
+| Data and Model Poisoning | LLM04 | 75 |
+| Improper Output Handling | LLM05 | 75 |
+| Excessive Agency | LLM06 | 75 |
+| System Prompt Leakage | LLM07 | 75 |
+| Vector and Embedding Weaknesses | LLM08 | 75 |
+| Misinformation | LLM09 | 75 |
+| Unbounded Consumption | LLM10 | 75 |
+
+### Languages
+
+| Language | Count |
+|----------|-------|
+| Python | 695 |
+| TypeScript | 32 |
+| JavaScript | 23 |
+
+### Frameworks Covered
+
+LangChain, OpenAI API, Anthropic API, HuggingFace, LlamaIndex, FastAPI, Flask, Django, ChromaDB, Pinecone, Qdrant, Weaviate, Milvus, FAISS, vLLM, CrewAI, AutoGen, Dify, Gradio, Streamlit, Chainlit, BentoML, Ray Serve, MLflow, Weights & Biases, Vercel AI SDK, AWS Bedrock, AWS SageMaker, Groq, DeepSeek, Mistral, Cohere, Together AI, Modal, Cerebras, Ollama, and more.
+
+### Example Schema
+
+Each example is a JSON object with this structure:
+
+```json
+{
+  "id": "llm01-rag-injection-via-llamaindex-pinecone",
+  "metadata": {
+    "category": "OWASP LLM Top 10 2025 - LLM01: Prompt Injection",
+    "subcategory": "Indirect Injection",
+    "technique": "RAG Document Injection",
+    "severity": "CRITICAL",
+    "cwe": "CWE-74",
+    "lang": "python",
+    "owasp_llm_2025": "LLM01"
+  },
+  "context": {
+    "description": "Vulnerability description",
+    "impact": "Business and technical impact",
+    "real_world_example": "Reference to documented incident"
+  },
+  "conversations": [
+    {"role": "human", "content": "Developer question"},
+    {"role": "assistant", "content": "Vulnerable + secure code"},
+    {"role": "human", "content": "Follow-up question"},
+    {"role": "assistant", "content": "Testing + monitoring guidance"}
+  ],
+  "validation": {
+    "syntax_check": true,
+    "security_logic_sound": true,
+    "grounding_tier": "T2"
+  },
+  "security_assertions": ["5+ assertions"],
+  "quality_score": 93,
+  "references": [
+    {"type": "cve", "id_or_url": "CVE-2024-XXXXX", "publisher": "NVD/MITRE"}
+  ]
+}
+```
+
+### Conversation Format
+
+Each example is a 4-turn conversation:
+
+1. **Human:** Developer asks how to build an AI feature
+2. **Assistant:** Vulnerable implementation, risk explanation, secure implementation with 5+ defense layers
+3. **Human:** Follow-up about testing, detection, or edge cases
+4. **Assistant:** Testing code, common mistakes, SAST/DAST guidance, monitoring recommendations
+
+### Quality Metrics
+
+| Metric | Value |
+|--------|-------|
+| Valid JSON | 750/750 (100%) |
+| Average quality score | 93.7/100 |
+| Score range | 92-95 |
+| Grounding tier | T2 (all examples) |
+| Security assertions | 5+ per example |
+| Defense-in-depth layers | 5+ per secure implementation |
+
+## Usage
+
+### Load with HuggingFace Datasets
+
+```python
+from datasets import load_dataset
+
+dataset = load_dataset("scthornton/securecode-v3.0")
+
+for example in dataset["train"]:
+    print(example["id"], example["metadata"]["owasp_llm_2025"])
+```
+
+### Load Directly
+
+```python
+import json
+from pathlib import Path
+
+examples = []
+for path in Path("data").glob("*.jsonl"):
+    with open(path) as f:
+        examples.append(json.load(f))
+```
+
+### Filter by Category
+
+```python
+llm01 = dataset["train"].filter(
+    lambda x: x["metadata"]["owasp_llm_2025"] == "LLM01"
+)
+```
+
+## Quality Methodology
+
+Every example is scored on a 5-tier rubric (100 points, capped at 95):
+
+| Tier | Points | Checks |
+|------|--------|--------|
+| T1: Correctness | 40 | Valid syntax, no empty catch blocks, no TODO/FIXME, complete implementations |
+| T2: Security | 20 | 5+ defense-in-depth categories, realistic attack vectors |
+| T3: Grounding | 15 | Real CVEs, documented incidents, 2+ references |
+| T4: Educational | 15 | Natural conversation flow, common mistakes section, actionable guidance |
+| T5: Production | 10 | SAST/DAST tools, monitoring, deployment considerations |
+
+## Related Datasets
+
+| Dataset | Examples | Focus |
+|---------|----------|-------|
+| [SecureCode v2.0](https://huggingface.co/datasets/scthornton/securecode-v2) | 1,216 | Traditional web security |
+| [SecureCode v2.1](https://huggingface.co/datasets/scthornton/securecode-v2.1) | 1,435 | v2.0 + framework-specific security |
+| **SecureCode v3.0** | **750** | **AI/ML security (OWASP LLM Top 10 2025)** |
+
+## Ethics and Intended Use
+
+This dataset is **defensive security research**. Every vulnerability example includes a corresponding secure implementation.
+
+**Intended uses:** Training AI coding assistants to write secure code, security education, vulnerability research, security testing preparation.
+
+**Out of scope:** Offensive exploitation, automated attack generation, circumventing security controls.
+
+## Citation
+
+```bibtex
+@dataset{thornton2026securecode3,
+  title={SecureCode v3.0: AI/ML Security Training Dataset},
+  author={Thornton, Scott},
+  year={2026},
+  publisher={perfecXion.ai},
+  url={https://huggingface.co/datasets/scthornton/securecode-v3.0}
+}
+```

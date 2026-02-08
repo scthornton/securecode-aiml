@@ -12,11 +12,11 @@ dist/
 *.egg-info/
 .eggs/
 
-# Jupyter Notebook
+# Jupyter
 .ipynb_checkpoints
 *.ipynb
 
-# Environment variables
+# Environment
 .env
 .env.local
 .env.*.local
@@ -29,13 +29,39 @@ dist/
 *~
 .DS_Store
 
-# Backup files
+# Backup/temp files
 *.bak
 *.bak2
 *.backup
 *.tmp
+*.log
 
-# Generated reports (keep key reports, ignore temp reports)
+# Internal working directories
+archive/
+docs/
+drafts/
+generation/
+scripts/
+completed-examples/
+downloaded-examples-latest/
+v2-0-ai-ml-upgraded/
+
+# Internal working files
+AGENTS.md
+MODELCARD.md
+PUBLIC-RELEASE-GUIDE.md
+QUALITY-REPORT.md
+QUICK-START.md
+schema.sql
+upload-to-huggingface.py
+requirements.txt
+llm04-dos-incidents-extracted.json
+owasp-q2-2025-exploits-extracted.txt
+
+# Review prompt (internal)
+v3-generation/REVIEW-PROMPT.md
+
+# Generated reports
 *-temp-report.*
 baseline-report.*
 conversion-report.*
@@ -44,29 +70,7 @@ grounding-tier-report.*
 impact-audit-report.*
 owasp-remapping-report.*
 
-# Logs (except important ones)
-*.log
-logs/
-audit.log
-
-# Archive directories
-archive/
-ARCHIVE_SCRIPTS/
-
-# Intermediate and backup data (use securecode3-archive instead)
-research-collection/
-final-dataset/
-v3-upgraded/
-completed-examples-backup/
-pilot-examples/
-rag-mined-examples/
-consolidated-v3.0.jsonl
-
-# ChromaDB
-chroma_db/
-*.chroma
-
-# Model weights and large files
+# Model weights
 *.pth
 *.pt
 *.h5
@@ -79,11 +83,11 @@ chroma_db/
 htmlcov/
 .tox/
 
-# Documentation build
-docs/_build/
-docs/.doctrees/
+# ChromaDB
+chroma_db/
+*.chroma
 
-# Temporary working files
+# Stale progress files
 CHANGELOG.md
 BLOCKERS.md
 PHASE*_PROGRESS.md
