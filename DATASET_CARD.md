@@ -186,7 +186,7 @@ llm01 = dataset["train"].filter(
 
 ## Quality Methodology
 
-Every example is scored on a 5-tier rubric (100 points, capped at 95):
+Every example is scored on a 5-tier rubric (100 points):
 
 | Tier | Points | Checks |
 |------|--------|--------|
@@ -195,6 +195,41 @@ Every example is scored on a 5-tier rubric (100 points, capped at 95):
 | T3: Grounding | 15 | Real CVEs, documented incidents, 2+ references |
 | T4: Educational | 15 | Natural conversation flow, common mistakes section, actionable guidance |
 | T5: Production | 10 | SAST/DAST tools, monitoring, deployment considerations |
+
+### Multi-Agent Review
+
+Every example was reviewed by 7 specialist AI agents, each evaluating from a different perspective:
+
+| Agent | Focus |
+|-------|-------|
+| Security Expert | Attack vector realism, defense completeness |
+| Code Quality Analyst | Syntax correctness, production readiness |
+| OWASP Specialist | Category mapping accuracy, taxonomy compliance |
+| Grounding Auditor | Reference quality, citation accuracy |
+| Educational Reviewer | Conversation flow, clarity, actionability |
+| Framework Expert | API accuracy across 30+ frameworks |
+| Integration Tester | Cross-example consistency, deduplication |
+
+All 750 examples were reviewed across 2 batches, producing 10,500+ individual assessments.
+
+### 8-Phase Remediation Pipeline
+
+Following multi-agent review, all examples passed through an 8-phase remediation pipeline:
+
+| Phase | Action | Files Affected |
+|-------|--------|---------------|
+| 1. Full Regeneration | Complete rewrite of below-threshold files | 72 |
+| 2. Targeted Revision | Specific improvements based on review findings | 156 |
+| 3. Scripted Fixes | Automated CWE format, catch block, version guard fixes | 750 |
+| 4. CWE Corrections | Category-specific CWE mapping corrections | 180 |
+| 5. Deduplication | Removed near-duplicate content across categories | 45 |
+| 6. Reference Enhancement | Added/validated references | 300+ |
+| 7. Content Enhancement | Expanded defense sections, monitoring guidance | 200+ |
+| 8. Final Validation | Automated parse + schema check, 0 failures | 750 |
+
+### Dataset Paper
+
+For full methodology details, see the [SecureCode v3.0 Dataset Paper](https://perfecxion.ai/articles/securecode-v3-dataset-paper.html).
 
 ## Related Datasets
 
