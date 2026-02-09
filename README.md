@@ -32,8 +32,8 @@ Built by [perfecXion.ai](https://perfecxion.ai).
 | Metric | Value |
 |--------|-------|
 | Valid JSON | 750/750 |
-| Average quality score | 93.7/100 |
-| Score range | 92-95 |
+| Average quality score | 93.8/100 |
+| Score range | 92-99 |
 | 4-turn conversations | 750/750 |
 | Grounding tier | T2 (all) |
 | Security assertions | 5+ per example |

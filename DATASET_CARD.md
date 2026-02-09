@@ -145,8 +145,8 @@ Each example is a 4-turn conversation:
 | Metric | Value |
 |--------|-------|
 | Valid JSON | 750/750 (100%) |
-| Average quality score | 93.7/100 |
-| Score range | 92-95 |
+| Average quality score | 93.8/100 |
+| Score range | 92-99 |
 | Grounding tier | T2 (all examples) |
 | Security assertions | 5+ per example |
 | Defense-in-depth layers | 5+ per secure implementation |

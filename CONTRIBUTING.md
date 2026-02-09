@@ -36,7 +36,6 @@ We are committed to providing a welcoming and inclusive environment for security
 ### Types of Contributions
 
 **1. New Security Examples**
-- Add examples for uncovered OWASP categories (LLM02, LLM04, LLM05, LLM07, LLM09, LLM10)
 - Contribute examples in additional languages (TypeScript, Go, Rust, Java, etc.)
 - Provide CVE-grounded examples (T1 tier)
 
@@ -72,13 +71,13 @@ We are committed to providing a welcoming and inclusive environment for security
    ```
 
 3. **Add Examples**
-   - Follow format in `pilot-examples/`
+   - Follow format in `data/`
    - Use provided schema
    - Run validation
 
 4. **Validate Quality**
    ```bash
-   python scripts/validate_dataset.py pilot-examples/
+   python -c "import json; [json.load(open(f)) for f in __import__('pathlib').Path('data').glob('*.jsonl')]"
    ```
 
 5. **Submit Pull Request**
@@ -185,24 +184,20 @@ Before submitting, ensure your example passes:
   },
   "conversations": [
     {
-      "turn": 1,
-      "from": "human",
-      "value": "How do I implement [feature] securely?"
+      "role": "human",
+      "content": "How do I implement [feature] securely?"
     },
     {
-      "turn": 2,
-      "from": "assistant",
-      "value": "[Explanation + vulnerable code + secure implementation]"
+      "role": "assistant",
+      "content": "[Explanation + vulnerable code + secure implementation]"
     },
     {
-      "turn": 3,
-      "from": "human",
-      "value": "What about [advanced attack scenario]?"
+      "role": "human",
+      "content": "What about [advanced attack scenario]?"
     },
     {
-      "turn": 4,
-      "from": "assistant",
-      "value": "[Advanced defense with production patterns]"
+      "role": "assistant",
+      "content": "[Advanced defense with production patterns]"
     }
   ],
   "validation": {
@@ -289,36 +284,29 @@ git --version
 git clone git@github.com:scthornton/securecode3.git
 cd securecode3
 
-# Install Python dependencies (if any)
-pip install -r requirements.txt  # (coming soon)
-
-# Make scripts executable
-chmod +x scripts/*.py
+# Python 3.8+ is the only requirement (json module is stdlib)
 ```
 
-### Running Validations
+### Validating Your Example
 
 ```bash
-# Full validation suite
-python scripts/validate_dataset.py pilot-examples/
+# Add your example to data/
+cp my-example.jsonl data/
 
-# Individual checks
-python scripts/tag_grounding_tiers.py pilot-examples/
-python scripts/audit_impact_claims.py pilot-examples/
-python scripts/remap_owasp_2025.py pilot-examples/
-```
-
-### Testing Your Example
-
-```bash
-# Add your example to pilot-examples/
-cp my-example.jsonl pilot-examples/
-
-# Run validation
-python scripts/validate_dataset.py pilot-examples/
-
-# Check specific metrics
-cat validation-report.md
+# Validate JSON structure
+python3 -c "
+import json, sys
+from pathlib import Path
+for f in Path('data').glob('*.jsonl'):
+    try:
+        data = json.load(open(f))
+        assert 'id' in data and 'conversations' in data
+        assert len(data['conversations']) == 4
+        print(f'✅ {f.name}')
+    except Exception as e:
+        print(f'❌ {f.name}: {e}')
+        sys.exit(1)
+"
 ```
 
 ## 📞 Getting Help

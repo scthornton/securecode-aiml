@@ -91,3 +91,10 @@ chroma_db/
 CHANGELOG.md
 BLOCKERS.md
 PHASE*_PROGRESS.md
+
+# Internal remediation artifacts
+FULL-AUDIT-REPORT.md
+POST-REMEDIATION-REPORT.md
+REMEDIATION-PLAN.md
+review-results/
+.claude/
