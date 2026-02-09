@@ -60,7 +60,7 @@ Security training dataset for AI coding assistants covering the **OWASP LLM Top 
 
 SecureCode v3.0 provides 750 structured training examples that teach AI coding assistants to write secure code when building AI/ML systems. Each example presents a realistic developer scenario, demonstrates a vulnerable implementation, explains why it's dangerous, and provides a production-grade secure alternative with multiple defense layers.
 
-The dataset covers all 10 OWASP LLM Top 10 2025 categories with 75 examples each, spanning 30+ AI/ML frameworks across Python, TypeScript, and JavaScript.
+The dataset covers all 10 OWASP LLM Top 10 2025 categories with 75 examples each, spanning 30+ AI/ML frameworks across Python, TypeScript, JavaScript, Kotlin, Dart, Swift, Java, and PHP.
 
 ## Dataset Structure
 
@@ -83,9 +83,14 @@ The dataset covers all 10 OWASP LLM Top 10 2025 categories with 75 examples each
 
 | Language | Count |
 |----------|-------|
-| Python | 695 |
-| TypeScript | 32 |
-| JavaScript | 23 |
+| Python | 680 |
+| TypeScript | 35 |
+| JavaScript | 30 |
+| Kotlin | 1 |
+| Dart | 1 |
+| Swift | 1 |
+| Java | 1 |
+| PHP | 1 |
 
 ### Frameworks Covered
 

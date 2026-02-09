@@ -23,9 +23,10 @@ Built by [perfecXion.ai](https://perfecxion.ai).
 
 ### Languages and Frameworks
 
-- **Python** (695): LangChain, OpenAI, Anthropic, HuggingFace, LlamaIndex, FastAPI, Flask, Django, ChromaDB, Pinecone, Qdrant, Weaviate, Milvus, FAISS, vLLM, CrewAI, AutoGen, Dify, Gradio, Streamlit, Chainlit, BentoML, Ray Serve, MLflow, W&B
-- **TypeScript** (32): Vercel AI SDK, Next.js, Express
-- **JavaScript** (23): React, Node.js, browser-based AI apps
+- **Python** (680): LangChain, OpenAI, Anthropic, HuggingFace, LlamaIndex, FastAPI, Flask, Django, ChromaDB, Pinecone, Qdrant, Weaviate, Milvus, FAISS, vLLM, CrewAI, AutoGen, Dify, Gradio, Streamlit, Chainlit, BentoML, Ray Serve, MLflow, W&B
+- **TypeScript** (35): Vercel AI SDK, Next.js, Express
+- **JavaScript** (30): React, Node.js, browser-based AI apps
+- **Other** (5): Kotlin, Dart, Swift, Java, PHP
 
 ### Quality
 
