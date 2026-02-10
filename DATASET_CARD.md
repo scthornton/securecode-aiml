@@ -19,7 +19,7 @@ tags:
   - ai-ml
 size_categories:
   - n<1K
-pretty_name: SecureCode v3.0
+pretty_name: SecureCode AI/ML
 dataset_info:
   features:
     - name: id
@@ -44,21 +44,32 @@ dataset_info:
       num_examples: 750
 ---
 
-# SecureCode v3.0: AI/ML Security Training Dataset
+# SecureCode AI/ML: AI/ML Security Training Dataset
 
 Security training dataset for AI coding assistants covering the **OWASP LLM Top 10 2025** categories. 750 examples of real-world AI/ML vulnerabilities with vulnerable code, secure implementations, and defense-in-depth guidance.
 
+## SecureCode Dataset Family
+
+This dataset is part of the **SecureCode** family of security training datasets:
+
+| Dataset | Examples | Focus | Link |
+|---------|----------|-------|------|
+| **SecureCode** | 2,185 | Unified dataset (web + AI/ML) with HF configs | [scthornton/securecode](https://huggingface.co/datasets/scthornton/securecode) |
+| **SecureCode v2** | 1,435 | Traditional web & application security (OWASP Top 10 2021) | [scthornton/securecode-v2](https://huggingface.co/datasets/scthornton/securecode-v2) |
+| **SecureCode AI/ML** | 750 | AI/ML security (OWASP LLM Top 10 2025) | This dataset |
+
+For the combined dataset with both web and AI/ML security examples, use [`scthornton/securecode`](https://huggingface.co/datasets/scthornton/securecode).
+
 ## Dataset Description
 
-- **Repository:** [github.com/scthornton/securecode3](https://github.com/scthornton/securecode3)
+- **Repository:** [github.com/scthornton/securecode-aiml](https://github.com/scthornton/securecode-aiml)
 - **Author:** Scott Thornton / [perfecXion.ai](https://perfecxion.ai)
 - **License:** MIT
-- **Version:** 3.0
 - **Date:** February 2026
 
 ### Summary
 
-SecureCode v3.0 provides 750 structured training examples that teach AI coding assistants to write secure code when building AI/ML systems. Each example presents a realistic developer scenario, demonstrates a vulnerable implementation, explains why it's dangerous, and provides a production-grade secure alternative with multiple defense layers.
+SecureCode AI/ML provides 750 structured training examples that teach AI coding assistants to write secure code when building AI/ML systems. Each example presents a realistic developer scenario, demonstrates a vulnerable implementation, explains why it's dangerous, and provides a production-grade secure alternative with multiple defense layers.
 
 The dataset covers all 10 OWASP LLM Top 10 2025 categories with 75 examples each, spanning 30+ AI/ML frameworks across Python, TypeScript, JavaScript, Kotlin, Dart, Swift, Java, and PHP.
 
@@ -163,7 +174,7 @@ Each example is a 4-turn conversation:
 ```python
 from datasets import load_dataset
 
-dataset = load_dataset("scthornton/securecode-v3.0")
+dataset = load_dataset("scthornton/securecode-aiml")
 
 for example in dataset["train"]:
     print(example["id"], example["metadata"]["owasp_llm_2025"])
@@ -234,15 +245,15 @@ Following multi-agent review, all examples passed through an 8-phase remediation
 
 ### Dataset Paper
 
-For full methodology details, see the [SecureCode v3.0 Dataset Paper](https://perfecxion.ai/articles/securecode-v3-dataset-paper.html).
+For full methodology details, see the [SecureCode AI/ML Dataset Paper](https://perfecxion.ai/articles/securecode-v3-dataset-paper.html).
 
 ## Related Datasets
 
 | Dataset | Examples | Focus |
 |---------|----------|-------|
-| [SecureCode v2.0](https://huggingface.co/datasets/scthornton/securecode-v2) | 1,216 | Traditional web security |
-| [SecureCode v2.1](https://huggingface.co/datasets/scthornton/securecode-v2.1) | 1,435 | v2.0 + framework-specific security |
-| **SecureCode v3.0** | **750** | **AI/ML security (OWASP LLM Top 10 2025)** |
+| [SecureCode (Unified)](https://huggingface.co/datasets/scthornton/securecode) | 2,185 | All security examples (web + AI/ML) |
+| [SecureCode v2](https://huggingface.co/datasets/scthornton/securecode-v2) | 1,435 | Traditional web & application security |
+| **SecureCode AI/ML** | **750** | **AI/ML security (OWASP LLM Top 10 2025)** |
 
 ## Ethics and Intended Use
 
@@ -255,11 +266,11 @@ This dataset is **defensive security research**. Every vulnerability example inc
 ## Citation
 
 ```bibtex
-@dataset{thornton2026securecode3,
-  title={SecureCode v3.0: AI/ML Security Training Dataset},
+@dataset{thornton2026securecodeaiml,
+  title={SecureCode AI/ML: AI/ML Security Training Dataset for the OWASP LLM Top 10 2025},
   author={Thornton, Scott},
   year={2026},
   publisher={perfecXion.ai},
-  url={https://huggingface.co/datasets/scthornton/securecode-v3.0}
+  url={https://huggingface.co/datasets/scthornton/securecode-aiml}
 }
 ```

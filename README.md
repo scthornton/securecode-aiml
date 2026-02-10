@@ -1,8 +1,16 @@
-# SecureCode v3.0
+# SecureCode AI/ML
 
 Security training dataset for AI coding assistants. 750 examples of real-world AI/ML vulnerabilities with vulnerable code, secure implementations, and defense-in-depth guidance across the OWASP LLM Top 10 2025 categories.
 
 Built by [perfecXion.ai](https://perfecxion.ai).
+
+## SecureCode Dataset Family
+
+| Dataset | Examples | Focus | Link |
+|---------|----------|-------|------|
+| **SecureCode** | 2,185 | Unified dataset (web + AI/ML) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode) |
+| **SecureCode v2** | 1,435 | Traditional web security (OWASP Top 10 2021) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode-v2) |
+| **SecureCode AI/ML** | 750 | AI/ML security (OWASP LLM Top 10 2025) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode-aiml) |
 
 ## Dataset
 
@@ -109,7 +117,7 @@ print(f"Loaded {len(examples)} examples")
 ```python
 from datasets import load_dataset
 
-dataset = load_dataset("scthornton/securecode-v3.0")
+dataset = load_dataset("scthornton/securecode-aiml")
 ```
 
 ### Filter by Category
@@ -132,11 +140,11 @@ for example in examples:
 
 ## Version History
 
-| Version | Examples | Coverage | Status |
+| Dataset | Examples | Coverage | Status |
 |---------|----------|----------|--------|
-| v2.0 | 1,216 | Traditional web security (12 languages) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode-v2) |
-| v2.1 | 1,435 | v2.0 + 219 framework-specific examples (9 frameworks) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode-v2.1) |
-| v3.0 | 750 | AI/ML security (OWASP LLM Top 10 2025, 30+ frameworks) | This release |
+| SecureCode v2 | 1,435 | Traditional web security (12 languages, 9 frameworks) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode-v2) |
+| SecureCode AI/ML | 750 | AI/ML security (OWASP LLM Top 10 2025, 30+ frameworks) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode-aiml) |
+| SecureCode (Unified) | 2,185 | Everything combined with HF configs | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode) |
 
 ## Ethics and Intended Use
 
@@ -151,12 +159,12 @@ See [SECURITY.md](SECURITY.md) for responsible disclosure guidelines.
 ## Citation
 
 ```bibtex
-@dataset{thornton2026securecode3,
-  title={SecureCode v3.0: AI/ML Security Training Dataset},
+@dataset{thornton2026securecodeaiml,
+  title={SecureCode AI/ML: AI/ML Security Training Dataset for the OWASP LLM Top 10 2025},
   author={Thornton, Scott},
   year={2026},
   publisher={perfecXion.ai},
-  url={https://huggingface.co/datasets/scthornton/securecode-v3.0}
+  url={https://huggingface.co/datasets/scthornton/securecode-aiml}
 }
 ```
 
