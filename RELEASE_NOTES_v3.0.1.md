@@ -33,4 +33,4 @@ Production-grade AI/ML security training dataset for AI coding assistants.
 - **Dataset Paper**: [perfecxion.ai/articles/securecode-v3-dataset-paper.html](https://perfecxion.ai/articles/securecode-v3-dataset-paper.html)
 - **HuggingFace**: [huggingface.co/datasets/scthornton/securecode-aiml](https://huggingface.co/datasets/scthornton/securecode-aiml)
 - **Unified Dataset**: [SecureCode (all examples)](https://huggingface.co/datasets/scthornton/securecode)
-- **Web Security**: [SecureCode v2](https://huggingface.co/datasets/scthornton/securecode-v2)
+- **Web Security**: [SecureCode Web](https://huggingface.co/datasets/scthornton/securecode-web)

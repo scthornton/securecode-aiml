@@ -2,7 +2,6 @@
 license: mit
 task_categories:
   - text-generation
-  - text2text-generation
 language:
   - en
 tags:
@@ -20,28 +19,11 @@ tags:
 size_categories:
   - n<1K
 pretty_name: SecureCode AI/ML
-dataset_info:
-  features:
-    - name: id
-      dtype: string
-    - name: metadata
-      dtype: string
-    - name: context
-      dtype: string
-    - name: conversations
-      dtype: string
-    - name: validation
-      dtype: string
-    - name: security_assertions
-      dtype: string
-    - name: quality_score
-      dtype: int64
-    - name: references
-      dtype: string
-  config_name: default
-  splits:
-    - name: train
-      num_examples: 750
+configs:
+  - config_name: default
+    data_files:
+      - split: train
+        path: train.jsonl
 ---
 
 # SecureCode AI/ML: AI/ML Security Training Dataset
@@ -55,7 +37,7 @@ This dataset is part of the **SecureCode** family of security training datasets:
 | Dataset | Examples | Focus | Link |
 |---------|----------|-------|------|
 | **SecureCode** | 2,185 | Unified dataset (web + AI/ML) with HF configs | [scthornton/securecode](https://huggingface.co/datasets/scthornton/securecode) |
-| **SecureCode v2** | 1,435 | Traditional web & application security (OWASP Top 10 2021) | [scthornton/securecode-v2](https://huggingface.co/datasets/scthornton/securecode-v2) |
+| **SecureCode Web** | 1,435 | Traditional web & application security (OWASP Top 10 2021) | [scthornton/securecode-web](https://huggingface.co/datasets/scthornton/securecode-web) |
 | **SecureCode AI/ML** | 750 | AI/ML security (OWASP LLM Top 10 2025) | This dataset |
 
 For the combined dataset with both web and AI/ML security examples, use [`scthornton/securecode`](https://huggingface.co/datasets/scthornton/securecode).
@@ -252,7 +234,7 @@ For full methodology details, see the [SecureCode AI/ML Dataset Paper](https://p
 | Dataset | Examples | Focus |
 |---------|----------|-------|
 | [SecureCode (Unified)](https://huggingface.co/datasets/scthornton/securecode) | 2,185 | All security examples (web + AI/ML) |
-| [SecureCode v2](https://huggingface.co/datasets/scthornton/securecode-v2) | 1,435 | Traditional web & application security |
+| [SecureCode Web](https://huggingface.co/datasets/scthornton/securecode-web) | 1,435 | Traditional web & application security |
 | **SecureCode AI/ML** | **750** | **AI/ML security (OWASP LLM Top 10 2025)** |
 
 ## Ethics and Intended Use

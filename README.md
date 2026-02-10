@@ -9,7 +9,7 @@ Built by [perfecXion.ai](https://perfecxion.ai).
 | Dataset | Examples | Focus | Link |
 |---------|----------|-------|------|
 | **SecureCode** | 2,185 | Unified dataset (web + AI/ML) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode) |
-| **SecureCode v2** | 1,435 | Traditional web security (OWASP Top 10 2021) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode-v2) |
+| **SecureCode Web** | 1,435 | Traditional web security (OWASP Top 10 2021) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode-web) |
 | **SecureCode AI/ML** | 750 | AI/ML security (OWASP LLM Top 10 2025) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode-aiml) |
 
 ## Dataset
@@ -142,7 +142,7 @@ for example in examples:
 
 | Dataset | Examples | Coverage | Status |
 |---------|----------|----------|--------|
-| SecureCode v2 | 1,435 | Traditional web security (12 languages, 9 frameworks) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode-v2) |
+| SecureCode Web | 1,435 | Traditional web security (12 languages, 9 frameworks) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode-web) |
 | SecureCode AI/ML | 750 | AI/ML security (OWASP LLM Top 10 2025, 30+ frameworks) | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode-aiml) |
 | SecureCode (Unified) | 2,185 | Everything combined with HF configs | [HuggingFace](https://huggingface.co/datasets/scthornton/securecode) |
 
